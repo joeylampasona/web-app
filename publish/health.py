@@ -256,8 +256,10 @@ def week_report(history: list[dict], labels: dict[str, str],
         bad = [(day, row) for day, row in seen if row.get("status") != "ok"]
         label = labels.get(key, key)
         if not bad:
-            lines.append(f"{label}: ok all {_count(len(seen))} "
-                         f"night{'s' if len(seen) != 1 else ''}.")
+            n = len(seen)
+            span = ("the one night" if n == 1 else "both nights" if n == 2
+                    else f"all {_count(n)} nights")
+            lines.append(f"{label}: ok {span}.")
             continue
         days = ", ".join(f"{dt.date.fromisoformat(day):%a} {row['status']}"
                          for day, row in bad)

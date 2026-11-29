@@ -839,3 +839,12 @@ session it last covered and stands down for one that has had a wrap. It also
 stands down until the published tree holds the week's last session by the
 market calendar, so an early start cannot wrap Thursday and then Friday.
 `force` overrides both.
+
+## Class shares are asked of Yahoo in Yahoo's spelling everywhere (2026-11-29)
+
+The nightly log showed "No earnings dates found" for BRK.B, BF.B, LEN.B,
+HEI.A, MOG.A, GEF.B, UHAL.B, BH.A and PBR.A every night. Quotes and option
+chains already asked Yahoo for BRK-B; the earnings-date lookup, the analyst
+forecast and the old single-source chain still asked for BRK.B, a symbol Yahoo
+does not know. All three now use `yahoo_symbol`. Asked again the same evening,
+BRK.B, BF.B and LEN.B came back with their dates.

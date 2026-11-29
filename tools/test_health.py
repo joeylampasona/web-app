@@ -114,6 +114,9 @@ check("a session published twice keeps its last report",
 week = health.week_report(hist, health.labels(), mon, fri)
 check("a source ok every night of the week says so in a line",
       week[0], "Prices: ok all four nights.")
+two = [h for h in hist if h["session"] >= "2026-11-19"]
+check("two nights are both nights, not all two",
+      health.week_report(two, health.labels(), mon, fri)[0], "Prices: ok both nights.")
 check("one that was not says which nights and the last reason",
       week[1], "Option chains: ok 2 of 4 (Thu partial, Fri partial). Last: the second publish")
 check("the Friday before is not this week's", "Nov 13" in " ".join(week), False)

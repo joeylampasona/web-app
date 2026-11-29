@@ -118,7 +118,10 @@ def fetch_one(symbol: str) -> dict | None:
     if yf is None:
         return None
     try:
-        ticker = yf.Ticker(symbol)
+        # Yahoo's spelling: a class share takes a dash, so BRK.B is BRK-B.
+        # Asked as BRK.B it is a symbol Yahoo has never heard of.
+        from catalysts.yf import yahoo_symbol      # noqa: PLC0415
+        ticker = yf.Ticker(yahoo_symbol(symbol))
     except Exception as exc:                      # noqa: BLE001
         log.debug("ticker construction failed for %s: %s", symbol, exc)
         return None

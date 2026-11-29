@@ -32,7 +32,7 @@ def earnings_dates(symbols: Sequence[str]) -> dict[str, list[EarningsEvent]]:
         return out
     for symbol in symbols:
         try:
-            frame = yf.Ticker(symbol).get_earnings_dates(limit=8)
+            frame = yf.Ticker(yahoo_symbol(symbol)).get_earnings_dates(limit=8)
             if frame is None or frame.empty:
                 continue
             events: list[EarningsEvent] = []
@@ -54,7 +54,7 @@ def option_chain(symbol: str) -> OptionChain | None:
     if yf is None:
         return None
     try:
-        ticker = yf.Ticker(symbol)
+        ticker = yf.Ticker(yahoo_symbol(symbol))
         expiries = list(ticker.options or [])
         if not expiries:
             return None
