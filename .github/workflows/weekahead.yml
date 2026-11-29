@@ -17,11 +17,17 @@ on:
         description: "Post it to Discord (false prints it only)"
         required: false
         default: "true"
+      force:
+        description: "Post even if this week's has already gone out"
+        required: false
+        default: "false"
 
 jobs:
   weekahead:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -37,7 +43,32 @@ jobs:
           git clone -q --depth 1 --branch data --single-branch \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" out
           rm -rf out/.git
+      - name: Has this week's gone out?
+        id: once
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Started two ways: GitHub's own Sunday slot, which has arrived four
+          # hours late, and a scheduled task that starts it by hand as a
+          # backstop. Keyed by the Monday the post is about, so a slot that
+          # lands after midnight still counts as the same week, and written
+          # only once the post has gone.
+          week=$(python3 -c 'import datetime as d,zoneinfo; t=d.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date(); print(t + d.timedelta(days=(7 - t.weekday()) % 7))')
+          done=$(curl -sf -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github.raw" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/weekahead.json?ref=weekahead" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin).get("week",""))' 2>/dev/null || echo "")
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          if [ "$done" = "$week" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "The week ahead for the week of $week has already gone out. Standing down." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Last week ahead was for ${done:-<none>}; this one is for the week of $week."
+          fi
+
       - name: Say who reports this week
+        if: steps.once.outputs.skip != 'true'
         env:
           # The full screen lists, to say which of the reporters is on one.
           SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
@@ -51,3 +82,20 @@ jobs:
           else
             python -m cli weekahead
           fi
+
+      - name: Note that this week's went out
+        if: steps.once.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.send == 'true')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEEK: ${{ steps.once.outputs.week }}
+        run: |
+          mkdir -p note && cd note
+          printf '{"week": "%s", "posted_at": "%s"}\n' "$WEEK" "$(date -u +%FT%TZ)" > weekahead.json
+          git init -q -b weekahead
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weekahead.json
+          git commit -q -m "Week ahead for the week of $WEEK"
+          git push -q --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" \
+            HEAD:refs/heads/weekahead

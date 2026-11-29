@@ -848,3 +848,11 @@ chains already asked Yahoo for BRK-B; the earnings-date lookup, the analyst
 forecast and the old single-source chain still asked for BRK.B, a symbol Yahoo
 does not know. All three now use `yahoo_symbol`. Asked again the same evening,
 BRK.B, BF.B and LEN.B came back with their dates.
+
+## The week ahead goes out once a week, by two routes (2026-11-29)
+
+The same as the wrap. GitHub delivered the Sunday 7pm ET slot four hours late
+on 11/22 and had not started it by 6:10pm ET on 11/29. A scheduled task starts
+it each Sunday at 7:21pm ET as a backstop. The post notes the Monday of the
+week it covered on a `weekahead` branch, so whichever start comes second, the
+same evening or after midnight, stands down. `force` overrides.
