@@ -828,3 +828,14 @@ expiries have no reading inside that band, so the names drop off the page
 rather than show a wrong number. The same morning, with and without the band:
 no expiry of AAPL, NVDA, TSLA, SPY, SMCI, GME, MSTR or F changed. Gamma is
 untouched; it reads every contract.
+
+## The weekly wrap goes out once a week, by two routes (2026-11-29)
+
+GitHub never delivered the wrap's Saturday slot: not on 11/21 and not on 11/28.
+A scheduled task now starts it by hand each Saturday as a backstop, as the
+nightly, quotes and earnings jobs already have. With two starters, either can
+arrive after the other, so the wrap keeps a note on a `wrap` branch of the
+session it last covered and stands down for one that has had a wrap. It also
+stands down until the published tree holds the week's last session by the
+market calendar, so an early start cannot wrap Thursday and then Friday.
+`force` overrides both.
