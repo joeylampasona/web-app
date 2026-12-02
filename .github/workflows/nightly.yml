@@ -139,6 +139,7 @@ jobs:
             # there is nothing another attempt can add.
             age=$(printf '%s' "$meta" | python3 -c 'import datetime as d,json,sys;w=d.datetime.fromisoformat(json.load(sys.stdin)["generated_at"]);w=w if w.tzinfo else w.replace(tzinfo=d.timezone.utc);print(int((d.datetime.now(d.timezone.utc)-w).total_seconds()//3600))' 2>/dev/null || echo 99999)
             echo "The data branch holds the ${published:-<unknown>} session, written ${age}h ago."
+            echo "published=$published" >> "$GITHUB_OUTPUT"
             # The public half of a night is not the whole night. On 10/15 the
             # data branch was published and the subscriber upload then failed,
             # and every later slot saw the session on the data branch and stood
@@ -232,19 +233,53 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: python -m cli universe --refresh
 
+      # The gate asks whether a session has closed; this asks whether its
+      # prices exist yet. On 2026-12-01 GitHub's own slot started at 7:05pm,
+      # before the data plan had Tuesday's bars. The run carried on, rebuilt
+      # Monday's edition for forty minutes and posted it to Discord a second
+      # time under a "1 day behind" warning. If the bars stop short of the
+      # session and the data branch already holds the session they stop at,
+      # there is nothing new to publish: stand down, and the 1:41am start
+      # picks the session up. A start by hand with force still runs.
+      - name: Did the session's prices arrive?
+        id: arrived
+        if: steps.gate.outputs.run == 'true'
+        env:
+          SESSION: ${{ steps.gate.outputs.session }}
+          PUBLISHED: ${{ steps.gate.outputs.published }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          python - <<'PY'
+          import os
+          from data import store
+          conn = store.open_db()
+          last = store.last_session(conn)
+          session, published = os.environ["SESSION"], os.environ.get("PUBLISHED", "")
+          ok = not (last and str(last) < session and str(last) == published
+                    and os.environ.get("FORCE") != "true")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"ok={'true' if ok else 'false'}\n")
+          note = (f"Prices reach {last}; the {session} session is not on the data plan yet "
+                  f"and {published} is already published. Standing down; the next start "
+                  "picks it up." if not ok else f"Prices reach {last}.")
+          print(note)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(note + "\n")
+          PY
+
       - name: Rank
         id: rank
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli rank
 
       - name: Scan
         id: scan
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli scan
 
       - name: Catalysts and implied volatility
         id: catalysts
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli catalysts
 
       # Context on the stock page, never part of a screen, so a bad night at
@@ -253,17 +288,17 @@ jobs:
       - name: Fundamentals from SEC filings
         id: fundamentals
         continue-on-error: true
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli fundamentals
 
       - name: Precompute default backtests and publish
         id: publish
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli publish
 
       - name: Check what was actually built before publishing it
         id: verify
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: |
           python - <<'PY'
           import json, os, pathlib, sys
@@ -343,12 +378,12 @@ jobs:
       # are sitting in a public JSON file. The tree below is force-pushed to a
       # public branch whole, so this is the last moment it can be stopped.
       - name: Nothing gated is in the tree about to be published
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python tools/check_public_data.py out
 
       - name: Publish the data branch
         id: data
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -390,7 +425,7 @@ jobs:
       # keeps finding weeks late.
       - name: Upload the gated content
         id: gated
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         env:
           # Bypasses every row-level security policy, which is correct for the
           # writer and for nothing else. It exists here and in Vercel's server
@@ -415,7 +450,7 @@ jobs:
 
       - name: Keep a copy as a run artefact
         # Most useful on the nights something failed.
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' }}
         uses: actions/upload-artifact@v6
         with:
           name: out
@@ -432,7 +467,7 @@ jobs:
         # Only worth a message when something moved. A night where nothing broke
         # out and nothing new formed is a normal night, and a bot that says so
         # every evening is a bot people mute.
-        if: success() && steps.gate.outputs.run == 'true' && env.DISCORD_WEBHOOK_EDITION != ''
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_EDITION != ''
         # The read as a picture with the counts under it, to the edition room;
         # anything amiss (a name dropped for want of a share count, the FOMC
         # list running out, a source that was short) to operations. With one
@@ -461,7 +496,7 @@ jobs:
       - name: Send the X draft to Discord
         id: briefing
         continue-on-error: true
-        if: success() && steps.gate.outputs.run == 'true' && env.DISCORD_WEBHOOK_URL != ''
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_URL != ''
         run: python -m cli briefing --send
 
       # The two steps above may fail without failing the run, and that is how

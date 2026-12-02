@@ -856,3 +856,16 @@ on 11/22 and had not started it by 6:10pm ET on 11/29. A scheduled task starts
 it each Sunday at 7:21pm ET as a backstop. The post notes the Monday of the
 week it covered on a `weekahead` branch, so whichever start comes second, the
 same evening or after midnight, stands down. `force` overrides.
+
+## The nightly stands down when the session's prices are not out yet (2026-12-02)
+
+On 12/1 GitHub's own slot started the nightly at 7:05pm ET. The gate rightly
+said Tuesday had closed and was unpublished, but the data plan did not have
+Tuesday's bars yet. The run went on anyway, rebuilt Monday's edition for
+forty minutes and posted it to Discord a second time under a "1 day behind"
+warning. A step after the price fetch now compares the newest bars with the
+session the gate expects. If they stop short and the data branch already
+holds the session they stop at, nothing new can be published, so every later
+step stands down and the next start (1:41am ET) picks the session up. A run
+that would publish an older session the branch does not have still goes
+ahead, and so does a start by hand with `force`.
