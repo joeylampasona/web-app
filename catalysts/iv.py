@@ -11,12 +11,15 @@ Three rules, enforced here and stated in the UI:
 from __future__ import annotations
 
 import datetime as dt
+import logging
 from dataclasses import dataclass, field
 
 from data import settings
 from data.adapters import DataAdapter, get_adapter
 from data.types import OptionChain
 from catalysts.events import Calendar, Event
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -194,6 +197,11 @@ def compute(calendar: Calendar, symbols, names: dict[str, str],
             if found is not None:
                 gamma_out[symbol] = found
                 counts["gamma_ok"] += 1
+        verdict = getattr(chain, "consistency", "")
+        if verdict:
+            counts["checked"] = counts.get("checked", 0) + 1
+            if verdict == "set_aside":
+                counts["set_aside"] = counts.get("set_aside", 0) + 1
         if not chain.expiries:
             continue
         bracket, neighbours = _bracketing(chain, event.date)
@@ -222,7 +230,26 @@ def compute(calendar: Calendar, symbols, names: dict[str, str],
                          "iv": round(n.implied_volatility, 4)} for n in neighbours],
         ))
     rows.sort(key=lambda r: (-r.catalyst_iv, r.days_until))
+    if quotes_broken(counts):
+        # Market Desk's rule from 2026-12-01: when this many of a night's
+        # chains disagree with themselves, the quotes behind all of them are
+        # broken, including the ones that happened to pass. No readings are
+        # kept; open interest and gamma stand.
+        counts["quotes_broken"] = 1
+        log.warning("quotes judged broken: %s of %s chains set aside",
+                    counts.get("set_aside"), counts.get("checked"))
+        return []
     return rows
+
+
+#: A night is judged to have broken quotes when at least this many chains,
+#: and this share of those checked, disagree with themselves.
+BROKEN_MIN, BROKEN_SHARE = 10, 0.30
+
+
+def quotes_broken(counts: dict) -> bool:
+    checked, aside = counts.get("checked", 0), counts.get("set_aside", 0)
+    return aside >= BROKEN_MIN and checked > 0 and aside / checked >= BROKEN_SHARE
 
 
 COPY = {

@@ -400,6 +400,15 @@ export interface GammaProfile {
   stale?: boolean;
   /** Absent on profiles stored before books were labelled. */
   book?: GammaBook;
+  /** The strikes with the most open interest near the price, with the chance
+   *  the options give of closing beyond each (and of touching it) by the
+   *  next monthly expiry. Absent on profiles stored before they existed. */
+  nodes?: GammaNode[];
+}
+
+export interface GammaNode {
+  strike: number; open_interest: number; side: "above" | "below";
+  close_beyond: number; touch: number; by: string;
 }
 
 export interface StockFile {
@@ -438,6 +447,8 @@ export interface StockFile {
    *  behind the paywall when `earnings_moves_gated` is set. */
   earnings_moves?: EarningsMoves | null;
   earnings_moves_gated?: boolean;
+  /** The last four reported quarters against the estimate. */
+  eps_record?: EpsRecord | null;
   /** The move the options price into the next report (Market Desk's chain
    *  read), and whether the last priced move held. */
   earnings_priced?: EarningsPriced | null;
@@ -915,6 +926,12 @@ export interface QuarterlyGlance {
 }
 
 /** A filed quarter read by Market Desk's rules. */
+/** The last few reported quarters against the EPS estimate. */
+export interface EpsRecord {
+  beats: number; misses: number; inline: number; of: number;
+  latest: { date: string; eps: number; estimate: number };
+}
+
 export interface QuarterlyRead {
   /** Set when the read belongs to a recent report; `covers` says whether the
    *  quarter on file is the one reported or the one before it. */
@@ -931,6 +948,8 @@ export interface QuarterlyRead {
     drift?: string; drift_date?: string;
   } | null;
   bars: { end: string; revenue: number | null; fcf: number | null; net_income: number | null }[];
+  /** Set on a recent reporter's read. */
+  eps_record?: EpsRecord | null;
 }
 
 export interface EarningsReadRow extends QuarterlyRead {

@@ -138,6 +138,9 @@ class GammaProfile:
     expiries: int = 0
     # Which source the chain came from; see OptionChain.source.
     source: str = ""
+    # The strikes with the most open interest near the price, and the chance
+    # the options give of reaching each by the next monthly expiry. See nodes().
+    nodes: list[dict] = field(default_factory=list)
 
     def to_json(self) -> dict:
         return {
@@ -159,7 +162,83 @@ class GammaProfile:
             "contracts": self.contracts,
             "open_interest": self.open_interest,
             "expiries": self.expiries,
+            "nodes": self.nodes,
         }
+
+
+#: Open-interest nodes: the strikes holding the most open interest within
+#: this far of the price, counted over expiries inside the gamma horizon.
+NODE_BAND = 0.20
+NODES = 6
+#: The monthly the chances are measured to is at least this far off, so a
+#: Friday two days away does not make every node look out of reach.
+NODE_MIN_DAYS = 7
+
+
+def _norm_cdf(x: float) -> float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def _third_friday(day: dt.date) -> bool:
+    return day.weekday() == 4 and 15 <= day.day <= 21
+
+
+def nodes(chain: OptionChain, as_of: dt.date, rate: float = 0.0,
+          horizon_days: int = 90) -> list[dict]:
+    """The strikes where open interest piles up, and the chance of reaching them.
+
+    Ported from Market Desk's node odds (2026-12-01). The six strikes with the
+    most open interest, calls and puts together, within 20% of the price over
+    the next ninety days of expiries. For each, by the next monthly expiry a
+    week or more away: the chance the options price of the stock closing
+    beyond it, N(d2) on the forward at the volatility the chain gives that
+    strike, and of touching it before then, about twice that.
+
+    Risk-neutral: what the options cost, not a forecast. Empty when the chain
+    was set aside for disagreeing with itself, or has no monthly to measure to.
+    """
+    if chain is None or chain.spot <= 0 or not chain.rows \
+            or getattr(chain, "consistency", "") == "set_aside":
+        return []
+    spot = chain.spot
+    horizon = as_of + dt.timedelta(days=horizon_days)
+    held: dict[float, int] = {}
+    for row in chain.rows:
+        if as_of <= row.expiry <= horizon and abs(row.strike / spot - 1) <= NODE_BAND:
+            held[row.strike] = held.get(row.strike, 0) + int(row.open_interest or 0)
+    monthlies = sorted({r.expiry for r in chain.rows
+                        if _third_friday(r.expiry) and (r.expiry - as_of).days >= NODE_MIN_DAYS})
+    if not held or not monthlies:
+        return []
+    target = monthlies[0]
+    years = (target - as_of).days / 365.0
+    vols: dict[tuple[float, str], float] = {
+        (r.strike, r.side): r.implied_volatility for r in chain.rows
+        if r.expiry == target and r.implied_volatility and r.implied_volatility > 0}
+    if not vols:
+        return []
+    forward = spot * math.exp(rate * years)
+    out = []
+    for strike, oi in sorted(held.items(), key=lambda kv: (-kv[1], kv[0]))[:NODES]:
+        if oi <= 0:
+            continue
+        above = strike >= spot
+        own = "call" if above else "put"
+        sigma = vols.get((strike, own)) or vols.get((strike, "put" if above else "call"))
+        if not sigma:
+            nearest = min(vols, key=lambda k: (abs(k[0] - strike), k[1] != own))
+            sigma = vols[nearest]
+        root = sigma * math.sqrt(years)
+        if root <= 0:
+            continue
+        d2 = (math.log(forward / strike) - 0.5 * sigma * sigma * years) / root
+        close = _norm_cdf(d2) if above else _norm_cdf(-d2)
+        out.append({"strike": round(strike, 2), "open_interest": oi,
+                    "side": "above" if above else "below",
+                    "close_beyond": round(close, 3),
+                    "touch": round(min(1.0, 2 * close), 3),
+                    "by": target.isoformat()})
+    return sorted(out, key=lambda n: n["strike"])
 
 
 def profile(chain: OptionChain, as_of: dt.date, rate: float = 0.0,
@@ -225,6 +304,7 @@ def profile(chain: OptionChain, as_of: dt.date, rate: float = 0.0,
         open_interest=total_oi,
         expiries=len(expiries),
         source=getattr(chain, "source", "") or "",
+        nodes=nodes(chain, as_of, rate, horizon_days),
     )
 
 

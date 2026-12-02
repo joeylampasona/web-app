@@ -1,4 +1,4 @@
-import type { GammaProfile } from "@/lib/types";
+import type { GammaNode, GammaProfile } from "@/lib/types";
 import { CarriedOver, shortDay } from "./CarriedOver";
 
 /**
@@ -127,6 +127,48 @@ export function GammaPanel({ gamma }: { gamma: GammaProfile | null }) {
           these two numbers do. Neither predicts where the price goes.
         </p>
       </div>
+
+      {gamma.nodes && gamma.nodes.length > 0 && <Nodes nodes={gamma.nodes} spot={spot} />}
+    </div>
+  );
+}
+
+/** Where the open interest piles up, and what the options charge for the
+ *  price getting there. Risk-neutral odds: a price, not a forecast. */
+function Nodes({ nodes, spot }: { nodes: GammaNode[]; spot: number }) {
+  const pct = (v: number) => `${Math.round(v * 100)}%`;
+  return (
+    <div className="stack" style={{
+      gap: "var(--gap-xs)", paddingTop: "var(--pad-md)", borderTop: "1px solid var(--border)",
+    }}>
+      <div className="footnote">Where the open interest sits</div>
+      <div className="scroll-x">
+        <table className="data">
+          <thead>
+            <tr><th>Strike</th><th>From price</th><th>Contracts open</th>
+              <th>Close beyond</th><th>Touch</th></tr>
+          </thead>
+          <tbody>
+            {nodes.map((n) => (
+              <tr key={n.strike}>
+                <td className="mono">{n.strike.toFixed(2)}</td>
+                <td>{`${n.strike >= spot ? "+" : "−"}${Math.abs((n.strike / spot - 1) * 100).toFixed(1)}%`}</td>
+                <td>{n.open_interest.toLocaleString()}</td>
+                <td>{pct(n.close_beyond)}</td>
+                <td>{pct(n.touch)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="caption dim" style={{ margin: 0 }}>
+        The six strikes with the most contracts open within 20% of the price,
+        calls and puts together. The chances are what the options cost for
+        the price to close beyond each by the {shortDay(nodes[0].by)} expiry,
+        and roughly twice that to touch it on the way. They are prices, not
+        forecasts, and a strike with many contracts open is not a level the
+        price has to respect.
+      </p>
     </div>
   );
 }

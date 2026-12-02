@@ -403,6 +403,13 @@ def cmd_catalysts(args) -> int:
     if other > 0:
         detail = (f"{iv_stats.get('chain_ok', 0):,} of {wanted_chains:,} chains "
                   f"arrived, {none:,} with none.")
+    aside, checked = iv_stats.get("set_aside", 0), iv_stats.get("checked", 0)
+    if iv_stats.get("quotes_broken"):
+        detail += (f" Quotes judged broken: {aside:,} of {checked:,} chains disagreed with "
+                   f"their own straddles, so no volatility reading was kept tonight; "
+                   f"open interest and gamma stand.")
+    elif aside:
+        detail += f" {aside:,} set aside for disagreeing with their own straddles."
     # Judged by which book answered, not by the share that answered: plenty
     # of companies have no listed options at all, and counting those as
     # misses would call an ordinary night partial every night.
@@ -411,6 +418,8 @@ def cmd_catalysts(args) -> int:
         status = "down"
     elif short > full:
         # Answered, but mostly with Yahoo's own open interest.
+        status = "partial"
+    elif iv_stats.get("quotes_broken"):
         status = "partial"
     health.record(conn, "options", market.as_of, detail, asked=wanted_chains,
                   answered=iv_stats.get("chain_ok", 0), status=status)
@@ -1015,10 +1024,13 @@ def cmd_publish(args) -> int:
             earnings_moves[symbol] = found
     print(f"  → Earnings moves measured for {len(earnings_moves):,} of "
           f"{len(market.universe):,} names.", flush=True)
+    eps_records = yfmod.eps_records(conn, market.universe, market.as_of)
+    print(f"  → EPS records against the estimate for {len(eps_records):,} names.", flush=True)
 
     # A read of every recent reporter's filed quarter, for the Earnings tab
     # and the stock pages.
     from data import earnings_read
+    earnings_read.use_splits(conn)
     earnings_reads = earnings_read.build(
         filed, reported, market.as_of,
         settled=(earnings_iv or {}).get("settled"), signals=desk_rows)
@@ -1055,6 +1067,7 @@ def cmd_publish(args) -> int:
                              fundamentals=filed,
                              earnings_reads=earnings_reads,
                              reported_dates=reported,
+                             eps_records=eps_records,
                              sources=sources)
 
     out = settings.out_dir()
@@ -1770,6 +1783,7 @@ def _reads_as_filed(args, out, day: dt.date, state_path, today=()) -> None:
         return
     result = fundamentals.refresh(conn, waiting, budget=len(waiting), first=waiting)
     filed = fundamentals.load(conn)
+    earnings_read.use_splits(conn)
     reads = earnings_read.build({s: filed.get(s) for s in waiting},
                                 {s: recent[s] for s in waiting}, day)
     arrived = [r for r in reads if r.get("covers") is True]

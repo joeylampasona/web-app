@@ -372,6 +372,32 @@ indexes.refresh(book, dt.date(2026, 12, 3), said.append)
 check("a change in membership is said in the log",
       said[-1], "S&P 500 list refreshed: 502 lines. Joined: NEW. Left: S499.")
 
+# ------------------------------------------------------ the EPS record
+print("\nThe EPS record:")
+from catalysts import yf as yfmod                 # noqa: E402
+from data.types import EarningsEvent              # noqa: E402
+econn = sqlite3.connect(":memory:")
+econn.row_factory = sqlite3.Row
+store.migrate(econn)
+D = dt.date.fromisoformat
+yfmod.store_dates(econn, {"CSIQ": [
+    EarningsEvent("CSIQ", D("2026-11-10"), "confirmed", eps=-0.20, estimate=-0.26),
+    EarningsEvent("CSIQ", D("2026-08-12"), "confirmed", eps=0.01, estimate=0.15),
+    EarningsEvent("CSIQ", D("2026-05-14"), "confirmed", eps=0.30, estimate=0.30),
+    EarningsEvent("CSIQ", D("2026-03-12"), "confirmed", eps=0.50, estimate=0.40),
+    EarningsEvent("CSIQ", D("2025-11-13"), "confirmed", eps=1.00, estimate=0.10),
+    EarningsEvent("CSIQ", D("2027-03-11"), "tentative", eps=None, estimate=0.20)]})
+rec = yfmod.eps_records(econn, ["CSIQ", "NONE"], D("2026-12-01"))
+check("the last four reported quarters: beats, misses, in line",
+      {k: rec["CSIQ"][k] for k in ("beats", "misses", "inline", "of")},
+      {"beats": 2, "misses": 1, "inline": 1, "of": 4})
+check("the latest is quoted as reported", rec["CSIQ"]["latest"],
+      {"date": "2026-11-10", "eps": -0.2, "estimate": -0.26})
+check("a company with no figures has no record", "NONE" in rec, False)
+yfmod.store_dates(econn, {"CSIQ": [EarningsEvent("CSIQ", D("2026-11-10"), "confirmed")]})
+check("a later answer without the figure keeps the one already had",
+      yfmod.eps_records(econn, ["CSIQ"], D("2026-12-01"))["CSIQ"]["latest"]["eps"], -0.2)
+
 print()
 if FAILED:
     print(f"{len(FAILED)} CHECK(S) FAILED: {FAILED}")

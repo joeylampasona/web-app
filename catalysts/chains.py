@@ -72,6 +72,18 @@ NEAR_THE_MONEY = 6
 #: TSLA, SPY, SMCI, GME, MSTR or F.
 NEAR_BAND = 0.25
 
+#: A chain must agree with itself. An at-the-money straddle costs about
+#: 0.8 x volatility x sqrt(time) of the price, so it implies a volatility of
+#: its own; an expiry's reading outside these multiples of that is not a
+#: reading. Market Desk's bound, from the night of 2026-12-01, when Yahoo's
+#: quotes went missing and its stale volatility field put AAPL at 114 beside
+#: a straddle pricing 0.63%: a sound AAPL read 23.1 against 19.8.
+AGREE_LOW, AGREE_HIGH = 0.4, 2.5
+
+#: A big chain quoted two-sided on almost none of it is Yahoo's data missing,
+#: not a market.
+BIG_CHAIN, MIN_QUOTED_SHARE = 200, 0.02
+
 #: What happened to every company asked about in this process.
 OUTCOMES: "collections.Counter[str]" = collections.Counter()
 
@@ -101,8 +113,73 @@ def believed(row: dict) -> bool:
     return (bid > 0 and ask > 0) or bool(row.get("fresh"))
 
 
+def straddle_iv(rows: list[dict], expiry: dt.date, spot: float,
+                as_of: dt.date) -> float | None:
+    """The volatility an expiry's at-the-money straddle implies, from the
+    nearest strike quoted two-sided and not wide on both sides. None when no
+    strike near the money has both."""
+    days = (expiry - as_of).days
+    if days <= 0 or spot <= 0:
+        return None
+    pairs: dict[float, dict[str, dict]] = {}
+    for r in rows:
+        if r["expiry"] == expiry and r.get("bid", 0) > 0 and r.get("ask", 0) > 0 \
+                and not wide(r["bid"], r["ask"]):
+            pairs.setdefault(r["strike"], {})[r["side"]] = r
+    both = [k for k, v in pairs.items() if "call" in v and "put" in v
+            and abs(k / spot - 1) <= 0.05]
+    if not both:
+        return None
+    k = min(both, key=lambda x: (abs(x - spot), x))
+    mid = sum((pairs[k][side]["bid"] + pairs[k][side]["ask"]) / 2 for side in ("call", "put"))
+    # Off the money by a little, one side carries the difference as intrinsic
+    # value; only the rest is the market's price of movement.
+    time_value = mid - abs(spot - k)
+    if time_value <= 0:
+        return None
+    return time_value / (0.8 * spot * (days / 365.0) ** 0.5)
+
+
+def consistency(quoted: list[dict], expiries: list[OptionExpiry], spot: float,
+                as_of: dt.date) -> tuple[list[OptionExpiry], str]:
+    """The expiry readings that agree with their own straddles, and the
+    chain's verdict. Ported from Market Desk's guard (2026-12-01):
+
+      * a big chain quoted two-sided on under 2% of it is set aside whole;
+      * three or more expiries all reading exactly the same is the fill
+        Yahoo leaves when quotes are missing, and is set aside whole;
+      * an expiry whose reading is not within 0.4 to 2.5 times what its
+        straddle implies is dropped, and a chain where most of the expiries
+        that could be checked disagree is set aside whole.
+
+    Set aside means no volatility readings: open interest, and the gamma
+    built from it, stand."""
+    if not expiries:
+        return expiries, ""
+    if len(quoted) >= BIG_CHAIN:
+        two_sided = sum(1 for r in quoted if r.get("bid", 0) > 0 and r.get("ask", 0) > 0)
+        if two_sided / len(quoted) < MIN_QUOTED_SHARE:
+            return [], "set_aside"
+    if len(expiries) >= 3 and len({round(e.implied_volatility, 6) for e in expiries}) == 1:
+        return [], "set_aside"
+    kept, checked, disagreed = [], 0, 0
+    for e in expiries:
+        implied = straddle_iv(quoted, e.expiry, spot, as_of)
+        if implied is None or implied <= 0:
+            kept.append(e)
+            continue
+        checked += 1
+        if AGREE_LOW <= e.implied_volatility / implied <= AGREE_HIGH:
+            kept.append(e)
+        else:
+            disagreed += 1
+    if checked and disagreed * 2 > checked:
+        return [], "set_aside"
+    return kept, "ok"
+
+
 def join(symbol: str, spot: float, quoted: list[dict],
-         book: occ.Book | None) -> OptionChain | None:
+         book: occ.Book | None, as_of: dt.date | None = None) -> OptionChain | None:
     """The chain from Yahoo's rows and OCC's book. `book` None keeps Yahoo's
     own open interest. Pure: no network, so it can be tested on a table."""
     if not quoted or spot <= 0:
@@ -124,6 +201,7 @@ def join(symbol: str, spot: float, quoted: list[dict],
             near.extend(iv for _, iv in mine[:NEAR_THE_MONEY] if iv > 0)
         if near:
             expiries.append(OptionExpiry(expiry, sum(near) / len(near), len(near)))
+    expiries, verdict = consistency(quoted, expiries, spot, as_of or today())
 
     # 3. Open interest: OCC's where there is one, and the series only it has.
     rows = [dict(r) for r in quoted]
@@ -173,7 +251,8 @@ def join(symbol: str, spot: float, quoted: list[dict],
         return None
     return OptionChain(symbol=symbol.upper(), spot=spot, expiries=expiries,
                        rows=contracts,
-                       source="occ+yahoo" if book is not None else "yahoo")
+                       source="occ+yahoo" if book is not None else "yahoo",
+                       consistency=verdict)
 
 
 #: How long one process may spend building chains, in seconds. A full night
@@ -226,11 +305,13 @@ def build(symbol: str, as_of: dt.date | None = None) -> OptionChain | None:
     spot, quoted = yf.quoted_chain(symbol, as_of or today(),
                                    horizon_days=HORIZON_DAYS,
                                    at_least=MIN_EXPIRIES, at_most=MAX_EXPIRIES)
-    chain = join(symbol, spot, quoted, book)
+    chain = join(symbol, spot, quoted, book, as_of or today())
     if chain is None:
         OUTCOMES["yahoo_had_none"] += 1
         return None
     OUTCOMES[chain.source] += 1
+    if chain.consistency == "set_aside":
+        OUTCOMES["set_aside"] += 1
     # The day's option volume rides on the same rows: no request is made for it.
     try:
         from catalysts import optvol               # noqa: PLC0415 - avoids a cycle

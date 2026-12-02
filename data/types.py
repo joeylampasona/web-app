@@ -32,6 +32,9 @@ class EarningsEvent:
     symbol: str
     date: dt.date
     confirmed: str = "tentative"     # confirmed | tentative | window
+    # Once reported: the figure and the estimate it was measured against.
+    eps: float | None = None
+    estimate: float | None = None
 
 
 @dataclass
@@ -72,3 +75,7 @@ class OptionChain:
     # The session's option trading for the company (catalysts/optvol.summary),
     # from the same rows. None from a source that does not carry volume.
     activity: dict | None = None
+    # Whether the chain's volatility readings agree with what its own
+    # options cost (catalysts/chains.consistency): "ok", "set_aside" (its
+    # readings were dropped and only open interest stands), or "" unchecked.
+    consistency: str = ""

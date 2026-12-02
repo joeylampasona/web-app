@@ -124,6 +124,11 @@ def fresh():
     return [dict(r) for r in QUOTED]
 
 
+# These tables are about the join, not about whether their made-up quotes
+# price a straddle consistently with their made-up volatilities: the check
+# that they do is tested on its own below.
+AGREE = (chains.AGREE_LOW, chains.AGREE_HIGH)
+chains.AGREE_LOW, chains.AGREE_HIGH = 0.0, float("inf")
 joined = chains.join("test", 100.0, fresh(), book)
 held = {(c.expiry, c.side, c.strike): c for c in joined.rows}
 check("the chain says where it came from", joined.source, "occ+yahoo")
@@ -185,8 +190,81 @@ thin = chains.join("MRTN", 11.77, [dict(r) for r in THIN], None)
 check("a deep in-the-money quote is not an expiry's reading",
       [(e.expiry, round(e.implied_volatility, 2)) for e in thin.expiries], [(JAN, 0.49)])
 
+chains.AGREE_LOW, chains.AGREE_HIGH = AGREE
+
+# -------------------------------------------------- a chain agrees with itself
+print("\nA chain agrees with itself:")
+AS_OF = dt.date(2026, 11, 18)                    # thirty days before DEC
+ROOT_T = (30 / 365) ** 0.5
+
+
+def atm(expiry, iv, side_price, strike=100):
+    return [row(expiry, "call", strike, iv, bid=side_price - 0.05, ask=side_price + 0.05),
+            row(expiry, "put", strike, iv, bid=side_price - 0.05, ask=side_price + 0.05)]
+
+
+fair = 0.4 * 100 * 0.40 * ROOT_T                 # each side of a 40% straddle
+check("a straddle implies about the volatility it was priced at",
+      round(chains.straddle_iv(atm(DEC, 0.40, fair), DEC, 100.0, AS_OF), 2), 0.4)
+sound = chains.join("AAPL", 100.0, atm(DEC, 0.40, fair) + atm(JAN, 0.38, fair * 1.3), None, AS_OF)
+check("a chain that agrees with itself keeps its readings",
+      (sound.consistency, [e.expiry for e in sound.expiries]), ("ok", [DEC, JAN]))
+# AAPL on 2026-12-01: a reading of 114% beside a straddle pricing 0.63% of the price.
+broken = atm(DEC, 1.14, 0.63 / 2) + atm(JAN, 1.14, 0.9 / 2)
+gone = chains.join("AAPL", 100.0, broken, book, AS_OF)
+check("one that does not is set aside: no readings, its open interest stands",
+      (gone.consistency, gone.expiries, len(gone.rows) > 0), ("set_aside", [], True))
+one_off = atm(DEC, 0.40, fair) + atm(JAN, 0.40, fair) + atm(JUN, 3.0, fair)
+partly = chains.join("X", 100.0, one_off, None, AS_OF)
+check("a single disagreeing expiry is dropped, the chain kept",
+      (partly.consistency, [e.expiry for e in partly.expiries]), ("ok", [DEC, JAN]))
+filled = [r for e in (DEC, JAN, JUN) for r in (row(e, "call", 100, 0.55, bid=0, ask=0),
+                                              row(e, "put", 100, 0.55, bid=0, ask=0))]
+for r in filled:
+    r["fresh"] = True
+fill = chains.join("X", 100.0, filled, None, AS_OF)
+check("every expiry reading exactly the same is Yahoo's fill, set aside",
+      (fill.consistency, fill.expiries), ("set_aside", []))
+unquoted = [row(DEC, "call", 50 + i, 0.4, bid=0, ask=0) for i in range(250)]
+unquoted[0].update(bid=1.0, ask=1.1)
+check("a big chain quoted on almost none of it is set aside",
+      chains.consistency(unquoted, [chains.OptionExpiry(DEC, 0.4, 6)], 100.0, AS_OF)[1], "set_aside")
+
+from catalysts import iv as ivmod                # noqa: E402
+check("a night with a third of its chains set aside has broken quotes",
+      (ivmod.quotes_broken({"checked": 30, "set_aside": 10}),
+       ivmod.quotes_broken({"checked": 69, "set_aside": 43}),
+       ivmod.quotes_broken({"checked": 400, "set_aside": 12}),
+       ivmod.quotes_broken({"checked": 20, "set_aside": 9})), (True, True, False, False))
+
+# ------------------------------------------------- open-interest nodes
+print("\nOpen-interest nodes:")
+from catalysts import gamma as gammamod          # noqa: E402
+from data.types import OptionChain, OptionContract  # noqa: E402
+book_rows = []
+for strike, call_oi, put_oi in ((90, 100, 4000), (95, 300, 2500), (100, 6000, 6000),
+                                (105, 5000, 200), (110, 3000, 50), (130, 9000, 0)):
+    for side, held in (("call", call_oi), ("put", put_oi)):
+        if held:
+            book_rows.append(OptionContract(DEC, side, float(strike), held, 0.40))
+node_chain = OptionChain("X", 100.0, rows=book_rows, consistency="ok")
+found = gammamod.nodes(node_chain, AS_OF)
+check("the strikes with the most open interest within 20%, in order of strike",
+      [(n["strike"], n["open_interest"]) for n in found],
+      [(90.0, 4100), (95.0, 2800), (100.0, 12000), (105.0, 5200), (110.0, 3050)])
+by = {n["strike"]: n for n in found}
+check("measured to the next monthly a week or more away", by[110.0]["by"], "2026-12-18")
+# 10% above in thirty days at 40%: d2 = (ln(100/110) - 0.08 x 30/365) / (0.4 sqrt(30/365)) = -0.889
+check("a strike 10% above closes beyond it about one time in five",
+      (by[110.0]["side"], by[110.0]["close_beyond"], by[110.0]["touch"]), ("above", 0.187, 0.374))
+check("one below is measured as a fall", (by[90.0]["side"], by[90.0]["close_beyond"] < 0.25),
+      ("below", True))
+check("a chain set aside has no nodes",
+      gammamod.nodes(OptionChain("X", 100.0, rows=book_rows, consistency="set_aside"), AS_OF), [])
+
 # ------------------------------------------------------------ the build
 print("\nThe build:")
+chains.AGREE_LOW, chains.AGREE_HIGH = 0.0, float("inf")   # made-up quotes again
 yahoo_asked: list[str] = []
 
 
@@ -219,6 +297,8 @@ check("OCC silent: Yahoo's own open interest, marked", chains.build("TEST", TODA
       "yahoo")
 check("each outcome is counted", dict(chains.OUTCOMES),
       {"occ+yahoo": 1, "no_listed_options": 2, "yahoo": 1})
+
+chains.AGREE_LOW, chains.AGREE_HIGH = AGREE
 
 # ------------------------------------------------- Yahoo saying slow down
 print("\nYahoo's rate limit:")

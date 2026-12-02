@@ -1,3 +1,4 @@
+import { EpsRecord } from "./EpsRecord";
 import Link from "next/link";
 import { compactMoney } from "@/lib/format";
 import type { QuarterlyRead, ReadLine } from "@/lib/types";
@@ -203,6 +204,13 @@ export function EarningsReadCard({ r, symbol, name, heading = true }: {
         <section className="stack" style={{ gap: "var(--gap-xs)" }}>
           <h3 className="read-h">What is not obvious</h3>
           <Lines lines={r.forensic} />
+        </section>
+      )}
+
+      {r.eps_record && (
+        <section className="stack" style={{ gap: 2 }}>
+          <h3 className="read-h">Against the estimate</h3>
+          <EpsRecord record={r.eps_record} />
         </section>
       )}
 

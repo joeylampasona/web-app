@@ -30,6 +30,7 @@ here reads the release text, and none of it enters a screen or a rating.
 from __future__ import annotations
 
 import datetime as dt
+import math
 
 READ_DAYS = 35           # reporters this far back get a card on the Earnings page
 STALE_DAYS = 200         # a newest quarter this old before the report is not current
@@ -44,6 +45,74 @@ DNA_SHARE = 0.10         # of revenue
 CAPEX_SHARE = 0.5        # of revenue
 DEBT_JUMP = 10.0         # % on the quarter
 SHOWN = 8                # quarters drawn as bars
+SPLIT_JUMP = 0.5         # a count this far from a year ago is checked for a split
+SPLIT_SEARCH_DAYS = 150  # a split this long after the latest quarter still counts
+NOT_A_COUNT = 20.0       # a count this many times another is a units slip, not news
+
+#: symbol -> [(execution date, factor)], the splits the nightly has on record
+#: (data/splits.py: factor multiplies pre-split prices, so 3-for-1 is 1/3).
+#: Loaded once a run by use_splits(); empty until then, and nothing is
+#: adjusted without a record.
+SPLITS: dict[str, list[tuple[dt.date, float]]] = {}
+
+
+def use_splits(conn) -> int:
+    """Load the recorded splits for this run. Returns how many."""
+    SPLITS.clear()
+    try:
+        rows = conn.execute(
+            "SELECT symbol, execution_date, factor FROM splits_applied").fetchall()
+    except Exception:                              # noqa: BLE001 - no table yet
+        return 0
+    for symbol, day, factor in rows:
+        try:
+            SPLITS.setdefault(str(symbol).upper(), []).append(
+                (dt.date.fromisoformat(str(day)), float(factor)))
+        except (TypeError, ValueError):
+            continue
+    return sum(len(v) for v in SPLITS.values())
+
+
+def share_change(now: float | None, ago: float | None, ago_end: str | None,
+                 now_end: str | None, splits: list[tuple[dt.date, float]] | None
+                 ) -> tuple[float | None, str | None]:
+    """The share count against a year earlier, in percent, on today's basis.
+
+    Filed counts are as filed: the year-ago quarter is on the basis before any
+    split since, so a 4-for-1 reads as +300% dilution and a 1-for-20 reverse
+    split as a 95% buyback. Market Desk found CRWD, NOW, KLAC and BKNG read
+    that way, and reverse splits hiding real issuance at GOSS, STRO and MVIS.
+    When the count moved by half or more, a split on record between the two
+    quarters (or shortly after the latest, which a filing restates for) puts
+    the year-ago count on today's basis, but only if it explains the jump,
+    halving it at least in log terms: guessing a ratio from the jump mistakes
+    mergers for 2-for-1s. A count
+    twenty times another is a units slip in the filing, and is not shown.
+
+    Returns (percent or None, note): note is "split" when one was applied.
+    """
+    if now is None or not ago or ago <= 0 or now <= 0:
+        return None, None
+    ratio = now / ago
+    if abs(ratio - 1) < SPLIT_JUMP:
+        return round((ratio - 1) * 100, 1), None
+    if ago_end and now_end and splits:
+        start, end = _date(ago_end), _date(now_end) + dt.timedelta(days=SPLIT_SEARCH_DAYS)
+        factor = 1.0
+        for day, f in splits:
+            if start < day <= end and f > 0:
+                factor *= f
+        if factor != 1.0:
+            adjusted = now / (ago / factor)
+            # Explained: on today's basis the change is under half the size,
+            # in log terms. A 1-for-20 with the count doubled besides reads
+            # +110%, real issuance; a merger beside an old split does not move
+            # closer and is left as filed.
+            if abs(math.log(adjusted)) < abs(math.log(ratio)) / 2:
+                return round((adjusted - 1) * 100, 1), "split"
+    if ratio >= NOT_A_COUNT or ratio <= 1 / NOT_A_COUNT:
+        return None, None
+    return round((ratio - 1) * 100, 1), None
 
 
 def money(v: float | None) -> str:
@@ -84,8 +153,9 @@ def _year_ago(quarters: list[dict], i: int) -> dict | None:
     return None
 
 
-def glance(Q: list[dict]) -> dict | None:
-    """The at-a-glance numbers from the quarters, oldest first."""
+def glance(Q: list[dict], splits: list[tuple[dt.date, float]] | None = None) -> dict | None:
+    """The at-a-glance numbers from the quarters, oldest first. `splits` are
+    the company's recorded splits, for the share count against a year ago."""
     if not Q:
         return None
     q0, q1 = Q[-1], (Q[-2] if len(Q) > 1 else None)
@@ -110,9 +180,12 @@ def glance(Q: list[dict]) -> dict | None:
         "net_prev": (q1 or {}).get("net_income"),
         "cfo": q0.get("cfo"), "capex": q0.get("capex"),
         "fcf": q0.get("fcf"), "fcf_prev": (q1 or {}).get("fcf"),
-        "dilution": _pct((latest or {}).get("shares"), (shares_ago or {}).get("shares")),
+        "dilution": None,
         "cash": q0.get("cash"), "debt": q0.get("debt"),
     }
+    g["dilution"], g["dilution_note"] = share_change(
+        (latest or {}).get("shares"), (shares_ago or {}).get("shares"),
+        (shares_ago or {}).get("end"), (latest or {}).get("end"), splits)
     g["gm_pp"] = (None if g["gm"] is None or g["gm_prev"] is None
                   else round(g["gm"] - g["gm_prev"], 1))
     g["runway_q"] = (round(g["cash"] / -g["fcf"], 1)
@@ -177,15 +250,16 @@ def flags(g: dict | None) -> list[dict]:
                         "text": f"Burning cash: operating cash flow {m(g['cfo'])}, "
                                 f"free cash flow {m(g['fcf'])}{trend}{runway}"})
     capex, cfo, dil = g["capex"], g["cfo"], g["dilution"]
+    basis = " (on today's basis, after a split)" if g.get("dilution_note") == "split" else ""
     if capex is not None and cfo is not None and abs(capex) > max(cfo, 0):
         text = f"Growth externally funded: capex {m(abs(capex))} against operating cash flow {m(cfo)}"
         if dil is not None and dil >= DILUTION_PCT:
-            text += f"; share count {dil:+.1f}% in a year"
+            text += f"; share count {dil:+.1f}% in a year{basis}"
         out.append({"key": "funding", "tone": -1, "text": text})
     elif dil is not None and dil >= DILUTION_PCT:
-        out.append({"key": "funding", "tone": -1, "text": f"Share count {dil:+.1f}% in a year: dilution"})
+        out.append({"key": "funding", "tone": -1, "text": f"Share count {dil:+.1f}% in a year{basis}: dilution"})
     elif dil is not None and dil <= -2:
-        out.append({"key": "funding", "tone": 1, "text": f"Share count {dil:+.1f}% in a year: buying back"})
+        out.append({"key": "funding", "tone": 1, "text": f"Share count {dil:+.1f}% in a year{basis}: buying back"})
     if g["net_cash"] is not None:
         nc = g["net_cash"]
         out.append({"key": "balance",
@@ -323,7 +397,7 @@ def the_test(F: list[dict]) -> str:
 
 
 def read(quarters: list[dict] | None, report_date: str | None = None,
-         desk: dict | None = None) -> dict | None:
+         desk: dict | None = None, symbol: str | None = None) -> dict | None:
     """The full read of the latest quarter, or None with nothing to read.
 
     With a report date, None when the newest quarter is too old to be the
@@ -332,7 +406,7 @@ def read(quarters: list[dict] | None, report_date: str | None = None,
     """
     if not quarters or len(quarters) < 2:
         return None
-    g = glance(quarters)
+    g = glance(quarters, SPLITS.get((symbol or "").upper()))
     covers = None
     if report_date:
         age = (_date(report_date) - _date(g["end"])).days
@@ -386,7 +460,8 @@ def build(filed: dict[str, dict | None], reported: dict[str, list[dt.date]],
             continue
         rd = max(recent).isoformat()
         card = read(payload["quarters"], rd,
-                    desk_line(symbol, rd, settled or [], (signals or {}).get(symbol) or []))
+                    desk_line(symbol, rd, settled or [], (signals or {}).get(symbol) or []),
+                    symbol=symbol)
         if card:
             out.append({"symbol": symbol, **card})
     out.sort(key=lambda r: (r["report_date"], r["symbol"]), reverse=True)

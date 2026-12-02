@@ -869,3 +869,33 @@ holds the session they stop at, nothing new can be published, so every later
 step stands down and the next start (1:41am ET) picks the session up. A run
 that would publish an older session the branch does not have still goes
 ahead, and so does a start by hand with `force`.
+
+## Four taken from Market Desk's week (2026-12-02)
+
+- **Share counts across a split.** Filed share counts are as filed, so a
+  4-for-1 read as +300% dilution and a reverse split as a 95% buyback. When
+  the count moves by half or more, a split on record (the nightly's own
+  `splits_applied`) between the two quarters, or up to 150 days after the
+  latest, puts the year-ago count on today's basis, and only if that at least
+  halves the change in log terms. A reverse split with real issuance beside it
+  still reads as the issuance. A count twenty times another is a units slip in
+  the filing and is not shown (PURR read +236,349,449%).
+- **A chain must agree with itself.** An expiry's reading has to sit within
+  0.4 to 2.5 times what its at-the-money straddle implies. A chain where most
+  checkable expiries disagree, where three or more expiries read exactly the
+  same (Yahoo's fill when quotes are missing), or where a big chain is quoted
+  two-sided on under 2% of it, is set aside: no volatility readings, open
+  interest and gamma stand. When ten or more chains and 30% of those checked
+  are set aside, the night's quotes are judged broken and no High IV reading
+  is kept. This is Market Desk's rule from the night of 12/1, when AAPL read
+  114% beside a straddle pricing 0.63%.
+- **The EPS record.** The nightly already fetches each company's earnings
+  table for its dates; it now keeps the reported figure and the estimate too
+  (migration 018), so each company gets "beat the estimate N of the last 4"
+  with the latest quoted, at no extra request. No surprise percentage: near a
+  zero estimate it means nothing.
+- **Where the open interest sits.** The six strikes with the most open
+  interest within 20% of the price, and the chance the options give of
+  closing beyond each, and touching it, by the next monthly expiry a week or
+  more away. Carried in the gamma profile, so it is free or paid exactly as
+  the company's gamma is. Not computed for a chain that was set aside.

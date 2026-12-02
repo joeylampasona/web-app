@@ -1,5 +1,6 @@
 "use client";
 
+import { EpsRecord } from "./EpsRecord";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CatalystCountdown } from "./CatalystCountdown";
@@ -294,6 +295,7 @@ export function StockDetail({ stock, run, deskNote }: {
                           usual={stock.earnings_moves} />
           <GatedEarningsMoves symbol={stock.symbol} moves={stock.earnings_moves}
                               locked={Boolean(stock.earnings_moves_gated)} />
+          <EpsRecord record={stock.eps_record} />
         </div>
       </section>
 

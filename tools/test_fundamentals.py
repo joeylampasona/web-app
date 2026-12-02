@@ -145,6 +145,37 @@ check("a report two years after the newest quarter gets no card",
 check("a report a month after the quarter covers it", er.read(qs, "2026-07-30")["covers"], True)
 check("one quarter is not enough to read", er.read(qs[:1]), None)
 
+print("\nShare counts across a split:")
+D = dt.date.fromisoformat
+four_for_one = [(D("2026-03-10"), 0.25)]          # 4-for-1: old prices x 1/4
+check("a 4-for-1 is not +300% dilution",
+      er.share_change(404.0, 100.0, "2025-06-30", "2026-06-30", four_for_one), (1.0, "split"))
+check("a 1-for-20 reverse split hides real issuance no longer",
+      er.share_change(10.5, 100.0, "2025-06-30", "2026-06-30", [(D("2026-01-05"), 20.0)]),
+      (110.0, "split"))
+check("a split a few weeks after the quarter, which the filing restates for",
+      er.share_change(400.0, 100.0, "2025-06-30", "2026-06-30", [(D("2026-08-01"), 0.25)]),
+      (0.0, "split"))
+check("a split before the year-ago quarter is not this year's",
+      er.share_change(400.0, 100.0, "2025-06-30", "2026-06-30", [(D("2025-01-05"), 0.25)]),
+      (300.0, None))
+check("a merger's jump is left as it is when no split explains it",
+      er.share_change(180.0, 100.0, "2025-06-30", "2026-06-30", four_for_one), (80.0, None))
+check("a count twenty times another is a units slip, not shown",
+      er.share_change(2.4e12, 1.0e6, "2025-06-30", "2026-06-30", None), (None, None))
+check("an ordinary year is untouched",
+      er.share_change(103.0, 100.0, "2025-06-30", "2026-06-30", four_for_one), (3.0, None))
+er.SPLITS.clear()
+er.SPLITS["SPLT"] = four_for_one
+split_q = [dict(q) for q in qs]
+for q in split_q:
+    if q.get("shares"):
+        q["shares"] = q["shares"] * (4 if q["end"] >= "2026-03-31" else 1)
+card = er.read(split_q, symbol="SPLT")
+check("a company's own recorded split is applied in its read",
+      (card["glance"]["dilution_note"], abs(card["glance"]["dilution"] or 0) < 50), ("split", True))
+er.SPLITS.clear()
+
 print()
 if failures:
     print(f"FAILED ({len(failures)}): " + ", ".join(failures))

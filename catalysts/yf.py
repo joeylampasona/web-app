@@ -25,6 +25,14 @@ def _yf():
         return None
 
 
+def _number(value) -> float | None:
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        return None
+    return value if value == value else None
+
+
 def earnings_dates(symbols: Sequence[str]) -> dict[str, list[EarningsEvent]]:
     yf = _yf()
     out: dict[str, list[EarningsEvent]] = {}
@@ -41,7 +49,9 @@ def earnings_dates(symbols: Sequence[str]) -> dict[str, list[EarningsEvent]]:
                 reported = row.get("Reported EPS")
                 confirmed = "confirmed" if reported == reported and reported is not None \
                     else "tentative"
-                events.append(EarningsEvent(symbol, date, confirmed))
+                events.append(EarningsEvent(symbol, date, confirmed,
+                                            eps=_number(reported),
+                                            estimate=_number(row.get("EPS Estimate"))))
             if events:
                 out[symbol] = events
         except Exception as exc:                  # noqa: BLE001
@@ -347,10 +357,16 @@ def store_dates(conn, by_symbol: dict[str, list]) -> int:
     written = 0
     for symbol, events in by_symbol.items():
         for event in events:
+            # A figure once had is kept if a later answer leaves it out.
             conn.execute(
-                "INSERT OR REPLACE INTO earnings_dates"
-                "(symbol, date, confirmed, fetched_at) VALUES (?,?,?,?)",
-                (symbol.upper(), event.date.isoformat(), event.confirmed, now))
+                "INSERT INTO earnings_dates"
+                "(symbol, date, confirmed, fetched_at, eps, estimate) VALUES (?,?,?,?,?,?)"
+                " ON CONFLICT(symbol, date) DO UPDATE SET confirmed=excluded.confirmed,"
+                " fetched_at=excluded.fetched_at,"
+                " eps=COALESCE(excluded.eps, earnings_dates.eps),"
+                " estimate=COALESCE(excluded.estimate, earnings_dates.estimate)",
+                (symbol.upper(), event.date.isoformat(), event.confirmed, now,
+                 getattr(event, "eps", None), getattr(event, "estimate", None)))
             written += 1
     conn.commit()
     return written
@@ -410,6 +426,43 @@ def reported_dates(conn, symbols, as_of: dt.date) -> dict[str, list[dt.date]]:
             out.setdefault(row[0], []).append(dt.date.fromisoformat(row[1]))
         except (TypeError, ValueError):
             continue
+    return out
+
+
+#: How many reported quarters the record looks back over.
+EPS_RECORD_QUARTERS = 4
+
+
+def eps_records(conn, symbols, as_of: dt.date) -> dict[str, dict]:
+    """Each company's last four reported quarters against the estimate.
+
+    {beats, misses, inline, of, latest: {date, eps, estimate}}, from what the
+    earnings table gave for past report dates. No surprise percentage: against
+    an estimate near zero it means nothing (Market Desk saw CSIQ at -1,173%).
+    A company with no quarter carrying both figures has no record.
+    """
+    wanted = {s.upper() for s in symbols}
+    rows: dict[str, list[tuple]] = {}
+    try:
+        cursor = conn.execute(
+            "SELECT symbol, date, eps, estimate FROM earnings_dates"
+            " WHERE date < ? AND eps IS NOT NULL AND estimate IS NOT NULL"
+            " ORDER BY date DESC", (as_of.isoformat(),))
+    except Exception:                               # noqa: BLE001 - before 018
+        return {}
+    for symbol, day, eps, estimate in cursor:
+        if symbol in wanted and len(rows.setdefault(symbol, [])) < EPS_RECORD_QUARTERS:
+            rows[symbol].append((day, eps, estimate))
+    out = {}
+    for symbol, quarters in rows.items():
+        # Compared at the cent the figures are quoted to.
+        beats = sum(1 for _, e, est in quarters if round(e - est, 2) > 0)
+        misses = sum(1 for _, e, est in quarters if round(e - est, 2) < 0)
+        day, eps, estimate = quarters[0]
+        out[symbol] = {"beats": beats, "misses": misses,
+                       "inline": len(quarters) - beats - misses, "of": len(quarters),
+                       "latest": {"date": day, "eps": round(eps, 2),
+                                  "estimate": round(estimate, 2)}}
     return out
 
 

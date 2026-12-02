@@ -182,6 +182,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             congress: dict | None = None,
             fundamentals: dict[str, dict] | None = None,
             earnings_reads: list[dict] | None = None,
+            eps_records: dict[str, dict] | None = None,
             reported_dates: dict[str, list] | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
     out = out or settings.out_dir()
@@ -403,6 +404,10 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     # READS_SHOWN in full; the rest are listed by name and open on the
     # stock's own page, which carries the same card.
     reads = earnings_reads or []
+    # Each reporter's record against the estimate rides on its read, for
+    # the Earnings page as well as the stock page.
+    for r in reads:
+        r["eps_record"] = (eps_records or {}).get(r["symbol"])
     reads_by_symbol = {r["symbol"]: r for r in reads}
     for r in reads:
         ref = market.refs.get(r["symbol"])
@@ -637,6 +642,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              fundamentals_known=symbol in (fundamentals or {}),
                                              leadership=layer_of.get(symbol),
                                              earnings_read=reads_by_symbol.get(symbol),
+                                             eps_record=(eps_records or {}).get(symbol),
                                              reported=(reported_dates or {}).get(symbol))))
 
     # One search index, so the web layer never opens two thousand files to
@@ -1344,7 +1350,8 @@ def _range_52w(market: Market, symbol: str) -> dict | None:
 
 
 def _fundamentals_view(payload: dict | None, cap: float | None,
-                       latest_read: dict | None = None) -> dict | None:
+                       latest_read: dict | None = None,
+                       symbol: str | None = None) -> dict | None:
     """The filed figures plus the multiples a market cap makes of them.
 
     A multiple on a loss is not a number anyone should read, so P/E is null
@@ -1359,7 +1366,7 @@ def _fundamentals_view(payload: dict | None, cap: float | None,
     # report date and Market Desk's line; anyone else, a read of the latest
     # quarter on file.
     quarters = view.pop("quarters", None)
-    view["quarterly"] = latest_read or earnings_read.read(quarters)
+    view["quarterly"] = latest_read or earnings_read.read(quarters, symbol=symbol)
     revenue, income, fcf = (payload.get("revenue_ttm"), payload.get("net_income_ttm"),
                             payload.get("fcf_ttm"))
     view["price_to_sales"] = round(cap / revenue, 2) if cap and revenue and revenue > 0 else None
@@ -1413,6 +1420,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    fundamentals_known: bool = False,
                    leadership: dict | None = None,
                    earnings_read: dict | None = None,
+                   eps_record: dict | None = None,
                    reported: list | None = None) -> dict:
     ref = market.refs.get(symbol)
     setups = setups_by_symbol.get(symbol, [])
@@ -1525,6 +1533,8 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # and the count, free. The dated reports are fetched by subscribers.
         "earnings_moves": (moves or {}).get(symbol),
         "earnings_moves_gated": symbol in (moves_locked or set()),
+        # The last four reported quarters against the estimate.
+        "eps_record": eps_record,
         # The move the options price into the next report, from the Market
         # Desk's chain read, and whether the last priced move held.
         "earnings_priced": priced[0],
@@ -1550,7 +1560,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # Absent until the fundamentals step has asked SEC about the company;
         # null once it has and there was nothing in US GAAP to read.
         **({"fundamentals": _fundamentals_view(fundamentals, market.caps.get(symbol),
-                                               earnings_read)}
+                                               earnings_read, symbol)}
            if fundamentals_known else {}),
         # Only for names on no screen: what is and is not in place. A stock
         # already on one has its own card saying the same thing better.
