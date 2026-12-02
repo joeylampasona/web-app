@@ -1,5 +1,6 @@
 "use client";
 
+import { volumePace } from "@/lib/volumePace";
 import Link from "next/link";
 import { compactMoney, isRanked, price } from "@/lib/format";
 import { useQuote } from "@/lib/useQuotes";
@@ -49,11 +50,19 @@ function Cell({ label, href, children }: {
   );
 }
 
+const NEW_YORK_DAY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
 export function StockPassport({ stock }: { stock: StockFile }) {
   const quote = useQuote(stock.symbol);
   const last = stock.bars.at(-1)?.close ?? null;
   const prior = stock.bars.at(-2)?.close ?? null;
   const live = Boolean(quote && quote.last > 0);
+  // Only a quote from today's session. After the close the whole day has
+  // traded, and the figure is simply the day's volume against a usual day's.
+  const today = NEW_YORK_DAY.format(new Date());
+  const pace = live && quote ? volumePace(quote, today) : null;
   const shown = live ? quote!.last : last;
   const change = live ? quote!.change_pct
     : last != null && prior ? ((last / prior) - 1) * 100 : null;
@@ -121,6 +130,11 @@ export function StockPassport({ stock }: { stock: StockFile }) {
                 <PriceChange value={change} />
               </div>
               <span className="caption dim">{live ? "Delayed quote" : "Last close"}</span>
+              {pace !== null && (
+                <span className="caption dim" title="Shares traded so far today against what an ordinary day has usually traded by this time">
+                  Volume {pace.toFixed(1)}× its usual pace
+                </span>
+              )}
             </div>
           )}
           {/* Always here: a stock on no screen has no card to carry it. */}

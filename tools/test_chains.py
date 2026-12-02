@@ -259,6 +259,14 @@ check("a strike 10% above closes beyond it about one time in five",
       (by[110.0]["side"], by[110.0]["close_beyond"], by[110.0]["touch"]), ("above", 0.187, 0.374))
 check("one below is measured as a fall", (by[90.0]["side"], by[90.0]["close_beyond"] < 0.25),
       ("below", True))
+cone_chain = OptionChain("X", 100.0, expiries=[chains.OptionExpiry(DEC, 0.40, 6),
+                                                chains.OptionExpiry(JAN, 0.35, 6),
+                                                chains.OptionExpiry(JUN, 0.30, 6)])
+drawn = gammamod.cone(cone_chain, AS_OF)
+check("the cone: a standard deviation by each expiry inside a quarter",
+      [(p["expiry"], p["days"], p["move_pct"]) for p in drawn],
+      [("2026-12-18", 30, 11.47), ("2027-01-15", 58, 13.95)])
+check("no expiries, no cone", gammamod.cone(OptionChain("X", 100.0), AS_OF), [])
 check("a chain set aside has no nodes",
       gammamod.nodes(OptionChain("X", 100.0, rows=book_rows, consistency="set_aside"), AS_OF), [])
 

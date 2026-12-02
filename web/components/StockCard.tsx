@@ -1,5 +1,6 @@
 "use client";
 
+import type { ConePoint } from "@/lib/cone";
 import { useCallback, useRef } from "react";
 import type { Bar, Setup } from "@/lib/types";
 import type { MaPlan } from "@/lib/movingAverages";
@@ -46,6 +47,8 @@ export function StockCard({
    *  together, each switched by the controls passed as `chartHead`. Cards in a
    *  list pass none of these and draw the base alone. */
   overlays?: { base: boolean; movingAverages?: MaPlan | null; levels?: ChartLevel[] | null;
+               /** The options' one-standard-deviation cone past the last bar. */
+               cone?: ConePoint[] | null;
                /** The session under the crosshair, spelled out above the chart.
                 *  It takes the place of the card's own one-line bar. */
                readout?: boolean;
@@ -160,6 +163,7 @@ export function StockCard({
           shape={base ? setup.shape : null}
           movingAverages={overlays?.movingAverages}
           levels={overlays?.levels}
+          cone={overlays?.cone}
           anchored={overlays?.anchored}
           readout={overlays?.readout}
           range={overlays?.range}

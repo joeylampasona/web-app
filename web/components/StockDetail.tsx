@@ -1,6 +1,7 @@
 "use client";
 
 import { EpsRecord } from "./EpsRecord";
+import { conePoints } from "@/lib/cone";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CatalystCountdown } from "./CatalystCountdown";
@@ -120,7 +121,15 @@ export function StockDetail({ stock, run, deskNote }: {
       ? { short: "VWAP", values: anchoredLine(chartBars, earningsVwap) } : null),
     [chartBars, earningsVwap]);
   const [layers, setLayers] = useState({ base: true, averages: true, levels: false,
-                                         vwap: true });
+                                         vwap: true, cone: true });
+  // The move the options price, a standard deviation either way, past the
+  // last bar. Only for a company whose own chain was read and believed.
+  const cone = useMemo(() => conePoints(stock.implied_cone, chartBars),
+                       [stock.implied_cone, chartBars]);
+  // The key quotes the cone's own far end, not the nearest expiry to it.
+  const lastClose = chartBars.at(-1)?.close;
+  const furthest = cone.length && lastClose
+    ? { move_pct: (cone[cone.length - 1].upper / lastClose - 1) * 100 } : null;
   // How much history the chart opens on. A formation frames itself, so a
   // stock on a shape screen starts with no range chosen and the chart shows
   // the formation; everything else opens on six months.
@@ -154,6 +163,12 @@ export function StockDetail({ stock, run, deskNote }: {
           Earnings VWAP
         </button>
       )}
+      {cone.length > 0 && (
+        <button type="button" aria-pressed={layers.cone} onClick={() => flip("cone")}>
+          <span aria-hidden className="swatch" style={{ borderTop: "2px dotted var(--text-muted)" }} />
+          Options cone
+        </button>
+      )}
       {ranges.length > 1 && (
         <span className="chart-ranges" role="group" aria-label="How much history the chart shows">
           {ranges.map((option) => (
@@ -184,13 +199,16 @@ export function StockDetail({ stock, run, deskNote }: {
                                  movingAverages: layers.averages ? maPlan : null,
                                  levels: layers.levels ? lines : null,
                                  anchored: layers.vwap ? vwapLine : null,
+                                 cone: layers.cone ? cone : null,
                                  readout: true, range }}
                      chartHead={toggles}
-                     chartFoot={(layers.averages || (layers.vwap && earningsVwap)) ? (
+                     chartFoot={(layers.averages || (layers.vwap && earningsVwap)
+                                 || (layers.cone && cone.length > 0)) ? (
                        <div className="stack" style={{ gap: "var(--gap-xs)" }}>
                          {layers.averages
                            && <MovingAverageKey plan={maPlan} stacked={setup.trend?.stacked} />}
                          {layers.vwap && earningsVwap && <VwapKey row={earningsVwap} />}
+                         {layers.cone && furthest && cone.length > 0 && <ConeKey move={furthest.move_pct} />}
                        </div>
                      ) : null} />
         ) : (
@@ -211,12 +229,14 @@ export function StockDetail({ stock, run, deskNote }: {
                   movingAverages={layers.averages ? maPlan : null}
                   levels={layers.levels ? lines : null}
                   anchored={layers.vwap ? vwapLine : null}
+                  cone={layers.cone ? cone : null}
                   readout
                   range={range}
                   fallback
                 />
                 {layers.averages && <MovingAverageKey plan={maPlan} />}
                 {layers.vwap && earningsVwap && <VwapKey row={earningsVwap} />}
+                {layers.cone && furthest && cone.length > 0 && <ConeKey move={furthest.move_pct} />}
               </div>
             )}
           </div>
@@ -431,5 +451,16 @@ export function StockDetail({ stock, run, deskNote }: {
                    locked={Boolean(stock.xray_gated)} />
       </section>
     </div>
+  );
+}
+
+/** What the dotted cone is, in a line. */
+function ConeKey({ move }: { move: number }) {
+  return (
+    <p className="caption dim" style={{ margin: 0 }}>
+      Dotted cone: the move the options price, one standard deviation either way
+      ({`±${move.toFixed(1)}%`} by its far end). About two closes in three land
+      inside it if the options are right about size; they say nothing about direction.
+    </p>
   );
 }

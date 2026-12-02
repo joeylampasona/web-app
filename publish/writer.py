@@ -203,6 +203,12 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                     if symbol in gamma_free}
     gamma_locked = {symbol for symbol, payload in (gamma or {}).items()
                     if symbol not in gamma_free and payload and payload.get("levels")}
+    # The cone is volatility, which the High IV page already publishes in
+    # full, not the option book: public on every stock page that has one.
+    cones = {symbol: {"spot": payload.get("spot"), "as_of": payload.get("as_of"),
+                      "stale": bool(payload.get("stale")), "points": payload["cone"]}
+             for symbol, payload in (gamma or {}).items()
+             if payload and payload.get("cone")}
 
     # The day's option volume, split the same way and for the same reason:
     # the first few rows of the ranking are public in full, on the board and
@@ -620,6 +626,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              calendar, limit, insiders, news, desk,
                                              gamma_public, forecast_public,
                                              gamma_locked=gamma_locked,
+                                             cone=cones.get(symbol),
                                              options_volume=volume_public.get(symbol),
                                              options_volume_locked=symbol in volume_locked,
                                              forecast_locked=forecast_locked,
@@ -1401,6 +1408,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    gamma: dict[str, dict] | None = None,
                    forecasts: dict[str, dict] | None = None,
                    gamma_locked: set[str] | None = None,
+                   cone: dict | None = None,
                    options_volume: dict | None = None,
                    options_volume_locked: bool = False,
                    forecast_locked: set[str] | None = None,
@@ -1515,6 +1523,9 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # is fetched from the gated store by anyone entitled to it.
         "gamma": (gamma or {}).get(symbol),
         "gamma_gated": symbol in (gamma_locked or set()),
+        # The move the options price by each expiry, drawn as a cone on the
+        # chart. Null for a company whose chain was not read or not believed.
+        "implied_cone": cone,
         # The day's option trading for the company: contracts, calls against
         # puts, the busiest strikes. Gated like gamma: the payload is here
         # for the free sample only, and `_gated` says one exists behind the

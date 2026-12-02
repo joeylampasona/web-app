@@ -141,6 +141,9 @@ class GammaProfile:
     # The strikes with the most open interest near the price, and the chance
     # the options give of reaching each by the next monthly expiry. See nodes().
     nodes: list[dict] = field(default_factory=list)
+    # The move each expiry's volatility prices, as a percent of the price:
+    # the cone drawn on the stock's chart. See cone().
+    cone: list[dict] = field(default_factory=list)
 
     def to_json(self) -> dict:
         return {
@@ -163,6 +166,7 @@ class GammaProfile:
             "open_interest": self.open_interest,
             "expiries": self.expiries,
             "nodes": self.nodes,
+            "cone": self.cone,
         }
 
 
@@ -241,6 +245,35 @@ def nodes(chain: OptionChain, as_of: dt.date, rate: float = 0.0,
     return sorted(out, key=lambda n: n["strike"])
 
 
+#: How far out the cone is drawn, in days, and how many expiries at most:
+#: the stock's chart shows about a quarter ahead.
+CONE_DAYS, CONE_POINTS = 95, 8
+
+
+def cone(chain: OptionChain, as_of: dt.date) -> list[dict]:
+    """One standard deviation either way by each expiry, from the volatility
+    the chain quotes for it: move = volatility x sqrt(days / 365).
+
+    Only the expiry readings that passed the chain's check against its own
+    straddles (catalysts/chains.consistency), so a chain set aside has no
+    cone. About two closes in three land inside it, if the options are right
+    about the size of moves; they say nothing about the direction."""
+    out = []
+    for e in sorted(getattr(chain, "expiries", None) or [], key=lambda e: e.expiry):
+        days = (e.expiry - as_of).days
+        if days <= 0 or days > CONE_DAYS or not e.implied_volatility:
+            continue
+        out.append({"expiry": e.expiry.isoformat(), "days": days,
+                    "iv": round(e.implied_volatility, 4),
+                    "move_pct": round(100 * e.implied_volatility * math.sqrt(days / 365.0), 2)})
+    if len(out) > CONE_POINTS:
+        # Keep the nearest few and thin the rest evenly, the last always kept.
+        head, rest = out[:4], out[4:]
+        step = max(1, len(rest) // (CONE_POINTS - 4))
+        out = head + rest[step - 1::step][:CONE_POINTS - 5] + [rest[-1]]
+    return out
+
+
 def profile(chain: OptionChain, as_of: dt.date, rate: float = 0.0,
             horizon_days: int = 90) -> GammaProfile | None:
     """Aggregate one chain into per-strike gamma. None when there is nothing to say.
@@ -305,6 +338,7 @@ def profile(chain: OptionChain, as_of: dt.date, rate: float = 0.0,
         expiries=len(expiries),
         source=getattr(chain, "source", "") or "",
         nodes=nodes(chain, as_of, rate, horizon_days),
+        cone=cone(chain, as_of),
     )
 
 

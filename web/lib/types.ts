@@ -406,6 +406,12 @@ export interface GammaProfile {
   nodes?: GammaNode[];
 }
 
+/** The move each expiry's volatility prices, for the cone on the chart. */
+export interface ImpliedCone {
+  spot: number | null; as_of: string | null; stale: boolean;
+  points: { expiry: string; days: number; iv: number; move_pct: number }[];
+}
+
 export interface GammaNode {
   strike: number; open_interest: number; side: "above" | "below";
   close_beyond: number; touch: number; by: string;
@@ -438,6 +444,8 @@ export interface StockFile {
    *  universe has no listed options at all, and a page that conflated the two
    *  would advertise a subscription over companies that have nothing to sell. */
   gamma_gated?: boolean;
+  /** One standard deviation by each expiry, from the company's own chain. */
+  implied_cone?: ImpliedCone | null;
   forecast: Forecast | null;
   /** This company has analyst coverage and it is behind the paywall. Distinct
    *  from `forecast` being null, which means nobody covers it — a fact about

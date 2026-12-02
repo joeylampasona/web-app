@@ -1,5 +1,6 @@
 "use client";
 
+import type { ConePoint } from "@/lib/cone";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Contraction, Bar } from "@/lib/types";
 import type { MaPlan } from "@/lib/movingAverages";
@@ -64,13 +65,13 @@ type RangeTarget = {
   };
 };
 
-function showRange(chart: RangeTarget, count: number, range: ChartRange): void {
+function showRange(chart: RangeTarget, count: number, range: ChartRange, ahead = 0): void {
   if (range === "all" || range >= count) {
     chart.timeScale().fitContent();
     return;
   }
   chart.timeScale().setVisibleLogicalRange({
-    from: count - range - 0.5, to: count - 1 + RIGHT_OFFSET,
+    from: count - range - 0.5, to: count - 1 + RIGHT_OFFSET + ahead,
   });
 }
 
@@ -171,7 +172,7 @@ function token(name: string, fallback = "transparent"): string {
 
 export function SetupChart({
   bars, pivot, contractions, breakoutDate, flags, symbol, height = 210, onReady,
-  movingAverages, shape, levels, anchored, readout = false, range, fallback = false,
+  movingAverages, shape, levels, anchored, readout = false, range, fallback = false, cone,
 }: {
   bars: Bar[];
   /** Null when the stock is not on a screen: there is no pivot to draw. */
@@ -212,18 +213,25 @@ export function SetupChart({
   range?: ChartRange;
   /** Draw the closes as a plain line until the chart is ready. */
   fallback?: boolean;
+  /** The move the options price, one standard deviation either way from the
+   *  last close, a point a weekday ahead (lib/cone.ts). Drawn as two thin
+   *  dotted lines past the last bar. */
+  cone?: ConePoint[] | null;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const chartHandle = useRef<RangeTarget | null>(null);
   const rangeRef = useRef(range);
   rangeRef.current = range;
+  const ahead = cone?.length ?? 0;
+  const aheadRef = useRef(ahead);
+  aheadRef.current = ahead;
   const [ready, setReady] = useState(false);
   const [pointed, setPointed] = useState<number | null>(null);
   useEffect(() => {
     if (range !== undefined && chartHandle.current) {
-      showRange(chartHandle.current, bars.length, range);
+      showRange(chartHandle.current, bars.length, range, ahead);
     }
-  }, [range, bars.length]);
+  }, [range, bars.length, ahead]);
   const [measured, setMeasured] = useState<number | null>(null);
   const responsive = height === "responsive";
   const drawnHeight = responsive ? (measured ?? RESPONSIVE.min) : height;
@@ -364,6 +372,22 @@ export function SetupChart({
         }
       }
 
+      if (cone && cone.length && bars.length) {
+        const last = bars[bars.length - 1];
+        for (const edge of ["upper", "lower"] as const) {
+          const series = chart.addLineSeries({
+            color: token("--text-muted"),
+            lineWidth: 1,
+            lineStyle: lw.LineStyle.Dotted,
+            priceLineVisible: false,
+            lastValueVisible: false,
+            crosshairMarkerVisible: false,
+          });
+          series.setData([{ time: last.time, value: last.close },
+            ...cone.map((p) => ({ time: p.time, value: p[edge] }))] as never);
+        }
+      }
+
       for (const level of levels ?? []) {
         candles.createPriceLine({
           price: level.price,
@@ -465,7 +489,9 @@ export function SetupChart({
           return false;
         }
       })();
-      if (rangeRef.current !== undefined) showRange(chart, bars.length, rangeRef.current);
+      if (rangeRef.current !== undefined) {
+        showRange(chart, bars.length, rangeRef.current, aheadRef.current);
+      }
       else if (!framed) chart.timeScale().fitContent();
       chartHandle.current = chart;
       setReady(true);
@@ -534,7 +560,7 @@ export function SetupChart({
       cleanup();
     };
   }, [bars, pivot, boxes, breakoutDate, flags, drawnHeight, onReady,
-      movingAverages, shape, levels, anchored, readout]);
+      movingAverages, shape, levels, anchored, readout, cone]);
 
   const shown = pointed !== null && pointed < bars.length ? pointed : bars.length - 1;
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { volumePace } from "@/lib/volumePace";
 import Link from "next/link";
 import { useQuotesMap, useQuotesMeta, type Quote } from "@/lib/useQuotes";
 import { TickerLink } from "./StockDrawer";
@@ -35,28 +36,7 @@ export interface PivotCandidate {
 const NEW_YORK_DAY = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
 });
-const SESSION_MINUTES = 390;      // 9:30 to 16:00 New York
-const OPEN_MINUTE = 9 * 60 + 30;
 const SHOWN = 8;
-
-/**
- * Volume so far against where an ordinary day would be by now.
- *
- * `at` is New York wall time with no offset, so the clock is read straight
- * off the string rather than through a Date, which would apply the reader's
- * own timezone to it. Null in the first twenty minutes, when a share of the
- * session that small turns any opening print into a multiple of nothing.
- */
-export function volumePace(quote: Quote): number | null {
-  const { volume, avg_volume: average, at } = quote;
-  if (!volume || !average || volume <= 0 || average <= 0 || !at) return null;
-  const clock = /T(\d{2}):(\d{2})/.exec(at);
-  if (!clock) return null;
-  const minute = Number(clock[1]) * 60 + Number(clock[2]) - OPEN_MINUTE;
-  const share = Math.min(1, minute / SESSION_MINUTES);
-  if (!(share >= 20 / SESSION_MINUTES)) return null;
-  return volume / average / share;
-}
 
 export function StopPress({ candidates }: { candidates: PivotCandidate[] }) {
   const quotes = useQuotesMap();

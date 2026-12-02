@@ -899,3 +899,27 @@ ahead, and so does a start by hand with `force`.
   closing beyond each, and touching it, by the next monthly expiry a week or
   more away. Carried in the gamma profile, so it is free or paid exactly as
   the company's gamma is. Not computed for a chain that was set aside.
+
+## The options cone, and volume pace on the stock page (2026-12-02)
+
+Two ideas from Market Desk's private pages, built from data The Tape already
+has.
+
+- **The cone.** Each gamma profile now keeps the move each expiry's
+  volatility prices, one standard deviation, volatility x sqrt(days/365),
+  from the readings that passed the chain's own straddle check. It is
+  published on every stock page as `implied_cone`, public, because it is
+  volatility, which the High IV page already publishes in full, not the
+  option book. The chart draws it as two dotted lines from the last close
+  out to the furthest expiry inside two months, a point a weekday, with the
+  variance interpolated between expiries so the cone widens with the square
+  root of time and bends at a priced event. Switchable with the chart's
+  other layers. About two closes in three should land inside it if the
+  options are right about size; it says nothing about direction.
+- **Volume pace.** The quotes already carried the day's volume and a usual
+  day's, and the stop-press list already worked out a pace, assuming volume
+  arrives evenly through the session. It does not: the open and the close
+  carry most of it, so a straight line called every morning busy (1.6 times
+  too high at 10:00). The pace now divides by a typical intraday curve, and
+  the stock page shows it under a delayed quote from today's session:
+  "Volume 2.3x its usual pace". Not shown in the first twenty minutes.
