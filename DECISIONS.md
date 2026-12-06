@@ -923,3 +923,14 @@ has.
   too high at 10:00). The pace now divides by a typical intraday curve, and
   the stock page shows it under a delayed quote from today's session:
   "Volume 2.3x its usual pace". Not shown in the first twenty minutes.
+
+## The Market Desk token says when it is about to lapse (2026-12-06)
+
+The fine-grained token The Tape reads the desk with expires, and on the night
+it does the desk's signals simply stop arriving. GitHub sends the token's
+expiry back on every answer, so the nightly now keeps it and, from 14 days
+out, says so twice: a "MARKET DESK TOKEN NEEDS ATTENTION" line in the log,
+and the desk row in the source report marked partial with the date, which
+puts it in the edition's "not at full strength" note and the weekly #ops
+post. It needs no setting: a regenerated token brings its new date with it.
+The probe's `desk` section prints the same date on demand.

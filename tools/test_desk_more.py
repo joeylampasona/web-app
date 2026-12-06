@@ -372,6 +372,29 @@ indexes.refresh(book, dt.date(2026, 12, 3), said.append)
 check("a change in membership is said in the log",
       said[-1], "S&P 500 list refreshed: 502 lines. Joined: NEW. Left: S499.")
 
+# ------------------------------------------------ the desk token's expiry
+print("\nThe desk token's expiry:")
+UTC = dt.timezone.utc
+expires = marketdesk._read_expiry("2027-03-06 04:15:31 UTC")
+check("GitHub's expiry header is read", expires,
+      dt.datetime(2027, 3, 6, 4, 15, 31, tzinfo=UTC))
+check("no warning a month out",
+      marketdesk.token_warning(expires, dt.datetime(2027, 2, 4, tzinfo=UTC)), None)
+warned = marketdesk.token_warning(expires, dt.datetime(2027, 2, 25, tzinfo=UTC))
+check("a warning inside two weeks, dated in New York",
+      (warned or "").startswith("The Market Desk token expires on Mar 5, in 9 days"), True)
+check("and after it has lapsed",
+      (marketdesk.token_warning(expires, dt.datetime(2027, 3, 7, tzinfo=UTC)) or "")
+      .startswith("The Market Desk token expired on Mar 5"), True)
+check("no header, no warning", marketdesk.token_warning(None), None)
+store.set_kv(conn, marketdesk.TOKEN_EXPIRY_KEY, "2026-12-10 00:00:00 UTC")
+desk_row = next(r for r in health.report(conn, dt.date(2026, 12, 4),
+                                         {"as_of": "2026-12-04", "stage_status": {}})
+                if r["key"] == "desk")
+check("the source report carries it and marks the desk partial",
+      (desk_row["status"], "token expires" in desk_row["detail"]), ("partial", True))
+store.set_kv(conn, marketdesk.TOKEN_EXPIRY_KEY, "")
+
 # ------------------------------------------------------ the EPS record
 print("\nThe EPS record:")
 from catalysts import yf as yfmod                 # noqa: E402

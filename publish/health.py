@@ -184,6 +184,13 @@ def report(conn, session: dt.date, desk_run: dict | None = None,
         if failed:
             detail += f" Stages not reporting ok: {', '.join(failed)}."
             status = "partial" if status == "ok" else status
+        # The token that reads the desk, two weeks before it lapses: on the
+        # night it does, the desk simply stops arriving.
+        from data import marketdesk                # noqa: PLC0415
+        expiring = marketdesk.stored_token_warning(conn)
+        if expiring:
+            detail += f" {expiring}"
+            status = "partial" if status == "ok" else status
         rows["desk"] = {"status": status, "detail": detail, "as_of": covers}
 
         # Its options reads are judged apart, by their own date. The desk's

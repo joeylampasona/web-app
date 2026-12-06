@@ -43,6 +43,56 @@ SCHEMA_MAJOR = 1
 # a holiday, so walk back rather than giving up on the first miss.
 LOOKBACK_DAYS = 6
 
+#: How far ahead of the token's expiry the nightly starts saying so. GitHub
+#: sends a fine-grained token's expiry back on every answer, so this needs no
+#: setting of its own and follows the token when it is regenerated.
+TOKEN_WARN_DAYS = 14
+TOKEN_EXPIRY_KEY = "marketdesk.token_expires"
+
+#: The expiry GitHub gave on the last answer in this process, if any.
+_token_expires: dt.datetime | None = None
+
+
+def _read_expiry(value: str | None) -> dt.datetime | None:
+    """GitHub's header, e.g. "2027-03-06 04:15:31 UTC". None if absent."""
+    if not value:
+        return None
+    try:
+        return dt.datetime.strptime(value.replace(" UTC", "").strip(),
+                                    "%Y-%m-%d %H:%M:%S").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def token_warning(expires: dt.datetime | None, now: dt.datetime | None = None) -> str | None:
+    """A sentence when the token expires within TOKEN_WARN_DAYS, or has."""
+    if expires is None:
+        return None
+    now = now or dt.datetime.now(dt.timezone.utc)
+    days = (expires - now).total_seconds() / 86400
+    if days > TOKEN_WARN_DAYS:
+        return None
+    import zoneinfo                                # noqa: PLC0415
+    when = expires.astimezone(zoneinfo.ZoneInfo("America/New_York")).strftime("%b %-d")
+    if days <= 0:
+        return (f"The Market Desk token expired on {when}. Regenerate it on GitHub "
+                "(Settings, Developer settings, fine-grained tokens) and save it as "
+                "MARKET_DESK_TOKEN.")
+    left = int(days)
+    return (f"The Market Desk token expires on {when}, in "
+            f"{'under a day' if left < 1 else f'{left} day' + ('s' if left != 1 else '')}. "
+            "Regenerate it on GitHub (Settings, Developer settings, fine-grained "
+            "tokens) and save the new one as MARKET_DESK_TOKEN.")
+
+
+def stored_token_warning(conn, now: dt.datetime | None = None) -> str | None:
+    """The warning from the expiry the last ingest saw, for the source report."""
+    try:
+        from data import store                     # noqa: PLC0415
+        return token_warning(_read_expiry(store.get_kv(conn, TOKEN_EXPIRY_KEY, "")), now)
+    except Exception:                              # noqa: BLE001
+        return None
+
 
 class DeskUnavailable(RuntimeError):
     """The desk could not be read. Never fatal — the site has its own data."""
@@ -72,6 +122,9 @@ def _fetch_file(repo: str, token: str, path: str) -> dict[str, Any] | None:
         "Accept": "application/vnd.github.raw",
         "X-GitHub-Api-Version": "2022-11-28",
     })
+    global _token_expires                          # noqa: PLW0603
+    _token_expires = _read_expiry(
+        resp.headers.get("github-authentication-token-expiration")) or _token_expires
     if resp.status_code == 404:
         return None
     if resp.status_code in (401, 403):
@@ -104,6 +157,17 @@ def ingest(conn: sqlite3.Connection, as_of: dt.date, notice=None) -> dict:
         raise DeskUnavailable(
             f"No desk run found in the {LOOKBACK_DAYS} days to {as_of}. The desk "
             "may not have run, or may be behind.")
+
+    if _token_expires is not None:
+        try:
+            from data import store                 # noqa: PLC0415
+            store.set_kv(conn, TOKEN_EXPIRY_KEY,
+                         _token_expires.strftime("%Y-%m-%d %H:%M:%S UTC"))
+        except Exception:                          # noqa: BLE001
+            pass
+        warning = token_warning(_token_expires)
+        if warning and notice:
+            notice(f"MARKET DESK TOKEN NEEDS ATTENTION: {warning}")
 
     version = str(payload.get("schema_version") or "0")
     major = version.split(".")[0]
