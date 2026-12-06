@@ -1136,6 +1136,7 @@ def main() -> int:
         ("press", probe_press),
         ("optvol", probe_option_volume),
         ("reclaim", probe_reclaim_screen),
+        ("desk", probe_desk),
     )
     unknown = only - {name for name, _ in sections}
     if unknown:
@@ -1149,6 +1150,51 @@ def main() -> int:
     print(RULE)
     print("Probe complete. Nothing was written.")
     return 0
+
+
+def probe_desk() -> None:
+    """Whether the Market Desk token still reads the desk's files, and when it
+    expires. GitHub sends a fine-grained token's expiry back on every answer;
+    the token itself is never printed."""
+    import datetime as dt                           # noqa: PLC0415
+    import requests                                 # noqa: PLC0415
+    from data import marketdesk                     # noqa: PLC0415
+    print()
+    print(RULE)
+    print("MARKET DESK — the token that reads the desk's export")
+    print(RULE)
+    repo, token = marketdesk._config()               # noqa: SLF001
+    print(f"   repo configured: {'yes' if repo else 'no'}; "
+          f"token configured: {'yes' if token else 'no'} (never printed)")
+    if not (repo and token):
+        return
+    today = dt.date.today()
+    for back in range(0, 8):
+        day = today - dt.timedelta(days=back)
+        resp = requests.get(
+            f"https://api.github.com/repos/{repo}/contents/signals/{day.isoformat()}.json",
+            timeout=30, headers={"Authorization": f"Bearer {token}",
+                                 "Accept": "application/vnd.github.raw",
+                                 "X-GitHub-Api-Version": "2022-11-28"})
+        expiry = resp.headers.get("github-authentication-token-expiration")
+        if resp.status_code == 404:
+            continue
+        print(f"   signals/{day}.json: HTTP {resp.status_code}")
+        if expiry:
+            print(f"   token expires: {expiry}")
+        if resp.ok:
+            try:
+                payload = resp.json()
+                print(f"   schema {payload.get('schema_version')}, "
+                      f"{len(payload.get('signals') or []):,} signals, "
+                      f"generated {payload.get('generated_at_utc')}")
+            except ValueError:
+                print("   the answer was not JSON")
+        else:
+            print("   refused: the token needs read access to the desk's contents, "
+                  "and may have expired")
+        return
+    print("   no signals file in the last week answered (every date was 404)")
 
 
 def probe_reclaim_screen() -> None:
