@@ -48,7 +48,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
         <h1 style={{ margin: 0 }}>{sector.title}</h1>
         <p className="muted" style={{ margin: 0, maxWidth: "64ch" }}>{sector.dek}</p>
         <p className="footnote" style={{ margin: 0, maxWidth: "64ch" }}>
-          <span className="dim">Written {longDate(sector.written)}.</span> {sector.note}
+          {/^Written /.test(sector.note) ? null : <span className="dim">Written {longDate(sector.written)}. </span>}{sector.note}
         </p>
       </div>
 

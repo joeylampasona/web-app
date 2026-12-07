@@ -148,7 +148,8 @@ function nearestEvent(symbol: string, sector: SectorFile, today: string | null) 
     }
   }
   for (const item of stockFacts(symbol)?.roadmap ?? []) {
-    if (!item.date) continue;
+    // Earnings only: an ex-dividend date is not the kind of event this flags.
+    if (!item.date || item.type !== "earnings") continue;
     const days = daysBetween(today, item.date);
     if (days >= 0 && days <= EVENT_WINDOW_DAYS) {
       found.push({ date: item.date, days, label: item.type_label ?? item.title ?? "Scheduled event",

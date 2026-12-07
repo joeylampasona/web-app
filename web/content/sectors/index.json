@@ -26,5 +26,12 @@
   "part": "Part 1 of 4",
   "layers": 11,
   "dek": "11 layers of the AI chip stack: GPUs, custom chips, foundry, packaging, equipment, test, materials, memory, design IP, power chips and the hardware makers."
+ },
+ {
+  "slug": "ai-connectivity",
+  "title": "AI Connectivity + Photonics",
+  "part": "Part 2 of 4",
+  "layers": 9,
+  "dek": "9 layers of how AI data moves: switches, network chips, transceivers, lasers, silicon photonics, optical systems, fiber, test and the fiber carriers."
  }
 ]
