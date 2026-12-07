@@ -33,5 +33,12 @@
   "part": "Part 2 of 4",
   "layers": 9,
   "dek": "9 layers of how AI data moves: switches, network chips, transceivers, lasers, silicon photonics, optical systems, fiber, test and the fiber carriers."
+ },
+ {
+  "slug": "ai-data-centers",
+  "title": "AI Data Center Buildout",
+  "part": "Part 3 of 4",
+  "layers": 9,
+  "dek": "9 layers of the physical build-out: AI clouds, miners turned AI hosts, data center landlords, servers, storage, cooling, electrical gear, on-site power and the builders."
  }
 ]
