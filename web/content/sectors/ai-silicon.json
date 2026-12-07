@@ -4,7 +4,7 @@
  "part": "Part 1 of 4",
  "written": "2026-12-07",
  "dek": "11 layers of the AI chip stack: GPUs, custom chips, foundry, packaging, equipment, test, materials, memory, design IP, power chips and the hardware makers.",
- "note": "SMH was down 27% in three months and Nvidia 44% on the China-deal reports; almost every chip name sat below its 50-day. Part 2 covers connectivity and photonics; parts 3 and 4 (the data-center build-out, platforms and physical AI) follow.",
+ "note": "SMH was down 27% in three months and Nvidia 44% on the China-deal reports; almost every chip name sat below its 50-day. Parts 2 to 4 cover connectivity and photonics, the data-center build-out, and platforms and physical AI.",
  "highlight_label": "Report within 60 days",
  "layers": [
   {
