@@ -1,0 +1,743 @@
+{
+ "slug": "ai-silicon",
+ "title": "AI Silicon",
+ "part": "Part 1 of 4",
+ "written": "2026-12-07",
+ "dek": "11 layers of the AI chip stack: GPUs, custom chips, foundry, packaging, equipment, test, materials, memory, design IP, power chips and the hardware makers.",
+ "note": "Written Dec 7. SMH was down 27% in three months and Nvidia 44% on the China-deal reports; almost every chip name sat below its 50-day. Parts 2 to 4 (connectivity and photonics, the data-center build-out, platforms and physical AI) follow.",
+ "highlight_label": "Report within 60 days",
+ "layers": [
+  {
+   "slug": "gpus-accelerators",
+   "name": "GPUs + Accelerators",
+   "tagline": "The AI engines",
+   "style": "Leader",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Chips that train and run AI. Nvidia leads, AMD challenges.",
+   "what": "The chips that train and run AI models. Nvidia dominates, AMD is the challenger and Cerebras is the wafer-scale outsider.",
+   "how": [
+    "Thousands of GPUs linked into one cluster",
+    "Software lock-in (CUDA) keeps customers",
+    "Shipped as full racks, not single chips"
+   ],
+   "solid": [
+    {
+     "symbol": "NVDA",
+     "role": "Market leader, CUDA moat, China-deal scandal overhang",
+     "binary": false
+    },
+    {
+     "symbol": "AMD",
+     "role": "MI-series challenger, OpenAI deal",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CBRS",
+     "role": "Cerebras: wafer-scale chips, recent IPO",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Data center guidance",
+    "New chip launches"
+   ],
+   "risks": [
+    "China export rules + NVDA scandal",
+    "Hyperscaler capex cuts"
+   ],
+   "read": "NVDA is -44% in 3 months. The leader is now the risk.",
+   "next": "Early Feb: AMD earnings (est.)  |  Late Feb: NVDA earnings (est.)"
+  },
+  {
+   "slug": "custom-chips-asics",
+   "name": "Custom Chips (ASICs)",
+   "tagline": "Built for one customer",
+   "style": "Leader",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Custom AI chips for Google, Amazon, Meta, OpenAI.",
+   "what": "Custom AI chips designed with the hyperscalers: Google TPU, Amazon Trainium, Meta and OpenAI. The alternative to Nvidia's GPUs.",
+   "how": [
+    "Hyperscaler designs the chip with a partner",
+    "Partner handles design, IP and production",
+    "Cheaper per task than GPUs at scale"
+   ],
+   "solid": [
+    {
+     "symbol": "AVGO",
+     "role": "Broadcom: Google TPU, Meta, OpenAI chips",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MRVL",
+     "role": "Marvell: Amazon, Microsoft chips, more volatile",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New hyperscaler design wins",
+    "AVGO earnings Dec 9"
+   ],
+   "risks": [
+    "Customer concentration",
+    "Hyperscalers designing in-house"
+   ],
+   "read": "AVGO's Dec 9 report sets the tone for the whole group.",
+   "next": "Dec 9: AVGO earnings (confirmed)"
+  },
+  {
+   "slug": "foundry",
+   "name": "Foundry",
+   "tagline": "Where chips are made",
+   "style": "Leader",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Factories that make chips for everyone. TSMC makes nearly all AI chips.",
+   "what": "Factories that manufacture chips for everyone else. TSMC makes nearly every leading AI chip on the market.",
+   "how": [
+    "Customers design, the foundry manufactures",
+    "Leading-edge fabs cost $20B+ each",
+    "Capacity is booked years ahead"
+   ],
+   "solid": [
+    {
+     "symbol": "TSM",
+     "role": "TSMC: makes nearly every AI chip",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "INTC",
+     "role": "Intel: US foundry turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "GFS",
+     "role": "GlobalFoundries: mature nodes, photonics",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "TSMC monthly sales",
+    "Q4 results in mid-January"
+   ],
+   "risks": [
+    "Taiwan geopolitics",
+    "Chip tariffs"
+   ],
+   "read": "TSM is the toll booth. Every AI chip pays it.",
+   "next": "~Dec 10: TSM monthly sales  |  Mid-Jan: TSM Q4 (est.)  |  Late Jan: INTC (est.)"
+  },
+  {
+   "slug": "advanced-packaging",
+   "name": "Advanced Packaging",
+   "tagline": "Stacking the chips",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Joining GPU and memory into one package. A key bottleneck.",
+   "what": "Combining GPU dies and memory into one package (CoWoS, chiplets, hybrid bonding). One of the biggest bottlenecks in AI.",
+   "how": [
+    "Place GPU and HBM side by side on one base",
+    "Bond and stack chips with micron precision",
+    "Test the finished package"
+   ],
+   "solid": [
+    {
+     "symbol": "AMKR",
+     "role": "Amkor: largest US-listed packager",
+     "binary": false
+    },
+    {
+     "symbol": "ASX",
+     "role": "ASE: world's largest packager",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KLIC",
+     "role": "Kulicke & Soffa: bonding tools",
+     "binary": false
+    },
+    {
+     "symbol": "BESIY",
+     "role": "BE Semi: hybrid bonding (OTC)",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "CoWoS capacity expansions",
+    "Hybrid bonding adoption"
+   ],
+   "risks": [
+    "TSMC keeps most CoWoS in-house",
+    "Cyclical orders"
+   ],
+   "read": "The bottleneck that limits how many AI chips ship.",
+   "next": null
+  },
+  {
+   "slug": "chip-equipment",
+   "name": "Chip Equipment",
+   "tagline": "Tools to build chips",
+   "style": "Equipment",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Lithography, deposition and etch machines. Every fab needs them.",
+   "what": "The machines that make chips: lithography, deposition and etch. Every new fab needs billions of dollars of tools.",
+   "how": [
+    "ASML's EUV prints the smallest features",
+    "Deposition and etch build the layers",
+    "Orders follow fab spending plans"
+   ],
+   "solid": [
+    {
+     "symbol": "ASML",
+     "role": "Monopoly on EUV lithography",
+     "binary": false
+    },
+    {
+     "symbol": "AMAT",
+     "role": "Applied: broadest toolset",
+     "binary": false
+    },
+    {
+     "symbol": "LRCX",
+     "role": "Lam: etch and deposition, memory exposure",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ACMR",
+     "role": "ACM Research: cleaning tools, China exposure",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Fab spending plans",
+    "Memory capex upturn"
+   ],
+   "risks": [
+    "China export restrictions",
+    "Capex cuts"
+   ],
+   "read": "Equipment leads the cycle. Watch ASML orders Jan 27.",
+   "next": "Jan 27: ASML (confirmed)  |  Late Jan: LRCX (est.)  |  Mid-Feb: AMAT (est.)"
+  },
+  {
+   "slug": "test-inspection",
+   "name": "Test + Inspection",
+   "tagline": "Catching defects",
+   "style": "Equipment",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Inspecting wafers and testing chips. Test time is exploding.",
+   "what": "Machines that inspect wafers and test finished chips. AI chips are so complex that test time per chip is exploding.",
+   "how": [
+    "Inspect wafers for defects",
+    "Probe cards test chips on the wafer",
+    "Final test before the chip ships"
+   ],
+   "solid": [
+    {
+     "symbol": "KLAC",
+     "role": "KLA: inspection leader, high margins",
+     "binary": false
+    },
+    {
+     "symbol": "TER",
+     "role": "Teradyne: AI chip test",
+     "binary": false
+    },
+    {
+     "symbol": "ONTO",
+     "role": "Onto: packaging inspection",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FORM",
+     "role": "FormFactor: probe cards for HBM",
+     "binary": false
+    },
+    {
+     "symbol": "AEHR",
+     "role": "Aehr: burn-in test, very volatile",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI chip complexity",
+    "HBM test demand"
+   ],
+   "risks": [
+    "Lumpy orders",
+    "Customer concentration"
+   ],
+   "read": "More complex chips mean more test. Down 25-40% in 3 months.",
+   "next": "Late Jan: KLAC, TER (est.)"
+  },
+  {
+   "slug": "fab-materials",
+   "name": "Fab Materials",
+   "tagline": "Chemicals, gases, parts",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Gases, chemicals, filters and subsystems every fab consumes.",
+   "what": "The gases, chemicals, filters and subsystems every fab consumes. Grows with wafer output, not with hype.",
+   "how": [
+    "Industrial gases piped into fabs",
+    "Ultra-pure chemicals and filters",
+    "Subsystems inside the equipment"
+   ],
+   "solid": [
+    {
+     "symbol": "LIN",
+     "role": "Linde: industrial gases, steady",
+     "binary": false
+    },
+    {
+     "symbol": "ENTG",
+     "role": "Entegris: chemicals and filtration",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "UCTT",
+     "role": "Ultra Clean: equipment subsystems",
+     "binary": false
+    },
+    {
+     "symbol": "ICHR",
+     "role": "Ichor: fluid delivery, high beta",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Fab utilization rising",
+    "New fabs coming online"
+   ],
+   "risks": [
+    "Equipment cycle (UCTT, ICHR)",
+    "China exposure"
+   ],
+   "read": "LIN and ENTG are above the 50-day. Most of silicon is not.",
+   "next": null
+  },
+  {
+   "slug": "memory-hbm",
+   "name": "Memory + HBM",
+   "tagline": "Feeding the GPUs",
+   "style": "Memory cycle",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "HBM stacked next to every GPU, plus DRAM and flash.",
+   "what": "High-bandwidth memory stacked next to every AI GPU, plus DRAM and flash for servers. Pricing swings with shortages.",
+   "how": [
+    "Stack DRAM dies into HBM",
+    "Supply Nvidia, AMD and ASIC makers",
+    "Prices swing with supply and demand"
+   ],
+   "solid": [
+    {
+     "symbol": "MU",
+     "role": "Micron: HBM, DRAM, NAND",
+     "binary": false
+    },
+    {
+     "symbol": "SKHY",
+     "role": "SK Hynix US listing: HBM leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SNDK",
+     "role": "SanDisk: NAND flash, +197% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "SIMO",
+     "role": "Silicon Motion: SSD controllers",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Memory price increases",
+    "MU earnings Dec 17"
+   ],
+   "risks": [
+    "Memory cycle turning",
+    "New capacity flooding supply"
+   ],
+   "read": "The most cyclical layer. MU on Dec 17 is the tell.",
+   "next": "Dec 17: MU earnings (confirmed)"
+  },
+  {
+   "slug": "chip-design-ip",
+   "name": "Chip Design + IP",
+   "tagline": "The blueprints",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Design software and licensed IP. Paid on every chip.",
+   "what": "The software and licensed designs every chip is built with. Recurring revenue and royalties.",
+   "how": [
+    "EDA software designs and verifies chips",
+    "Licensed CPU and interface IP",
+    "Royalties on every chip shipped"
+   ],
+   "solid": [
+    {
+     "symbol": "SNPS",
+     "role": "Synopsys: design software + IP",
+     "binary": false
+    },
+    {
+     "symbol": "CDNS",
+     "role": "Cadence: design software",
+     "binary": false
+    },
+    {
+     "symbol": "ARM",
+     "role": "Arm: CPU designs in nearly every chip",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RMBS",
+     "role": "Rambus: memory interface chips + IP",
+     "binary": false
+    },
+    {
+     "symbol": "CEVA",
+     "role": "Ceva: edge AI IP, small cap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "More custom chip designs",
+    "Royalty rate increases"
+   ],
+   "risks": [
+    "China restrictions",
+    "Valuation"
+   ],
+   "read": "Paid on every design, win or lose.",
+   "next": "Feb (est.): SNPS, CDNS, ARM earnings"
+  },
+  {
+   "slug": "power-chips",
+   "name": "Power Chips",
+   "tagline": "Power delivery",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Chips that deliver power inside AI racks. Moving to 800V.",
+   "what": "Chips that convert and deliver power inside AI servers. Racks now draw 100kW+ and are moving to 800V.",
+   "how": [
+    "Convert grid power down to chip voltage",
+    "GaN and SiC for efficiency",
+    "Sit right next to the GPU"
+   ],
+   "solid": [
+    {
+     "symbol": "MPWR",
+     "role": "Monolithic Power: AI power modules",
+     "binary": false
+    },
+    {
+     "symbol": "ADI",
+     "role": "Analog Devices: analog leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VICR",
+     "role": "Vicor: high-density power modules",
+     "binary": false
+    },
+    {
+     "symbol": "NVTS",
+     "role": "Navitas: GaN, 800V partner",
+     "binary": false
+    },
+    {
+     "symbol": "POWI",
+     "role": "Power Integrations: GaN",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "800V rack architecture",
+    "New GPU platforms"
+   ],
+   "risks": [
+    "Share shifts between suppliers",
+    "Volatile small caps"
+   ],
+   "read": "MPWR is holding its 50-day. The small caps are not.",
+   "next": null
+  },
+  {
+   "slug": "boards-manufacturing",
+   "name": "Boards + Manufacturing",
+   "tagline": "Building the hardware",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Circuit boards and contract makers assembling AI racks.",
+   "what": "Circuit boards and contract manufacturers that assemble AI servers, switches and full racks.",
+   "how": [
+    "Print high-layer-count circuit boards",
+    "Assemble servers and networking gear",
+    "Ship finished racks to hyperscalers"
+   ],
+   "solid": [
+    {
+     "symbol": "CLS",
+     "role": "Celestica: AI switches and servers",
+     "binary": false
+    },
+    {
+     "symbol": "JBL",
+     "role": "Jabil: AI data center manufacturing",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TTMI",
+     "role": "TTM: AI server circuit boards",
+     "binary": false
+    },
+    {
+     "symbol": "SANM",
+     "role": "Sanmina: AI racks, ZT Systems unit",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Hyperscaler orders",
+    "New rack platforms"
+   ],
+   "risks": [
+    "Thin margins",
+    "Customer concentration"
+   ],
+   "read": "Down 25-53% in 3 months. Wait for orders to confirm.",
+   "next": "Mid-Dec: JBL (est.)  |  Late Jan: CLS (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "SMH",
+   "issuer": "VanEck",
+   "holds": "The 25 largest chip names, heavy in NVDA and TSM.",
+   "best_for": "Core semiconductor exposure"
+  },
+  {
+   "symbol": "SOXX",
+   "issuer": "iShares",
+   "holds": "30 US chip names, less concentrated than SMH.",
+   "best_for": "Balanced semiconductor exposure"
+  },
+  {
+   "symbol": "SOXQ",
+   "issuer": "Invesco",
+   "holds": "The PHLX semiconductor index at a low fee.",
+   "best_for": "The cheapest core option"
+  },
+  {
+   "symbol": "PSI",
+   "issuer": "Invesco",
+   "holds": "A rules-based semiconductor mix.",
+   "best_for": "An equipment tilt"
+  },
+  {
+   "symbol": "XSD",
+   "issuer": "SPDR",
+   "holds": "Equal-weight semiconductors, more small caps.",
+   "best_for": "Small-cap exposure"
+  }
+ ],
+ "shelf": "SOXL (3x semiconductors, resets daily)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "AVGO",
+   "binary": false,
+   "title": "Broadcom Q4",
+   "detail": "Custom AI chips, sets the tone for ASICs",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "~Dec 10",
+   "symbol": "TSM",
+   "binary": false,
+   "title": "TSMC November sales",
+   "detail": "Monthly revenue",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": "2026-12-17",
+   "when": null,
+   "symbol": "MU",
+   "binary": false,
+   "title": "Micron Q1",
+   "detail": "HBM pricing, memory cycle check",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "JBL",
+   "binary": false,
+   "title": "Jabil Q1",
+   "detail": "AI data center manufacturing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "TSM",
+   "binary": false,
+   "title": "TSMC Q4",
+   "detail": "2027 capex guide: the biggest semis event",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": "2027-01-27",
+   "when": null,
+   "symbol": "ASML",
+   "binary": false,
+   "title": "ASML Q4",
+   "detail": "EUV orders, sets the equipment tone",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "LRCX",
+   "binary": false,
+   "title": "Lam Research",
+   "detail": "Etch, memory capex",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "KLAC",
+   "binary": false,
+   "title": "KLA",
+   "detail": "Inspection",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "TER",
+   "binary": false,
+   "title": "Teradyne",
+   "detail": "Chip test",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "INTC",
+   "binary": false,
+   "title": "Intel",
+   "detail": "Foundry turnaround",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CLS",
+   "binary": false,
+   "title": "Celestica",
+   "detail": "AI switches and servers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "AMD",
+   "binary": false,
+   "title": "AMD",
+   "detail": "Data center GPUs",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ARM",
+   "binary": false,
+   "title": "Arm",
+   "detail": "Royalties",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "AMAT",
+   "binary": false,
+   "title": "Applied Materials Q1",
+   "detail": "Equipment",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "NVDA",
+   "binary": false,
+   "title": "Nvidia Q4",
+   "detail": "The whole AI trade reacts",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Confirmed dates were announced by the company. The rest are estimated from past timing.",
+ "highlight_mode": "events"
+}

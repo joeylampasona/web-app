@@ -1,0 +1,30 @@
+[
+ {
+  "slug": "cybersecurity",
+  "title": "Cybersecurity",
+  "part": null,
+  "layers": 14,
+  "dek": "14 layers, from endpoint protection to AI security. What each protects, and the established and speculative names in it."
+ },
+ {
+  "slug": "nuclear-energy",
+  "title": "Nuclear + Energy",
+  "part": null,
+  "layers": 15,
+  "dek": "15 layers of the AI-power trade: uranium, reactors, turbines, the grid, utilities, gas and next-gen power."
+ },
+ {
+  "slug": "biotech",
+  "title": "Biotech",
+  "part": null,
+  "layers": 16,
+  "dek": "16 layers, big pharma to gene editing to AI drug discovery, with FDA dates and a flag on every clinical-stage name."
+ },
+ {
+  "slug": "ai-silicon",
+  "title": "AI Silicon",
+  "part": "Part 1 of 4",
+  "layers": 11,
+  "dek": "11 layers of the AI chip stack: GPUs, custom chips, foundry, packaging, equipment, test, materials, memory, design IP, power chips and the hardware makers."
+ }
+]

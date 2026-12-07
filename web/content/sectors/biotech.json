@@ -1,0 +1,1003 @@
+{
+ "slug": "biotech",
+ "title": "Biotech",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "16 layers, big pharma to gene editing to AI drug discovery, with FDA dates and a flag on every clinical-stage name.",
+ "note": "Written Dec 7, when XBI and IBB were up about a third on the year and above their 50-day while the S&P 500 sat below its own. Biotech moves on dated events: a binary name can gap 50% either way on one decision.",
+ "highlight_label": "Dated event soon",
+ "layers": [
+  {
+   "slug": "big-pharma",
+   "name": "Big Pharma",
+   "tagline": "Cash flow + patents",
+   "style": "Defensive",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Global drugmakers. Dividends, and the acquirers in biotech M&A.",
+   "what": "Global drugmakers with large approved portfolios. Steady cash flow and dividends, and they are the acquirers in biotech M&A.",
+   "how": [
+    "Market approved drugs worldwide",
+    "Fund R&D and acquire biotechs",
+    "Fight patent expirations with new launches"
+   ],
+   "solid": [
+    {
+     "symbol": "LLY",
+     "role": "Lilly: obesity leader, highest growth",
+     "binary": false
+    },
+    {
+     "symbol": "ABBV",
+     "role": "AbbVie: immunology, dividends",
+     "binary": false
+    },
+    {
+     "symbol": "MRK",
+     "role": "Merck: Keytruda, oncology",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PFE",
+     "role": "Pfizer: cheap, turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "BMY",
+     "role": "Bristol: patent cliff, cheap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "M&A announcements",
+    "Pipeline approvals"
+   ],
+   "risks": [
+    "Drug pricing rules",
+    "Patent cliffs and tariffs"
+   ],
+   "read": "The defensive core. LLY is the growth engine.",
+   "next": null
+  },
+  {
+   "slug": "obesity-glp-1",
+   "name": "Obesity / GLP-1",
+   "tagline": "Biggest drug market ever",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Weight-loss shots and pills. Lilly vs Novo, plus challengers.",
+   "what": "GLP-1 and next-gen weight-loss drugs: weekly shots moving to pills and monthly doses, expanding into heart, liver and sleep apnea.",
+   "how": [
+    "Mimic gut hormones to cut appetite",
+    "Weekly shots moving to pills and monthly",
+    "New uses: heart, liver, sleep apnea"
+   ],
+   "solid": [
+    {
+     "symbol": "LLY",
+     "role": "Zepbound, orforglipron pill",
+     "binary": false
+    },
+    {
+     "symbol": "NVO",
+     "role": "Novo: Wegovy, CagriSema",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VKTX",
+     "role": "VK2735, Phase 3",
+     "binary": true
+    },
+    {
+     "symbol": "AMGN",
+     "role": "MariTide monthly shot",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Phase 3 data",
+    "Pill launches",
+    "Insurance and Medicare coverage"
+   ],
+   "risks": [
+    "Price cuts",
+    "A crowded field"
+   ],
+   "read": "LLY vs NVO is the core. VKTX is the binary bet.",
+   "next": "Q1 2027: AMGN MariTide Phase 3 (est.)  |  1H 2027: NVO CagriSema REDEFINE 11"
+  },
+  {
+   "slug": "large-cap-biotech",
+   "name": "Large-Cap Biotech",
+   "tagline": "Profitable biotech",
+   "style": "Large biotech",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Established biotechs with blockbusters and real earnings.",
+   "what": "Established biotechs with approved blockbusters and real earnings. They move on pipeline news, not survival.",
+   "how": [
+    "Run blockbuster franchises",
+    "Fund pipeline bets with cash flow",
+    "Share repurchases and bolt-on acquisitions"
+   ],
+   "solid": [
+    {
+     "symbol": "VRTX",
+     "role": "Vertex: cystic fibrosis, pain",
+     "binary": false
+    },
+    {
+     "symbol": "GILD",
+     "role": "Gilead: HIV, Kite cell therapy, anito-cel",
+     "binary": false
+    },
+    {
+     "symbol": "REGN",
+     "role": "Regeneron: Dupixent, Eylea",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BIIB",
+     "role": "Biogen: turnaround, Alzheimer's",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Label expansions",
+    "Pipeline readouts"
+   ],
+   "risks": [
+    "Drug pricing rules",
+    "Franchise competition"
+   ],
+   "read": "Lower-risk biotech. Owns the cash, acquires the innovation.",
+   "next": "Dec 23: GILD anito-cel FDA decision (multiple myeloma, from Arcellx deal)"
+  },
+  {
+   "slug": "oncology",
+   "name": "Oncology",
+   "tagline": "Cancer drugs",
+   "style": "Clinical / binary",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "The largest area. Where the biggest M&A premiums get paid.",
+   "what": "The largest therapeutic area: targeted drugs, antibodies and drug conjugates. Where big pharma pays the biggest takeover premiums.",
+   "how": [
+    "Target the mutations driving tumors",
+    "Combine with immunotherapy",
+    "Move into earlier lines of treatment"
+   ],
+   "solid": [
+    {
+     "symbol": "EXEL",
+     "role": "Exelixis: Cabometyx, zanzalintinib",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RVMD",
+     "role": "RAS inhibitors, pancreatic cancer",
+     "binary": true
+    },
+    {
+     "symbol": "SMMT",
+     "role": "ivonescimab vs Keytruda",
+     "binary": true
+    },
+    {
+     "symbol": "COGT",
+     "role": "bezuclastinib, mastocytosis",
+     "binary": true
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Phase 3 readouts",
+    "Takeover bids"
+   ],
+   "risks": [
+    "Trial failures",
+    "Crowded targets"
+   ],
+   "read": "Highest M&A premiums in biotech.",
+   "next": "Dec 30: COGT FDA  |  Feb: RVMD Phase 3 data  |  Mar 3: EXEL FDA"
+  },
+  {
+   "slug": "gene-editing",
+   "name": "Gene Editing",
+   "tagline": "Rewriting DNA",
+   "style": "Clinical / binary",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "CRISPR and base editing. One-time treatments.",
+   "what": "CRISPR and base editing that fix genes directly, often as a one-time treatment.",
+   "how": [
+    "Edit cells outside the body (ex vivo)",
+    "Or deliver editors into the body (in vivo)",
+    "One-time cure potential"
+   ],
+   "solid": [
+    {
+     "symbol": "CRSP",
+     "role": "CRISPR Tx: Casgevy approved, Vertex partner",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "NTLA",
+     "role": "lonvo-z, hereditary angioedema",
+     "binary": true
+    },
+    {
+     "symbol": "BEAM",
+     "role": "base editing",
+     "binary": true
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "First in vivo approval",
+    "Durability data"
+   ],
+   "risks": [
+    "Safety events halt programs",
+    "Slow commercial uptake"
+   ],
+   "read": "March 10 is the sector's big test.",
+   "next": "Mar 10: NTLA lonvo-z FDA decision (hereditary angioedema)"
+  },
+  {
+   "slug": "gene-therapy",
+   "name": "Gene Therapy",
+   "tagline": "Delivering new genes",
+   "style": "Clinical / binary",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Viral vectors deliver working genes. Safety overhang.",
+   "what": "Viral vectors that deliver working copies of genes. Powerful, but the field has been hit by safety issues.",
+   "how": [
+    "Package a gene inside a virus (AAV)",
+    "Single infusion",
+    "Patient makes the missing protein"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "SRPT",
+     "role": "Sarepta: Elevidys, safety overhang",
+     "binary": false
+    },
+    {
+     "symbol": "RGNX",
+     "role": "RGX-121, Hunter syndrome",
+     "binary": true
+    }
+   ],
+   "none_note": "Big pharma owns most of the winners.",
+   "catalysts": [
+    "Approvals in rare disease",
+    "Safety clarity"
+   ],
+   "risks": [
+    "Patient deaths, clinical holds",
+    "Hard to manufacture"
+   ],
+   "read": "Highest-risk modality right now. Trade it, don't hold it.",
+   "next": "Q1 2027: SRPT Elevidys data  |  ~Feb: RGNX RGX-121 FDA (est.)"
+  },
+  {
+   "slug": "rna-medicines",
+   "name": "RNA Medicines",
+   "tagline": "Silencing bad genes",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "siRNA and antisense. Turn off disease genes, dose rarely.",
+   "what": "siRNA and antisense drugs that switch off disease-causing genes, dosed just a few times a year.",
+   "how": [
+    "Target the RNA message",
+    "Liver-targeted delivery",
+    "Infrequent dosing"
+   ],
+   "solid": [
+    {
+     "symbol": "ALNY",
+     "role": "Alnylam: siRNA leader, Amvuttra",
+     "binary": false
+    },
+    {
+     "symbol": "IONS",
+     "role": "Ionis: antisense, own launches",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ARWR",
+     "role": "Arrowhead: siRNA pipeline",
+     "binary": false
+    },
+    {
+     "symbol": "DYN",
+     "role": "DYNE-251, Duchenne",
+     "binary": true
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Heart and rare disease launches",
+    "New tissue delivery"
+   ],
+   "risks": [
+    "Competition in cardio",
+    "Pricing"
+   ],
+   "read": "ALNY is the quality name in the modality.",
+   "next": "Jan 21: DYN DYNE-251 FDA decision (Duchenne)"
+  },
+  {
+   "slug": "cell-therapy",
+   "name": "Cell Therapy",
+   "tagline": "Engineered immune cells",
+   "style": "Clinical / binary",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "CAR-T reprograms immune cells. Moving into autoimmune.",
+   "what": "CAR-T and other cell therapies that reprogram a patient's immune cells to kill cancer, now moving into autoimmune disease.",
+   "how": [
+    "Collect the patient's T cells",
+    "Engineer them to target the disease",
+    "Infuse them back"
+   ],
+   "solid": [
+    {
+     "symbol": "GILD",
+     "role": "Kite: Yescarta, owns anito-cel (acquired Arcellx)",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LEGN",
+     "role": "Carvykti partner",
+     "binary": false
+    },
+    {
+     "symbol": "IOVA",
+     "role": "Amtagvi, melanoma",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New approvals",
+    "Autoimmune data"
+   ],
+   "risks": [
+    "Manufacturing costs",
+    "Safety labels"
+   ],
+   "read": "Dec 23 is a GILD event now. Gilead acquired Arcellx.",
+   "next": "Dec 23: GILD anito-cel FDA decision (multiple myeloma)"
+  },
+  {
+   "slug": "immunology",
+   "name": "Immunology",
+   "tagline": "Autoimmune + inflammation",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Autoimmune and inflammatory disease. Huge chronic markets.",
+   "what": "Drugs for autoimmune and inflammatory disease. Huge chronic markets where label expansions keep compounding.",
+   "how": [
+    "Block inflammatory pathways",
+    "Chronic, long-term dosing",
+    "Expand into new diseases"
+   ],
+   "solid": [
+    {
+     "symbol": "ARGX",
+     "role": "argenx: Vyvgart franchise",
+     "binary": false
+    },
+    {
+     "symbol": "ABBV",
+     "role": "Skyrizi, Rinvoq",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ABVX",
+     "role": "obefazimod, ulcerative colitis",
+     "binary": true
+    },
+    {
+     "symbol": "MLTX",
+     "role": "sonelokimab, skin disease",
+     "binary": true
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Label expansions",
+    "Head-to-head data"
+   ],
+   "risks": [
+    "Biosimilar competition",
+    "Crowded classes"
+   ],
+   "read": "Label expansions keep compounding.",
+   "next": "Jan 3: ARGX efgartigimod FDA  |  Q1 2027: ABVX FDA decision"
+  },
+  {
+   "slug": "neuroscience",
+   "name": "Neuroscience",
+   "tagline": "Brain + nervous system",
+   "style": "Clinical / binary",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Epilepsy, depression, sleep, tremor. High failure rates.",
+   "what": "Epilepsy, depression, sleep disorders and movement disorders. High trial failure rates, but huge markets.",
+   "how": [
+    "Small molecules that reach the brain",
+    "Precise genetic targets",
+    "Long, noisy trials"
+   ],
+   "solid": [
+    {
+     "symbol": "AXSM",
+     "role": "Axsome: approved CNS portfolio",
+     "binary": false
+    },
+    {
+     "symbol": "ACAD",
+     "role": "Acadia: Nuplazid, Daybue",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PRAX",
+     "role": "two FDA decisions in 5 weeks",
+     "binary": true
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "FDA decisions",
+    "Phase 3 readouts"
+   ],
+   "risks": [
+    "Placebo effects sink trials",
+    "Slow launches"
+   ],
+   "read": "PRAX has the most concentrated catalysts in biotech.",
+   "next": "Dec 27 + Jan 29: PRAX FDA decisions  |  Q1 2027: AXSM data"
+  },
+  {
+   "slug": "rare-disease",
+   "name": "Rare Disease",
+   "tagline": "Small markets, big prices",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Rare genetic diseases. Premium pricing, faster approvals.",
+   "what": "Drugs for rare genetic diseases. Small patient numbers, premium pricing and faster approval paths.",
+   "how": [
+    "Orphan drug designation",
+    "Small, fast trials",
+    "High price per patient"
+   ],
+   "solid": [
+    {
+     "symbol": "BMRN",
+     "role": "BioMarin: Voxzogo",
+     "binary": false
+    },
+    {
+     "symbol": "INSM",
+     "role": "Insmed: Brinsupri, Arikayce",
+     "binary": false
+    },
+    {
+     "symbol": "BBIO",
+     "role": "BridgeBio: Attruby",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AGIO",
+     "role": "Agios: mitapivat, sickle cell",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "FDA decisions",
+    "Launch numbers"
+   ],
+   "risks": [
+    "Small markets cap upside",
+    "Payer pushback"
+   ],
+   "read": "The busiest catalyst stretch: late Jan into Feb.",
+   "next": "Jan 28: INSM  |  Feb 1: AGIO  |  Feb 4: BBIO  |  Feb 28: BMRN"
+  },
+  {
+   "slug": "vaccines",
+   "name": "Vaccines",
+   "tagline": "Prevention",
+   "style": "Policy",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Infectious disease and cancer vaccines. Policy headwind.",
+   "what": "Vaccines for infectious disease and, increasingly, cancer. Under pressure from US vaccine policy changes.",
+   "how": [
+    "mRNA or protein platforms",
+    "Seasonal demand",
+    "Depends on government recommendations"
+   ],
+   "solid": [
+    {
+     "symbol": "BNTX",
+     "role": "BioNTech: cash-rich, oncology pivot",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MRNA",
+     "role": "Moderna: cash burn, cancer vaccine hopes",
+     "binary": false
+    },
+    {
+     "symbol": "NVAX",
+     "role": "Novavax: protein vaccines",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Cancer vaccine data",
+    "Respiratory season"
+   ],
+   "risks": [
+    "HHS vaccine policy",
+    "Falling COVID demand"
+   ],
+   "read": "Policy headwind. Only BNTX has the balance sheet.",
+   "next": null
+  },
+  {
+   "slug": "ai-drug-discovery",
+   "name": "AI Drug Discovery",
+   "tagline": "AI meets biology",
+   "style": "AI theme",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "AI designs and tests drug candidates. Trades on AI sentiment.",
+   "what": "Using AI to design and test drug candidates faster. Ties biotech to the AI theme.",
+   "how": [
+    "Models predict how molecules behave",
+    "Fewer lab cycles per drug",
+    "Partner with big pharma"
+   ],
+   "solid": [
+    {
+     "symbol": "SDGR",
+     "role": "Schrodinger: software revenue plus pipeline",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RXRX",
+     "role": "Recursion: AI pipeline",
+     "binary": true
+    },
+    {
+     "symbol": "ABSI",
+     "role": "Absci: AI antibodies",
+     "binary": true
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "First AI-designed drug data",
+    "Pharma partnerships"
+   ],
+   "risks": [
+    "No proof AI drugs work better",
+    "Cash burn"
+   ],
+   "read": "Trades on AI sentiment more than data.",
+   "next": null
+  },
+  {
+   "slug": "tools-lab",
+   "name": "Tools + Lab",
+   "tagline": "Picks and shovels",
+   "style": "Picks + shovels",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Instruments and supplies every lab and drugmaker uses.",
+   "what": "Instruments, supplies and manufacturing services that every lab and drugmaker uses.",
+   "how": [
+    "Place instruments, then supply consumables",
+    "Bioprocessing for drug manufacturing",
+    "Recurring revenue"
+   ],
+   "solid": [
+    {
+     "symbol": "TMO",
+     "role": "Thermo Fisher: the biggest",
+     "binary": false
+    },
+    {
+     "symbol": "DHR",
+     "role": "Danaher: bioprocessing",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ILMN",
+     "role": "Illumina: sequencing, turnaround",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Biotech funding recovery",
+    "Drug manufacturing in the US"
+   ],
+   "risks": [
+    "NIH and academic funding cuts",
+    "China exposure"
+   ],
+   "read": "Wins when biotech funding recovers. Lower risk.",
+   "next": null
+  },
+  {
+   "slug": "cros",
+   "name": "CROs",
+   "tagline": "Running the trials",
+   "style": "Picks + shovels",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Run clinical trials for drugmakers. A funding indicator.",
+   "what": "Contract research organizations that run clinical trials for drugmakers.",
+   "how": [
+    "Pharma outsources the trials",
+    "Paid per project",
+    "Backlog gives visibility"
+   ],
+   "solid": [
+    {
+     "symbol": "IQV",
+     "role": "IQVIA: largest, plus data",
+     "binary": false
+    },
+    {
+     "symbol": "MEDP",
+     "role": "Medpace: biotech-focused",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ICLR",
+     "role": "ICON: lagging, recovery play",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Biotech funding",
+    "New trial starts"
+   ],
+   "risks": [
+    "Trial cancellations",
+    "Pharma cost cuts"
+   ],
+   "read": "Leading indicator: funding, then trials, then CRO bookings.",
+   "next": null
+  },
+  {
+   "slug": "genomics-diagnostics",
+   "name": "Genomics + Diagnostics",
+   "tagline": "Testing + data",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Genetic tests, cancer screening, blood biopsies.",
+   "what": "Genetic tests, cancer screening and blood-based biopsies. Reimbursement drives adoption.",
+   "how": [
+    "Blood tests detect tumor DNA",
+    "Insurers decide coverage",
+    "Data feeds AI models"
+   ],
+   "solid": [
+    {
+     "symbol": "NTRA",
+     "role": "Natera: prenatal plus cancer tests",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "GH",
+     "role": "Guardant: blood-based cancer screening",
+     "binary": false
+    },
+    {
+     "symbol": "TEM",
+     "role": "Tempus AI: data plus diagnostics",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Coverage wins",
+    "Screening guideline changes"
+   ],
+   "risks": [
+    "Reimbursement cuts",
+    "Competition"
+   ],
+   "read": "Reimbursement wins are the catalyst.",
+   "next": null
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XBI",
+   "issuer": "SPDR",
+   "holds": "Equal-weight small and mid caps.",
+   "best_for": "Small-cap biotech and takeover exposure"
+  },
+  {
+   "symbol": "IBB",
+   "issuer": "iShares",
+   "holds": "Cap-weighted, led by the large caps (VRTX, GILD, AMGN).",
+   "best_for": "Core biotech exposure"
+  },
+  {
+   "symbol": "BBH",
+   "issuer": "VanEck",
+   "holds": "The 25 largest biotechs, concentrated.",
+   "best_for": "Large-cap quality"
+  },
+  {
+   "symbol": "ARKG",
+   "issuer": "ARK",
+   "holds": "Genomics and AI drug discovery, high beta.",
+   "best_for": "Theme and momentum"
+  },
+  {
+   "symbol": "XLV",
+   "issuer": "SPDR",
+   "holds": "The whole healthcare sector: pharma, insurers, devices.",
+   "best_for": "Defensive core"
+  }
+ ],
+ "shelf": "LABU (3x XBI, resets daily), PJP (pharma)",
+ "calendar": [
+  {
+   "date": "2026-12-17",
+   "when": null,
+   "symbol": "CORT",
+   "binary": false,
+   "title": "relacorilant",
+   "detail": "Cushing's syndrome",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-22",
+   "when": null,
+   "symbol": "MLYS",
+   "binary": true,
+   "title": "lorundrostat",
+   "detail": "Hypertension",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-23",
+   "when": null,
+   "symbol": "GILD",
+   "binary": false,
+   "title": "anito-cel (CAR-T)",
+   "detail": "Multiple myeloma",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-27",
+   "when": null,
+   "symbol": "PRAX",
+   "binary": true,
+   "title": "relutrigine",
+   "detail": "Rare epilepsies",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-30",
+   "when": null,
+   "symbol": "COGT",
+   "binary": true,
+   "title": "bezuclastinib",
+   "detail": "Systemic mastocytosis",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-03",
+   "when": null,
+   "symbol": "ARGX",
+   "binary": false,
+   "title": "efgartigimod",
+   "detail": "Myasthenia gravis",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-21",
+   "when": null,
+   "symbol": "DYN",
+   "binary": true,
+   "title": "DYNE-251",
+   "detail": "Duchenne (exon 51)",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-28",
+   "when": null,
+   "symbol": "INSM",
+   "binary": false,
+   "title": "Arikayce",
+   "detail": "MAC lung disease",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-29",
+   "when": null,
+   "symbol": "PRAX",
+   "binary": true,
+   "title": "PRAX-944",
+   "detail": "Essential tremor",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-02-01",
+   "when": null,
+   "symbol": "AGIO",
+   "binary": false,
+   "title": "mitapivat",
+   "detail": "Sickle cell (delayed)",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-02-04",
+   "when": null,
+   "symbol": "BBIO",
+   "binary": false,
+   "title": "infigratinib",
+   "detail": "Achondroplasia",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Feb 2027",
+   "symbol": "RVMD",
+   "binary": true,
+   "title": "daraxonrasib",
+   "detail": "Pancreatic cancer, Phase 3 data",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": "2027-02-27",
+   "when": null,
+   "symbol": "CGEM",
+   "binary": true,
+   "title": "zipalertinib",
+   "detail": "EGFR lung cancer",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-02-28",
+   "when": null,
+   "symbol": "BMRN",
+   "binary": false,
+   "title": "vosoritide",
+   "detail": "Achondroplasia (full approval)",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-03-03",
+   "when": null,
+   "symbol": "EXEL",
+   "binary": false,
+   "title": "zanzalintinib",
+   "detail": "Cancer",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": "2027-03-10",
+   "when": null,
+   "symbol": "NTLA",
+   "binary": true,
+   "title": "lonvo-z (gene editing)",
+   "detail": "Hereditary angioedema",
+   "kind": "fda",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Q1 2027",
+   "symbol": "AMGN",
+   "binary": false,
+   "title": "MariTide (est.)",
+   "detail": "Obesity Phase 3 data",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Q1 2027",
+   "symbol": "SRPT",
+   "binary": false,
+   "title": "Elevidys",
+   "detail": "Duchenne data",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "1H 2027",
+   "symbol": "NVO",
+   "binary": false,
+   "title": "CagriSema REDEFINE 11",
+   "detail": "Obesity Phase 3 data",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "1H 2027",
+   "symbol": "SMMT",
+   "binary": true,
+   "title": "ivonescimab vs Keytruda",
+   "detail": "Lung cancer Phase 3 data",
+   "kind": "data",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "FDA dates from public PDUFA calendars as of Dec 6. Companies can and do move them.",
+ "highlight_mode": "events"
+}

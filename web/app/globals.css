@@ -1134,3 +1134,46 @@ table.data th.record-group { text-align: center; border-left: 1px solid var(--bo
   .ledger-body dt { padding-top: var(--gap-sm); }
   .ledger-key-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+
+
+/* ---- sector research (2026-12) ------------------------------------------
+   Hand-written sector breakdowns. The layer's left edge carries its style
+   ("trades like"); the style is always written out as well, so the colour is
+   decoration and never the only carrier of meaning. */
+:root { --sector-violet: #8B6FD6; --sector-teal: #3A9A9F; }
+.sector-tile {
+  display: block; color: inherit; text-decoration: none;
+  border-left: 4px solid var(--brand);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.sector-tile:hover { background: var(--surface-2); }
+.sector-tile--hl { box-shadow: inset 0 0 0 1px var(--warn); }
+.sector-strip {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap-sm);
+}
+.sector-strip-cell {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: var(--radius-card); padding: var(--pad-sm) var(--pad-md);
+}
+.sector-strip-figure { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.sector-strip-figure.warn { color: var(--warn); }
+.sector-series {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--gap-md);
+}
+.sector-series-card { display: block; color: inherit; text-decoration: none; }
+.sector-series-card:hover { background: var(--surface-2); }
+.sector-list { margin: 0; padding-left: 1.2em; }
+.sector-list li { margin: 2px 0; }
+@media (max-width: 560px) {
+  .sector-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Sector tables sit inside flex stacks; without this the table's width
+   pushes the whole page sideways on a phone instead of scrolling in place. */
+.sector-page > * { min-width: 0; }
+.sector-page .scroll-x { max-width: 100%; }
+@media (max-width: 560px) {
+  .sector-col-layer { display: none; }
+  .grid-2.sector-map { grid-template-columns: minmax(0, 1fr); }
+}

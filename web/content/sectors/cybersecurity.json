@@ -1,0 +1,680 @@
+{
+ "slug": "cybersecurity",
+ "title": "Cybersecurity",
+ "part": null,
+ "written": "2026-12-06",
+ "dek": "14 layers, from endpoint protection to AI security. What each protects, and the established and speculative names in it.",
+ "note": "Written Dec 6, when the cyber ETFs were up 55-96% on the year and most names sat at 52-week highs on AI-agent threat fears. The table below recalculates every night; this paragraph does not.",
+ "highlight_label": "Hot layer",
+ "layers": [
+  {
+   "slug": "endpoint",
+   "name": "Endpoint",
+   "tagline": "EDR / XDR",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Software on every laptop, server and phone that watches for malicious behavior and can isolate a device the moment it is hit.",
+   "what": "Software on every laptop, server and phone that watches for malicious behavior and can isolate a device the moment it is hit. The security camera on each machine.",
+   "how": [
+    "Agent runs on each device, streams activity to the cloud",
+    "AI flags ransomware and intrusion behavior",
+    "Analyst or automation isolates the device"
+   ],
+   "solid": [
+    {
+     "symbol": "CRWD",
+     "role": "Category leader. Falcon now spans cloud, identity, SIEM",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "S",
+     "role": "AI-native challenger, long-rumored M&A target",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Breaches and ransomware waves",
+    "Platform consolidation wins"
+   ],
+   "risks": [
+    "Microsoft Defender bundled cheaply",
+    "Rich valuations"
+   ],
+   "read": "The anchor layer. CRWD is the cleanest way to own it.",
+   "next": null
+  },
+  {
+   "slug": "network",
+   "name": "Network",
+   "tagline": "Firewall",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "The gatekeeper between networks.",
+   "what": "The gatekeeper between networks. Inspects traffic coming in and going out and blocks the bad stuff. The oldest layer, with steady refresh cycles.",
+   "how": [
+    "Firewall sits at the network edge",
+    "Inspects every packet against threat intel",
+    "Hardware refresh every few years"
+   ],
+   "solid": [
+    {
+     "symbol": "PANW",
+     "role": "Biggest platform, consolidating everything",
+     "binary": false
+    },
+    {
+     "symbol": "FTNT",
+     "role": "Own chips, cheapest and most profitable",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CHKP",
+     "role": "Laggard catch-up. Mature, repurchases, value",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Firewall refresh cycles",
+    "Customers consolidating vendors"
+   ],
+   "risks": [
+    "Cloud shift shrinks the perimeter",
+    "Hardware demand is cyclical"
+   ],
+   "read": "The cash-flow layer. FTNT on pullbacks, PANW as the core.",
+   "next": null
+  },
+  {
+   "slug": "cloud-zero-trust",
+   "name": "Cloud / Zero-Trust",
+   "tagline": "SASE",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Trust nobody, verify every request.",
+   "what": "Trust nobody, verify every request. Users connect to apps through the provider's cloud instead of a corporate network. Replaces the VPN.",
+   "how": [
+    "User request goes to the security cloud first",
+    "Identity, device and risk checked every time",
+    "Only then routed to the app"
+   ],
+   "solid": [
+    {
+     "symbol": "ZS",
+     "role": "Pure-play zero-trust leader",
+     "binary": false
+    },
+    {
+     "symbol": "NET",
+     "role": "Global edge network, AI-agent infrastructure angle",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "NTSK",
+     "role": "2025 IPO challenger, very extended",
+     "binary": false
+    },
+    {
+     "symbol": "AKAM",
+     "role": "CDN pivoting to security",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Remote work and AI apps",
+    "Companies retiring VPNs"
+   ],
+   "risks": [
+    "Richest valuations in the group",
+    "Most sensitive to rates"
+   ],
+   "read": "Highest growth, highest multiple. Most sensitive to pullbacks toward the 50-day.",
+   "next": null
+  },
+  {
+   "slug": "identity",
+   "name": "Identity",
+   "tagline": "Access",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Logins, single sign-on, MFA and who has admin rights.",
+   "what": "Logins, single sign-on, MFA and who has admin rights. Most breaches start with a stolen credential. Every AI agent needs its own identity and permissions.",
+   "how": [
+    "Central login for every app",
+    "MFA and risk checks at each sign-in",
+    "Governance: who should have access to what"
+   ],
+   "solid": [
+    {
+     "symbol": "OKTA",
+     "role": "Workforce and customer identity leader",
+     "binary": false
+    },
+    {
+     "symbol": "PANW",
+     "role": "Owns CyberArk: privileged access",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SAIL",
+     "role": "SailPoint, identity governance",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI agents multiply identities to secure",
+    "Credential-theft breaches"
+   ],
+   "risks": [
+    "Microsoft Entra bundling",
+    "OKTA's own breach history"
+   ],
+   "read": "The AI-agent trade in cyber. OKTA is the purest way to play it.",
+   "next": null
+  },
+  {
+   "slug": "data-recovery",
+   "name": "Data + Recovery",
+   "tagline": "Ransomware hedge",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Protects the data itself (who is touching sensitive files) and keeps clean backups ransomware cannot encrypt.",
+   "what": "Protects the data itself (who is touching sensitive files) and keeps clean backups ransomware cannot encrypt. The last line of defense.",
+   "how": [
+    "Immutable backups attackers cannot change",
+    "Monitors access to sensitive data",
+    "Fast restore after an attack"
+   ],
+   "solid": [
+    {
+     "symbol": "CVLT",
+     "role": "Commvault, backup veteran, steady profits",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RBRK",
+     "role": "Rubrik, ransomware-first recovery",
+     "binary": false
+    },
+    {
+     "symbol": "VRNS",
+     "role": "Varonis, data access monitoring",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Every big ransomware headline",
+    "Boards paying to guarantee a restore"
+   ],
+   "risks": [
+    "Cloud-native backup competition",
+    "Hyperscalers building it in"
+   ],
+   "read": "Breach-headline beneficiary. RBRK and VRNS are near support now.",
+   "next": null
+  },
+  {
+   "slug": "exposure-mgmt",
+   "name": "Exposure Mgmt",
+   "tagline": "Vulnerabilities",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Continuously scans everything a company owns (servers, cloud, code) for unpatched holes, then ranks what to fix first..",
+   "what": "Continuously scans everything a company owns (servers, cloud, code) for unpatched holes, then ranks what to fix first.",
+   "how": [
+    "Scanners map every asset",
+    "Matched against known vulnerabilities",
+    "Risk-ranked fix list for IT"
+   ],
+   "solid": [
+    {
+     "symbol": "QLYS",
+     "role": "Highly profitable, slower growth",
+     "binary": false
+    },
+    {
+     "symbol": "TENB",
+     "role": "Leader, broadening to exposure mgmt",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RPD",
+     "role": "Small-cap turnaround, takeover candidate",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New critical vulnerabilities",
+    "AI finding bugs faster raises demand"
+   ],
+   "risks": [
+    "Bundled into CRWD and PANW",
+    "Commoditizing"
+   ],
+   "read": "AI finds holes faster than humans patch. That is the bull case.",
+   "next": null
+  },
+  {
+   "slug": "security-ops",
+   "name": "Security Ops",
+   "tagline": "SIEM / SOC",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "The command center.",
+   "what": "The command center. Collects logs and alerts from every other layer, correlates them and drives the response. Increasingly AI-automated.",
+   "how": [
+    "Ingests logs from every tool",
+    "Correlates alerts into incidents",
+    "Automated or analyst-driven response"
+   ],
+   "solid": [
+    {
+     "symbol": "CRWD",
+     "role": "Next-gen AI SOC on the Falcon platform",
+     "binary": false
+    },
+    {
+     "symbol": "CSCO",
+     "role": "Owns Splunk, the legacy leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "S",
+     "role": "AI-driven SOC challenger",
+     "binary": false
+    },
+    {
+     "symbol": "RPD",
+     "role": "Mid-market SecOps",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Autonomous AI SOC replacing analyst headcount",
+    "Log volume exploding"
+   ],
+   "risks": [
+    "Slow, expensive SIEM migrations",
+    "Pricing pressure"
+   ],
+   "read": "Where AI automation shows up first. Watch CRWD's SIEM growth.",
+   "next": null
+  },
+  {
+   "slug": "app-api",
+   "name": "App / API",
+   "tagline": "Web + bots",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Protects websites and APIs from bots, DDoS, scraping and abuse.",
+   "what": "Protects websites and APIs from bots, DDoS, scraping and abuse. AI agents hitting APIs at scale makes this layer bigger.",
+   "how": [
+    "Sits in front of websites and APIs",
+    "Filters bots and attack traffic",
+    "Absorbs DDoS floods"
+   ],
+   "solid": [
+    {
+     "symbol": "NET",
+     "role": "WAF and bot management at the edge",
+     "binary": false
+    },
+    {
+     "symbol": "FFIV",
+     "role": "App delivery plus security",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AKAM",
+     "role": "DDoS and bot protection, turnaround",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI bot traffic",
+    "Record DDoS attacks"
+   ],
+   "risks": [
+    "Slower growth than platforms",
+    "Price competition"
+   ],
+   "read": "Quiet beneficiary of AI agents flooding the web.",
+   "next": null
+  },
+  {
+   "slug": "consumer",
+   "name": "Consumer",
+   "tagline": "Households",
+   "style": "Value",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Antivirus, VPN, password managers and identity-theft insurance for households..",
+   "what": "Antivirus, VPN, password managers and identity-theft insurance for households.",
+   "how": [
+    "Subscription per household",
+    "Bundles antivirus, VPN, ID monitoring",
+    "Renewals drive cash flow"
+   ],
+   "solid": [
+    {
+     "symbol": "GEN",
+     "role": "Norton, Avast, LifeLock",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": null,
+   "catalysts": [
+    "AI voice and deepfake scam waves",
+    "Fraud headlines"
+   ],
+   "risks": [
+    "Low growth",
+    "Phones building in protection"
+   ],
+   "read": "Value and dividend, not growth. A defensive hold.",
+   "next": null
+  },
+  {
+   "slug": "hardware-chip",
+   "name": "Hardware / Chip",
+   "tagline": "Silicon",
+   "style": "Semis / theme",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Security baked into the silicon: secure elements, hardware root of trust, device identity for IoT, cars and payments.",
+   "what": "Security baked into the silicon: secure elements, hardware root of trust, device identity for IoT, cars and payments. Cannot be patched around.",
+   "how": [
+    "Secure element stores keys in the chip",
+    "Verifies firmware at boot",
+    "Gives each device a hardware identity"
+   ],
+   "solid": [
+    {
+     "symbol": "RMBS",
+     "role": "Licenses security IP for chips",
+     "binary": false
+    },
+    {
+     "symbol": "LSCC",
+     "role": "Secure, low-power FPGAs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LAES",
+     "role": "SEALSQ: secure chips + post-quantum micro-cap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "IoT and auto security rules",
+    "Quantum and chip headlines"
+   ],
+   "risks": [
+    "Cyclical chip demand",
+    "LAES dilution history"
+   ],
+   "read": "Trades like semis, not software. Size LAES as a momentum trade.",
+   "next": null
+  },
+  {
+   "slug": "post-quantum",
+   "name": "Post-Quantum",
+   "tagline": "Encryption",
+   "style": "Semis / theme",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "New encryption math that quantum computers cannot break.",
+   "what": "New encryption math that quantum computers cannot break. Governments have mandated the migration, but real spend is years out.",
+   "how": [
+    "Replace today's public-key encryption",
+    "New algorithms in chips and software",
+    "Multi-year migration for every system"
+   ],
+   "solid": [
+    {
+     "symbol": "RMBS",
+     "role": "Real revenue via chip security IP",
+     "binary": false
+    },
+    {
+     "symbol": "Platforms",
+     "role": "PANW, CRWD, NET build it in",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LAES",
+     "role": "Post-quantum chips, headline momentum",
+     "binary": false
+    },
+    {
+     "symbol": "ARQQ",
+     "role": "Arqit, micro-cap encryption",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Quantum computing breakthroughs",
+    "Government migration deadlines"
+   ],
+   "risks": [
+    "Revenue does not match the hype yet",
+    "Extreme volatility"
+   ],
+   "read": "Headline momentum, not an investment yet. Trade it, don't marry it.",
+   "next": null
+  },
+  {
+   "slug": "government",
+   "name": "Government",
+   "tagline": "Federal cyber",
+   "style": "Defense",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Contractors running cyber operations, protecting federal networks and doing intelligence work..",
+   "what": "Contractors running cyber operations, protecting federal networks and doing intelligence work.",
+   "how": [
+    "Multi-year federal contracts",
+    "Cyber ops for defense and intel",
+    "Revenue tied to budgets"
+   ],
+   "solid": [
+    {
+     "symbol": "LDOS",
+     "role": "Leidos, diversified defense IT",
+     "binary": false
+    },
+    {
+     "symbol": "CACI",
+     "role": "Intel and cyber ops focus",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BAH",
+     "role": "Booz Allen, more exposed to federal cuts",
+     "binary": false
+    },
+    {
+     "symbol": "SAIC",
+     "role": "Higher budget risk",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Nation-state attacks",
+    "Cyber is funded by both parties"
+   ],
+   "risks": [
+    "Budget fights",
+    "Government efficiency cuts"
+   ],
+   "read": "The low-beta layer. Stability when software drops.",
+   "next": null
+  },
+  {
+   "slug": "ot-industrial",
+   "name": "OT / Industrial",
+   "tagline": "Grid + plants",
+   "style": "Private",
+   "tone": "muted",
+   "highlight": false,
+   "summary": "Security for operational technology: power grids, water plants, factories and pipelines, where a hack causes physical damage..",
+   "what": "Security for operational technology: power grids, water plants, factories and pipelines, where a hack causes physical damage.",
+   "how": [
+    "Monitors industrial control systems",
+    "Segments plant networks from IT",
+    "Detects tampering with physical equipment"
+   ],
+   "solid": [
+    {
+     "symbol": "FTNT",
+     "role": "Most public OT exposure",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "IPO watch",
+     "role": "Claroty, Dragos (private)",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Grid and infrastructure attacks",
+    "New regulation"
+   ],
+   "risks": [
+    "Few public pure plays",
+    "Slow industrial spending cycles"
+   ],
+   "read": "Watch for IPOs. Until then, FTNT is the proxy.",
+   "next": null
+  },
+  {
+   "slug": "ai-security",
+   "name": "AI Security",
+   "tagline": "Models + agents",
+   "style": "Software",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Securing the AI itself: prompt injection, data leaking through models, agents acting with too many permissions.",
+   "what": "Securing the AI itself: prompt injection, data leaking through models, agents acting with too many permissions. The newest layer and the driver of this year's rally.",
+   "how": [
+    "Guardrails on model inputs and outputs",
+    "Permission limits on AI agents",
+    "Monitoring what agents actually do"
+   ],
+   "solid": [
+    {
+     "symbol": "PANW",
+     "role": "Acquiring AI-security startups",
+     "binary": false
+    },
+    {
+     "symbol": "CRWD",
+     "role": "Building agent protection into Falcon",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ZS",
+     "role": "High beta, AI app access",
+     "binary": false
+    },
+    {
+     "symbol": "NET",
+     "role": "High beta, AI agent gateway",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Mythos-era threat warnings",
+    "NVDA agent-safety push"
+   ],
+   "risks": [
+    "No pure play yet",
+    "Theme is crowded"
+   ],
+   "read": "The platforms acquiring the startups are the exposure. No pure play yet.",
+   "next": null
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "CIBR",
+   "issuer": "First Trust",
+   "holds": "Largest + most liquid. Mega-cap weighted (AVGO, CSCO, CRWD, PANW).",
+   "best_for": "Core holding, lowest volatility"
+  },
+  {
+   "symbol": "HACK",
+   "issuer": "Amplify",
+   "holds": "Mix of pure-plays and infrastructure names.",
+   "best_for": "Balanced core"
+  },
+  {
+   "symbol": "BUG",
+   "issuer": "Global X",
+   "holds": "Pure-play cyber software, closer to equal weight.",
+   "best_for": "Mid-cap upside"
+  },
+  {
+   "symbol": "IHAK",
+   "issuer": "iShares",
+   "holds": "Global pure-plays, includes non-US names.",
+   "best_for": "Global exposure"
+  },
+  {
+   "symbol": "WCBR",
+   "issuer": "WisdomTree",
+   "holds": "High-growth cloud cyber. Leads up and down.",
+   "best_for": "Highest beta"
+  }
+ ],
+ "shelf": "PSWD (Xtrackers), SPAM (Themes), UCYB (2x leveraged, resets daily)",
+ "calendar": [],
+ "highlight_mode": "editorial"
+}

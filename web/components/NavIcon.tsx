@@ -7,7 +7,7 @@
  * it rendered as a sliver that read as "‹". A path is the same on every device.
  */
 export type NavIconName =
-  | "home" | "screens" | "search" | "market" | "watchlist" | "settings" | "sun" | "moon";
+  | "home" | "screens" | "search" | "market" | "watchlist" | "sectors" | "settings" | "sun" | "moon";
 
 const PATHS: Record<NavIconName, React.ReactNode> = {
   home: (
@@ -40,6 +40,13 @@ const PATHS: Record<NavIconName, React.ReactNode> = {
   ),
   watchlist: (
     <path d="M12 4 L14.3 8.9 L19.6 9.5 L15.6 13.1 L16.7 18.4 L12 15.7 L7.3 18.4 L8.4 13.1 L4.4 9.5 L9.7 8.9 Z" />
+  ),
+  sectors: (
+    <>
+      <path d="M12 3.5 L20.5 8 L12 12.5 L3.5 8 Z" />
+      <path d="M3.5 12 L12 16.5 L20.5 12" />
+      <path d="M3.5 16 L12 20.5 L20.5 16" />
+    </>
   ),
   settings: (
     <>

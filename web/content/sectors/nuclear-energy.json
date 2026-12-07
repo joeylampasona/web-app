@@ -1,0 +1,735 @@
+{
+ "slug": "nuclear-energy",
+ "title": "Nuclear + Energy",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "15 layers of the AI-power trade: uranium, reactors, turbines, the grid, utilities, gas and next-gen power.",
+ "note": "Written Dec 7. Uranium ETFs were down a third in three months and SMR names 65-76% on the year; utilities, pipelines, LNG and PWR were the uptrends left. Highlighted layers are the AI-power drivers, a statement about the theme, not about momentum.",
+ "highlight_label": "AI-power driver",
+ "layers": [
+  {
+   "slug": "uranium-producers",
+   "name": "Uranium Producers",
+   "tagline": "Mining the fuel",
+   "style": "Commodity",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Mining and shipping uranium today. Moves with the uranium price.",
+   "what": "Companies already mining and shipping uranium. Revenue moves with the uranium price and long-term contracts with utilities.",
+   "how": [
+    "Mine the ore (conventional or in-situ recovery)",
+    "Process it into yellowcake (U3O8)",
+    "Supply utilities on multi-year contracts"
+   ],
+   "solid": [
+    {
+     "symbol": "CCJ",
+     "role": "Cameco: largest Western producer, owns 49% of Westinghouse",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "UEC",
+     "role": "US in-situ producer, more spot exposure",
+     "binary": false
+    },
+    {
+     "symbol": "UUUU",
+     "role": "Energy Fuels: uranium plus rare earths",
+     "binary": false
+    },
+    {
+     "symbol": "URG",
+     "role": "Ur-Energy: small Wyoming producer",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Utility contracting cycle",
+    "Reactor restarts and life extensions"
+   ],
+   "risks": [
+    "Uranium price swings",
+    "Kazakhstan and Russia supply shifts"
+   ],
+   "read": "CCJ is the blue chip. The rest are leverage to spot uranium.",
+   "next": null
+  },
+  {
+   "slug": "uranium-developers",
+   "name": "Uranium Developers",
+   "tagline": "Mines not built yet",
+   "style": "Commodity",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Big deposits still in permitting. Pure leverage to price + permits.",
+   "what": "Companies sitting on large uranium deposits that are still in permitting or construction. Pure leverage to future uranium prices and approvals.",
+   "how": [
+    "Discover and define the deposit",
+    "Win permits and financing",
+    "Build the mine, then start producing"
+   ],
+   "solid": [
+    {
+     "symbol": "NXE",
+     "role": "NexGen: Arrow, one of the largest high-grade deposits",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DNN",
+     "role": "Denison: in-situ project in Canada's Athabasca Basin",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Permit approvals",
+    "Construction decisions",
+    "Uranium price spikes"
+   ],
+   "risks": [
+    "Permit delays",
+    "Financing and share dilution"
+   ],
+   "read": "Highest beta to uranium. Permits are the catalyst.",
+   "next": null
+  },
+  {
+   "slug": "physical-uranium",
+   "name": "Physical Uranium",
+   "tagline": "Owning the metal",
+   "style": "Commodity",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Trusts that hold physical uranium. Spot price, no mining risk.",
+   "what": "Trusts that hold physical uranium. The cleanest way to own the spot price without any mining risk.",
+   "how": [
+    "Trust raises cash by issuing units",
+    "Acquires uranium and stores it",
+    "Trades near the value of what it holds"
+   ],
+   "solid": [
+    {
+     "symbol": "SRUUF",
+     "role": "Sprott Physical Uranium Trust (US OTC)",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "YCA",
+     "role": "Yellow Cake (London listed)",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Trust purchases lift the spot price",
+    "Utility demand"
+   ],
+   "risks": [
+    "Trades at a premium or discount",
+    "No yield, no earnings"
+   ],
+   "read": "Pure spot exposure. The trust's own purchases move the market.",
+   "next": null
+  },
+  {
+   "slug": "enrichment-fuel",
+   "name": "Enrichment + Fuel",
+   "tagline": "Ore into fuel",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Enriching uranium into reactor fuel. A Russia-dominated choke point.",
+   "what": "Turning uranium into reactor fuel. Enrichment is a Russia-dominated bottleneck the US is rebuilding, including HALEU fuel for advanced reactors.",
+   "how": [
+    "Convert yellowcake into gas",
+    "Enrich U-235 (LEU today, HALEU for SMRs)",
+    "Fabricate fuel assemblies"
+   ],
+   "solid": [
+    {
+     "symbol": "LEU",
+     "role": "Centrus: only US-owned enricher, HALEU producer",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ASPI",
+     "role": "ASP Isotopes: laser enrichment, early stage",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Russian uranium import ban",
+    "DOE HALEU contracts"
+   ],
+   "risks": [
+    "Government contract timing",
+    "Execution risk on new tech"
+   ],
+   "read": "The choke point of the whole nuclear supply chain.",
+   "next": null
+  },
+  {
+   "slug": "smrs-advanced-reactors",
+   "name": "SMRs + Advanced Reactors",
+   "tagline": "Next-gen reactors",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Small modular reactors for data centers. Mostly pre-revenue.",
+   "what": "Small modular and advanced reactors that promise factory-built nuclear power for data centers. Mostly pre-revenue, valued on the future.",
+   "how": [
+    "Design and license with the NRC",
+    "Sign power deals with data centers",
+    "Build first units later this decade"
+   ],
+   "solid": [
+    {
+     "symbol": "GEV",
+     "role": "BWRX-300: most advanced SMR project, real revenue elsewhere",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "OKLO",
+     "role": "Aurora reactor, data center deals, no revenue yet",
+     "binary": false
+    },
+    {
+     "symbol": "SMR",
+     "role": "NuScale: first NRC-certified SMR design",
+     "binary": false
+    },
+    {
+     "symbol": "NNE",
+     "role": "Nano Nuclear: microreactors, early stage",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "NRC approvals",
+    "Data center power deals",
+    "DOE reactor programs"
+   ],
+   "risks": [
+    "No revenue for years",
+    "Share offerings fund the buildout"
+   ],
+   "read": "Story stocks. Trade the momentum, size small.",
+   "next": null
+  },
+  {
+   "slug": "reactor-components",
+   "name": "Reactor Components",
+   "tagline": "Picks and shovels",
+   "style": "Industrial",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Reactor parts, naval reactors, radiation gear. Revenue today.",
+   "what": "Companies that build reactor parts, naval reactors and radiation equipment. They get paid whether old plants run longer or new ones get built.",
+   "how": [
+    "Naval and commercial reactor components",
+    "Pumps, valves and controls for plants",
+    "Radiation detection and monitoring"
+   ],
+   "solid": [
+    {
+     "symbol": "BWXT",
+     "role": "BWX Technologies: Navy reactors plus commercial nuclear",
+     "binary": false
+    },
+    {
+     "symbol": "CW",
+     "role": "Curtiss-Wright: reactor pumps and controls",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MIR",
+     "role": "Mirion: radiation detection",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Navy shipbuilding budgets",
+    "Plant life extensions and new builds"
+   ],
+   "risks": [
+    "Defense budget fights",
+    "Rich valuations"
+   ],
+   "read": "The steady way to own nuclear. Revenue today, not someday.",
+   "next": null
+  },
+  {
+   "slug": "nuclear-operators",
+   "name": "Nuclear Operators",
+   "tagline": "Running the plants",
+   "style": "Power merchant",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Own existing reactors, supply power directly to tech companies.",
+   "what": "Companies that own existing nuclear plants and supply carbon-free power, increasingly straight to tech companies on long-term deals.",
+   "how": [
+    "Run the existing reactor fleet",
+    "Sign 20-year power deals with hyperscalers",
+    "Restart or uprate old plants"
+   ],
+   "solid": [
+    {
+     "symbol": "CEG",
+     "role": "Constellation: largest US fleet, Microsoft and Meta deals",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TLN",
+     "role": "Talen: Susquehanna plant, Amazon deal",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New hyperscaler power deals",
+    "Rising power prices"
+   ],
+   "risks": [
+    "FERC rules on direct deals",
+    "Data center scrutiny in Congress"
+   ],
+   "read": "The cleanest AI-power trade in nuclear.",
+   "next": null
+  },
+  {
+   "slug": "gas-turbines",
+   "name": "Gas Turbines",
+   "tagline": "Building power plants",
+   "style": "Industrial",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Turbines powering most new data center capacity. Booked out for years.",
+   "what": "Makers of the gas turbines that power most new data center capacity. Order books are full for years.",
+   "how": [
+    "Utilities and data centers order turbines",
+    "Multi-year backlog locks in revenue",
+    "Service contracts pay for decades after"
+   ],
+   "solid": [
+    {
+     "symbol": "GEV",
+     "role": "GE Vernova: turbines, grid, wind and SMRs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SMEGF",
+     "role": "Siemens Energy (US OTC)",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New turbine orders",
+    "Price increases on the backlog"
+   ],
+   "risks": [
+    "Factory capacity limits",
+    "Orders are cyclical"
+   ],
+   "read": "The bottleneck in AI power. GEV is the leader.",
+   "next": null
+  },
+  {
+   "slug": "grid-electrical",
+   "name": "Grid + Electrical",
+   "tagline": "Moving the power",
+   "style": "Industrial",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Transformers, switchgear, transmission. Every data center needs it.",
+   "what": "Transformers, switchgear, transmission lines and the contractors that build them. Every data center and power plant needs a grid connection.",
+   "how": [
+    "Transformers and switchgear",
+    "Transmission line construction",
+    "Data center electrical rooms"
+   ],
+   "solid": [
+    {
+     "symbol": "ETN",
+     "role": "Eaton: electrical gear and data center power",
+     "binary": false
+    },
+    {
+     "symbol": "PWR",
+     "role": "Quanta: builds the grid",
+     "binary": false
+    },
+    {
+     "symbol": "HUBB",
+     "role": "Hubbell: utility components",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "POWL",
+     "role": "Powell: switchgear, smaller cap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Utility spending plans",
+    "Data center construction"
+   ],
+   "risks": [
+    "Priced for perfection",
+    "Capex cuts if AI slows"
+   ],
+   "read": "The toll road. Gets paid no matter which fuel wins.",
+   "next": null
+  },
+  {
+   "slug": "independent-power",
+   "name": "Independent Power",
+   "tagline": "Market-price power",
+   "style": "Power merchant",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Unregulated generators paid market prices. AI demand lifts them.",
+   "what": "Unregulated generators paid market prices for their power. Rising data center demand lifts their prices directly.",
+   "how": [
+    "Own gas, nuclear and coal plants",
+    "Supply wholesale markets",
+    "Sign direct deals with data centers"
+   ],
+   "solid": [
+    {
+     "symbol": "VST",
+     "role": "Vistra: gas plus nuclear fleet",
+     "binary": false
+    },
+    {
+     "symbol": "NRG",
+     "role": "NRG: power plus retail",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TLN",
+     "role": "Talen: also a nuclear operator",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Capacity auction prices (PJM)",
+    "Data center deals"
+   ],
+   "risks": [
+    "Power price swings",
+    "Political pressure on bills"
+   ],
+   "read": "High beta to AI power demand. Watch the PJM auctions.",
+   "next": null
+  },
+  {
+   "slug": "regulated-utilities",
+   "name": "Regulated Utilities",
+   "tagline": "Bond-like power",
+   "style": "Utility",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Monopoly utilities, capped returns, steady dividends. Rate sensitive.",
+   "what": "Monopoly utilities that earn a set return on what they build. Data center growth means bigger rate bases, but returns are capped.",
+   "how": [
+    "State regulators approve rates",
+    "Build plants and lines, earn a return",
+    "Pay steady dividends"
+   ],
+   "solid": [
+    {
+     "symbol": "NEE",
+     "role": "NextEra: largest, utility plus renewables",
+     "binary": false
+    },
+    {
+     "symbol": "SO",
+     "role": "Southern: data center growth in Georgia",
+     "binary": false
+    },
+    {
+     "symbol": "DUK",
+     "role": "Duke: Carolinas growth",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "D",
+     "role": "Dominion: Virginia's data center alley",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate case approvals",
+    "Falling bond yields"
+   ],
+   "risks": [
+    "Rising 10-year yield",
+    "Customer bill backlash"
+   ],
+   "read": "Defensive and rate sensitive. Best when yields fall.",
+   "next": null
+  },
+  {
+   "slug": "natural-gas-producers",
+   "name": "Natural Gas Producers",
+   "tagline": "Fuel for AI power",
+   "style": "Commodity",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Drillers producing the main fuel for new power plants and LNG.",
+   "what": "Drillers producing natural gas, the main fuel for new power plants and for LNG exports.",
+   "how": [
+    "Drill in Appalachia and the Haynesville",
+    "Price gas off Henry Hub",
+    "Hedge part of production"
+   ],
+   "solid": [
+    {
+     "symbol": "EQT",
+     "role": "Largest US gas producer",
+     "binary": false
+    },
+    {
+     "symbol": "EXE",
+     "role": "Expand Energy",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AR",
+     "role": "Antero: gas plus NGLs, more leverage",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Cold winter",
+    "LNG export growth",
+    "Data center gas demand"
+   ],
+   "risks": [
+    "Gas price swings",
+    "Warm winters"
+   ],
+   "read": "Commodity trade. Winter weather is the near-term catalyst.",
+   "next": null
+  },
+  {
+   "slug": "pipelines-lng",
+   "name": "Pipelines + LNG",
+   "tagline": "Moving the gas",
+   "style": "Yield",
+   "tone": "amber",
+   "highlight": false,
+   "summary": "Pipelines and export terminals. Fee-based, dividend heavy.",
+   "what": "Pipelines and export terminals that move gas from wells to power plants and overseas. Fee-based revenue, dividend heavy.",
+   "how": [
+    "Long-term contracted pipeline fees",
+    "LNG terminals liquefy gas for export",
+    "Pay out cash as dividends"
+   ],
+   "solid": [
+    {
+     "symbol": "WMB",
+     "role": "Williams: gas pipelines, data center projects",
+     "binary": false
+    },
+    {
+     "symbol": "KMI",
+     "role": "Kinder Morgan: largest gas pipeline network",
+     "binary": false
+    },
+    {
+     "symbol": "LNG",
+     "role": "Cheniere: largest US LNG exporter",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VG",
+     "role": "Venture Global: LNG, volatile since IPO",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New pipelines to data centers",
+    "LNG export approvals"
+   ],
+   "risks": [
+    "Permitting fights",
+    "Rate sensitivity"
+   ],
+   "read": "Income plus AI growth. The low-volatility gas play.",
+   "next": null
+  },
+  {
+   "slug": "solar-storage",
+   "name": "Solar + Storage",
+   "tagline": "Policy-driven power",
+   "style": "Policy",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Panels, trackers, batteries. Fast to build, driven by policy.",
+   "what": "Solar panels, trackers and batteries. Fast to build, but driven by tax credits and trade policy.",
+   "how": [
+    "Utility-scale solar farms",
+    "Trackers point panels at the sun",
+    "Batteries shift solar power to the evening"
+   ],
+   "solid": [
+    {
+     "symbol": "FSLR",
+     "role": "First Solar: US-made panels",
+     "binary": false
+    },
+    {
+     "symbol": "NXT",
+     "role": "Nextracker: solar trackers",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ENPH",
+     "role": "Enphase: residential, turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "FLNC",
+     "role": "Fluence: grid batteries",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Policy shifts in Congress",
+    "Data centers want fast power"
+   ],
+   "risks": [
+    "Tax credit changes",
+    "Tariffs and China competition"
+   ],
+   "read": "Trades on Washington more than fundamentals.",
+   "next": null
+  },
+  {
+   "slug": "on-site-next-gen",
+   "name": "On-Site + Next-Gen",
+   "tagline": "Power at the site",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Fuel cells, geothermal, fusion watch list.",
+   "what": "Fuel cells, geothermal and fusion: power generated right at the data center or from new sources.",
+   "how": [
+    "Fuel cells run on gas at the site",
+    "Geothermal taps underground heat",
+    "Fusion is still experimental"
+   ],
+   "solid": [
+    {
+     "symbol": "ORA",
+     "role": "Ormat: geothermal, profitable",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BE",
+     "role": "Bloom Energy: fuel cells for data centers",
+     "binary": false
+    },
+    {
+     "symbol": "Fusion",
+     "role": "CFS, Helion, TAE: private, watch list",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "On-site data center deals",
+    "Fusion milestones"
+   ],
+   "risks": [
+    "BE is very volatile",
+    "Fusion is years from revenue"
+   ],
+   "read": "BE is the momentum name. Fusion is a watch list.",
+   "next": null
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "URA",
+   "issuer": "Global X",
+   "holds": "Uranium miners plus nuclear names. The biggest uranium ETF.",
+   "best_for": "Broad uranium exposure"
+  },
+  {
+   "symbol": "URNM",
+   "issuer": "Sprott",
+   "holds": "Pure uranium miners plus physical uranium.",
+   "best_for": "The purest uranium exposure"
+  },
+  {
+   "symbol": "NLR",
+   "issuer": "VanEck",
+   "holds": "Nuclear utilities, uranium and reactor builders.",
+   "best_for": "Nuclear as a whole"
+  },
+  {
+   "symbol": "NUKZ",
+   "issuer": "Range",
+   "holds": "Nuclear renaissance: SMRs, fuel, components.",
+   "best_for": "Next-gen nuclear"
+  },
+  {
+   "symbol": "GRID",
+   "issuer": "First Trust",
+   "holds": "Grid infrastructure: ETN, PWR, ABB, Schneider.",
+   "best_for": "The grid build-out"
+  },
+  {
+   "symbol": "XLU",
+   "issuer": "SPDR",
+   "holds": "S&P 500 utilities. Rate-sensitive, dividends.",
+   "best_for": "Defensive AI power"
+  }
+ ],
+ "shelf": "XLE (oil and gas majors), ICLN (global clean energy)",
+ "calendar": [],
+ "highlight_mode": "editorial"
+}

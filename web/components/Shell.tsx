@@ -12,6 +12,7 @@ import { DirectionArrow, ScreenGlyph } from "./ScreenGlyph";
 import { Tape } from "./Tape";
 import { ThemeToggle } from "./ThemeToggle";
 import type { TapeData } from "@/lib/tape";
+import sectorIndex from "@/content/sectors/index.json";
 
 interface Destination {
   href: string;
@@ -75,6 +76,17 @@ const TABS: {
       { href: "/market/insiders", title: "Insider activity", blurb: "What officers and directors actually bought and sold." },
       { href: "/market/seasonals", title: "Seasonals", blurb: "What each month did, year by year." },
       { href: "/market/positioning", title: "Positioning", blurb: "How hedge funds are positioned in futures, and where stocks are sold short." },
+    ],
+  },
+  {
+    key: "sectors", label: "Sectors", glyph: "sectors", match: "/sectors",
+    destinations: [
+      { href: "/sectors", title: "Sector research", blurb: "Every theme, layer by layer, against tonight's close." },
+      ...(sectorIndex as { slug: string; title: string; part: string | null; layers: number }[]).map((s) => ({
+        href: `/sectors/${s.slug}`,
+        title: s.part ? `${s.title} (${s.part})` : s.title,
+        blurb: `${s.layers} layers, established and speculative names in each.`,
+      })),
     ],
   },
   {
