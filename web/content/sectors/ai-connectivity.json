@@ -4,7 +4,7 @@
  "part": "Part 2 of 4",
  "written": "2026-12-07",
  "dek": "9 layers of how AI data moves: switches, network chips, transceivers, lasers, silicon photonics, optical systems, fiber, test and the fiber carriers.",
- "note": "Written Dec 7. Only Arista, Cisco and Extreme held their 50-day; optics names were down 15-67% in three months after Marvell's and Credo's reports failed to lift the group. Marvell agreed on Nov 2 to acquire Lumentum for 4.5 Marvell shares each, closing in the first half of 2028, so LITE now moves with MRVL.",
+ "note": "Only Arista, Cisco and Extreme held their 50-day; optics names were down 15-67% in three months after Marvell's and Credo's reports failed to lift the group. Marvell agreed on Nov 2 to acquire Lumentum for 4.5 Marvell shares each, closing in the first half of 2028, so LITE now moves with MRVL.",
  "highlight_label": "Report within 60 days",
  "highlight_mode": "events",
  "layers": [
