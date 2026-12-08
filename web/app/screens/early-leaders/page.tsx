@@ -162,12 +162,21 @@ export default function EarlyLeadersPage() {
             </p>
           </section>
 
-          <p className="footnote muted" style={{ margin: 0 }}>
-            These are signs that came before past runs, not a forecast: most stocks showing them will not
-            become the next big winner. Whether they beat picking at random is being tested on the price
-            history, and the result, good or bad, goes in{" "}
-            <Link href="/market/research" style={{ textDecoration: "underline" }}>what we tested</Link>. Not investment advice.
-          </p>
+          <section className="el-test">
+            <div className="label-caps caption">Tested, not proven</div>
+            <p style={{ margin: 0 }}>
+              We asked the two price signs at six past dates in 2026 and followed each flagged stock for
+              three months. <b>14.9%</b> finished in the top tenth of the market, where picking at random
+              gets 10%, and <b>53.9%</b> beat the typical stock, where a coin flip gets 50%. The flagged
+              stocks held up better when the market fell and lagged when it rallied hard.
+            </p>
+            <p className="caption" style={{ margin: 0 }}>
+              That is a small lean on six dates in one year, not a finding, and most stocks showing these
+              signs will not become the next big winner. The full result, with its limits, is entry R18 in{" "}
+              <Link href="/market/research" style={{ textDecoration: "underline" }}>what we tested</Link>.
+              Not investment advice.
+            </p>
+          </section>
         </>
       )}
     </div>

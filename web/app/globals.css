@@ -1414,3 +1414,4 @@ a.ix-card:hover { border-color: var(--text-primary); }
 .el-mark--yes { color: var(--gain); }
 .el-mark--no { color: var(--text-muted); }
 .el-mark--na { color: var(--text-disabled, var(--text-muted)); }
+.el-test { border: 2px solid var(--text-primary); padding: var(--pad-md) var(--pad-lg); display: flex; flex-direction: column; gap: var(--gap-sm); max-width: 78ch; }

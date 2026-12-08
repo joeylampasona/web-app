@@ -1083,3 +1083,33 @@ shared still work.
   the nightly's database through `.github/workflows/study.yml`, which
   restores that database read-only and publishes nothing. The page says the
   result is pending until it is in the ledger.
+
+## First answer: do the early-leader signs beat picking at random? (2026-12-08)
+
+`research/early_study.py`, on the nightly's database (study run 48166778025,
+database from nightly run 48119520743, universe 2,611). Six test dates a month
+apart from 2026-04-08 to 2026-09-08, each asking the two price signs with only
+the bars up to that date, then measuring the next 63 sessions.
+
+| Date | Flagged | Flagged mean | Universe mean | Top-tenth finish |
+|---|---|---|---|---|
+| 2026-04-08 | 45 | +7.72% | +13.97% | 13.3% |
+| 2026-05-07 | 27 | +5.13% | +10.50% | 11.1% |
+| 2026-06-08 | 35 | +1.94% | +8.63% | 8.6% |
+| 2026-07-09 | 41 | +4.78% | −2.01% | 14.6% |
+| 2026-08-07 | 47 | −1.25% | −5.97% | 12.8% |
+| 2026-09-08 | 46 | +10.26% | −3.93% | 26.1% |
+
+Pooled, 241 flags: mean +4.83% against the universe's +3.46%; 53.9% beat the
+universe median (a coin flip is 50%); 14.9% finished in the top tenth (random
+is 10%).
+
+What that is and is not. The flagged stocks lagged the universe on the three
+dates when the whole market was rallying hard and beat it on the three when
+the market fell, so the lean is toward holding up better, not toward catching
+the fastest risers. 53.9% against 50% is inside what chance gives on this
+many flags. The top-tenth rate is the more interesting figure, but the same
+stocks are flagged on neighbouring dates and the windows overlap, so 241 flags
+are far fewer than 241 independent tests. Six dates in one year is one market,
+not a verdict, and the universe is tonight's, so anything delisted since is
+missing. Recorded as open, with the page saying so.

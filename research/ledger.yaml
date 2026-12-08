@@ -289,3 +289,31 @@ entries:
     source:
       - "patterns/params.py: the reclaim screen's description"
       - "patterns/reclaim.py"
+
+  - id: R18
+    date: 2026-12-08
+    question: >
+      Do the early-leader price signs (RS waking up and a new uptrend
+      starting) pick stocks that go on to beat the rest?
+    measured: >
+      Both signs asked at six past dates a month apart, April to September
+      2026, using only the prices up to each date. Each flagged stock's next
+      63 sessions against every stock in the universe on the same date.
+    result: >
+      A small lean, not a finding. 241 flags averaged +4.83% against the
+      universe's +3.46%; 53.9% beat the universe median, where a coin flip is
+      50%; 14.9% finished in the top tenth, where random is 10%. The flagged
+      stocks lagged on the three dates when the market rallied hard and beat
+      it on the three when it fell. Neighbouring dates flag the same stocks
+      and their windows overlap, so 241 flags are far fewer independent
+      tests, and stocks delisted since are missing.
+    verdict: open
+    waiting_for: >
+      More dates and a different kind of market. About two years of prices are
+      kept and the signs need a year and a half before they can be asked, so
+      there are six dates, all in 2026. The study is rerun as history
+      accumulates, and the three non-price signs have not been tested at all.
+    source:
+      - "DECISIONS.md: First answer: do the early-leader signs beat picking at random? (2026-12-08)"
+      - "research/early_study.py: the module's opening note"
+
