@@ -1,0 +1,60 @@
+from engine import *
+S={"Bank":BLUE,"Cyclical":GOLD,"Toll road":GREEN,"Spec growth":PURP,"Credit":RED}
+def p(t,r,b=False): return (t,r,b)
+L=[
+dict(n="MONEY-CENTER BANKS",s="The biggest balance sheets",st="Bank",hot=True,short="The largest US banks: lending, deposits, cards, trading.",
+ what="The largest US banks. They earn the gap between loan and deposit rates, plus fees from cards, wealth and trading. They kick off earnings season.",
+ how=["Take deposits, lend at higher rates","Fees from cards, wealth and trading","Higher rates widen lending margins"],
+ solid=[p("JPM","JPMorgan: largest US bank"),p("BAC","Bank of America: rate-sensitive"),p("WFC","Wells Fargo: asset cap lifted")],spec=[p("C","Citigroup: restructuring")],
+ cat=["Mid-Jan earnings kick off the season","Higher rates widen margins"],risk=["Worst week since Apr 2025 (Nov 20)","Credit losses if the economy slows"],
+ read="All four are 3-8% under the 50-day after November. BAC is -26% in 3 months.",next="Dec 9: Fed  |  Mid-Jan: JPM, BAC, WFC, C (est.)"),
+dict(n="INVESTMENT BANKS",s="Deals and trading",st="Cyclical",hot=True,short="Investment banks and asset managers. Paid on deals and markets.",
+ what="Investment banks that advise on deals, underwrite IPOs and trade, plus the largest asset manager. Revenue swings with markets.",
+ how=["Advise on mergers and IPOs","Trade for clients","Manage money for a fee"],
+ solid=[p("GS","Goldman: -13% in one week (Nov 20)"),p("MS","Morgan Stanley: wealth + trading"),p("BLK","BlackRock: largest asset manager")],spec=[],none_note="Brokers (HOOD, SCHW, IBKR) are covered in Crypto.",
+ cat=["IPO and deal pipeline (SpaceX, Quantinuum)","Mid-Jan earnings"],risk=["Market correction cuts fees","Rate hikes slow deals"],
+ read="GS and MS fell 13% in one week. BLK sits on its 50-day.",next="Mid-Jan: GS, MS, BLK (est.)"),
+dict(n="PRIVATE CREDIT + ALTERNATIVES",s="Non-bank lenders",st="Credit",short="Private equity and private credit managers.",
+ what="Managers of private equity and private credit. Private credit grew into a giant market by lending to companies banks wouldn't.",
+ how=["Raise money from pensions and the wealthy","Lend directly or buy companies","Earn management and performance fees"],
+ solid=[p("BX","Blackstone: largest alternative manager"),p("APO","Apollo: private credit + insurance"),p("KKR","KKR: private equity + credit")],spec=[],none_note="Large managers; the risk is credit quality, not size.",
+ cat=["Fundraising from wealthy investors","Deals restarting"],risk=["Private credit defaults","Exposure to AI debt (data centers)"],
+ read="All three sit on the 50-day but are -19% to -28% YTD.",next="Late Jan: BX (est.)  |  Early Feb: APO, KKR (est.)"),
+dict(n="REGIONAL BANKS",s="Main Street lending",st="Bank",hot=True,short="Regional banks. Commercial real estate and local lending.",
+ what="Regional banks lending to local businesses and commercial real estate. More sensitive to credit losses and deposit costs than the giants.",
+ how=["Lend to local businesses and property","Fund with local deposits","Credit quality is the swing factor"],
+ solid=[p("PNC","PNC: largest regional"),p("USB","U.S. Bancorp"),p("TFC","Truist")],spec=[p("WAL","Western Alliance: higher risk")],
+ cat=["Higher rates help margins","Bank merger approvals"],risk=["Commercial real estate","Deposit costs rising"],
+ read="KRE has an RSI of 28: oversold. WAL is 13% under its 50-day.",next="Mid-Jan: PNC, USB, TFC (est.)  |  Late Jan: WAL (est.)"),
+dict(n="NEOBANKS + DIGITAL LENDING",s="Banks in an app",st="Spec growth",short="App-first banks and AI lenders.",
+ what="App-first banks and lenders. Fast-growing, but valued like tech, so they fall hard when growth stocks sell off.",
+ how=["Win customers with a mobile app","Cross-sell loans, cards and investing","AI models approve loans (UPST)"],
+ solid=[p("NU","Nu: Latin America's largest digital bank"),p("SOFI","SoFi: -52% YTD")],spec=[p("CHYM","Chime: near highs, IPO'd 2025"),p("UPST","Upstart: AI lending, -62% YTD"),p("DAVE","Dave: cash advances")],
+ cat=["Member growth","Credit performance"],risk=["Rate hikes raise funding costs","Valued like tech"],
+ read="CHYM is the only one over the 50-day. SOFI and UPST are 16-20% under.",next="Late Jan: SOFI (est.)  |  Mid-Feb: UPST, CHYM (est.)  |  Late Feb: NU (est.)"),
+dict(n="CARDS + BUY NOW, PAY LATER",s="Consumer credit",st="Cyclical",hot=True,short="Card networks, card lenders and buy now, pay later.",
+ what="Card networks, card lenders and buy now, pay later. Networks take a cut of every swipe; lenders carry the credit risk.",
+ how=["Networks earn on every transaction","Lenders earn interest on balances","BNPL splits purchases into installments"],
+ solid=[p("MA","Mastercard: network, near highs"),p("AXP","American Express: premium cards"),p("COF","Capital One: owns Discover")],spec=[p("AFRM","Affirm: BNPL leader"),p("KLAR","Klarna: BNPL, IPO'd 2025"),p("SEZL","Sezzle: BNPL, +147% YTD")],
+ cat=["Holiday spending","Late Jan earnings"],risk=["Consumer credit losses","Vendor breach (Nov) hit card names"],
+ read="MA leads, 8% over its 50-day. COF is 9% under. SEZL and KLAR hold.",next="Late Jan: MA, AXP, COF (est.)  |  Early Feb: AFRM (est.)"),
+dict(n="PAYMENT PROCESSORS",s="Moving the money",st="Spec growth",short="Merchant processing and bank technology.",
+ what="Companies that process payments for merchants and run core systems for banks. Old-line processors are losing share to newer platforms.",
+ how=["Charge merchants per transaction","Run bank core systems on contracts","Point-of-sale software locks in merchants"],
+ solid=[p("FISV","Fiserv: Clover, bank tech (now FISV)"),p("GPN","Global Payments: +21% YTD"),p("FIS","FIS: -61% YTD, cut outlook")],spec=[p("TOST","Toast: restaurant POS"),p("FOUR","Shift4: hospitality payments")],
+ cat=["Restaurant and travel spending","Early Feb earnings"],risk=["Share losses to newer platforms","Bank project delays (FIS)"],
+ read="FISV, GPN, TOST and FOUR hold the 50-day. FIS is 19% under.",next="Early Feb: FISV, GPN, FIS (est.)  |  Mid-Feb: TOST, FOUR (est.)"),
+dict(n="EXCHANGES + DATA",s="The toll roads",st="Toll road",short="Exchanges, ratings and index providers. Paid in any market.",
+ what="Stock exchanges, credit ratings and index providers. They earn on volume, data and licensing whether markets rise or fall.",
+ how=["Charge for trading and listings","Sell market data subscriptions","License indexes to ETFs and funds"],
+ solid=[p("ICE","ICE: NYSE + mortgage tech"),p("NDAQ","Nasdaq: exchange + software"),p("SPGI","S&P Global: ratings + indexes")],spec=[p("MSCI","MSCI: indexes, near highs")],
+ cat=["Record volatility and volume","IPO wave (SpaceX, Quantinuum)"],risk=["Premium valuations","Volume fades when calm"],
+ read="The strongest layer: every name 7-10% over its 50-day.",next="Early Feb: ICE, NDAQ, SPGI (est.)"),
+]
+cfg=dict(layers=L,styles=S,series="FINTECH + BANKS MAP",map_title="FINTECH + BANKS",flag=("Catalyst within 60 days",GOLD),
+ map_foot1="Banks had their worst week since Apr 2025 in November. Exchanges and MA are the strong corner.",map_foot2="Bank = rates + credit  |  Toll road = volume  |  Spec growth = valued like tech")
+if __name__=="__main__":
+    import os; os.makedirs("fintech",exist_ok=True)
+    build_map(cfg,"fintech/Fintech_Map.png")
+    for i,d in enumerate(L): build_layer(cfg,i,f"fintech/Fintech_Layer_{i+1:02d}_{slug(d['n'])}.png")
+    print("done")
