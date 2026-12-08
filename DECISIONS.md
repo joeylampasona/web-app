@@ -963,3 +963,19 @@ writing as the second layer:
   page as dates; estimates with no date yet are listed apart from them.
 - The hero uses the ticker tape's dark band, so the section reads as part of
   The Tape rather than a separate site.
+
+## 8-K filings named item by item (2026-12-08)
+
+The desk writes one row per 8-K: `reason` is `8K_` plus the highest item
+number, and `detail` lists every notable item. The stock page labelled the
+row from `reason` alone, and the highest number is not the most important
+one: an earnings release filed with an executive change read only "A
+director or officer changed", and on the 2026-12-04 data 45 filings were
+labelled that way. A restatement notice (4.02) filed beside an executive
+change would have been hidden the same way.
+
+The page now reads the items from `detail` (lib/eightK.ts), names each, and
+puts the two serious ones first in the warning colour: 4.02, past results
+can no longer be relied on, and 4.01, an auditor change. Since 2026-12-05
+the desk keeps the item row for those two even when the filing also tripped
+a red-flag keyword, which it used to replace with a bare "red flag".
