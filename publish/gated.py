@@ -58,11 +58,13 @@ FREE_GAMMA_ROWS = 5
 # comparison is what the page is for.
 FREE_SEASONAL_SYMBOL = "SPY"
 
-# How many names a screen shows for free, per stage — so no single tab ever
-# runs past ten charts. It used to leave fresh breakouts untrimmed, which meant
-# one screen published fifty-two charts on a tab; the daily feed in breakouts/
-# still carries every one of them, so nothing is lost by capping the tab.
-FREE_SCREEN_ROWS = 10
+# How many names a screen shows for free, per stage. Five, down from ten
+# (2026-12): the free site had grown to the point where a reader could follow
+# every screen from the samples alone. Five still shows what a screen finds;
+# the list is the subscription. The daily feed in breakouts/ used to carry
+# every fresh breakout whatever the tab had room for, and is sampled the same
+# way now (FREE_BREAKOUT_ROWS below).
+FREE_SCREEN_ROWS = 5
 
 # Stages a free reader sees none of.
 #
@@ -105,6 +107,47 @@ EARNINGS_MOVE_FREE_KEYS = ("count", "avg_abs_pct")
 # Tracked-fund holders: how many hold it and what they did last quarter is
 # free; which funds, and how much of each book it is, is the work.
 HOLDER_FREE_KEYS = ("n", "new", "added", "trimmed", "sold")
+
+# ---- the tighter split (2026-12) ------------------------------------------
+#
+# One rule: free shows what the market did; paid shows which stocks to act on,
+# and the tools. Everything below applies it to a file that used to be
+# published whole.
+
+# The day's breakouts across every screen: the strongest few by RS rating are
+# free, with the true count; the list is paid.
+FREE_BREAKOUT_ROWS = 5
+
+# The screener: each preset's first few rows, in that preset's own order, and
+# the first few of the unfiltered table. Filtering the whole universe your own
+# way is the tool, and the tool is paid.
+FREE_SCREENER_ROWS = 5
+
+# Early leaders: the signs and what the test of them found are free, with the
+# first few names. Knowing early is the same proposition as Forming.
+FREE_EARLY_ROWS = 3
+FREE_EARLY_THEMES = 3
+
+# Funds on a screen, on the Indexes & ETFs page.
+FREE_FUND_SETUPS = 3
+
+# A stock page's Levels and Options tabs are paid: support and resistance,
+# the anchored VWAPs and last week's range; the options read and the move the
+# chain prices. A handful of pages keep both in full, for the same reason the
+# gamma board shows its top rows whole — a complete page demonstrates the
+# work, a locked one only the format. The largest companies by market value,
+# so the sample is the same from night to night and is the pages most readers
+# already know.
+FREE_PAGE_SYMBOLS = 5
+STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone")
+FUND_PAID_KEYS = ("levels", "avwap")
+FREE_FUND_PAGES = ("SPY", "QQQ")
+
+# Prefixes whose rows are dated by the session they describe rather than by
+# the night they were written, and for how many days they are kept. The
+# nightly sweep deletes everything older than tonight under a prefix it
+# wrote; the breakouts of a past session are still that session's breakouts.
+KEEP_DAYS = {"breakouts": 60}
 
 TABLE = "gated_content"
 # Written last, and only when every document landed. The nightly's gate reads
@@ -434,6 +477,9 @@ def free_symbols_on_screens(screens: dict[str, dict]) -> set[str]:
     is a deliberate trade, written down in the README, because stripping setups
     from stock pages would empty the free site to protect a list that a
     determined scraper gets anyway.
+
+    The feed is sampled now too, so the caller adds the feed's public rows,
+    not all of them.
     """
     free: set[str] = set()
     for payload in screens.values():
@@ -441,6 +487,167 @@ def free_symbols_on_screens(screens: dict[str, dict]) -> set[str]:
         for rows in (head.get("setups") or {}).values():
             free.update(row["symbol"] for row in rows)
     return free
+
+
+def _rs(row: dict) -> float:
+    value = row.get("rs_rating")
+    return float(value) if isinstance(value, (int, float)) else -1.0
+
+
+def split_breakouts(payload: dict) -> tuple[dict, dict]:
+    """(what everyone sees, the whole thing) for one session's breakouts.
+
+    The strongest few by RS rating, strongest first, with the true count
+    alongside so the page can say how many it is not showing.
+    """
+    rows = sorted(payload.get("setups") or [], key=lambda r: (-_rs(r), r.get("symbol", "")))
+    public = dict(payload)
+    public["setups"] = rows[:FREE_BREAKOUT_ROWS]
+    public["gated"] = True
+    public["free_rows"] = FREE_BREAKOUT_ROWS
+    return public, payload
+
+
+def free_diff(diff: dict, free: set[str]) -> dict:
+    """What changed on each screen, naming only what a free reader can see.
+
+    The lists were whole: every name that broke out, every name that started
+    forming. That is the screens again, one session at a time. Each list
+    keeps the names the public pages show and gains a count of all of them.
+    """
+    out = dict(diff)
+    screens = {}
+    for key, entry in (diff.get("screens") or {}).items():
+        trimmed = dict(entry)
+        for field in ("broke_out_today", "newly_forming", "left"):
+            names = list(entry.get(field) or [])
+            trimmed[f"{field}_count"] = len(names)
+            # Forming is the stage a free reader sees none of. A row in
+            # `left` is a record of where the name went, not a bare symbol.
+            trimmed[field] = ([] if field == "newly_forming" else
+                              [s for s in names
+                               if (s.get("symbol") if isinstance(s, dict) else s) in free])
+        screens[key] = trimmed
+    out["screens"] = screens
+    out["gated"] = True
+    return out
+
+
+def _screener_presets(cols: list[str]) -> dict[str, tuple]:
+    """Each preset as (keep, sort key). The arithmetic is the page's own —
+    web/components/Screener.tsx — and has to stay the same as it: a free
+    sample that showed different names from the preset would be a different
+    screen with the same label."""
+    c = {name: i for i, name in enumerate(cols)}
+
+    def n(row, key):
+        value = row[c[key]]
+        return value if isinstance(value, (int, float)) else 0
+
+    def liquid(row):
+        return n(row, "rvol") >= 1.5 and n(row, "avgvol") >= 500_000
+
+    return {
+        "": (lambda r: True, "dvol"),
+        "fvup": (lambda r: (int(n(r, "ma")) & 3) == 3 and liquid(r) and n(r, "vol") >= 500_000
+                 and n(r, "close") >= 3 and n(r, "mcap") >= 300e6, "rvol"),
+        "down": (lambda r: (int(n(r, "ma")) & 3) == 0 and liquid(r) and n(r, "vol") >= 500_000
+                 and n(r, "close") >= 3 and n(r, "mcap") >= 300e6, "rvol"),
+        "up": (lambda r: (int(n(r, "ma")) & 3) == 3 and liquid(r) and r[c["ema"]] == 1
+               and n(r, "dvol") >= 1e6, "rvol"),
+        "lead": (lambda r: (int(n(r, "ma")) & 6) == 6 and r[c["hi52"]] is not None
+                 and r[c["hi52"]] >= -5 and r[c["ema"]] == 1 and n(r, "dvol") >= 5e6, "r21"),
+        "early": (lambda r: bool(r[c["early"]]) and bool(r[c["early"]][1]), "rs"),
+    }
+
+
+def split_screener(payload: dict) -> tuple[dict, dict]:
+    """(the free samples, the whole table) for the screener.
+
+    Free is each preset's first rows in the preset's own order and how many
+    names it found. The whole universe, and filtering it, is the paid half.
+    """
+    cols = payload["cols"]
+    c = {name: i for i, name in enumerate(cols)}
+    rows = payload.get("rows") or []
+    samples: dict[str, list] = {}
+    counts: dict[str, int] = {}
+    for key, (keep, sort) in _screener_presets(cols).items():
+        kept = [r for r in rows if keep(r)]
+        kept.sort(key=lambda r: (r[c[sort]] is None, -(r[c[sort]] or 0)))
+        counts[key] = len(kept)
+        samples[key] = kept[:FREE_SCREENER_ROWS]
+    public = {k: v for k, v in payload.items() if k != "rows"}
+    public.update({"samples": samples, "counts": counts, "gated": True,
+                   "free_rows": FREE_SCREENER_ROWS})
+    return public, payload
+
+
+SCREENER_DOC = "screener/all.json"
+EARLY_DOC = "market/early-leaders.json"
+FUND_SCREENS_DOC = "market/etf-screens.json"
+
+
+def split_early(payload: dict) -> tuple[dict, dict]:
+    """(the signs and a first few names, the whole list) for Early leaders."""
+    public = dict(payload)
+    counts = {key: len(payload.get(key) or []) for key in ("leaders", "watch", "themes")}
+    public["leaders"] = list(payload.get("leaders") or [])[:FREE_EARLY_ROWS]
+    public["watch"] = []
+    public["themes"] = list(payload.get("themes") or [])[:FREE_EARLY_THEMES]
+    public.update({"counts": counts, "gated": True, "free_rows": FREE_EARLY_ROWS})
+    return public, payload
+
+
+def free_page_symbols(caps: dict[str, float | None]) -> set[str]:
+    """The stock pages whose Levels and Options tabs stay open: the largest
+    companies by market value. Ties break on the symbol, so two runs over the
+    same data free the same pages."""
+    ranked = sorted(((s, v) for s, v in (caps or {}).items() if v),
+                    key=lambda pair: (-pair[1], pair[0]))
+    return {symbol for symbol, _ in ranked[:FREE_PAGE_SYMBOLS]}
+
+
+def _split_page(payload: dict, keys: tuple, path: str,
+                as_of: dt.date) -> tuple[dict, Document | None]:
+    held = {key: payload[key] for key in keys if payload.get(key) is not None}
+    public = {k: v for k, v in payload.items() if k not in keys}
+    # Says which half is behind the wall, so the page can tell "locked" from
+    # "this stock has no option chain".
+    public["levels_gated"] = any(k in held for k in ("levels", "avwap"))
+    public["options_gated"] = any(k in held for k in ("options_read", "implied_cone"))
+    if not held:
+        return public, None
+    return public, Document(path, held, as_of)
+
+
+def split_stock(payload: dict, free: set[str], as_of: dt.date) -> tuple[dict, Document | None]:
+    """(the public page, what its Levels and Options tabs need) for one stock."""
+    symbol = payload["symbol"]
+    if symbol in free:
+        return dict(payload, levels_gated=False, options_gated=False), None
+    return _split_page(payload, STOCK_PAID_KEYS, f"stocks/paid/{symbol.lower()}.json", as_of)
+
+
+def split_fund(payload: dict, as_of: dt.date) -> tuple[dict, Document | None]:
+    """The same split for a fund's page. A fund has no option read here."""
+    symbol = payload["symbol"]
+    if symbol in FREE_FUND_PAGES:
+        return dict(payload, levels_gated=False), None
+    public, document = _split_page(payload, FUND_PAID_KEYS,
+                                   f"etfs/paid/{symbol.lower()}.json", as_of)
+    public.pop("options_gated", None)
+    return public, document
+
+
+def split_fund_screens(board: dict, as_of: dt.date) -> tuple[dict, Document]:
+    """The Indexes & ETFs board with its fund setups sampled; the list is paid."""
+    rows = list(board.get("screens") or [])
+    public = dict(board)
+    public["screens"] = rows[:FREE_FUND_SETUPS]
+    public["screens_gated"] = True
+    public["screens_total"] = len(rows)
+    return public, Document(FUND_SCREENS_DOC, {"as_of": board.get("as_of"), "screens": rows}, as_of)
 
 
 def xray_documents(bases: dict[str, list], as_of: dt.date) -> list[Document]:
@@ -714,9 +921,10 @@ def upload(documents: list[Document], as_of: dt.date,
     # deleting it and emptying the page.
     prefixes = sorted({document.path.split("/")[0] for document in documents})
     for prefix in prefixes:
+        before = as_of - dt.timedelta(days=KEEP_DAYS.get(prefix, 0))
         status, body = _call(
             "DELETE",
-            f"{rest}?path=like.{prefix}/*&as_of=lt.{as_of.isoformat()}",
+            f"{rest}?path=like.{prefix}/*&as_of=lt.{before.isoformat()}",
             key, prefer="return=representation")
         if status in (200, 204):
             try:

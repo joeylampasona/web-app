@@ -455,11 +455,16 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     etf_result = etfs_mod.compute(market)
     if etf_result:
         etf_board, etf_files = etf_result
+        etf_board, fund_screens = gatedmod.split_fund_screens(etf_board, as_of)
+        gated_documents.append(fund_screens)
         etf_board["indexes"] = index_levels or {"as_of": as_of.isoformat(), "rows": [],
                                                 "available": 0}
         written.append(_write(out / "market" / "etfs.json", etf_board))
         for symbol, payload in etf_files.items():
-            written.append(_write(out / "etfs" / f"{symbol}.json", payload))
+            fund_public, fund_paid = gatedmod.split_fund(payload, as_of)
+            if fund_paid is not None:
+                gated_documents.append(fund_paid)
+            written.append(_write(out / "etfs" / f"{symbol}.json", fund_public))
 
     # ---- screens ------------------------------------------------------
     screen_files: dict[str, dict] = {}
@@ -508,7 +513,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             "setups": grouped,
         }
 
-    # Ten names per stage, and none at all of the forming stage. Forming is the
+    # Five names per stage, and none at all of the forming stage. Forming is the
     # list of bases before they break, which is the only stage where knowing
     # early is worth anything; the other three describe something that already
     # happened, so a sample of them shows what the site does without being it.
@@ -527,7 +532,6 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                           gatedmod.free_forming(forming)))
     for key, payload in public_screens.items():
         written.append(_write(out / "screens" / f"{key}.json", payload))
-    written.append(_write(out / "screens" / "diff.json", diff_payload))
 
     # ---- breakouts by session ----------------------------------------
     # Long screens only: this file is read as "what broke out today" by the
@@ -539,24 +543,34 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     for setup in sorted(fresh, key=lambda s: -(s.breakout_metrics.get(
             "breakout_day_gain_pct") or 0)):
         seen.setdefault(setup.symbol, setup.to_json())
-    written.append(_write(out / "breakouts" / f"{as_of.isoformat()}.json", {
+    # The strongest few by RS are public, with the true count; the whole
+    # session is the subscriber's. The gated row is dated by its session and
+    # kept (gated.KEEP_DAYS), so a subscriber can still page back.
+    feed_public, feed_whole = gatedmod.split_breakouts({
         "date": as_of.isoformat(),
         "count": len(seen),
         "metric_set": ["breakout_day_gain_pct", "one_day_gain_pct", "now_vs_pivot_pct",
                        "breakout_volume_multiple", "close_in_range", "rs_rating",
                        "price_vs_50ma_pct"],
         "setups": list(seen.values()),
-    }))
+    })
+    written.append(_write(out / "breakouts" / f"{as_of.isoformat()}.json", feed_public))
+    gated_documents.append(gatedmod.Document(
+        f"breakouts/{as_of.isoformat()}.json", feed_whole, as_of))
     _retain_breakouts(out / "breakouts")
 
-    # What a free reader can see on a screen page, plus what the day's
-    # breakouts feed names. The feed is published whole and draws the same
-    # cards, so a name on it is public no matter which screen's tab ran out of
-    # room — and the aggregates below must not withhold what the home page is
-    # already showing. Computed here, after both are built, because the search
-    # index and the group pages are written further down and both read it.
+    # What a free reader can see on a screen page, plus what the public half
+    # of the day's breakouts feed names. The feed draws the same cards, so a
+    # name on it is public no matter which screen's tab ran out of room — and
+    # the aggregates below must not withhold what the home page is already
+    # showing. Computed here, after both are built, because the search index
+    # and the group pages are written further down and both read it.
     screen_free_symbols = (gatedmod.free_symbols_on_screens(screen_files)
-                           | set(seen))
+                           | {row["symbol"] for row in feed_public["setups"]})
+    # What changed on each screen. Written after the free set is known: it
+    # names only what the public pages show, and counts the rest.
+    written.append(_write(out / "screens" / "diff.json",
+                          gatedmod.free_diff(diff_payload, screen_free_symbols)))
     written.append(_write(out / "breakouts" / "index.json", {
         "dates": sorted(p.stem for p in (out / "breakouts").glob("*.json")
                         if _is_session_file(p))[::-1]}))
@@ -626,6 +640,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
 
     # ---- stocks -------------------------------------------------------
     bar_limit = int(settings.get("publish.stocks_bars", 180))
+    free_pages = gatedmod.free_page_symbols(market.caps)
     xray_bases: dict[str, list] = {}
     for symbol in market.universe:
         # Every name in the universe gets its price history, not only the ones
@@ -637,7 +652,9 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
         primary_setup = (setups_by_symbol.get(symbol) or [None])[0]
         if primary_setup is not None and primary_setup.base_history:
             xray_bases[symbol] = primary_setup.base_history
-        written.append(_write(out / "stocks" / f"{symbol}.json",
+        # Levels and options leave the public file for all but a few pages
+        # kept whole as the sample; a subscriber's page fetches them.
+        stock_public, stock_paid = gatedmod.split_stock(
                               _stock_payload(market, bundle, symbol, setups_by_symbol,
                                              calendar, limit, insiders, news, desk,
                                              gamma_public, forecast_public,
@@ -667,7 +684,11 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              leadership=layer_of.get(symbol),
                                              earnings_read=reads_by_symbol.get(symbol),
                                              eps_record=(eps_records or {}).get(symbol),
-                                             reported=(reported_dates or {}).get(symbol))))
+                                             reported=(reported_dates or {}).get(symbol)),
+                              free_pages, as_of)
+        if stock_paid is not None:
+            gated_documents.append(stock_paid)
+        written.append(_write(out / "stocks" / f"{symbol}.json", stock_public))
 
     # ---- early leaders and the screener ----------------------------------
     # The early signs (rankings/early.py) and the whole-universe table the
@@ -675,10 +696,16 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     # the Forming lists are the paid half of the screens.
     early_payload = early_mod.compute(market, bundle, industries, fundamentals,
                                       holder_rows, theme_names)
-    written.append(_write(out / "market" / "early-leaders.json", early_payload))
-    written.append(_write(out / "screener.json", screener_mod.build(
+    # Both are sampled for the public tree and published whole to subscribers:
+    # the first few early leaders, and each screener preset's first few rows.
+    early_public, early_whole = gatedmod.split_early(early_payload)
+    written.append(_write(out / "market" / "early-leaders.json", early_public))
+    gated_documents.append(gatedmod.Document(gatedmod.EARLY_DOC, early_whole, as_of))
+    screener_public, screener_whole = gatedmod.split_screener(screener_mod.build(
         market, bundle, pretty_industry=classify.pretty_industry, sp500=sp500_members,
-        desk=desk, calendar=calendar, early=early_payload)))
+        desk=desk, calendar=calendar, early=early_payload))
+    written.append(_write(out / "screener.json", screener_public))
+    gated_documents.append(gatedmod.Document(gatedmod.SCREENER_DOC, screener_whole, as_of))
 
     # One search index, so the web layer never opens two thousand files to
     # answer a keystroke.

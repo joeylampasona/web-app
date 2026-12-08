@@ -1610,3 +1610,6 @@ a.ix-card:hover { background: var(--surface-2); }
 .hub-tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--brand); }
 /* Anything linked to by an anchor clears the two rows that stay at the top. */
 [id] { scroll-margin-top: 110px; }
+.tab-lock { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em;
+            text-transform: uppercase; border: 1px solid currentColor; padding: 0 4px; margin-left: 6px;
+            vertical-align: 1px; opacity: 0.8; }

@@ -495,6 +495,12 @@ export interface StockFile {
    *  false with an empty `base_history` means there is genuinely nothing to
    *  compare the current structure with. */
   xray_gated?: boolean;
+  /** The Levels and Options tabs are the subscriber's on this page: the file
+   *  does not carry `levels`, `avwap`, `options_read` or `implied_cone`, and a
+   *  subscriber's page fetches them (stocks/paid/<symbol>.json). False on the
+   *  few sample pages kept whole; absent on files from before 2026-12. */
+  levels_gated?: boolean;
+  options_gated?: boolean;
   /** How many completed bases there are in total, so the page can say how
    *  much of the comparison it is showing. */
   base_history_total?: number;
@@ -1463,6 +1469,9 @@ export interface EtfBoard {
   /** Fund setups that are building or just broke out. Absent on older files. */
   screens?: FundScreenRow[];
   screen_count?: number;
+  /** `screens` is a sample; the list is the subscriber's (market/etf-screens.json). */
+  screens_gated?: boolean;
+  screens_total?: number;
 }
 
 /** A fund on a screen, for the board's list (stages forming and fresh only). */
@@ -1478,6 +1487,8 @@ export interface EtfFile extends EtfRow {
   /** Support, resistance, last week's range: the stock page's levels. */
   levels?: LevelsSummary | null;
   avwap?: AnchoredVwap[];
+  /** Levels are the subscriber's on this fund's page (etfs/paid/<symbol>.json). */
+  levels_gated?: boolean;
   /** The stock screens' detectors run on this fund, best stage first. */
   setups?: Setup[];
   primary_setup?: Setup | null;
@@ -1511,4 +1522,8 @@ export interface EarlyLeadersFile {
   as_of: string; labels: Record<EarlySign, string>;
   rules: { rs_now: number; rs_before: number; lookback: number };
   leaders: EarlyRow[]; watch: EarlyRow[]; themes: EmergingTheme[];
+  /** The public file is a sample: the first few leaders and themes, no watch
+   *  list, and `counts` of the whole. Absent on files from before 2026-12. */
+  gated?: boolean; free_rows?: number;
+  counts?: { leaders: number; watch: number; themes: number };
 }

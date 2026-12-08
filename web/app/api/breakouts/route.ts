@@ -12,6 +12,8 @@ export function GET(request: Request) {
   if (!file) return NextResponse.json({ setups: [], bars: {} });
   return NextResponse.json({
     setups: file.setups,
+    count: file.count,
+    gated: Boolean(file.gated),
     bars: barsFor(file.setups.map((s) => s.symbol).slice(0, EAGER_CHARTS)),
   });
 }

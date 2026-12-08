@@ -318,6 +318,8 @@ const getStockTool: Tool = {
     if (loose.holders_gated) withheld.push("which tracked funds hold it");
     if (loose.earnings_moves_gated) withheld.push("its dated earnings moves");
     if (loose.xray_gated) withheld.push("its full base history");
+    if (loose.levels_gated) withheld.push("support, resistance and anchored VWAPs");
+    if (loose.options_gated) withheld.push("the options read");
 
     const wantBars = typeof args.bars === "number" ? args.bars : 0;
 
@@ -338,7 +340,9 @@ const getStockTool: Tool = {
       why_on_no_screen: setup.screen
         ? undefined
         : arr(loose.structure_check).map((c) => ({ check: c.label, met: c.met, detail: c.detail })),
-      levels: {
+      // Absent, not empty, on a page whose levels are the subscriber's: an
+      // object of nulls would read as "this stock has no support".
+      levels: loose.levels_gated ? undefined : {
         ...pick(loose.levels, ["atr"]),
         support: pick(obj(loose.levels).support, ["price", "touches"]),
         resistance: pick(obj(loose.levels).resistance, ["price", "touches"]),

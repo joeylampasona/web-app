@@ -1,0 +1,154 @@
+"""Offline: the tighter free/paid split (2026-12).
+
+Each file that used to be published whole is a sample now, and the whole of
+it goes to subscribers. These check the sample is what the page promises and
+that nothing paid is left in the public half.
+
+    python tools/test_paywall_split.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from publish import gated, screener               # noqa: E402
+
+FAILED: list[str] = []
+DAY = dt.date(2026, 12, 8)
+
+
+def check(label: str, got, want) -> None:
+    ok = got == want
+    print(f"  {'ok ' if ok else 'FAIL'} {label:<66} {got!r}"
+          + ("" if ok else f"   want {want!r}"))
+    if not ok:
+        FAILED.append(label)
+
+
+print("screens")
+check("a screen's free sample is five a stage", gated.FREE_SCREEN_ROWS, 5)
+public, whole = gated.split_screen({"setups": {
+    "forming": [{"symbol": f"F{i}"} for i in range(8)],
+    "fresh_breakout": [{"symbol": f"B{i}"} for i in range(8)]}})
+check("forming publishes no names", public["setups"]["forming"], [])
+check("fresh publishes five", len(public["setups"]["fresh_breakout"]), 5)
+check("the subscriber's copy is whole", len(whole["setups"]["fresh_breakout"]), 8)
+
+print("\nbreakouts by session")
+feed = {"date": "2026-12-08", "count": 9, "metric_set": [],
+        "setups": [{"symbol": f"S{i}", "rs_rating": rs} for i, rs in
+                   enumerate([40, 99, 71, "n/a", 88, 95, 60, 97, 12])]}
+public, whole = gated.split_breakouts(feed)
+check("the strongest five by RS, strongest first",
+      [r["rs_rating"] for r in public["setups"]], [99, 97, 95, 88, 71])
+check("the true count stays", public["count"], 9)
+check("the public file says it is a sample", (public["gated"], public["free_rows"]), (True, 5))
+check("the subscriber's copy is whole", len(whole["setups"]), 9)
+check("the original is not trimmed in place", len(feed["setups"]), 9)
+
+print("\nwhat changed on each screen")
+diff = {"as_of": "2026-12-08", "screens": {"vcp": {
+    "broke_out_today": ["AAA", "BBB", "CCC"], "newly_forming": ["DDD", "EEE"],
+    "left": [{"symbol": "AAA", "from": "fresh_breakout", "to": "climbing", "reason": ""},
+             {"symbol": "ZZZ", "from": "forming", "to": None, "reason": ""}], "total": 9}}}
+free = gated.free_diff(diff, {"AAA", "DDD"})["screens"]["vcp"]
+check("breakouts name only what the public pages show", free["broke_out_today"], ["AAA"])
+check("and count all of them", free["broke_out_today_count"], 3)
+check("newly forming names nobody, even a free name", free["newly_forming"], [])
+check("and counts them", free["newly_forming_count"], 2)
+check("a name that moved on is named only if it is public",
+      ([r["symbol"] for r in free["left"]], free["left_count"]), (["AAA"], 2))
+check("the total is untouched", free["total"], 9)
+
+print("\nthe screener")
+C = screener.COLS
+
+
+def stock(symbol, **over):
+    base = dict(symbol=symbol, name=symbol, industry="x", close=50, r1=0, r5=0, r21=0, r63=0, hi52=-20,
+                lo52=10, rvol=1.0, dvol=2e6, ma=0, ema=-1, avgvol=600_000, vol=600_000, setup=None,
+                mcap=1e9, rs=50, rs3=0, sp500=0, sigs=[], earn=None, early=None)
+    base.update(over)
+    return [base[c] for c in C]
+
+
+rows = ([stock(f"UP{i}", ma=3, rvol=1.5 + i, ema=1) for i in range(7)]
+        + [stock(f"DN{i}", ma=0, rvol=2.0 + i) for i in range(2)]
+        + [stock(f"LD{i}", ma=7, hi52=-2, ema=1, dvol=6e6, r21=i) for i in range(6)]
+        + [stock("EARLY", early=[4, 1], rs=91), stock("WATCH", early=[2, 0], rs=95)]
+        + [stock("THIN", ma=3, rvol=9, avgvol=100_000)])
+public, whole = gated.split_screener({"as_of": "2026-12-08", "cols": C, "presets": screener.PRESETS,
+                                      "rows": rows, "n": len(rows)})
+check("the public file has no table", "rows" in public, False)
+check("the subscriber's has all of it", len(whole["rows"]), len(rows))
+check("every preset is sampled, and the unfiltered table",
+      sorted(public["samples"]), ["", "down", "early", "fvup", "lead", "up"])
+check("no sample runs past five", max(len(v) for v in public["samples"].values()), 5)
+sym = C.index("symbol")
+check("Finviz upside: highest relative volume first, thin names out",
+      [r[sym] for r in public["samples"]["fvup"]], ["UP6", "UP5", "UP4", "UP3", "UP2"])
+check("and it counts every match", public["counts"]["fvup"], 7)
+check("Finviz downside finds the names under both averages",
+      [r[sym] for r in public["samples"]["down"]], ["DN1", "DN0"])
+check("Leaders: near the high, by the month's return",
+      [r[sym] for r in public["samples"]["lead"]], ["LD5", "LD4", "LD3", "LD2", "LD1"])
+check("Early leaders wants the core signs, not just some",
+      [r[sym] for r in public["samples"]["early"]], ["EARLY"])
+check("the same presets the page offers", sorted(k for k in public["samples"] if k), sorted(screener.PRESETS))
+
+print("\nearly leaders")
+early = {"as_of": "2026-12-08", "labels": {}, "rules": {},
+         "leaders": [{"symbol": f"L{i}"} for i in range(7)],
+         "watch": [{"symbol": f"W{i}"} for i in range(4)],
+         "themes": [{"slug": f"t{i}"} for i in range(6)]}
+public, whole = gated.split_early(early)
+check("three leaders", [r["symbol"] for r in public["leaders"]], ["L0", "L1", "L2"])
+check("none of the watch list", public["watch"], [])
+check("three themes", len(public["themes"]), 3)
+check("the counts say what is behind it", public["counts"], {"leaders": 7, "watch": 4, "themes": 6})
+check("the subscriber's copy is whole", (len(whole["leaders"]), len(whole["watch"])), (7, 4))
+
+print("\nstock and fund pages")
+caps = {"AAA": 5e12, "BBB": 4e12, "CCC": 3e12, "DDD": 2e12, "EEE": 1e12, "FFF": 9e11, "GGG": None}
+free = gated.free_page_symbols(caps)
+check("the five largest companies keep their page whole", sorted(free), ["AAA", "BBB", "CCC", "DDD", "EEE"])
+page = {"symbol": "FFF", "name": "F", "levels": {"close": 1}, "avwap": [1], "options_read": {"iv30": 40},
+        "implied_cone": [1, 2], "bars": [1], "setups": []}
+public, paid = gated.split_stock(page, free, DAY)
+check("a locked page publishes none of the four", [k for k in gated.STOCK_PAID_KEYS if k in public], [])
+check("and says both tabs are locked", (public["levels_gated"], public["options_gated"]), (True, True))
+check("the rest of the page is untouched", (public["bars"], public["name"]), ([1], "F"))
+check("the subscriber's row holds the four", sorted(paid.payload), sorted(gated.STOCK_PAID_KEYS))
+check("at a path the gate's route accepts", paid.path, "stocks/paid/fff.json")
+public, paid = gated.split_stock(dict(page, symbol="AAA"), free, DAY)
+check("a sample page keeps everything", (public["levels"], paid, public["levels_gated"]), ({"close": 1}, None, False))
+public, paid = gated.split_stock({"symbol": "GGG", "levels": None, "avwap": None, "options_read": None,
+                                  "implied_cone": None}, free, DAY)
+check("a stock with nothing to lock is not called locked",
+      (public["levels_gated"], public["options_gated"], paid), (False, False, None))
+public, paid = gated.split_stock(dict(page, symbol="HHH", options_read=None, implied_cone=None), free, DAY)
+check("no option chain: levels locked, options not", (public["levels_gated"], public["options_gated"]), (True, False))
+
+fund = {"symbol": "XLK", "levels": {"close": 1}, "avwap": [1], "bars": [1]}
+public, paid = gated.split_fund(fund, DAY)
+check("a fund page locks its levels", ("levels" in public, public["levels_gated"], paid.path),
+      (False, True, "etfs/paid/xlk.json"))
+public, paid = gated.split_fund(dict(fund, symbol="SPY"), DAY)
+check("SPY keeps them", ("levels" in public, paid), (True, None))
+board = {"as_of": "2026-12-08", "screens": [{"symbol": f"E{i}"} for i in range(9)], "groups": []}
+public, paid = gated.split_fund_screens(board, DAY)
+check("three fund setups are free", len(public["screens"]), 3)
+check("all of them go to subscribers", len(paid.payload["screens"]), 9)
+
+print("\nthe sweep")
+check("past sessions' breakouts are kept, not swept nightly", gated.KEEP_DAYS.get("breakouts", 0) >= 30, True)
+
+print()
+if FAILED:
+    print(f"{len(FAILED)} failed")
+    sys.exit(1)
+print("all passed")

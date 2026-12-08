@@ -20,6 +20,8 @@ import { PriceMarkers, ReclaimReadout, VwapKey, weekLines } from "./PriceMarkers
 import { StockLeadership } from "./Leadership";
 import { StockPassport } from "./StockPassport";
 import { GatedXRay } from "./GatedXRay";
+import { Locked } from "./Locked";
+import { useGated } from "@/lib/useGated";
 import { GatedGammaPanel } from "./GatedGammaPanel";
 import { GatedOptionsVolume } from "./GatedOptionsVolume";
 import { InsiderPanel } from "./InsiderPanel";
@@ -90,7 +92,7 @@ const HASH_TAB: Record<string, HubTab> = {
   options: "options", ownership: "ownership", news: "news",
 };
 
-export function StockDetail({ stock, run, deskNote, hub = false }: {
+export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   stock: StockFile;
   /** On the stock's own page the open tab follows the address, so a tab can
    *  be linked to. In the drawer it does not: the address there belongs to
@@ -103,6 +105,19 @@ export function StockDetail({ stock, run, deskNote, hub = false }: {
    *  session shown, so these flags are not read as tonight's. */
   deskNote?: React.ReactNode;
 }) {
+  // Levels and the options read are the subscriber's on all but a few sample
+  // pages (publish/gated.py, 2026-12): the public file says they exist and
+  // does not carry them. A subscriber's page fetches the four fields and lays
+  // them over the published file, so everything below reads one `stock`.
+  const paid = useGated<Partial<StockFile>>(
+    published.levels_gated || published.options_gated
+      ? `stocks/paid/${published.symbol.toLowerCase()}.json` : null);
+  const stock = useMemo(
+    () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
+    [published, paid.state, paid.data]);
+  const levelsLocked = Boolean(published.levels_gated) && paid.state !== "ready";
+  const optionsLocked = Boolean(published.options_gated) && paid.state !== "ready";
+  const checking = paid.state === "loading";
   const setup = stock.primary_setup;
   const [tab, setTab] = useState<HubTab>("overview");
   useEffect(() => {
@@ -212,6 +227,12 @@ export function StockDetail({ stock, run, deskNote, hub = false }: {
           Options cone
         </button>
       )}
+      {levelsLocked && !checking && (
+        <button type="button" aria-pressed={false} onClick={() => choose("levels")}
+                title="Support, resistance and the anchored VWAPs come with a subscription">
+          Levels and VWAP <span className="tab-lock">paid</span>
+        </button>
+      )}
       {ranges.length > 1 && (
         <span className="chart-ranges" role="group" aria-label="How much history the chart shows">
           {ranges.map((option) => (
@@ -296,6 +317,8 @@ export function StockDetail({ stock, run, deskNote, hub = false }: {
           <button key={entry.key} type="button" role="tab" aria-selected={tab === entry.key}
                   onClick={() => choose(entry.key)}>
             {entry.label}
+            {((entry.key === "levels" && levelsLocked) || (entry.key === "options" && optionsLocked))
+              && !checking && <span className="tab-lock" title="Part of a subscription">paid</span>}
           </button>
         ))}
       </div>
@@ -358,6 +381,15 @@ export function StockDetail({ stock, run, deskNote, hub = false }: {
 
       {tab === "levels" && (
       <div className="stack" style={{ gap: "var(--pad-xl)" }} role="tabpanel">
+      {levelsLocked && (checking ? (
+        <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+      ) : (
+        <Locked what={`${stock.symbol}'s support and resistance, its anchored VWAPs and last week's range`}>
+          <p className="caption dim" style={{ margin: 0 }}>
+            The chart above, with its base, pivot and averages, is free on every stock.
+          </p>
+        </Locked>
+      ))}
       {stock.levels !== undefined && (
         <section className="stack" style={{ gap: "var(--gap-sm)" }}>
           <div className="eyebrow">Support and resistance</div>
@@ -477,6 +509,14 @@ export function StockDetail({ stock, run, deskNote, hub = false }: {
 
       {tab === "options" && (
       <div className="detail-sections" role="tabpanel">
+      {optionsLocked && (checking ? (
+        <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+      ) : (
+        <section>
+          <div className="eyebrow">The options read</div>
+          <Locked what={`The options read for ${stock.symbol}: IV rank, the move the chain prices, and where the open interest sits`} />
+        </section>
+      ))}
       {stock.options_read && (
         <section>
           <div className="eyebrow">The options read</div>

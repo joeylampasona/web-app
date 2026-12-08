@@ -66,7 +66,10 @@ from publish.gated import (BACKTEST_GATED_KEYS,  # noqa: E402
                            EARNINGS_MOVE_FREE_KEYS, FREE_GAMMA_ROWS, HOLDER_FREE_KEYS,
                            FREE_POSITIONING_KEYS, FREE_SCREEN_LOCKED_STAGES,
                            FREE_SCREEN_ROWS, FREE_SEASONAL_SYMBOL,
-                           FREE_XRAY_BASES)
+                           FREE_XRAY_BASES, FREE_BREAKOUT_ROWS, FREE_EARLY_ROWS,
+                           FREE_EARLY_THEMES, FREE_FUND_PAGES, FREE_FUND_SETUPS,
+                           FREE_PAGE_SYMBOLS, FREE_SCREENER_ROWS, FUND_PAID_KEYS,
+                           STOCK_PAID_KEYS)
 
 
 def _load(path: pathlib.Path):
@@ -316,6 +319,80 @@ def check(out: pathlib.Path) -> list[str]:
             f"a directory named 'gated' is inside the published tree: "
             f"{', '.join(str(p) for p in strays)}. That tree is force-pushed to "
             f"a public branch whole.")
+
+    # ---- the tighter split (2026-12) ---------------------------------------
+    # Each of these files was published whole before; each is a sample now.
+    # A file with no `gated` flag is one from before the change and is checked
+    # only once the nightly has rewritten it, which the latest session's has.
+    feed = sorted(p for p in (out / "breakouts").glob("????-??-??.json"))
+    if feed:
+        latest = _load(feed[-1])
+        rows = latest.get("setups") or []
+        print(f"  breakouts/{feed[-1].name}  {len(rows)} of {latest.get('count')} published")
+        if len(rows) > FREE_BREAKOUT_ROWS:
+            failures.append(
+                f"breakouts/{feed[-1].name} publishes {len(rows)} breakouts; the free "
+                f"sample is the strongest {FREE_BREAKOUT_ROWS}.")
+
+    diff_path = out / "screens" / "diff.json"
+    if diff_path.exists():
+        named = [f"{key}/{len(entry.get('newly_forming') or [])}"
+                 for key, entry in (_load(diff_path).get("screens") or {}).items()
+                 if entry.get("newly_forming")]
+        if named:
+            failures.append(
+                "screens/diff.json names stocks that started forming "
+                f"({', '.join(named)}). Forming is the stage a free reader sees none of.")
+
+    if screener_path.exists():
+        screener = _load(screener_path)
+        if screener.get("rows"):
+            failures.append(
+                f"screener.json publishes {len(screener['rows'])} rows. The whole "
+                "universe is the subscriber's; the public file is each preset's sample.")
+        big = [f"{key or 'all'} ({len(rows)})" for key, rows in (screener.get("samples") or {}).items()
+               if len(rows) > FREE_SCREENER_ROWS]
+        if big:
+            failures.append(f"screener.json samples run past {FREE_SCREENER_ROWS} rows: {', '.join(big)}.")
+
+    early_path = out / "market" / "early-leaders.json"
+    if early_path.exists():
+        early = _load(early_path)
+        leaders, watch, themes = (len(early.get(k) or []) for k in ("leaders", "watch", "themes"))
+        print(f"  early-leaders.json  {leaders} leader(s), {watch} watched, {themes} theme(s) published")
+        if leaders > FREE_EARLY_ROWS or watch or themes > FREE_EARLY_THEMES:
+            failures.append(
+                f"market/early-leaders.json publishes {leaders} leaders, {watch} watched and "
+                f"{themes} themes; free is {FREE_EARLY_ROWS}, none and {FREE_EARLY_THEMES}.")
+
+    board_path = out / "market" / "etfs.json"
+    if board_path.exists():
+        funds_on_screens = len(_load(board_path).get("screens") or [])
+        if funds_on_screens > FREE_FUND_SETUPS:
+            failures.append(
+                f"market/etfs.json publishes {funds_on_screens} fund setups; free is {FREE_FUND_SETUPS}.")
+
+    open_pages: list[str] = []
+    stock_paths = sorted((out / "stocks").glob("*.json")) if (out / "stocks").is_dir() else []
+    for path in stock_paths:
+        payload = _load(path)
+        if any(payload.get(key) is not None for key in STOCK_PAID_KEYS):
+            open_pages.append(path.stem)
+    print(f"  stocks/             {len(open_pages)} of {len(stock_paths)} page(s) carry levels or options")
+    if len(open_pages) > FREE_PAGE_SYMBOLS:
+        failures.append(
+            f"{len(open_pages)} stock files carry levels or the options read "
+            f"({', '.join(open_pages[:8])}...). Those tabs are the subscriber's on all but "
+            f"{FREE_PAGE_SYMBOLS} sample pages.")
+
+    fund_paths = sorted((out / "etfs").glob("*.json")) if (out / "etfs").is_dir() else []
+    open_funds = [p.stem for p in fund_paths
+                  if any(_load(p).get(key) is not None for key in FUND_PAID_KEYS)]
+    stray = [s for s in open_funds if s not in FREE_FUND_PAGES]
+    if stray:
+        failures.append(
+            f"{len(stray)} fund files carry levels ({', '.join(stray[:8])}...); only "
+            f"{', '.join(FREE_FUND_PAGES)} keep them.")
 
     return failures
 

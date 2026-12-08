@@ -1,5 +1,7 @@
 "use client";
 
+import { Locked } from "./Locked";
+import { useGated } from "@/lib/useGated";
 import { useMemo, useState } from "react";
 import { CriteriaMeter } from "@/components/CriteriaMeter";
 import { levelLines, LevelsPanel } from "@/components/LevelsPanel";
@@ -25,7 +27,15 @@ const RANGES: { label: string; value: ChartRange }[] = [
 const NONE: never[] = [];
 const NO_FLAGS: string[] = [];
 
-export function EtfDetail({ fund }: { fund: EtfFile }) {
+export function EtfDetail({ fund: published }: { fund: EtfFile }) {
+  // A fund's levels are the subscriber's, as a stock's are, on all but the
+  // sample pages. The public file says so and does not carry them.
+  const paid = useGated<Partial<EtfFile>>(
+    published.levels_gated ? `etfs/paid/${published.symbol.toLowerCase()}.json` : null);
+  const fund = useMemo(
+    () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
+    [published, paid.state, paid.data]);
+  const levelsLocked = Boolean(published.levels_gated) && paid.state !== "ready";
   const bars = fund.bars;
   const setup = fund.primary_setup ?? null;
   const ranges = useMemo(() => RANGES.filter((r) => r.value === "all" || r.value <= bars.length - 15), [bars.length]);
@@ -106,6 +116,11 @@ export function EtfDetail({ fund }: { fund: EtfFile }) {
         )}
       </div>
 
+      {levelsLocked && (paid.state === "loading" ? (
+        <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+      ) : (
+        <Locked what={`${fund.symbol}'s support and resistance, its anchored VWAPs and last week's range`} />
+      ))}
       {fund.levels !== undefined && (
         <section className="stack" style={{ gap: "var(--gap-sm)" }}>
           <div className="eyebrow">Support and resistance</div>

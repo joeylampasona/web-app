@@ -72,6 +72,7 @@ export function getDiff() {
       broke_out_today: string[]; newly_forming: string[];
       left: { symbol: string; from: string; to: string | null; reason: string }[];
       total: number;
+      broke_out_today_count?: number; newly_forming_count?: number; left_count?: number;
     }>;
   }>("screens/diff.json");
 }
@@ -242,6 +243,8 @@ export function getBreakouts(date: string) {
   return read<{
     date: string; count: number; metric_set: string[];
     setups: import("./types").Setup[];
+    /** A sample: the strongest few by RS. Absent on sessions from before 2026-12. */
+    gated?: boolean; free_rows?: number;
   }>(`breakouts/${date}.json`);
 }
 

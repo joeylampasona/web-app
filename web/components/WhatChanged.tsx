@@ -6,6 +6,11 @@ interface ScreenDiff {
   newly_forming: string[];
   left: { symbol: string; from: string; to: string | null; reason: string }[];
   total: number;
+  /** How many there really were. The lists name only what the public pages
+   *  show (publish/gated.py, 2026-12); absent on files from before that. */
+  broke_out_today_count?: number;
+  newly_forming_count?: number;
+  left_count?: number;
 }
 
 /**
@@ -36,8 +41,10 @@ export function WhatChanged({
 
   const moved = diff.left.filter((row) => row.to);
   const gone = diff.left.filter((row) => !row.to);
-  const quiet = !diff.broke_out_today.length && !diff.newly_forming.length
-                && !diff.left.length;
+  const broke = diff.broke_out_today_count ?? diff.broke_out_today.length;
+  const forming = diff.newly_forming_count ?? diff.newly_forming.length;
+  const left = diff.left_count ?? diff.left.length;
+  const quiet = !broke && !forming && !left;
 
   return (
     <section
@@ -61,8 +68,8 @@ export function WhatChanged({
         </p>
       ) : (
         <div className="stack" style={{ gap: "var(--gap-sm)" }}>
-          <Row label={label} symbols={diff.broke_out_today} />
-          <Row label="Newly forming" symbols={diff.newly_forming} />
+          <Row label={label} symbols={diff.broke_out_today} count={broke} />
+          <Row label="Newly forming" symbols={diff.newly_forming} count={forming} />
           <Row label="Moved on" symbols={moved.map((r) => r.symbol)}
                note={moved.length ? moved.map((r) => `${r.symbol} → ${r.to!.replace("_", " ")}`).join(", ") : undefined} />
           <Row label="Dropped off" symbols={gone.map((r) => r.symbol)}
@@ -73,11 +80,20 @@ export function WhatChanged({
   );
 }
 
-function Row({ label, symbols, note }: { label: string; symbols: string[]; note?: string }) {
-  if (!symbols.length) return null;
+function Row({ label, symbols, note, count }: {
+  label: string; symbols: string[]; note?: string;
+  /** The true number, when the list names fewer than there were. */
+  count?: number;
+}) {
+  const n = count ?? symbols.length;
+  if (!n) return null;
+  const held = n - symbols.length;
   return (
     <div>
-      <div className="footnote muted">{label} · {symbols.length}</div>
+      <div className="footnote muted">
+        {label} · {n}
+        {held > 0 && <span className="dim"> · {symbols.length ? `${held} more` : "named"} for subscribers</span>}
+      </div>
       <div className="row wrap" style={{ gap: "var(--gap-xs)", marginTop: 2 }}>
         {symbols.map((symbol) => (
           <TickerLink key={symbol} symbol={symbol} className="badge mono">

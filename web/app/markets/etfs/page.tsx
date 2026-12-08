@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { IndexStrip, IndexStripNote } from "@/components/IndexStrip";
+import { FundSetups } from "@/components/FundSetups";
 import { SectorBoard } from "@/components/SectorBoard";
 import { getEtfBoard, getMeta, hasData } from "@/lib/data";
 import { boardLayers } from "@/lib/etfView";
 import { shortDate } from "@/lib/format";
-import { pct } from "@/lib/sectorShared";
 import { SITE_NAME } from "@/lib/copy";
 
 export const metadata = {
@@ -54,38 +54,8 @@ export default function EtfsPage() {
                 <h2>Fund setups</h2>
                 <span className="kicker">Building or just broke out · {board.screen_count ?? 12} screens</span>
               </div>
-              {board.screens.length === 0 ? (
-                <p className="muted footnote" style={{ margin: 0 }}>No fund is building a setup or breaking out tonight.</p>
-              ) : (
-                <div className="scroll-x">
-                  <table className="data">
-                    <thead>
-                      <tr>
-                        <th className="text">Fund</th><th className="text">Screen</th><th className="text">Stage</th>
-                        <th>Pivot</th><th>From pivot</th><th>Checks</th><th>RS</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {board.screens.map((r) => (
-                        <tr key={`${r.symbol}-${r.screen}`}>
-                          <td className="text">
-                            <Link href={`/etfs/${r.symbol}`} className="mono" style={{ fontWeight: 700 }}>{r.symbol}</Link>
-                            <div className="caption muted">{r.name}{r.group ? ` · ${r.group}` : ""}</div>
-                          </td>
-                          <td className="text">{r.screen_name}</td>
-                          <td className="text">
-                            <span className={`badge ex-stage ex-stage--${r.stage}`}>{r.stage_label}</span>
-                          </td>
-                          <td className="mono">{r.pivot.toFixed(2)}</td>
-                          <td className="mono">{pct(r.now_vs_pivot_pct)}</td>
-                          <td className="mono">{r.met != null ? `${r.met}/${r.total}` : "—"}</td>
-                          <td className="mono">{r.rs ?? "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+              <FundSetups rows={board.screens} gated={Boolean(board.screens_gated)}
+                          total={board.screens_total ?? board.screens.length} />
               <p className="caption muted" style={{ margin: 0 }}>
                 The stock screens&apos; rules on the funds&apos; own prices, kept apart from the stock
                 lists. Their RS floor reads each fund&apos;s RS among the funds. A fund on several

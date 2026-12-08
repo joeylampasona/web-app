@@ -1,5 +1,7 @@
 "use client";
 
+import { Locked } from "./Locked";
+import { useGated } from "@/lib/useGated";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { heat, pct } from "@/lib/sectorShared";
@@ -15,7 +17,16 @@ import { heat, pct } from "@/lib/sectorShared";
  */
 
 type Row = (string | number | null | string[] | number[])[];
-interface File { as_of: string; cols: string[]; presets: Record<string, string>; rows: Row[]; n: number }
+interface File {
+  as_of: string; cols: string[]; presets: Record<string, string>; n: number;
+  /** The whole universe. Only in the subscriber's copy, and in files from
+   *  before the public one became a sample (2026-12). */
+  rows?: Row[];
+  /** The public file: each preset's first rows in its own order, keyed by
+   *  preset ("" is the unfiltered table), and how many each one found. */
+  samples?: Record<string, Row[]>; counts?: Record<string, number>;
+  gated?: boolean; free_rows?: number;
+}
 
 interface Filters {
   q: string; price: number; avgvol: number; vol: number; dvol: number; mcap: number;
@@ -66,13 +77,27 @@ export function Screener() {
       .then(setFile).catch((e) => setError(String(e.message ?? e)));
   }, []);
 
+  // Filtering the whole universe is the subscriber's half. The public file
+  // carries each preset's first rows; a subscriber's page fetches the table.
+  const whole = useGated<File>(file?.gated ? "screener/all.json" : null);
+  const locked = Boolean(file?.gated) && whole.state !== "ready";
+  const table: Row[] = useMemo(() => {
+    if (!file) return [];
+    if (whole.state === "ready" && whole.data?.rows) return whole.data.rows;
+    if (file.rows) return file.rows;
+    return file.samples?.[preset] ?? file.samples?.[""] ?? [];
+  }, [file, whole.state, whole.data, preset]);
+
   const C = useMemo(() => Object.fromEntries((file?.cols ?? []).map((c, i) => [c, i])) as Record<string, number>, [file]);
   const n = (r: Row, k: string) => r[C[k]] as number | null;
 
   const results = useMemo(() => {
     if (!file) return [];
     const q = f.q.trim().toLowerCase();
-    const kept = file.rows.filter((r) => {
+    // A free reader's rows are already the preset's answer, chosen from the
+    // whole universe by the nightly; filtering five rows again would only
+    // hide some of them.
+    const kept = locked ? [...table] : table.filter((r) => {
       const ma = (n(r, "ma") ?? 0) as number;
       if (q && !String(r[C.symbol]).toLowerCase().startsWith(q)
           && !String(r[C.name]).toLowerCase().includes(q)
@@ -106,7 +131,7 @@ export function Screener() {
       return desc ? y - x : x - y;
     });
     return kept;
-  }, [file, f, sort, desc, C]);
+  }, [file, table, locked, f, sort, desc, C]);
 
   const apply = (key: string) => {
     if (preset === key) { setPreset(""); setF(NONE); setSort("dvol"); setDesc(true); return; }
@@ -139,7 +164,14 @@ export function Screener() {
       </div>
       {preset && <p className="caption muted" style={{ margin: 0 }}>{file.presets[preset]}</p>}
 
-      <div className="scr-dials">
+      {locked && whole.state !== "loading" && (
+        <p className="caption muted" style={{ margin: 0 }}>
+          Each preset shows its first {file.free_rows ?? 5} names here. The filters below, and the
+          whole table, come with a subscription.
+        </p>
+      )}
+      <fieldset className="scr-dials" disabled={locked} style={{ border: 0, margin: 0, minWidth: 0,
+                                                                  opacity: locked ? 0.45 : 1 }}>
         <label>Search <input type="search" value={f.q} placeholder="Ticker, name or industry"
                              onChange={(e) => set("q", e.target.value)} /></label>
         <label>Trend <select value={f.trend} onChange={(e) => set("trend", e.target.value as Filters["trend"])}>
@@ -179,10 +211,18 @@ export function Screener() {
         <label className="scr-check"><input type="checkbox" checked={f.sp500} onChange={(e) => set("sp500", e.target.checked)} /> S&amp;P 500</label>
         <label className="scr-check"><input type="checkbox" checked={f.sigs} onChange={(e) => set("sigs", e.target.checked)} /> Desk flagged tonight</label>
         <label className="scr-check"><input type="checkbox" checked={f.early} onChange={(e) => set("early", e.target.checked)} /> Early leader</label>
-      </div>
+      </fieldset>
 
       <div className="between caption muted">
-        <span><span className="mono">{results.length.toLocaleString()}</span> of {file.n.toLocaleString()} stocks</span>
+        <span>
+          {locked ? (
+            <>First <span className="mono">{results.length}</span> of{" "}
+              <span className="mono">{(file.counts?.[preset] ?? file.n).toLocaleString()}</span>{" "}
+              {preset ? "this preset finds" : "stocks"}</>
+          ) : (
+            <><span className="mono">{results.length.toLocaleString()}</span> of {file.n.toLocaleString()} stocks</>
+          )}
+        </span>
         <span>{file.as_of} close</span>
       </div>
 
@@ -246,6 +286,12 @@ export function Screener() {
           </tbody>
         </table>
       </div>
+      {locked && (whole.state === "loading" ? (
+        <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+      ) : (
+        <Locked what="The whole screener: every stock, every filter, in any order"
+                shown={results.length} total={file.counts?.[preset] ?? file.n} />
+      ))}
       {results.length > shown && (
         <button type="button" className="sx-more" onClick={() => setShown((s) => s + PAGE * 3)}>
           Show {Math.min(PAGE * 3, results.length - shown)} more

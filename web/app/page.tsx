@@ -92,6 +92,9 @@ export default function Home() {
       Object.values(diff?.screens ?? {}).flatMap((s) => s.broke_out_today),
     ),
   ].sort();
+  // The lists name only what the public pages show; this is all of them.
+  const brokeOutCount = Object.values(diff?.screens ?? {})
+    .reduce((sum, s) => sum + (s.broke_out_today_count ?? s.broke_out_today.length), 0);
 
   const freshInScreens = (meta?.screens ?? []).reduce(
     (sum, screen) => sum + (screen.stages.fresh_breakout ?? 0), 0,
@@ -300,8 +303,10 @@ export default function Home() {
         <ScreensScale screens={meta?.screens ?? []} />
         <p className="footnote muted" style={{ margin: 0 }}>
           {freshInScreens} fresh breakouts are still inside the buy window.{" "}
-          {screenBreakouts.length === 0 ? (
+          {brokeOutCount === 0 ? (
             <>Nothing new broke out of the screens on this run.</>
+          ) : screenBreakouts.length === 0 ? (
+            <>{brokeOutCount} new on this run, named for subscribers.</>
           ) : (
             <>
               New on this run:{" "}
