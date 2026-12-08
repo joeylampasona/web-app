@@ -23,17 +23,21 @@ export const metadata: Metadata = {
   title: SITE_NAME,
   description: TAGLINE,
   // A pasted link used to render as a grey rectangle with a domain in it. The
-  // banner is a supplied image rather than a generated one, so it is named here
-  // instead of by app/opengraph-image.
+  // banner is a fixed image rather than a generated one, so it is named here
+  // instead of by app/opengraph-image. Drawn in the site's own faces and
+  // colours (2026-12-08); the one before was a generated picture with garbled
+  // lettering and a watermark in its corner. A new banner takes a new file
+  // name: sites that show previews keep a picture by its address.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: TAGLINE,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: SITE_NAME }],
+    images: [{ url: "/share-banner.png", width: 1200, height: 630,
+               alt: "The Tape: bases, breakouts and relative strength, after every close" }],
   },
   twitter: { card: "summary_large_image", title: SITE_NAME,
-             description: TAGLINE, images: ["/og.jpg"] },
+             description: TAGLINE, images: ["/share-banner.png"] },
   manifest: "/manifest.webmanifest",
   // Without this the browser guesses at /favicon.ico, which does not exist,
   // and every page load carries a 404 that hides real ones in the console.

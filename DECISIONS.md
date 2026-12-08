@@ -979,3 +979,16 @@ puts the two serious ones first in the warning colour: 4.02, past results
 can no longer be relied on, and 4.01, an auditor change. Since 2026-12-05
 the desk keeps the item row for those two even when the filing also tripped
 a red-flag keyword, which it used to replace with a bare "red flag".
+
+## A share banner drawn in the site's own style (2026-12-08)
+
+Every page without a card of its own (the Sectors tab, stock lists, the
+legal pages) shared one fixed banner, `og.jpg`: a generated picture of
+glowing chart panels whose small lettering was gibberish ("TIMPLIF CHART")
+and which carried a generator's watermark in its corner. It is replaced by
+`share-banner.png`, set in the site's faces and colours: the lime square and
+wordmark, the tagline, the sections by name, a base that tightens under a
+dashed pivot and breaks out on a volume spike, and a heat strip. It carries
+no figures, so it cannot go stale. A new file name rather than a new picture
+under the old one, because sites that show link previews keep a picture by
+its address. The front page still shares the nightly read card.
