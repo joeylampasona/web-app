@@ -8,6 +8,11 @@ const nextConfig = {
   // The share cards are drawn on the server from the stylesheet's colours
   // and from font files beside the code, read by path at request time, so
   // both are named here rather than left to be noticed.
+  // Indexes & ETFs moved from the Market tab to Sectors (2026-12-08). Links
+  // already shared keep working.
+  async redirects() {
+    return [{ source: "/market/etfs", destination: "/sectors/etfs", permanent: true }];
+  },
   outputFileTracingIncludes: {
     "/**": ["./out/**", "../out/**"],
     "/share/**": ["./assets/fonts/**", "./styles/tokens.css"],

@@ -54,7 +54,7 @@ const TABS: {
   },
   { key: "search", label: "Search", glyph: "search", match: "/search", href: "/search" },
   {
-    key: "market", label: "Market", glyph: "market", match: "/market", also: ["/etfs/"],
+    key: "market", label: "Market", glyph: "market", match: "/market",
     destinations: [
       { group: "The day", href: "/market/breakouts", title: "All breakouts today", blurb: "Every name that cleared its pivot." },
       { href: "/market/news", title: "In the news", blurb: "Headlines for the names this site follows." },
@@ -64,8 +64,7 @@ const TABS: {
       { href: "/market/record", title: "The record", blurb: "Each screen's breakouts counted, and which screens are on watch." },
       { href: "/market/research", title: "What we tested", blurb: "Every question put to real data, with the failures kept." },
       { href: "/market/editions", title: "Back issues", blurb: "Each night's read, kept as it was published." },
-      { group: "The structure", href: "/market/etfs", title: "Indexes & ETFs", blurb: "The indexes and about a hundred funds on one heat map." },
-      { href: "/market/breadth", title: "Breadth", blurb: "How much of the market is participating." },
+      { group: "The structure", href: "/market/breadth", title: "Breadth", blurb: "How much of the market is participating." },
       { href: "/market/rotation", title: "Rotation", blurb: "Strength now against momentum since last month." },
       { href: "/market/sectors", title: "Sector strength", blurb: "Strongest and weakest, heating and cooling." },
       { href: "/market/radar", title: "Strength radar", blurb: "Growth, small caps, equal weight and every group against the market." },
@@ -82,8 +81,9 @@ const TABS: {
     ],
   },
   {
-    key: "sectors", label: "Sectors", glyph: "sectors", match: "/sectors",
+    key: "sectors", label: "Sectors", glyph: "sectors", match: "/sectors", also: ["/etfs/"],
     destinations: [
+      { href: "/sectors/etfs", title: "Indexes & ETFs", blurb: "The indexes and about a hundred funds on one heat map." },
       { href: "/sectors", title: "All sectors", blurb: "Every theme, layer by layer, with tonight's moves." },
       ...(sectorIndex as { slug: string; title: string; part: string | null; layers: number }[]).map((s) => ({
         href: `/sectors/${s.slug}`,

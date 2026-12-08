@@ -21,7 +21,7 @@ export default function EtfsPage() {
     <div className="page stack sector-page" style={{ gap: "var(--pad-xl)" }}>
       <DataBanner meta={meta} />
       <header className="sx-hero">
-        <nav className="sx-crumbs caption"><Link href="/market">Market</Link></nav>
+        <nav className="sx-crumbs caption"><Link href="/sectors">Sectors</Link></nav>
         <h1 className="sx-title">Indexes &amp; ETFs</h1>
         <p className="sx-dek">
           The indexes, then about a hundred funds across the market: sectors, themes, countries,

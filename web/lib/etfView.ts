@@ -37,7 +37,7 @@ export function boardLayers(board: EtfBoard) {
       d1: median(rows.map((r) => r.ret.d1)), w1: median(rows.map((r) => r.ret.w1)),
       m1: median(rows.map((r) => r.ret.m1)), m3: median(rows.map((r) => r.ret.m3)),
     };
-    return { slug: g.slug, name: g.name, style: "", href: `/market/etfs#${g.slug}`, median: median_, rows };
+    return { slug: g.slug, name: g.name, style: "", href: `/sectors/etfs#${g.slug}`, median: median_, rows };
   });
   const seen = new Set<string>();
   const rows = layers.flatMap((l) => l.rows).filter((r) => (seen.has(r.symbol) ? false : (seen.add(r.symbol), true)));

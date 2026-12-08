@@ -1045,3 +1045,7 @@ Each fund page now carries what a stock page does where a fund has it:
   stock screen. On real prices for the 2026-12-07 close, 64 of the 94 funds
   were on at least one screen and 21 were building or fresh (CIBR a fresh
   blue-sky breakout, XLU a fresh triangle).
+
+Moved the same day to the Sectors tab, first in its menu, at `/sectors/etfs`;
+fund pages light the Sectors tab. `/market/etfs` redirects, so links already
+shared still work.
