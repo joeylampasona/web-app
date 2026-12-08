@@ -26,6 +26,7 @@ import { StrengthMatrix } from "@/components/StrengthMatrix";
 import { WeekAhead } from "@/components/WeekAhead";
 import { SITE_NAME } from "@/lib/copy";
 import { SectorSeries } from "@/components/SectorSeries";
+import { listSectors } from "@/lib/sectors";
 import { cardMetadata } from "@/lib/cards/metadata";
 
 /**
@@ -193,9 +194,9 @@ export default function Home() {
       <section className="home-section stack" style={{ gap: "var(--gap-md)" }}>
         <div className="ruled-head">
           <h2>Sector research</h2>
-          <Link href="/sectors" className="kicker" style={{ textDecoration: "underline" }}>All sectors</Link>
+          <Link href="/sectors" className="kicker" style={{ textDecoration: "underline" }}>All {listSectors().length} sectors</Link>
         </div>
-        <SectorSeries compact />
+        <SectorSeries compact latest={5} />
       </section>
 
       <StopPress candidates={[...resting.values()]} />

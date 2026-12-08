@@ -22,8 +22,11 @@ function HeatStrip({ rows }: { rows: NameRead[] }) {
 
 /** One card per series: the basket's line and returns, the day's texture, and
  *  the next dated event. Used on /sectors and, compact, on the home page. */
-export function SectorSeries({ compact = false }: { compact?: boolean }) {
-  const series = listSectors();
+export function SectorSeries({ compact = false, latest }: { compact?: boolean; latest?: number }) {
+  // The index is in publishing order, so the newest series are at its end.
+  // The home page shows only those, newest first; /sectors keeps the full run.
+  const all = listSectors();
+  const series = latest ? all.slice(-latest).reverse() : all;
   return (
     <div className={`sx-series${compact ? " sx-series--compact" : ""}`}>
       {series.map((row) => {
