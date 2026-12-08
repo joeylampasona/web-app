@@ -20,7 +20,7 @@ from publish import schema
 from rankings import breadth, groups, indexes as index_rows
 from rankings import spark
 from backtest.settings import OPTIONS, BacktestSettings
-from rankings import leadership as leadership_mod, radar as radar_mod
+from rankings import etfs as etfs_mod, leadership as leadership_mod, radar as radar_mod
 from rankings import rotation, rs, seasonals, treemap
 
 VERSION = 1
@@ -184,6 +184,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             earnings_reads: list[dict] | None = None,
             eps_records: dict[str, dict] | None = None,
             reported_dates: dict[str, list] | None = None,
+            index_levels: dict | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
     out = out or settings.out_dir()
     written: list[pathlib.Path] = []
@@ -444,6 +445,19 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     if radar_payload:
         written.append(_write(out / "market" / "radar.json", radar_payload))
     written.append(_write(out / "market" / "leadership.json", layers["summary"]))
+
+    # ---- indexes and ETFs ----------------------------------------------
+    # The hand-picked funds of config/etfs.yaml, from bars loaded beside the
+    # universe, and the indexes themselves where Yahoo answered tonight. A page
+    # of their own: nothing here touches a screen or a stock's rating.
+    etf_result = etfs_mod.compute(market)
+    if etf_result:
+        etf_board, etf_files = etf_result
+        etf_board["indexes"] = index_levels or {"as_of": as_of.isoformat(), "rows": [],
+                                                "available": 0}
+        written.append(_write(out / "market" / "etfs.json", etf_board))
+        for symbol, payload in etf_files.items():
+            written.append(_write(out / "etfs" / f"{symbol}.json", payload))
 
     # ---- screens ------------------------------------------------------
     screen_files: dict[str, dict] = {}

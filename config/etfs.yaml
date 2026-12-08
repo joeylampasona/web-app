@@ -1,0 +1,159 @@
+# The funds on the Indexes & ETFs page, hand-picked and grouped.
+#
+# Every one trades as a US equity, so its daily bars already arrive with the
+# grouped-daily call that stores the whole market: adding a fund here costs no
+# request. They are loaded beside the universe, never into it, so no fund ever
+# reaches a screen, a breadth count or a stock's RS rating.
+#
+# Order matters: groups appear on the page in this order, and funds within a
+# group keep it too. `name` is the label a reader sees, short enough for a tile.
+#
+# Leveraged and inverse funds are left out on purpose: they reset daily, so
+# their returns over a week or a month are not the index's and would sit on
+# the map looking like a reading of it.
+
+groups:
+  - slug: broad
+    name: Broad market
+    funds:
+      - [SPY, "S&P 500"]
+      - [QQQ, "Nasdaq-100"]
+      - [DIA, "Dow 30"]
+      - [IWM, "Russell 2000"]
+      - [RSP, "S&P 500 equal weight"]
+      - [MDY, "S&P MidCap 400"]
+      - [IJR, "S&P SmallCap 600"]
+      - [VTI, "Total US market"]
+
+  - slug: style
+    name: Style and factor
+    funds:
+      - [IWF, "Large growth"]
+      - [IWD, "Large value"]
+      - [MTUM, "Momentum"]
+      - [QUAL, "Quality"]
+      - [USMV, "Low volatility"]
+      - [SPHB, "High beta"]
+      - [SCHD, "Dividend payers"]
+      - [ARKK, "Speculative growth"]
+
+  - slug: sectors
+    name: Sectors
+    funds:
+      - [XLK, "Technology"]
+      - [XLC, "Communication"]
+      - [XLY, "Consumer discretionary"]
+      - [XLF, "Financials"]
+      - [XLI, "Industrials"]
+      - [XLV, "Health care"]
+      - [XLE, "Energy"]
+      - [XLB, "Materials"]
+      - [XLRE, "Real estate"]
+      - [XLP, "Consumer staples"]
+      - [XLU, "Utilities"]
+
+  - slug: tech
+    name: Tech and growth themes
+    funds:
+      - [SMH, "Semiconductors"]
+      - [SOXX, "Semiconductors (broad)"]
+      - [IGV, "Software"]
+      - [CIBR, "Cybersecurity"]
+      - [SKYY, "Cloud"]
+      - [BOTZ, "Robotics and AI"]
+      - [QTUM, "Quantum and computing"]
+      - [ARKX, "Space"]
+      - [FINX, "Fintech"]
+      - [BLOK, "Blockchain"]
+
+  - slug: health
+    name: Health
+    funds:
+      - [XBI, "Biotech"]
+      - [IBB, "Biotech, large"]
+      - [IHI, "Medical devices"]
+
+  - slug: cyclicals
+    name: Cyclicals and financials
+    funds:
+      - [KRE, "Regional banks"]
+      - [KBE, "Banks"]
+      - [XHB, "Homebuilders"]
+      - [ITB, "Home construction"]
+      - [XRT, "Retail"]
+      - [IYT, "Transports"]
+      - [JETS, "Airlines"]
+      - [ITA, "Aerospace and defense"]
+      - [PAVE, "Infrastructure"]
+
+  - slug: energy
+    name: Energy and materials
+    funds:
+      - [XOP, "Oil and gas producers"]
+      - [OIH, "Oil services"]
+      - [URA, "Uranium"]
+      - [NLR, "Nuclear"]
+      - [TAN, "Solar"]
+      - [ICLN, "Clean energy"]
+      - [LIT, "Lithium and batteries"]
+      - [XME, "Metals and mining"]
+      - [COPX, "Copper miners"]
+      - [GDX, "Gold miners"]
+      - [SIL, "Silver miners"]
+
+  - slug: world
+    name: Abroad
+    funds:
+      - [EFA, "Developed ex-US"]
+      - [EEM, "Emerging markets"]
+      - [EWJ, "Japan"]
+      - [FXI, "China, large caps"]
+      - [KWEB, "China internet"]
+      - [INDA, "India"]
+      - [EWT, "Taiwan"]
+      - [EWY, "South Korea"]
+      - [EWG, "Germany"]
+      - [EWU, "United Kingdom"]
+      - [EWZ, "Brazil"]
+      - [EWW, "Mexico"]
+      - [EWC, "Canada"]
+
+  - slug: bonds
+    name: Bonds
+    funds:
+      - [BIL, "T-bills"]
+      - [SHY, "Treasuries 1-3y"]
+      - [IEF, "Treasuries 7-10y"]
+      - [TLT, "Treasuries 20y+"]
+      - [TIP, "Inflation-protected"]
+      - [AGG, "US aggregate"]
+      - [LQD, "Investment-grade corporate"]
+      - [HYG, "High yield"]
+      - [EMB, "Emerging-market debt"]
+
+  - slug: real
+    name: Commodities, currencies and crypto
+    funds:
+      - [GLD, "Gold"]
+      - [SLV, "Silver"]
+      - [CPER, "Copper"]
+      - [USO, "Crude oil"]
+      - [UNG, "Natural gas"]
+      - [DBA, "Agriculture"]
+      - [DBC, "Broad commodities"]
+      - [UUP, "US dollar"]
+      - [FXE, "Euro"]
+      - [FXY, "Japanese yen"]
+      - [IBIT, "Bitcoin"]
+      - [ETHA, "Ether"]
+
+# The indexes themselves, which do not trade and so are not in the stored
+# bars. Read from Yahoo once a night; a night Yahoo does not answer shows the
+# index as missing rather than an old number. `tracks` is the fund on this
+# page that follows it, for the link.
+indexes:
+  - ["^GSPC", "S&P 500", SPY]
+  - ["^IXIC", "Nasdaq Composite", QQQ]
+  - ["^DJI", "Dow Jones", DIA]
+  - ["^RUT", "Russell 2000", IWM]
+  - ["^VIX", "VIX", null]

@@ -1428,3 +1428,46 @@ export interface LedgerFile {
   note: string;
   entries: LedgerEntry[];
 }
+
+/** One fund on the Indexes & ETFs page (market/etfs.json, rankings/etfs.py).
+ *  Returns are close to close, in per cent; null where the history is short.
+ *  `suspect` marks a fund whose recent bars hold a move no fund makes (a bad
+ *  print or an unadjusted split): it carries no figures, by design. */
+export interface EtfRow {
+  symbol: string; name: string; group: string; as_of: string;
+  close: number; sessions: number; suspect?: boolean;
+  d1?: number | null; w1?: number | null; m1?: number | null; m3?: number | null;
+  y1?: number | null; ytd?: number | null;
+  vs50?: number | null; vs200?: number | null;
+  high_52w?: number; low_52w?: number; from_high?: number | null;
+  spark?: number[] | null;
+  /** 1-99 against the other funds on the page, not against stocks. */
+  rs: number | null;
+}
+
+/** An index level from Yahoo. `available: false` carries no figure and says why. */
+export interface IndexLevel {
+  symbol: string; name: string; tracks: string | null; available: boolean;
+  why?: string; as_of?: string; close?: number;
+  d1?: number | null; w1?: number | null; m1?: number | null; m3?: number | null;
+  high_52w?: number; from_high?: number | null; spark?: number[] | null;
+}
+
+export interface EtfBoard {
+  as_of: string; count: number; missing: string[];
+  groups: { slug: string; name: string; rows: EtfRow[] }[];
+  /** Funds the Sectors pages name that are not on the map: priced and given
+   *  pages, unranked. Absent on files from before they were read. */
+  others?: EtfRow[];
+  indexes: { as_of: string; rows: IndexLevel[]; available: number };
+}
+
+/** One fund's page (etfs/<SYMBOL>.json). */
+export interface EtfFile extends EtfRow {
+  group_name: string | null;
+  bars: Bar[];
+  sma200: (number | null)[];
+  peers: { symbol: string; name: string; d1: number | null; w1: number | null;
+           m1: number | null; m3: number | null; rs: number | null }[];
+  funds_ranked: number;
+}

@@ -26,6 +26,8 @@ interface Destination {
 
 const TABS: {
   key: string; label: string; glyph: NavIconName; match: string;
+  /** Other path prefixes that belong to this tab: a fund page is part of Market. */
+  also?: string[];
   href?: string; destinations?: Destination[];
 }[] = [
   { key: "home", label: "Today", glyph: "home", match: "/", href: "/" },
@@ -52,7 +54,7 @@ const TABS: {
   },
   { key: "search", label: "Search", glyph: "search", match: "/search", href: "/search" },
   {
-    key: "market", label: "Market", glyph: "market", match: "/market",
+    key: "market", label: "Market", glyph: "market", match: "/market", also: ["/etfs/"],
     destinations: [
       { group: "The day", href: "/market/breakouts", title: "All breakouts today", blurb: "Every name that cleared its pivot." },
       { href: "/market/news", title: "In the news", blurb: "Headlines for the names this site follows." },
@@ -62,7 +64,8 @@ const TABS: {
       { href: "/market/record", title: "The record", blurb: "Each screen's breakouts counted, and which screens are on watch." },
       { href: "/market/research", title: "What we tested", blurb: "Every question put to real data, with the failures kept." },
       { href: "/market/editions", title: "Back issues", blurb: "Each night's read, kept as it was published." },
-      { group: "The structure", href: "/market/breadth", title: "Breadth", blurb: "How much of the market is participating." },
+      { group: "The structure", href: "/market/etfs", title: "Indexes & ETFs", blurb: "The indexes and about a hundred funds on one heat map." },
+      { href: "/market/breadth", title: "Breadth", blurb: "How much of the market is participating." },
       { href: "/market/rotation", title: "Rotation", blurb: "Strength now against momentum since last month." },
       { href: "/market/sectors", title: "Sector strength", blurb: "Strongest and weakest, heating and cooling." },
       { href: "/market/radar", title: "Strength radar", blurb: "Growth, small caps, equal weight and every group against the market." },
@@ -131,7 +134,8 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
   // in the list, would win. It matches exactly and nothing else does.
   const active = pathname === "/"
     ? "home"
-    : TABS.find((t) => t.match !== "/" && pathname.startsWith(t.match))?.key ?? "home";
+    : TABS.find((t) => t.match !== "/" && (pathname.startsWith(t.match)
+        || (t.also ?? []).some((p) => pathname.startsWith(p))))?.key ?? "home";
 
   return (
     <div className="shell">

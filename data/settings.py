@@ -69,6 +69,50 @@ def themes() -> list[dict[str, Any]]:
     return _read("themes.yaml").get("themes", [])
 
 
+@functools.lru_cache(maxsize=1)
+def etfs() -> dict[str, Any]:
+    """config/etfs.yaml: the hand-picked funds and the indexes they track."""
+    try:
+        return _read("etfs.yaml")
+    except FileNotFoundError:
+        return {}
+
+
+def etf_symbols() -> list[str]:
+    """Every fund on the Indexes & ETFs page, in page order, once each."""
+    out: list[str] = []
+    for group in etfs().get("groups", []) or []:
+        for row in group.get("funds", []) or []:
+            out.append(str(row[0]).upper())
+    return list(dict.fromkeys(out))
+
+
+def sector_funds() -> dict[str, str]:
+    """{symbol: label} for every fund the Sectors pages name, from their content.
+
+    Read so those cards can show a price and link to a fund page. They are not
+    on the Indexes & ETFs heat map, which stays the hand-picked list above.
+    """
+    import json  # noqa: PLC0415
+    out: dict[str, str] = {}
+    folder = ROOT / "web" / "content" / "sectors"
+    for path in sorted(folder.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        for etf in payload.get("etfs", []) or []:
+            symbol = str(etf.get("symbol") or "").upper().strip()
+            if not symbol or symbol in out or not symbol.replace(".", "").isalpha():
+                continue
+            holds = str(etf.get("holds") or "").strip().rstrip(".")
+            issuer = str(etf.get("issuer") or "").strip()
+            out[symbol] = f"{issuer}: {holds}" if issuer and holds else (holds or issuer or symbol)
+    return out
+
+
 def get(path: str, default: Any = None) -> Any:
     """Dotted lookup: get('universe.min_price')."""
     node: Any = settings()

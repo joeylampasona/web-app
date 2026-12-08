@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { SectorBoard, type BoardLayer } from "@/components/SectorBoard";
 import { EventList, ReturnRow, SectorLineChart, StandingBar } from "@/components/Sectors";
-import { getMeta, hasData } from "@/lib/data";
+import { etfPrices, getMeta, hasData } from "@/lib/data";
+import { heat, pct } from "@/lib/sectorShared";
 import { longDate, shortDate } from "@/lib/format";
 import { SITE_NAME } from "@/lib/copy";
 import {
@@ -37,7 +38,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
   const summary = summarise(all);
   const line = sectorLine(all);
   const calendar = upcomingCalendar(sector);
-  const tracked = new Set(all.filter((r) => r.standing !== "untracked").map((r) => r.symbol));
+  const funds = etfPrices();
   const layers: BoardLayer[] = sector.layers.map((layer) => {
     const rows = readLayer(sector, layer);
     // The nearest dated event in the layer, flagged only when it is close:
@@ -114,19 +115,32 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
       <section className="stack" style={{ gap: "var(--gap-md)" }}>
         <div className="ruled-head"><h2>One-ticket versions</h2><span className="kicker">ETFs that hold the theme</span></div>
         <div className="sx-etfs">
-          {sector.etfs.map((etf) => (
-            <div key={etf.symbol} className="sx-etf">
-              <div className="between" style={{ alignItems: "baseline", gap: "var(--gap-sm)" }}>
-                <span className="mono sx-etf-sym">{etf.symbol}</span>
-                <span className="caption muted">{etf.issuer}</span>
-              </div>
-              <div className="footnote">{etf.holds}</div>
-              <div className="caption muted">For: {etf.best_for}</div>
-            </div>
-          ))}
+          {sector.etfs.map((etf) => {
+            const fund = funds.get(etf.symbol);
+            const body = (
+              <>
+                <div className="between" style={{ alignItems: "baseline", gap: "var(--gap-sm)" }}>
+                  <span className="mono sx-etf-sym">{etf.symbol}</span>
+                  <span className="caption muted">{etf.issuer}</span>
+                </div>
+                {fund && !fund.suspect && (
+                  <div className="row" style={{ gap: "var(--gap-sm)", alignItems: "baseline", flexWrap: "wrap" }}>
+                    <span className="mono">{fund.close.toFixed(2)}</span>
+                    <span className="mono caption" style={{ background: heat(fund.d1 ?? null, "d1"), padding: "0 4px" }}>{pct(fund.d1)}</span>
+                    <span className="caption muted">month <span className="mono">{pct(fund.m1)}</span></span>
+                  </div>
+                )}
+                <div className="footnote">{etf.holds}</div>
+                <div className="caption muted">For: {etf.best_for}</div>
+              </>
+            );
+            return fund
+              ? <Link key={etf.symbol} href={`/etfs/${etf.symbol}`} className="sx-etf sx-etf--link">{body}</Link>
+              : <div key={etf.symbol} className="sx-etf">{body}</div>;
+          })}
         </div>
         <p className="footnote muted" style={{ margin: 0 }}>
-          {[...sector.etfs].some((e) => !tracked.has(e.symbol)) && "Fund prices are outside this site's universe. "}
+          {sector.etfs.some((e) => !funds.has(e.symbol)) && "A fund with no price here has no bars in tonight's data. "}
           {sector.shelf && <>Also: {sector.shelf}. Leveraged funds reset daily and drift over longer holds.</>}
         </p>
       </section>

@@ -1217,7 +1217,8 @@ table.data th.record-group { text-align: center; border-left: 1px solid var(--bo
   background: var(--surface-1); border: 1px solid var(--border-strong); color: var(--text-primary);
   transition: transform 90ms ease, box-shadow 90ms ease, background 160ms ease;
 }
-button.ticker-link.sx-tile:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px var(--text-primary); z-index: 1; position: relative; }
+a.sx-tile { text-decoration: none; }
+a.sx-tile:hover, button.ticker-link.sx-tile:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px var(--text-primary); z-index: 1; position: relative; }
 .sx-tile.sx-tile--spec, button.ticker-link.sx-tile--spec { border: 2px dashed color-mix(in srgb, var(--text-primary) 55%, transparent); }
 .sx-tile--off { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--surface-2) 5px 7px); color: var(--text-muted); }
 .sx-tile-sym { font-family: var(--font-mono); font-weight: 700; font-size: 13px; }
@@ -1290,6 +1291,8 @@ button.ticker-link.sx-sym { text-decoration: underline; text-decoration-color: v
 .sx-etfs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--gap-sm); }
 .sx-etf { border-top: 3px solid var(--text-primary); padding-top: var(--pad-sm); display: flex; flex-direction: column; gap: 4px; }
 .sx-etf-sym { font-size: 18px; font-weight: 700; }
+.sx-etf--link { color: inherit; text-decoration: none; }
+.sx-etf--link:hover { border-top-color: var(--brand); }
 .sx-note { border-left: 3px solid var(--border-stronger); padding: var(--pad-sm) var(--pad-lg); }
 .sx-series { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--gap-md); }
 .sx-series--compact { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
@@ -1337,3 +1340,30 @@ button.ticker-link.sx-sym { text-decoration: underline; text-decoration-color: v
   .sx-pager-mid { display: none; }
   .sx-line-cap span:nth-child(2) { display: none; }
 }
+
+/* ---- indexes and ETFs (2026-12) ----------------------------------------- */
+.ix-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-sm); }
+.ix-card { display: flex; flex-direction: column; gap: 6px; padding: var(--pad-md); background: var(--surface-1);
+  border: 1px solid var(--border); border-top: 3px solid var(--text-primary); color: inherit; text-decoration: none; }
+a.ix-card:hover { border-color: var(--text-primary); }
+.ix-card--fear { border-top-color: var(--warn); }
+.ix-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.ix-level { font-size: 22px; font-weight: 700; line-height: 1.1; }
+.ix-change { font-size: 14px; font-weight: 600; }
+.ix-windows { display: flex; gap: var(--gap-md); flex-wrap: wrap; }
+.sx-tiles--wide { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.sx-tiles--wide .caption { overflow-wrap: anywhere; }
+.ex-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--gap-lg);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: var(--pad-md) 0; }
+.ex-stats > div { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 640px) {
+  .ix-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ix-card { padding: var(--pad-sm) var(--pad-md); }
+  .ix-card svg { display: none !important; }
+  .ix-level { font-size: 19px; }
+  .sx-hero .ex-price { align-items: flex-start; }
+}
+.ex-price { align-items: flex-end; }
+.ex-range { display: flex; align-items: center; gap: 8px; }
+.ex-range-track { position: relative; flex: 1; height: 6px; background: var(--surface-2); min-width: 60px; }
+.ex-range-track > span { position: absolute; top: -4px; width: 4px; height: 14px; background: var(--text-primary); transform: translateX(-2px); }
