@@ -1,0 +1,1118 @@
+{
+ "slug": "dividend-stocks",
+ "title": "Dividend Stocks",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "13 layers of income: staples, tobacco, healthcare, utilities, REITs, telecom, energy, banks, insurers, tech, industrials, retail and high-yield lenders.",
+ "note": "Yields are the last declared payout times its frequency, over the Dec 7 close. Defensives led into December: utilities, staples and insurers sat near their highs while dividend tech (MSFT, AVGO, QCOM) and banks (JPM, BAC) were under their 50-day. The highest yields (AGNC near 19%, the BDCs at 10-12%) come with the most risk of a cut.",
+ "highlight_label": "Leading: near highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "staples-kings",
+   "name": "Staples Kings",
+   "tagline": "50+ years of raises",
+   "style": "Defensive",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Household brands that raise every year.",
+   "what": "Food, drinks and household goods people use in any economy. Many have raised their dividend for 50+ years.",
+   "how": [
+    "Everyday brands worldwide",
+    "Steady cash flow in recessions",
+    "Raise the payout every year"
+   ],
+   "solid": [
+    {
+     "symbol": "PG",
+     "role": "P&G: 70 yrs of raises, 2.5%",
+     "binary": false
+    },
+    {
+     "symbol": "KO",
+     "role": "Coca-Cola: 64 yrs, 2.2%",
+     "binary": false
+    },
+    {
+     "symbol": "PEP",
+     "role": "PepsiCo: 54 yrs, 4.3%",
+     "binary": false
+    },
+    {
+     "symbol": "CL",
+     "role": "Colgate: 63 yrs of raises",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KMB",
+     "role": "Kimberly-Clark: 4.7%",
+     "binary": false
+    },
+    {
+     "symbol": "CLX",
+     "role": "Clorox: 4.4%, +18% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "GIS",
+     "role": "General Mills: 7.3%, -29% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "SYY",
+     "role": "Sysco: 2.6%, 57 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "HRL",
+     "role": "Hormel: 60 yrs, in a downtrend",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Money rotating to defensives",
+    "KO and PEP raises in Feb (est.)"
+   ],
+   "risks": [
+    "GLP-1 drugs hit food volumes",
+    "GIS and HRL in downtrends"
+   ],
+   "read": "PG is 9% over the 50-day and 1% from its high. PEP yields 4.3% at 20% off its high.",
+   "next": "Jan 11: GIS ex-date  |  Feb: KO, PEP raises (est.)"
+  },
+  {
+   "slug": "tobacco",
+   "name": "Tobacco",
+   "tagline": "Shrinking smokers, big payouts",
+   "style": "High yield",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Cash machines paying 3-6%.",
+   "what": "Cigarette makers moving to pouches and heated tobacco. Volumes shrink, but price hikes keep the cash and dividends coming.",
+   "how": [
+    "Raise prices faster than volumes fall",
+    "Grow nicotine pouches and heated tobacco",
+    "Pay most of their profit out"
+   ],
+   "solid": [
+    {
+     "symbol": "MO",
+     "role": "Altria: 5.6%, 57 yrs of raises",
+     "binary": false
+    },
+    {
+     "symbol": "PM",
+     "role": "Philip Morris: 3.4%, ZYN pouches",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BTI",
+     "role": "BAT: 5.5%",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Nicotine pouches growing",
+    "Share repurchases on top"
+   ],
+   "risks": [
+    "Cigarette volumes fall every year",
+    "Taxes and regulation"
+   ],
+   "read": "MO is 1% from its high. PM is 3% under the 50-day.",
+   "next": "Mid-Dec: MO ex-date (est.)  |  Dec 29: BTI ex-date"
+  },
+  {
+   "slug": "healthcare",
+   "name": "Healthcare",
+   "tagline": "Pharma and devices",
+   "style": "Defensive",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Drugmakers and device makers with long payout records.",
+   "what": "Big pharma and medical devices. Demand does not depend on the economy, and the leaders have decades of raises.",
+   "how": [
+    "Patented drugs and devices",
+    "Refill pipelines as patents expire",
+    "Pay and raise dividends"
+   ],
+   "solid": [
+    {
+     "symbol": "JNJ",
+     "role": "J&J: 64 yrs of raises, 2.0%",
+     "binary": false
+    },
+    {
+     "symbol": "ABBV",
+     "role": "AbbVie: 2.5%",
+     "binary": false
+    },
+    {
+     "symbol": "MRK",
+     "role": "Merck: 2.5%",
+     "binary": false
+    },
+    {
+     "symbol": "AMGN",
+     "role": "Amgen: biotech payer",
+     "binary": false
+    },
+    {
+     "symbol": "ABT",
+     "role": "Abbott: 54 yrs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PFE",
+     "role": "Pfizer: 5.9%",
+     "binary": false
+    },
+    {
+     "symbol": "BMY",
+     "role": "Bristol Myers: 3.9%",
+     "binary": false
+    },
+    {
+     "symbol": "MDT",
+     "role": "Medtronic: 3.1%, 50 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "GILD",
+     "role": "Gilead: 1.9%",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Defensive bid into year-end",
+    "Obesity and cancer pipelines"
+   ],
+   "risks": [
+    "Drug pricing pressure",
+    "Patent cliffs (Keytruda 2028)"
+   ],
+   "read": "JNJ, MRK and PFE sit right on the 50-day. BMY is 5% over.",
+   "next": "Dec 15: MRK ex-date  |  Dec 23: MDT  |  Jan 15: ABBV"
+  },
+  {
+   "slug": "utilities",
+   "name": "Utilities",
+   "tagline": "Power for the AI build",
+   "style": "Rate-sensitive",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Regulated power companies paying 3-4%.",
+   "what": "Regulated electric and gas companies. Rates are set by the state, so earnings are steady, and data centers now add growth.",
+   "how": [
+    "Earn a set return on what they build",
+    "Pass costs to customers",
+    "Pay out most of their profit"
+   ],
+   "solid": [
+    {
+     "symbol": "DUK",
+     "role": "Duke: 3.3%",
+     "binary": false
+    },
+    {
+     "symbol": "SO",
+     "role": "Southern: 3.2%",
+     "binary": false
+    },
+    {
+     "symbol": "NEE",
+     "role": "NextEra: 2.9%, 30 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "XEL",
+     "role": "Xcel Energy",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "D",
+     "role": "Dominion: 3.9%",
+     "binary": false
+    },
+    {
+     "symbol": "AEP",
+     "role": "AEP: 3.0%",
+     "binary": false
+    },
+    {
+     "symbol": "ED",
+     "role": "Con Ed: 2.9%, 53 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "WEC",
+     "role": "WEC Energy: 3.4%",
+     "binary": false
+    },
+    {
+     "symbol": "SRE",
+     "role": "Sempra: 3.2%",
+     "binary": false
+    }
+   ],
+   "none_note": "Nuclear and power-for-AI names are in Nuclear + Energy.",
+   "catalysts": [
+    "Data center power demand",
+    "Fed decision Dec 9"
+   ],
+   "risks": [
+    "Higher bond yields",
+    "Big build plans need new shares"
+   ],
+   "read": "All six are over the 50-day. DUK and ED are within 2% of highs.",
+   "next": "Dec 9: Fed  |  Dec 10: SRE ex-date  |  Feb: Q4 earnings (est.)"
+  },
+  {
+   "slug": "reits",
+   "name": "REITs",
+   "tagline": "Rent checks, paid out",
+   "style": "Rate-sensitive",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Landlords that must pay out 90% of income.",
+   "what": "Real estate trusts own stores, warehouses, towers and casinos. By law they pay out 90% of taxable income.",
+   "how": [
+    "Collect rent on long leases",
+    "Pay out 90% of income",
+    "Borrow to add more property"
+   ],
+   "solid": [
+    {
+     "symbol": "O",
+     "role": "Realty Income: 5.4%, monthly",
+     "binary": false
+    },
+    {
+     "symbol": "PLD",
+     "role": "Prologis: 3.4%, warehouses",
+     "binary": false
+    },
+    {
+     "symbol": "AMT",
+     "role": "American Tower: 3.8%",
+     "binary": false
+    },
+    {
+     "symbol": "PSA",
+     "role": "Public Storage: 3.5%",
+     "binary": false
+    },
+    {
+     "symbol": "SPG",
+     "role": "Simon Property: 4.0%",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VICI",
+     "role": "VICI: 7.5%, casinos",
+     "binary": false
+    },
+    {
+     "symbol": "ADC",
+     "role": "Agree: 4.5%, monthly",
+     "binary": false
+    },
+    {
+     "symbol": "CCI",
+     "role": "Crown Castle: 5.0%",
+     "binary": false
+    },
+    {
+     "symbol": "STAG",
+     "role": "STAG: warehouses",
+     "binary": false
+    },
+    {
+     "symbol": "WPC",
+     "role": "W. P. Carey: net lease",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Lower rates cut borrowing costs",
+    "Monthly payers (O, ADC)"
+   ],
+   "risks": [
+    "Bond yields rising",
+    "Tenant failures"
+   ],
+   "read": "PLD sits on the 50-day. VICI yields 7.5% at 20% off its high.",
+   "next": "Dec 15: CCI, PSA ex-dates  |  Dec 16: PLD, VICI  |  Dec 29: AMT"
+  },
+  {
+   "slug": "telecom",
+   "name": "Telecom",
+   "tagline": "Phone bills pay the dividend",
+   "style": "High yield",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Wireless and cable giants paying 3-6%.",
+   "what": "Wireless and broadband carriers. Monthly bills make cash flow steady, but heavy debt limits raises.",
+   "how": [
+    "Collect monthly phone and internet bills",
+    "Bundle wireless with fiber",
+    "Pay big dividends from steady cash"
+   ],
+   "solid": [
+    {
+     "symbol": "VZ",
+     "role": "Verizon: 5.8%",
+     "binary": false
+    },
+    {
+     "symbol": "T",
+     "role": "AT&T: 4.8%",
+     "binary": false
+    },
+    {
+     "symbol": "TMUS",
+     "role": "T-Mobile: 2.8%",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CMCSA",
+     "role": "Comcast: 5.2%",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Fiber and wireless bundles",
+    "Steady free cash flow"
+   ],
+   "risks": [
+    "Wireless price war",
+    "Heavy debt"
+   ],
+   "read": "VZ is 7% over the 50-day. T and TMUS are 22-25% off their highs.",
+   "next": "Jan 6: CMCSA ex-date  |  Jan 8: VZ  |  Late Jan: VZ, T earnings (est.)"
+  },
+  {
+   "slug": "energy-pipelines",
+   "name": "Energy + Pipelines",
+   "tagline": "Oil cash and toll roads",
+   "style": "High yield",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Oil majors and pipeline partnerships.",
+   "what": "Oil majors pay from production profits. Pipeline partnerships (MLPs) charge fees on volume and pay 6-9%.",
+   "how": [
+    "Majors: pump oil, share the profit",
+    "Pipelines: fees on every barrel moved",
+    "MLPs pay out most of their cash"
+   ],
+   "solid": [
+    {
+     "symbol": "XOM",
+     "role": "Exxon: 2.6%, 44 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "CVX",
+     "role": "Chevron: 3.4%, 39 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "EPD",
+     "role": "Enterprise: 6.1%, 27 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "KMI",
+     "role": "Kinder Morgan: gas pipelines",
+     "binary": false
+    },
+    {
+     "symbol": "WMB",
+     "role": "Williams: 2.9%",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MPLX",
+     "role": "MPLX: 8.5%, 12.5% raise",
+     "binary": false
+    },
+    {
+     "symbol": "ENB",
+     "role": "Enbridge: Canada pipelines",
+     "binary": false
+    }
+   ],
+   "none_note": "The full oil map is in the Oil + Gas series.",
+   "catalysts": [
+    "MPLX raised its payout 12.5%",
+    "Share repurchases on top"
+   ],
+   "risks": [
+    "WTI -11% in a month",
+    "MLPs send K-1 tax forms"
+   ],
+   "read": "XOM is 4% under the 50-day after crude's slide. EPD and MPLX sit on it.",
+   "next": "Dec 11: WMB ex-date  |  Late Jan: XOM, CVX earnings (est.)"
+  },
+  {
+   "slug": "banks-asset-managers",
+   "name": "Banks + Asset Managers",
+   "tagline": "Loans and fees",
+   "style": "Div growth",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Big banks and money managers.",
+   "what": "Banks pay from lending profits; asset managers from fees on money they run. Payouts rise with earnings.",
+   "how": [
+    "Banks earn on loans and deposits",
+    "Managers charge fees on assets",
+    "Raise payouts after stress tests"
+   ],
+   "solid": [
+    {
+     "symbol": "JPM",
+     "role": "JPMorgan: 2.1%",
+     "binary": false
+    },
+    {
+     "symbol": "BLK",
+     "role": "BlackRock: 2.0%",
+     "binary": false
+    },
+    {
+     "symbol": "BAC",
+     "role": "Bank of America: 2.8%",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TROW",
+     "role": "T. Rowe: 5.1%, 40 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "BEN",
+     "role": "Franklin: 3.9%, 46 yrs",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Mid-Jan earnings",
+    "Share repurchases"
+   ],
+   "risks": [
+    "Credit losses",
+    "Rate cuts squeeze lending margins"
+   ],
+   "read": "Weakest corner: JPM is 5% and BAC 8% under the 50-day. BAC is -26% in 3 months.",
+   "next": "Dec 8: BLK ex-date  |  Mid-Jan: JPM, BAC earnings (est.)"
+  },
+  {
+   "slug": "insurers",
+   "name": "Insurers",
+   "tagline": "Premiums in, payouts out",
+   "style": "Div growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Insurers with decades of raises.",
+   "what": "Insurers collect premiums up front and invest them until claims are paid. Higher rates lift that investment income.",
+   "how": [
+    "Collect premiums before paying claims",
+    "Invest the float in bonds",
+    "Raise prices after bad years"
+   ],
+   "solid": [
+    {
+     "symbol": "CB",
+     "role": "Chubb: 34 yrs of raises",
+     "binary": false
+    },
+    {
+     "symbol": "AFL",
+     "role": "Aflac: 2.0%, 42 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "TRV",
+     "role": "Travelers: +42% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MET",
+     "role": "MetLife",
+     "binary": false
+    },
+    {
+     "symbol": "PRU",
+     "role": "Prudential",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Pricing power on premiums",
+    "Higher rates lift investment income"
+   ],
+   "risks": [
+    "Hurricane and wildfire losses",
+    "Low yields (1-2%) on CB, TRV"
+   ],
+   "read": "CB and TRV are within 2% of highs. MET and PRU sit on the 50-day.",
+   "next": "Dec 10: TRV ex-date  |  Dec 11: CB  |  Late Jan: earnings (est.)"
+  },
+  {
+   "slug": "dividend-growth-tech",
+   "name": "Dividend Growth Tech",
+   "tagline": "Small yields, fast raises",
+   "style": "Div growth",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Tech giants that raise every year.",
+   "what": "Tech leaders with yields under 3% but fast dividend growth, plus large share repurchases.",
+   "how": [
+    "Huge free cash flow",
+    "Raise the dividend every year",
+    "Repurchase shares on top"
+   ],
+   "solid": [
+    {
+     "symbol": "MSFT",
+     "role": "Microsoft: raises every year",
+     "binary": false
+    },
+    {
+     "symbol": "AVGO",
+     "role": "Broadcom: raise due in Dec",
+     "binary": false
+    },
+    {
+     "symbol": "TXN",
+     "role": "Texas Instruments: 2.2%",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "IBM",
+     "role": "IBM: 2.5%, 30 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "CSCO",
+     "role": "Cisco: 1.5%",
+     "binary": false
+    },
+    {
+     "symbol": "QCOM",
+     "role": "Qualcomm: 2.4%",
+     "binary": false
+    },
+    {
+     "symbol": "ADI",
+     "role": "Analog Devices: 1.3%",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AVGO raises its dividend each December",
+    "Repurchases dwarf dividends"
+   ],
+   "risks": [
+    "AI trade cooling",
+    "Yields under 1% (MSFT, AVGO)"
+   ],
+   "read": "Weakest layer: MSFT is 11%, QCOM 10% and AVGO 8% under the 50-day.",
+   "next": "Mid-Dec: AVGO earnings + raise (est.)  |  Jan 4: CSCO ex-date"
+  },
+  {
+   "slug": "industrial-aristocrats",
+   "name": "Industrial Aristocrats",
+   "tagline": "Decades of raises",
+   "style": "Div growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Industrials that raised through every recession.",
+   "what": "Manufacturers, payroll and logistics firms with 35-59 years of raises. Tied to the economy but built to keep paying.",
+   "how": [
+    "Tools, payroll, defense and shipping",
+    "Keep margins high in downturns",
+    "Raise the dividend every year"
+   ],
+   "solid": [
+    {
+     "symbol": "ITW",
+     "role": "Illinois Tool Works: 56 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "ADP",
+     "role": "ADP: 51 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "GD",
+     "role": "General Dynamics: 35 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "UNP",
+     "role": "Union Pacific: 1.9%",
+     "binary": false
+    },
+    {
+     "symbol": "EMR",
+     "role": "Emerson: 69 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "LMT",
+     "role": "Lockheed Martin",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "UPS",
+     "role": "UPS: 5.7%",
+     "binary": false
+    },
+    {
+     "symbol": "SWK",
+     "role": "Stanley B&D: 3.1%, 59 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "MMM",
+     "role": "3M: rebuilding",
+     "binary": false
+    },
+    {
+     "symbol": "GPC",
+     "role": "Genuine Parts: 3.4%, 70 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "DOV",
+     "role": "Dover: 71 yrs",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Reshoring and defense budgets",
+    "Raises through recessions"
+   ],
+   "risks": [
+    "Slowing factory orders",
+    "UPS cutting Amazon volume"
+   ],
+   "read": "UPS is 11% over the 50-day, ADP 9%. ITW sits near it.",
+   "next": "Dec 11: ADP ex-date  |  Dec 31: ITW  |  Jan 15: GD"
+  },
+  {
+   "slug": "retail-restaurants",
+   "name": "Retail + Restaurants",
+   "tagline": "Everyday spending",
+   "style": "Div growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Retailers and restaurants with long raise streaks.",
+   "what": "Home improvement, big-box retail and restaurants. Cash from everyday spending funds steady raises.",
+   "how": [
+    "Everyday goods and meals",
+    "Franchise fees (MCD) are steady",
+    "Raise the payout every year"
+   ],
+   "solid": [
+    {
+     "symbol": "MCD",
+     "role": "McDonald's: 2.7%, 51 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "HD",
+     "role": "Home Depot: 2.6%",
+     "binary": false
+    },
+    {
+     "symbol": "LOW",
+     "role": "Lowe's: 2.1%, 54 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "WMT",
+     "role": "Walmart: 53 yrs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TGT",
+     "role": "Target: 2.6%, 55 yrs",
+     "binary": false
+    },
+    {
+     "symbol": "SBUX",
+     "role": "Starbucks: 2.3%",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Housing turn helps HD and LOW",
+    "Value menus drive traffic"
+   ],
+   "risks": [
+    "Consumer slowdown",
+    "Tariffs on goods"
+   ],
+   "read": "All five are over the 50-day. TGT is 1% from its high, +82% YTD.",
+   "next": "Jan 20: LOW ex-date  |  Late Feb: HD, LOW earnings (est.)"
+  },
+  {
+   "slug": "bdcs-mortgage-reits",
+   "name": "BDCs + Mortgage REITs",
+   "tagline": "10%+ yields, real risk",
+   "style": "High yield",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Lenders paying 10-19%. Payouts get cut.",
+   "what": "Business development companies lend to private companies; mortgage REITs hold home loans. Yields are high because the risk is.",
+   "how": [
+    "Lend at high rates to mid-size firms",
+    "Pay out 90% of income",
+    "mREITs borrow to hold mortgage bonds"
+   ],
+   "solid": [
+    {
+     "symbol": "ARCC",
+     "role": "Ares Capital: 10.2%",
+     "binary": false
+    },
+    {
+     "symbol": "MAIN",
+     "role": "Main Street: monthly + extras",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "OBDC",
+     "role": "Blue Owl Capital: 11.7%",
+     "binary": false
+    },
+    {
+     "symbol": "HTGC",
+     "role": "Hercules: 12.1%",
+     "binary": false
+    },
+    {
+     "symbol": "AGNC",
+     "role": "AGNC: 18.6%, monthly",
+     "binary": false
+    },
+    {
+     "symbol": "FSK",
+     "role": "FS KKR",
+     "binary": false
+    },
+    {
+     "symbol": "NLY",
+     "role": "Annaly: mortgage REIT",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Private credit income",
+    "Lower rates help mREIT book values"
+   ],
+   "risks": [
+    "Payouts get cut when credit sours",
+    "AGNC -28% in 3 months"
+   ],
+   "read": "MAIN is 3% over the 50-day. AGNC is 9% under it.",
+   "next": "Dec 8: MAIN ex-date  |  Dec 15: ARCC  |  Dec 31: OBDC"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "SCHD",
+   "issuer": "Schwab",
+   "holds": "100 quality payers: cash flow + dividend growth.",
+   "best_for": "Core income"
+  },
+  {
+   "symbol": "VIG",
+   "issuer": "Vanguard",
+   "holds": "Stocks with 10+ years of raises.",
+   "best_for": "Dividend growth"
+  },
+  {
+   "symbol": "VYM",
+   "issuer": "Vanguard",
+   "holds": "Broad high-yield US stocks.",
+   "best_for": "Higher yield"
+  },
+  {
+   "symbol": "HDV",
+   "issuer": "iShares",
+   "holds": "75 high-yield, financially strong payers.",
+   "best_for": "Defensive yield"
+  },
+  {
+   "symbol": "JEPI",
+   "issuer": "JPMorgan",
+   "holds": "Large caps plus covered calls. Monthly.",
+   "best_for": "Monthly income"
+  }
+ ],
+ "shelf": "NOBL, SDY (aristocrats), DGRO, SPYD (top 80 yielders)",
+ "calendar": [
+  {
+   "date": "2026-12-08",
+   "when": null,
+   "symbol": "BLK",
+   "binary": false,
+   "title": "BlackRock ex-dividend",
+   "detail": "$5.73 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-08",
+   "when": null,
+   "symbol": "MAIN",
+   "binary": false,
+   "title": "Main Street ex-dividend",
+   "detail": "Monthly payout",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "Moves every yield stock",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "SPG",
+   "binary": false,
+   "title": "Simon Property ex-dividend",
+   "detail": "$2.30 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "TRV",
+   "binary": false,
+   "title": "Travelers ex-dividend",
+   "detail": "$1.25 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-11",
+   "when": null,
+   "symbol": "ADP",
+   "binary": false,
+   "title": "ADP ex-dividend",
+   "detail": "$1.90 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-11",
+   "when": null,
+   "symbol": "CB",
+   "binary": false,
+   "title": "Chubb ex-dividend",
+   "detail": "$1.02 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "AVGO",
+   "binary": false,
+   "title": "Broadcom",
+   "detail": "Earnings and the yearly dividend raise",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": "2026-12-15",
+   "when": null,
+   "symbol": "MRK",
+   "binary": false,
+   "title": "Merck ex-dividend",
+   "detail": "$0.88 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-15",
+   "when": null,
+   "symbol": "ARCC",
+   "binary": false,
+   "title": "Ares Capital ex-dividend",
+   "detail": "$0.48 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-15",
+   "when": null,
+   "symbol": "CCI",
+   "binary": false,
+   "title": "Crown Castle ex-dividend",
+   "detail": "$1.0625 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-16",
+   "when": null,
+   "symbol": "PLD",
+   "binary": false,
+   "title": "Prologis ex-dividend",
+   "detail": "$1.07 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-16",
+   "when": null,
+   "symbol": "VICI",
+   "binary": false,
+   "title": "VICI ex-dividend",
+   "detail": "$0.46 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-23",
+   "when": null,
+   "symbol": "MDT",
+   "binary": false,
+   "title": "Medtronic ex-dividend",
+   "detail": "$0.72 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-29",
+   "when": null,
+   "symbol": "AMT",
+   "binary": false,
+   "title": "American Tower ex-dividend",
+   "detail": "$1.79 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-31",
+   "when": null,
+   "symbol": "ITW",
+   "binary": false,
+   "title": "Illinois Tool Works ex-dividend",
+   "detail": "$1.72 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-08",
+   "when": null,
+   "symbol": "VZ",
+   "binary": false,
+   "title": "Verizon ex-dividend",
+   "detail": "$0.7075 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-15",
+   "when": null,
+   "symbol": "ABBV",
+   "binary": false,
+   "title": "AbbVie ex-dividend",
+   "detail": "$1.82 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-15",
+   "when": null,
+   "symbol": "GD",
+   "binary": false,
+   "title": "General Dynamics ex-dividend",
+   "detail": "$1.59 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-20",
+   "when": null,
+   "symbol": "LOW",
+   "binary": false,
+   "title": "Lowe's ex-dividend",
+   "detail": "$1.25 a share",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Feb",
+   "symbol": "KO",
+   "binary": false,
+   "title": "Coca-Cola",
+   "detail": "Yearly dividend raise",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Feb",
+   "symbol": "PEP",
+   "binary": false,
+   "title": "PepsiCo",
+   "detail": "Yearly dividend raise",
+   "kind": "event",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Ex-dividend dates are as declared, from The Tape's catalyst feed. Own the stock before the ex-date to get that payout."
+}

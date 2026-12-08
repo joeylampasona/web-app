@@ -110,5 +110,12 @@
   "part": null,
   "layers": 8,
   "dek": "8 layers of oil: integrated majors, shale producers, oilfield services, offshore and subsea, refiners, midstream, Canada and international, and royalties."
+ },
+ {
+  "slug": "dividend-stocks",
+  "title": "Dividend Stocks",
+  "part": null,
+  "layers": 13,
+  "dek": "13 layers of income: staples, tobacco, healthcare, utilities, REITs, telecom, energy, banks, insurers, tech, industrials, retail and high-yield lenders."
  }
 ]
