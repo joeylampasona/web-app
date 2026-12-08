@@ -1613,3 +1613,6 @@ a.ix-card:hover { background: var(--surface-2); }
 .tab-lock { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em;
             text-transform: uppercase; border: 1px solid currentColor; padding: 0 4px; margin-left: 6px;
             vertical-align: 1px; opacity: 0.8; }
+.sx-held { display: flex; align-items: center; gap: 6px; padding: 10px; min-height: 46px;
+           border: 1px dashed var(--border-strong); color: var(--text-muted); font-size: var(--size-footnote); }
+.sx-held:hover { border-color: var(--rule); color: var(--text-primary); }

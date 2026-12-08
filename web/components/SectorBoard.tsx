@@ -27,6 +27,9 @@ export interface BoardLayer {
   rows: NameRead[];
   /** A short note pinned to the block, such as a dated event inside the window. */
   flag?: string | null;
+  /** How many names the layer has when the reader is not shown them: the
+   *  series pages are a preview, and the names are the subscriber's. */
+  held?: number;
 }
 
 const PERIODS: Period[] = ["d1", "w1", "m1", "m3"];
@@ -97,9 +100,15 @@ function HeatMap({ layers, period }: { layers: BoardLayer[]; period: Period }) {
               {pct(l.median[period])}
             </span>
           </Link>
-          <div className="sx-tiles">
-            {l.rows.map((r) => <Tile key={`${r.tier}-${r.symbol}`} r={r} period={period} />)}
-          </div>
+          {l.held ? (
+            <Link href={l.href} className="sx-held">
+              <span className="mono">{l.held}</span> names <span className="tab-lock">paid</span>
+            </Link>
+          ) : (
+            <div className="sx-tiles">
+              {l.rows.map((r) => <Tile key={`${r.tier}-${r.symbol}`} r={r} period={period} />)}
+            </div>
+          )}
         </div>
       ))}
     </div>

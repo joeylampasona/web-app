@@ -1,8 +1,9 @@
 import { shortDate } from "@/lib/format";
-import {
-  PERIOD_LABEL, STANDING, type CalendarEntry, type Period, type Returns, type SectorLine,
-  type SectorSummary, type Standing,
-} from "@/lib/sectors";
+// Values come from the module a browser can load; lib/sectors reads files and
+// is server-only, so only its types are taken from it. That lets the
+// subscriber's copy of a series page draw these in the browser.
+import { PERIOD_LABEL, STANDING, type Period, type Returns, type Standing } from "@/lib/sectorShared";
+import type { CalendarEntry, SectorLine, SectorSummary } from "@/lib/sectors";
 
 /** The colour a layer's style is drawn in. Decoration, not data: the style is
  *  always written out in words beside it. */

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataBanner, NoData } from "@/components/DataBanner";
-import { SectorBoard, type BoardLayer } from "@/components/SectorBoard";
+import { HeldLayer, LayerBody } from "@/components/SeriesGate";
 import { ReturnRow, toneVar } from "@/components/Sectors";
 import { getMeta, hasData } from "@/lib/data";
-import { longDate } from "@/lib/format";
 import { SITE_NAME } from "@/lib/copy";
 import { getSector, layerHighlighted, listSectors, medianReturns, readLayer } from "@/lib/sectors";
+import { isHeld } from "@/lib/sectorView";
 
 export function generateStaticParams() {
   return listSectors().flatMap((s) =>
@@ -32,10 +32,9 @@ export default async function LayerPage({ params }: { params: Promise<{ slug: st
   const hl = sector.highlight_mode === "events" ? layerHighlighted(sector, rows) : layer.highlight;
   const prev = index > 0 ? sector.layers[index - 1] : null;
   const next = index < sector.layers.length - 1 ? sector.layers[index + 1] : null;
-  const board: BoardLayer[] = [{
-    slug: layer.slug, name: layer.name, style: layer.style,
-    href: `/sectors/${sector.slug}/${layer.slug}`, median: medianReturns(rows), rows,
-  }];
+  // Every layer after the first is the subscriber's: the page carries what
+  // the layer is and how it moved, and HeldLayer fetches the rest.
+  const held = isHeld(index);
 
   return (
     <div className="page stack sector-page" style={{ gap: "var(--pad-xl)" }}>
@@ -63,45 +62,13 @@ export default async function LayerPage({ params }: { params: Promise<{ slug: st
         </div>
       </header>
 
-      <section className="sx-explain">
-        <div className="stack" style={{ gap: "var(--gap-md)" }}>
-          <p className="sx-lead">{layer.what}</p>
-          <ol className="sx-steps">
-            {layer.how.map((h, i) => (
-              <li key={h}><span className="sx-step-num mono">{i + 1}</span><span>{h}</span></li>
-            ))}
-          </ol>
-        </div>
-        <blockquote className="sx-read">
-          <div className="label-caps caption">The read</div>
-          <p>{layer.read}</p>
-          {layer.next && <div className="caption">Next dated: {layer.next}</div>}
-          <div className="caption sx-read-date">
-            {layer.read_date && layer.read_date !== sector.written
-              ? <>Updated {longDate(layer.read_date)} · first written {longDate(sector.written)}</>
-              : <>Written {longDate(sector.written)}</>}
-          </div>
-        </blockquote>
-      </section>
-
-      <section className="stack" style={{ gap: "var(--gap-md)" }}>
-        <div className="ruled-head"><h2>The names</h2><span className="kicker">Solid and speculative</span></div>
-        {layer.solid.length === 0 && (
-          <p className="footnote muted" style={{ margin: 0 }}>No solid name in this layer. {layer.none_note ?? ""}</p>
-        )}
-        <SectorBoard layers={board} rows={rows} showLayer={false} showMap={false} showMovers={false} />
-      </section>
-
-      <section className="sx-twin">
-        <div>
-          <div className="label-caps caption gain">What could lift it</div>
-          <ul className="sx-ticks sx-ticks--up">{layer.catalysts.map((c) => <li key={c}>{c}</li>)}</ul>
-        </div>
-        <div>
-          <div className="label-caps caption loss">What could sink it</div>
-          <ul className="sx-ticks sx-ticks--down">{layer.risks.map((c) => <li key={c}>{c}</li>)}</ul>
-        </div>
-      </section>
+      {held ? (
+        <HeldLayer slug={sector.slug} layer={layer.slug} what={layer.what} names={rows.length}
+                   series={sector.title} />
+      ) : (
+        <LayerBody layer={layer} rows={rows} href={`/sectors/${sector.slug}/${layer.slug}`}
+                   written={sector.written} />
+      )}
 
       <nav className="sx-pager">
         {prev ? (

@@ -1,18 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataBanner, NoData } from "@/components/DataBanner";
-import { SectorBoard, type BoardLayer } from "@/components/SectorBoard";
-import { EventList, ReturnRow, SectorLineChart, StandingBar } from "@/components/Sectors";
+import { SeriesGate } from "@/components/SeriesGate";
+import { ReturnRow, SectorLineChart, StandingBar } from "@/components/Sectors";
 import { etfPrices, getMeta, hasData } from "@/lib/data";
 import { heat, pct } from "@/lib/sectorShared";
 import { longDate, shortDate } from "@/lib/format";
 import { SITE_NAME } from "@/lib/copy";
 import {
-  getSector, lineReturns, listSectors, medianReturns, readLayer, readSector,
-  sectorLine, summarise, upcomingCalendar,
+  getSector, lineReturns, listSectors, readSector, sectorLine, summarise,
 } from "@/lib/sectors";
+import { seriesView } from "@/lib/sectorView";
 
-const FLAG_DAYS = 14;
 
 export function generateStaticParams() {
   return listSectors().map((s) => ({ slug: s.slug }));
@@ -37,23 +36,11 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
   const all = readSector(sector);
   const summary = summarise(all);
   const line = sectorLine(all);
-  const calendar = upcomingCalendar(sector);
   const funds = etfPrices();
-  const layers: BoardLayer[] = sector.layers.map((layer) => {
-    const rows = readLayer(sector, layer);
-    // The nearest dated event in the layer, flagged only when it is close:
-    // with a two-month window most layers have one, and a flag on most is a
-    // flag on none.
-    const soonest = Math.min(...rows.map((r) => r.event?.days ?? Infinity));
-    const flag = soonest <= FLAG_DAYS ? (soonest === 0 ? "event today" : `event in ${soonest}d`)
-      : sector.highlight_mode === "editorial" && layer.highlight ? sector.highlight_label : null;
-    return {
-      slug: layer.slug, name: layer.name, style: layer.style,
-      href: `/sectors/${sector.slug}/${layer.slug}`,
-      median: medianReturns(rows), rows,
-      flag,
-    };
-  });
+  // What everyone is shown: the first layer whole, the rest in outline. The
+  // names in a held layer are not in this page at all; SeriesGate fetches
+  // them for a subscriber.
+  const view = seriesView(sector, false);
   const asOf = getMeta()?.as_of;
 
   return (
@@ -75,42 +62,18 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
         <SectorLineChart line={line} uid={sector.slug} />
       </header>
 
-      <section className="stack" style={{ gap: "var(--gap-md)" }}>
-        <div className="ruled-head">
-          <h2>What&apos;s working</h2>
-          <span className="kicker">{all.length} names · {sector.layers.length} layers · {shortDate(asOf)} close</span>
-        </div>
-        <SectorBoard layers={layers} rows={all} />
-      </section>
-
-      <section className="stack" style={{ gap: "var(--gap-md)" }}>
-        <div className="ruled-head">
-          <h2>Against the 50-day</h2>
-          <span className="kicker">{summary.tracked} tracked names</span>
-        </div>
-        <StandingBar s={summary} />
-      </section>
-
-      {calendar.length > 0 && (
-        <section className="stack" style={{ gap: "var(--gap-md)" }}>
-          <div className="ruled-head"><h2>Coming up</h2><span className="kicker">{calendar.length} dated events</span></div>
-          <EventList items={calendar.filter((e) => e.date)} />
-          {calendar.some((e) => !e.date) && (
-            <div className="sx-later">
-              <div className="label-caps caption muted">Expected, no date set yet</div>
-              <ul>
-                {calendar.filter((e) => !e.date).map((e, i) => (
-                  <li key={`${e.symbol}-${i}`}>
-                    <span className="mono sx-sym">{e.symbol || "Sector-wide"}</span> {e.title}
-                    <span className="caption muted"> · {e.when}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {sector.calendar_note && <p className="footnote muted" style={{ margin: 0 }}>{sector.calendar_note}</p>}
-        </section>
-      )}
+      <SeriesGate slug={sector.slug} view={view}
+                  kicker={`${all.length} names · ${sector.layers.length} layers · ${shortDate(asOf)} close`}
+                  calendarNote={sector.calendar_note}
+                  between={(
+                    <section className="stack" style={{ gap: "var(--gap-md)" }}>
+                      <div className="ruled-head">
+                        <h2>Against the 50-day</h2>
+                        <span className="kicker">{summary.tracked} tracked names</span>
+                      </div>
+                      <StandingBar s={summary} />
+                    </section>
+                  )} />
 
       <section className="stack" style={{ gap: "var(--gap-md)" }}>
         <div className="ruled-head"><h2>One-ticket versions</h2><span className="kicker">ETFs that hold the theme</span></div>

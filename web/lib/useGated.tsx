@@ -26,7 +26,17 @@ export type GatedState<T> =
   | { state: "ready"; data: T }
   | { state: "error"; data: null; detail: string };
 
+/** A document behind the paywall, by its path in the gated store. */
 export function useGated<T>(path: string | null): GatedState<T> {
+  return useGatedUrl<T>(path ? `/api/gated?path=${encodeURIComponent(path)}` : null);
+}
+
+/**
+ * Anything a subscriber's route serves. The route decides who may read it;
+ * this only carries the reader's token there and reports what came back, so a
+ * second route behind the paywall needs no second copy of the handshake.
+ */
+export function useGatedUrl<T>(path: string | null): GatedState<T> {
   const { signedIn, ready: authReady } = useAuth();
   const [result, setResult] = useState<GatedState<T>>({ state: "loading", data: null });
 
@@ -58,8 +68,7 @@ export function useGated<T>(path: string | null): GatedState<T> {
       }
       try {
         const response = await fetch(
-          `/api/gated?path=${encodeURIComponent(path)}`,
-          { headers: { Authorization: `Bearer ${session.access_token}` } },
+          path, { headers: { Authorization: `Bearer ${session.access_token}` } },
         );
         if (!alive) return;
         // 404 is what the route returns both for "no such document" and for
