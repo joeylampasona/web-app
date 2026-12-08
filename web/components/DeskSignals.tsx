@@ -1,4 +1,5 @@
 import type { DeskRun, DeskSignal, DeskStory, DeskTrack } from "@/lib/types";
+import { eightKItems, eightKLabel, eightKSerious } from "@/lib/eightK";
 
 /**
  * Signals from the Market Desk — a separate overnight scanner that sweeps the
@@ -41,20 +42,11 @@ const REASON_LABEL: Record<string, string> = {
   OI_BUILD: "A new options position opened",
 };
 
-/** 8-K item codes are the filing's own reference; spelling out the common ones
- *  is more use than the number, and the number is kept for the rest. */
-function label(reason: string): string {
+/** A row's headline. 8-K rows are named item by item from the filing's own
+ *  list (lib/eightK), not from the one item in `reason`. */
+function label(reason: string, items: string[] | null): string {
+  if (items) return eightKLabel(items);
   if (REASON_LABEL[reason]) return REASON_LABEL[reason];
-  const item = /^8K_(.+)$/.exec(reason);
-  if (item) {
-    const named: Record<string, string> = {
-      "1.01": "Entered a material agreement",
-      "2.02": "Reported results",
-      "5.02": "A director or officer changed",
-      "8.01": "Other material event",
-    };
-    return named[item[1]] ?? `8-K item ${item[1]}`;
-  }
   // New reasons appear within a major version. Informational, not an error.
   return reason.replace(/_/g, " ").toLowerCase();
 }
@@ -153,15 +145,24 @@ export function DeskSignals({
     <div className="stack" style={{ gap: "var(--gap-sm)" }}>
       {story && <Story story={story} />}
       {signals.map((s, i) => {
+        const items = eightKItems(s.reason, s.detail);
+        const serious = eightKSerious(items);
         const body = (
           <>
             <div className="between">
-              <span className="footnote">{label(s.reason)}</span>
+              <span className="footnote" style={serious ? { color: "var(--warn)", fontWeight: 600 } : undefined}>
+                {label(s.reason, items)}
+              </span>
               <span className="caption dim">
                 {SOURCE_LABEL[s.source] ?? s.source} · {s.as_of}
               </span>
             </div>
-            {s.detail && (
+            {items ? (
+              <div className="caption dim">
+                8-K item{items.length > 1 ? "s" : ""} {items.join(", ")}
+                {serious && " — an auditor change or a restatement notice; read the filing."}
+              </div>
+            ) : s.detail && (
               <div className="caption dim">
                 {s.detail}
                 {s.suspect && " — the scanner believes this is a corporate action "
