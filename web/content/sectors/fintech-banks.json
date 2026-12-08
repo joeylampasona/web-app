@@ -87,9 +87,25 @@
      "symbol": "BLK",
      "role": "BlackRock: largest asset manager",
      "binary": false
+    },
+    {
+     "symbol": "RJF",
+     "role": "Raymond James: wealth + banking",
+     "binary": false
     }
    ],
-   "speculative": [],
+   "speculative": [
+    {
+     "symbol": "EVR",
+     "role": "Evercore: advisory",
+     "binary": false
+    },
+    {
+     "symbol": "PJT",
+     "role": "PJT Partners: advisory",
+     "binary": false
+    }
+   ],
    "none_note": "Brokers (HOOD, SCHW, IBKR) are covered in Crypto.",
    "catalysts": [
     "IPO and deal pipeline (SpaceX, Quantinuum)",
@@ -131,9 +147,20 @@
      "symbol": "KKR",
      "role": "KKR: private equity + credit",
      "binary": false
+    },
+    {
+     "symbol": "ARES",
+     "role": "Ares: private credit",
+     "binary": false
     }
    ],
-   "speculative": [],
+   "speculative": [
+    {
+     "symbol": "OWL",
+     "role": "Blue Owl: private credit, -39% YTD",
+     "binary": false
+    }
+   ],
    "none_note": "Large managers; the risk is credit quality, not size.",
    "catalysts": [
     "Fundraising from wealthy investors",
@@ -175,12 +202,32 @@
      "symbol": "TFC",
      "role": "Truist",
      "binary": false
+    },
+    {
+     "symbol": "FITB",
+     "role": "Fifth Third: Midwest regional",
+     "binary": false
+    },
+    {
+     "symbol": "MTB",
+     "role": "M&T: Northeast regional",
+     "binary": false
+    },
+    {
+     "symbol": "HBAN",
+     "role": "Huntington: Midwest regional",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "WAL",
      "role": "Western Alliance: higher risk",
+     "binary": false
+    },
+    {
+     "symbol": "KEY",
+     "role": "KeyCorp",
      "binary": false
     }
    ],
@@ -280,6 +327,11 @@
      "symbol": "COF",
      "role": "Capital One: owns Discover",
      "binary": false
+    },
+    {
+     "symbol": "SYF",
+     "role": "Synchrony: store cards",
+     "binary": false
     }
    ],
    "speculative": [
@@ -340,6 +392,11 @@
      "symbol": "FIS",
      "role": "FIS: -61% YTD, cut outlook",
      "binary": false
+    },
+    {
+     "symbol": "CPAY",
+     "role": "Corpay: business payments",
+     "binary": false
     }
    ],
    "speculative": [
@@ -395,12 +452,27 @@
      "symbol": "SPGI",
      "role": "S&P Global: ratings + indexes",
      "binary": false
+    },
+    {
+     "symbol": "MCO",
+     "role": "Moody's: ratings",
+     "binary": false
+    },
+    {
+     "symbol": "TW",
+     "role": "Tradeweb: bond trading",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "MSCI",
      "role": "MSCI: indexes, near highs",
+     "binary": false
+    },
+    {
+     "symbol": "MKTX",
+     "role": "MarketAxess: bond trading",
      "binary": false
     }
    ],

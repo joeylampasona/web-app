@@ -4,7 +4,7 @@
  "part": null,
  "written": "2026-12-07",
  "dek": "7 layers of medical devices: surgical robotics, heart and vascular, diabetes tech, orthopedics, imaging, specialty devices and hospital supplies.",
- "note": "Medtech was the healthy corner of the market: 11 of 15 solid names sat at or over their 50-day and XLV was up about 20% on the year. The exceptions were Boston Scientific, down 54% on slowing Watchman referrals and AFib share losses, and Insulet, down 53% after its type 2 diabetes push stumbled. Boston Scientific's $374-a-share deal for Penumbra was still pending, so PEN is left out of the picks.",
+ "note": "Medtech was the healthy corner of the market: 13 of 18 solid names sat at or over their 50-day and XLV was up about 20% on the year. The exceptions were Boston Scientific, down 54% on slowing Watchman referrals and AFib share losses, and Insulet, down 53% after its type 2 diabetes push stumbled. Boston Scientific's $374-a-share deal for Penumbra was still pending, so PEN is left out of the picks.",
  "highlight_label": "Catalyst within 60 days",
  "highlight_mode": "editorial",
  "layers": [
@@ -267,6 +267,16 @@
      "symbol": "LIVN",
      "role": "LivaNova: neuromodulation, +60% YTD",
      "binary": false
+    },
+    {
+     "symbol": "COO",
+     "role": "Cooper: contact lenses",
+     "binary": false
+    },
+    {
+     "symbol": "ALGN",
+     "role": "Align: clear aligners",
+     "binary": false
     }
    ],
    "speculative": [
@@ -322,12 +332,22 @@
      "symbol": "STE",
      "role": "Steris: sterilization",
      "binary": false
+    },
+    {
+     "symbol": "ICUI",
+     "role": "ICU Medical: IV therapy",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "TFX",
      "role": "Teleflex: catheters, +38% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "MMSI",
+     "role": "Merit Medical: catheters",
      "binary": false
     }
    ],

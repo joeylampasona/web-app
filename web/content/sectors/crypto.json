@@ -238,6 +238,11 @@
      "symbol": "BTDR",
      "role": "Bitdeer: mining + rig maker",
      "binary": false
+    },
+    {
+     "symbol": "HUT",
+     "role": "Hut 8: mining + AI",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -282,6 +287,11 @@
     {
      "symbol": "GLXY",
      "role": "Galaxy: trading, lending, AI sites",
+     "binary": false
+    },
+    {
+     "symbol": "BTGO",
+     "role": "BitGo: crypto custody, -86% YTD",
      "binary": false
     }
    ],

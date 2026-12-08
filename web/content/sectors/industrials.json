@@ -4,7 +4,7 @@
  "part": null,
  "written": "2026-12-07",
  "dek": "8 layers of the US industrial economy: automation, machinery, distribution, railroads, trucking, steel, building materials and engineering.",
- "note": "The ISM manufacturing index read 55.4 in November, an 11th straight month of expansion and near a four-year high, with new orders and hiring rising. 15 of 20 solid names held their 50-day. Caterpillar was the exception, down about 44% since June as the AI-power trade unwound despite a record backlog. Union Pacific's deal for Norfolk Southern was under STB review with no decision date. Data-center builders and grid names live in the AI and Nuclear + Energy series.",
+ "note": "The ISM manufacturing index read 55.4 in November, an 11th straight month of expansion and near a four-year high, with new orders and hiring rising. 21 of 31 solid names held their 50-day. Caterpillar was the exception, down about 44% since June as the AI-power trade unwound despite a record backlog. Union Pacific's deal for Norfolk Southern was under STB review with no decision date. Data-center builders and grid names live in the AI and Nuclear + Energy series.",
  "highlight_label": "Catalyst within 60 days",
  "highlight_mode": "editorial",
  "layers": [
@@ -43,6 +43,11 @@
     {
      "symbol": "CGNX",
      "role": "Cognex: machine vision",
+     "binary": false
+    },
+    {
+     "symbol": "ZBRA",
+     "role": "Zebra: scanners + warehouse robots",
      "binary": false
     }
    ],
@@ -86,6 +91,11 @@
     {
      "symbol": "PH",
      "role": "Parker: motion control, aerospace",
+     "binary": false
+    },
+    {
+     "symbol": "PCAR",
+     "role": "PACCAR: heavy trucks",
      "binary": false
     }
    ],
@@ -131,6 +141,21 @@
     {
      "symbol": "GWW",
      "role": "Grainger: MRO leader, +46% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "WCC",
+     "role": "Wesco: electrical + data center",
+     "binary": false
+    },
+    {
+     "symbol": "MSM",
+     "role": "MSC Industrial: MRO",
+     "binary": false
+    },
+    {
+     "symbol": "AIT",
+     "role": "Applied Industrial: bearings + automation",
      "binary": false
     }
    ],
@@ -182,6 +207,16 @@
      "symbol": "NSC",
      "role": "Norfolk Southern: being acquired",
      "binary": false
+    },
+    {
+     "symbol": "CP",
+     "role": "CPKC: US-Canada-Mexico rail",
+     "binary": false
+    },
+    {
+     "symbol": "CNI",
+     "role": "CN: Canadian rail",
+     "binary": false
     }
    ],
    "speculative": [],
@@ -221,12 +256,27 @@
      "symbol": "JBHT",
      "role": "J.B. Hunt: intermodal",
      "binary": false
+    },
+    {
+     "symbol": "SAIA",
+     "role": "Saia: LTL",
+     "binary": false
+    },
+    {
+     "symbol": "CHRW",
+     "role": "C.H. Robinson: freight brokerage",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "XPO",
      "role": "XPO: LTL, +46% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "KNX",
+     "role": "Knight-Swift: truckload",
      "binary": false
     }
    ],
@@ -265,6 +315,11 @@
     {
      "symbol": "STLD",
      "role": "Steel Dynamics: mini-mills",
+     "binary": false
+    },
+    {
+     "symbol": "CMC",
+     "role": "Commercial Metals: rebar",
      "binary": false
     }
    ],
@@ -360,6 +415,16 @@
     {
      "symbol": "J",
      "role": "Jacobs: water, infrastructure",
+     "binary": false
+    },
+    {
+     "symbol": "FLR",
+     "role": "Fluor: engineering + construction",
+     "binary": false
+    },
+    {
+     "symbol": "KBR",
+     "role": "KBR: government + engineering",
      "binary": false
     }
    ],

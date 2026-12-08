@@ -44,6 +44,16 @@
      "symbol": "TMQ",
      "role": "Trilogy Metals: Alaska copper, US stake",
      "binary": false
+    },
+    {
+     "symbol": "HBM",
+     "role": "Hudbay: copper + gold",
+     "binary": false
+    },
+    {
+     "symbol": "ERO",
+     "role": "Ero Copper: Brazil",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -142,6 +152,21 @@
      "symbol": "B",
      "role": "Barrick: gold + copper (was GOLD)",
      "binary": false
+    },
+    {
+     "symbol": "KGC",
+     "role": "Kinross: gold producer",
+     "binary": false
+    },
+    {
+     "symbol": "AU",
+     "role": "AngloGold Ashanti",
+     "binary": false
+    },
+    {
+     "symbol": "GFI",
+     "role": "Gold Fields",
+     "binary": false
     }
    ],
    "speculative": [
@@ -194,6 +219,16 @@
      "symbol": "HL",
      "role": "Hecla: largest US silver miner",
      "binary": false
+    },
+    {
+     "symbol": "EXK",
+     "role": "Endeavour Silver",
+     "binary": false
+    },
+    {
+     "symbol": "SSRM",
+     "role": "SSR Mining: gold + silver",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -231,6 +266,11 @@
     {
      "symbol": "WPM",
      "role": "Wheaton: gold + silver streams",
+     "binary": false
+    },
+    {
+     "symbol": "RGLD",
+     "role": "Royal Gold: royalties + streams",
      "binary": false
     }
    ],
@@ -277,6 +317,11 @@
     {
      "symbol": "CRML",
      "role": "Critical Metals: Greenland deposit",
+     "binary": false
+    },
+    {
+     "symbol": "NB",
+     "role": "NioCorp: niobium + rare earths",
      "binary": false
     }
    ],
@@ -327,6 +372,11 @@
     {
      "symbol": "SGML",
      "role": "Sigma: Brazil hard rock",
+     "binary": false
+    },
+    {
+     "symbol": "ATLX",
+     "role": "Atlas Lithium: Brazil",
      "binary": false
     }
    ],

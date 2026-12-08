@@ -94,6 +94,11 @@
      "symbol": "CRDO",
      "role": "Credo: active electrical cables",
      "binary": false
+    },
+    {
+     "symbol": "SITM",
+     "role": "SiTime: timing chips",
+     "binary": false
     }
    ],
    "none_note": null,

@@ -78,6 +78,11 @@
      "symbol": "CHKP",
      "role": "Laggard catch-up. Mature, repurchases, value",
      "binary": false
+    },
+    {
+     "symbol": "RDWR",
+     "role": "Radware: DDoS + app security",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -166,12 +171,22 @@
      "symbol": "PANW",
      "role": "Owns CyberArk: privileged access",
      "binary": false
+    },
+    {
+     "symbol": "MSFT",
+     "role": "Microsoft: Entra, the largest security vendor",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "SAIL",
      "role": "SailPoint, identity governance",
+     "binary": false
+    },
+    {
+     "symbol": "YOU",
+     "role": "Clear: identity verification",
      "binary": false
     }
    ],
@@ -358,6 +373,11 @@
      "symbol": "AKAM",
      "role": "DDoS and bot protection, turnaround",
      "binary": false
+    },
+    {
+     "symbol": "ATEN",
+     "role": "A10 Networks: app delivery + DDoS",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -536,6 +556,11 @@
     {
      "symbol": "SAIC",
      "role": "Higher budget risk",
+     "binary": false
+    },
+    {
+     "symbol": "TLS",
+     "role": "Telos: government identity + security",
      "binary": false
     }
    ],

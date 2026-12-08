@@ -4,7 +4,7 @@
  "part": null,
  "written": "2026-12-07",
  "dek": "11 layers from the defense primes and missile defense to launch, satellites and space infrastructure.",
- "note": "15 of 20 solid names held their 50-day, the opposite of the AI groups. Democrats won both chambers on Nov 3 and defense fell the next day before recovering; the FY2027 budget fight runs from about $1 trillion to the $1.5 trillion request, and stopgap funding expires Dec 11. Defense IT rallied on raised guidance. SpaceX has traded as SPCX since its June IPO and is in merger talks with Tesla; space small caps were 7-32% under their 50-day.",
+ "note": "16 of 21 solid names held their 50-day, the opposite of the AI groups. Democrats won both chambers on Nov 3 and defense fell the next day before recovering; the FY2027 budget fight runs from about $1 trillion to the $1.5 trillion request, and stopgap funding expires Dec 11. Defense IT rallied on raised guidance. SpaceX has traded as SPCX since its June IPO and is in merger talks with Tesla; space small caps were 7-32% under their 50-day.",
  "highlight_label": "Report or deadline within 60 days",
  "highlight_mode": "events",
  "layers": [
@@ -278,6 +278,16 @@
      "symbol": "RCAT",
      "role": "Red Cat: Army drone program",
      "binary": false
+    },
+    {
+     "symbol": "ONDS",
+     "role": "Ondas: drones",
+     "binary": false
+    },
+    {
+     "symbol": "UMAC",
+     "role": "Unusual Machines: drone parts",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -320,6 +330,11 @@
     {
      "symbol": "HEI",
      "role": "HEICO: replacement parts, reports Dec 15",
+     "binary": false
+    },
+    {
+     "symbol": "HWM",
+     "role": "Howmet: engine parts + fasteners",
      "binary": false
     }
    ],
@@ -423,6 +438,11 @@
      "symbol": "ASTS",
      "role": "AST SpaceMobile: direct-to-cell",
      "binary": false
+    },
+    {
+     "symbol": "GSAT",
+     "role": "Globalstar: Apple satellite partner",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -467,6 +487,11 @@
      "symbol": "SPIR",
      "role": "Spire: space data, weather",
      "binary": false
+    },
+    {
+     "symbol": "SATL",
+     "role": "Satellogic: Earth imaging",
+     "binary": false
     }
    ],
    "none_note": "All small and unprofitable. No steady name.",
@@ -510,6 +535,11 @@
     {
      "symbol": "VOYG",
      "role": "Voyager: Starlab station",
+     "binary": false
+    },
+    {
+     "symbol": "SPCE",
+     "role": "Virgin Galactic: space tourism",
      "binary": false
     }
    ],

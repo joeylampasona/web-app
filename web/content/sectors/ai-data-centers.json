@@ -83,6 +83,21 @@
      "symbol": "APLD",
      "role": "Applied Digital: CoreWeave leases",
      "binary": false
+    },
+    {
+     "symbol": "WULF",
+     "role": "TeraWulf: Fluidstack leases",
+     "binary": false
+    },
+    {
+     "symbol": "CORZ",
+     "role": "Core Scientific: CoreWeave host",
+     "binary": false
+    },
+    {
+     "symbol": "HUT",
+     "role": "Hut 8: AI sites + mining",
+     "binary": false
     }
    ],
    "none_note": "All levered conversions. No steady name yet.",
@@ -206,6 +221,11 @@
      "symbol": "WDC",
      "role": "WD: hard drives, +69% YTD",
      "binary": false
+    },
+    {
+     "symbol": "NTAP",
+     "role": "NetApp: enterprise storage",
+     "binary": false
     }
    ],
    "speculative": [
@@ -250,6 +270,16 @@
     {
      "symbol": "NVT",
      "role": "nVent: liquid cooling, enclosures",
+     "binary": false
+    },
+    {
+     "symbol": "TT",
+     "role": "Trane: chillers",
+     "binary": false
+    },
+    {
+     "symbol": "JCI",
+     "role": "Johnson Controls: data center cooling",
      "binary": false
     }
    ],
@@ -386,12 +416,22 @@
      "symbol": "FIX",
      "role": "Comfort Systems: mechanical, modular",
      "binary": false
+    },
+    {
+     "symbol": "MTZ",
+     "role": "MasTec: power + data center builds",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "STRL",
      "role": "Sterling: site prep, -72% from high",
+     "binary": false
+    },
+    {
+     "symbol": "DY",
+     "role": "Dycom: fiber + data center wiring",
      "binary": false
     }
    ],

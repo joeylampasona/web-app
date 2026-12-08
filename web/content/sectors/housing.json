@@ -4,7 +4,7 @@
  "part": null,
  "written": "2026-12-07",
  "dek": "7 layers of the housing market: homebuilders, building products, home improvement, mortgage lenders, title and the GSEs, portals and brokers, and single-family rentals.",
- "note": "Mortgage rates were 7.21% and the 10-year yield near 5%, with a Fed hike expected Dec 9. Even so, 12 of 16 solid names held their 50-day: home improvement and the big builders led as owners remodel instead of moving. Volume-driven names were broken: UWM, Opendoor and the Fannie Mae and Freddie Mac shares (IPOs delayed to 2027) were down 66-82% on the year. Toll Brothers reported after the close on Dec 7, after these figures.",
+ "note": "Mortgage rates were 7.21% and the 10-year yield near 5%, with a Fed hike expected Dec 9. Even so, 15 of 21 solid names held their 50-day: home improvement and the big builders led as owners remodel instead of moving. Volume-driven names were broken: UWM, Opendoor and the Fannie Mae and Freddie Mac shares (IPOs delayed to 2027) were down 66-82% on the year. Toll Brothers reported after the close on Dec 7, after these figures.",
  "highlight_label": "Catalyst within 60 days",
  "highlight_mode": "editorial",
  "layers": [
@@ -36,6 +36,16 @@
     {
      "symbol": "LEN",
      "role": "Lennar: reports Dec 16",
+     "binary": false
+    },
+    {
+     "symbol": "TOL",
+     "role": "Toll Brothers: luxury",
+     "binary": false
+    },
+    {
+     "symbol": "NVR",
+     "role": "NVR: asset-light builder",
      "binary": false
     }
    ],
@@ -91,6 +101,16 @@
     {
      "symbol": "BLDR",
      "role": "Builders FirstSource: lumber, -45% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "CSL",
+     "role": "Carlisle: roofing",
+     "binary": false
+    },
+    {
+     "symbol": "JHX",
+     "role": "James Hardie: siding + decking (AZEK)",
      "binary": false
     }
    ],
@@ -182,6 +202,11 @@
      "symbol": "RKT",
      "role": "Rocket: owns Mr. Cooper servicing",
      "binary": false
+    },
+    {
+     "symbol": "PFSI",
+     "role": "PennyMac: servicing + lending",
+     "binary": false
     }
    ],
    "speculative": [
@@ -238,6 +263,11 @@
     {
      "symbol": "FMCC",
      "role": "Freddie Mac (OTC): IPO delayed",
+     "binary": false
+    },
+    {
+     "symbol": "STC",
+     "role": "Stewart: title insurance",
      "binary": false
     }
    ],

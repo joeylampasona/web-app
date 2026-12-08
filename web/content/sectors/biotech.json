@@ -36,6 +36,21 @@
      "symbol": "MRK",
      "role": "Merck: Keytruda, oncology",
      "binary": false
+    },
+    {
+     "symbol": "JNJ",
+     "role": "J&J: pharma + medtech",
+     "binary": false
+    },
+    {
+     "symbol": "AZN",
+     "role": "AstraZeneca: oncology leader",
+     "binary": false
+    },
+    {
+     "symbol": "NVS",
+     "role": "Novartis: global pharma",
+     "binary": false
     }
    ],
    "speculative": [
@@ -98,6 +113,11 @@
      "symbol": "AMGN",
      "role": "MariTide monthly shot",
      "binary": false
+    },
+    {
+     "symbol": "GPCR",
+     "role": "Structure: oral GLP-1",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -141,6 +161,16 @@
     {
      "symbol": "REGN",
      "role": "Regeneron: Dupixent, Eylea",
+     "binary": false
+    },
+    {
+     "symbol": "INCY",
+     "role": "Incyte: Jakafi, dermatology",
+     "binary": false
+    },
+    {
+     "symbol": "UTHR",
+     "role": "United Therapeutics: lung disease",
      "binary": false
     }
    ],
@@ -333,6 +363,11 @@
      "symbol": "DYN",
      "role": "DYNE-251, Duchenne",
      "binary": true
+    },
+    {
+     "symbol": "WVE",
+     "role": "Wave: RNA editing",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -428,6 +463,11 @@
      "symbol": "MLTX",
      "role": "sonelokimab, skin disease",
      "binary": true
+    },
+    {
+     "symbol": "IMVT",
+     "role": "Immunovant: FcRn antibodies",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -465,6 +505,11 @@
     {
      "symbol": "ACAD",
      "role": "Acadia: Nuplazid, Daybue",
+     "binary": false
+    },
+    {
+     "symbol": "NBIX",
+     "role": "Neurocrine: Ingrezza",
      "binary": false
     }
    ],
@@ -522,6 +567,11 @@
     {
      "symbol": "AGIO",
      "role": "Agios: mitapivat, sickle cell",
+     "binary": false
+    },
+    {
+     "symbol": "RARE",
+     "role": "Ultragenyx: rare genetic disease",
      "binary": false
     }
    ],
@@ -651,6 +701,16 @@
      "symbol": "DHR",
      "role": "Danaher: bioprocessing",
      "binary": false
+    },
+    {
+     "symbol": "A",
+     "role": "Agilent: lab instruments",
+     "binary": false
+    },
+    {
+     "symbol": "WAT",
+     "role": "Waters: lab instruments",
+     "binary": false
     }
    ],
    "speculative": [
@@ -696,6 +756,11 @@
      "symbol": "MEDP",
      "role": "Medpace: biotech-focused",
      "binary": false
+    },
+    {
+     "symbol": "CRL",
+     "role": "Charles River: preclinical research",
+     "binary": false
     }
    ],
    "speculative": [
@@ -735,6 +800,11 @@
     {
      "symbol": "NTRA",
      "role": "Natera: prenatal plus cancer tests",
+     "binary": false
+    },
+    {
+     "symbol": "QGEN",
+     "role": "Qiagen: molecular testing",
      "binary": false
     }
    ],

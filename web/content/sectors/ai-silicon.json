@@ -38,6 +38,11 @@
      "symbol": "CBRS",
      "role": "Cerebras: wafer-scale chips, recent IPO",
      "binary": false
+    },
+    {
+     "symbol": "QCOM",
+     "role": "Qualcomm: AI200 data center chips",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -122,6 +127,11 @@
     {
      "symbol": "GFS",
      "role": "GlobalFoundries: mature nodes, photonics",
+     "binary": false
+    },
+    {
+     "symbol": "UMC",
+     "role": "UMC: mature-node foundry",
      "binary": false
     }
    ],
@@ -266,6 +276,11 @@
      "symbol": "ONTO",
      "role": "Onto: packaging inspection",
      "binary": false
+    },
+    {
+     "symbol": "NVMI",
+     "role": "Nova: metrology",
+     "binary": false
     }
    ],
    "speculative": [
@@ -277,6 +292,16 @@
     {
      "symbol": "AEHR",
      "role": "Aehr: burn-in test, very volatile",
+     "binary": false
+    },
+    {
+     "symbol": "CAMT",
+     "role": "Camtek: packaging inspection",
+     "binary": false
+    },
+    {
+     "symbol": "COHU",
+     "role": "Cohu: chip test",
      "binary": false
     }
    ],
@@ -316,6 +341,11 @@
      "symbol": "ENTG",
      "role": "Entegris: chemicals and filtration",
      "binary": false
+    },
+    {
+     "symbol": "APD",
+     "role": "Air Products: industrial gases",
+     "binary": false
     }
    ],
    "speculative": [
@@ -327,6 +357,11 @@
     {
      "symbol": "ICHR",
      "role": "Ichor: fluid delivery, high beta",
+     "binary": false
+    },
+    {
+     "symbol": "MKSI",
+     "role": "MKS: subsystems + lasers",
      "binary": false
     }
    ],
@@ -471,6 +506,16 @@
      "symbol": "ADI",
      "role": "Analog Devices: analog leader",
      "binary": false
+    },
+    {
+     "symbol": "TXN",
+     "role": "Texas Instruments: analog leader",
+     "binary": false
+    },
+    {
+     "symbol": "ON",
+     "role": "onsemi: silicon carbide power",
+     "binary": false
     }
    ],
    "speculative": [
@@ -526,6 +571,11 @@
      "symbol": "JBL",
      "role": "Jabil: AI data center manufacturing",
      "binary": false
+    },
+    {
+     "symbol": "FLEX",
+     "role": "Flex: AI racks + power",
+     "binary": false
     }
    ],
    "speculative": [
@@ -537,6 +587,11 @@
     {
      "symbol": "SANM",
      "role": "Sanmina: AI racks, ZT Systems unit",
+     "binary": false
+    },
+    {
+     "symbol": "PLXS",
+     "role": "Plexus: contract manufacturing",
      "binary": false
     }
    ],
