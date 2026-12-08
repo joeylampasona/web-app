@@ -62,7 +62,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
 
       <header className="sx-hero">
         <nav className="sx-crumbs caption">
-          <Link href="/sectors">Sectors</Link>
+          <Link href="/sectors">Sector series</Link>
           {sector.part && <span> / {sector.part}</span>}
         </nav>
         <div className="sx-hero-top">

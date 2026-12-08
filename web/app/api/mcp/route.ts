@@ -105,7 +105,7 @@ export async function POST(request: Request) {
  *  server never starts one, and the specification's answer for that is 405. */
 export function GET() {
   return rpcError(405, -32000,
-                  "This endpoint answers POSTed JSON-RPC only. See /mcp for how to connect.",
+                  "This endpoint answers POSTed JSON-RPC only. See /research/made/ai for how to connect.",
                   { Allow: "POST, OPTIONS" });
 }
 

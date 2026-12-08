@@ -73,7 +73,7 @@ export function StrengthMatrix({ radar, edges }: {
         )}
         {trimmed && (
           <> The {edges} strongest and {edges} weakest of {all.length} groups.{" "}
-            <Link href="/market/radar" style={{ textDecoration: "underline" }}>The full matrix</Link>
+            <Link href="/markets/sectors/radar" style={{ textDecoration: "underline" }}>The full matrix</Link>
           </>
         )}
       </p>

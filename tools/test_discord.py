@@ -120,7 +120,7 @@ check("the post opens with the session as a day", content.splitlines()[0],
 check("one line a screen", content.splitlines()[1], "  VCP: 386 (2 fresh, 40 forming)")
 check("the card says how many checks are in gear", embeds[0]["title"],
       "Mixed: 2 of 4 checks in gear")
-check("links to the back issue", embeds[0]["url"], "https://thetape.cc/market/editions/2026-11-20")
+check("links to the back issue", embeds[0]["url"], "https://thetape.cc/research/record/editions/2026-11-20")
 check("and carries the picture, addressed by session", embeds[0]["image"]["url"],
       "https://thetape.cc/share/read.png?v=2026-11-20")
 check("no picture when the site has not caught up",
@@ -440,7 +440,7 @@ check("the furthest above, with screen and day", lines[4],
       "Furthest above: `AAA` +6.0% (VCP, Tue), `CCC` +1.0% (Flat base, Fri), "
       "`BBB` -3.0% (VCP, Wed)")
 check("it ends on the page that has them all", lines[-1],
-      "Every breakout and how it went: https://thetape.cc/market/followthrough")
+      "Every breakout and how it went: https://thetape.cc/research/record/followthrough")
 check("a week with nothing at all says nothing",
       discord.wrap_message({"screens": {}}, {"editions": []}, dt.date(2026, 11, 20)), None)
 

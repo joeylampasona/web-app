@@ -195,7 +195,7 @@ const listScreensTool: Tool = {
           key: s.key, name: s.name, direction: file?.direction ?? "long",
           looks_for: clip(file?.description, 260),
           names_on_it: s.total, by_stage: s.stages,
-          page: `${SITE}/screens/${s.key}`,
+          page: `${SITE}/stocks/setups/${s.key}`,
         };
       }),
     });
@@ -263,7 +263,7 @@ const getScreenTool: Tool = {
         : undefined,
       units: "pivot and close in dollars; now_vs_pivot_pct, base_depth_pct in percent; base_weeks in weeks; rvol is volume against its own average; rs_rating is a 1-99 rank.",
       stages: byStage,
-      page: `${SITE}/screens/${file.screen}`,
+      page: `${SITE}/stocks/setups/${file.screen}`,
     }, `Ask for one stage at a time with the "stage" argument: ${stages.join(", ")}.`);
   },
 };
@@ -454,7 +454,7 @@ const getEarningsTool: Tool = {
         symbol: r.symbol, name: r.name, report_date: r.report_date,
         takeaway: r.takeaway, verdict: r.verdict,
       })),
-      page: `${SITE}/market/earnings`,
+      page: `${SITE}/stocks/earnings`,
     });
   },
 };
@@ -509,7 +509,7 @@ const getMarketContextTool: Tool = {
                                                    "flip_pct", "call_wall", "put_wall"])),
             sectors: gamma.sectors.map((r) => pick(r, ["symbol", "label", "net", "regime"])) }
         : null,
-      pages: [`${SITE}/market/breadth`, `${SITE}/market/gamma`],
+      pages: [`${SITE}/markets/breadth`, `${SITE}/stocks/options/gamma`],
     });
   },
 };

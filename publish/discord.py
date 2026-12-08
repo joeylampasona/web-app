@@ -145,7 +145,7 @@ def edition_message(meta: dict, edition: dict | None, *, behind: int = 0,
         embed: dict = {
             "title": f"{edition.get('headline', 'The read')}: {in_gear} of {cells} "
                      f"checks in gear",
-            "url": f"{site()}/market/editions/{session}",
+            "url": f"{site()}/research/record/editions/{session}",
             "description": "\n".join(
                 [edition.get("blurb") or ""]
                 + [f"• {line}" for line in edition.get("checks") or []]).strip()[:1500],
@@ -197,7 +197,7 @@ def new_on_screens(diff: dict, meta: dict) -> str | None:
     if not lines:
         return None
     return "\n".join(["**New on a screen**: started forming a base last night"]
-                     + lines + [f"<{site()}/screens>"])
+                     + lines + [f"<{site()}/stocks/setups>"])
 
 
 # ------------------------------------------------------ the morning line
@@ -240,7 +240,7 @@ def morning_line(upcoming: dict, releases: dict, on_screen: dict[str, str],
                          f"is on a screen.")
     if fomc or due:
         lines.append("Data due: " + "; ".join(fomc + due[:8]))
-    lines.append(f"<{site()}/market/calendar>")
+    lines.append(f"<{site()}/markets/calendar>")
     return "\n".join(lines)
 
 
@@ -741,7 +741,7 @@ def week_ahead_message(upcoming: dict, on_screen: dict[str, str],
             lines.append(f"{label}: none on a screen · {others} in the universe")
     if any(s in implied for due in by_day.values() for s in due if s in on_screen):
         lines.append("_± is the move the options price for the report._")
-    lines.append(f"<{site()}/market/calendar>")
+    lines.append(f"<{site()}/markets/calendar>")
     return "\n".join(lines)
 
 
@@ -895,5 +895,5 @@ def wrap_message(follow: dict, editions: dict, as_of: dt.date) -> str | None:
             lines.append("Furthest below: " + ", ".join(below))
     else:
         lines.append("Nothing broke out on the base screens this week.")
-    lines.append(f"Every breakout and how it went: {site()}/market/followthrough")
+    lines.append(f"Every breakout and how it went: {site()}/research/record/followthrough")
     return "\n".join(lines)

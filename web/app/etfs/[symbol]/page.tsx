@@ -47,8 +47,8 @@ export default async function EtfPage({ params }: { params: Promise<{ symbol: st
 
       <header className="sx-hero">
         <nav className="sx-crumbs caption">
-          <Link href="/sectors">Sectors</Link> / <Link href="/sectors/etfs">Indexes &amp; ETFs</Link>
-          {fund.group_name && <> / <Link href={`/sectors/etfs#${fund.group}`}>{fund.group_name}</Link></>}
+          <Link href="/markets/etfs">Markets</Link> / <Link href="/markets/etfs">Indexes &amp; ETFs</Link>
+          {fund.group_name && <> / <Link href={`/markets/etfs#${fund.group}`}>{fund.group_name}</Link></>}
         </nav>
         <div className="sx-hero-top">
           <div className="stack" style={{ gap: "var(--gap-xs)", minWidth: 0 }}>

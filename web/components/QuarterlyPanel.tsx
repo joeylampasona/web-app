@@ -277,7 +277,7 @@ export function QuarterlyPanel({ q, symbol, name }: {
         From the company&rsquo;s 10-Q and 10-K filings, by Market Desk&rsquo;s rules.
         Every line, the takeaway and the final read are fixed rules on the
         filed numbers; nothing reads the press release, and none of it enters a
-        screen or a rating. <Link href="/market/earnings">Every recent reporter</Link>.
+        screen or a rating. <Link href="/stocks/earnings">Every recent reporter</Link>.
       </p>
     </div>
   );

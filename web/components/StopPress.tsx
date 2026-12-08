@@ -109,7 +109,7 @@ export function StopPress({ candidates }: { candidates: PivotCandidate[] }) {
                 </>
               )}
             </span>
-            <Link href={`/screens/${row.screen}`} className="caption stop-press-screen">
+            <Link href={`/stocks/setups/${row.screen}`} className="caption stop-press-screen">
               {row.screenName}
             </Link>
           </div>
@@ -119,7 +119,7 @@ export function StopPress({ candidates }: { candidates: PivotCandidate[] }) {
         {through.length > shown.length && <>The {shown.length} trading heaviest are shown. </>}
         A price above a level on a quote fifteen to twenty minutes old. It is
         not a close above it; tonight&rsquo;s run decides that.{" "}
-        <Link href="/market/breakouts" style={{ textDecoration: "underline" }}>
+        <Link href="/stocks/setups" style={{ textDecoration: "underline" }}>
           Yesterday&rsquo;s confirmed breakouts
         </Link>
       </p>

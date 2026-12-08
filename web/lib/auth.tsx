@@ -119,7 +119,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const requireSignUp = useCallback((reason: string) => {
     setPromptReason(reason);
     setLinkState({ kind: "idle" });
-    const next = encodeURIComponent(pathname || "/screens");
+    const next = encodeURIComponent(pathname || "/stocks/setups");
     router.push(`/signin?reason=${encodeURIComponent(reason)}&next=${next}`);
   }, [pathname, router]);
 

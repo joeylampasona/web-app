@@ -31,10 +31,10 @@ export function ScreensScale({ screens }: { screens: ScreenMeta[] }) {
         {[rows.slice(0, half), rows.slice(half)].map((col, i) => (
           <div key={i}>
             {col.map((s) => (
-              <Link key={s.key} href={`/screens/${s.key}`} className="scale-row"
+              <Link key={s.key} href={`/stocks/setups/${s.key}`} className="scale-row"
                     aria-label={`${s.name}: ${s.forming} forming, ${s.fresh} fresh breakouts, ${s.climbing} climbing`}>
                 <span className={`screen-icon ${screenClass(s.key)}`} aria-hidden>
-                  <ScreenGlyph href={`/screens/${s.key}`} />
+                  <ScreenGlyph href={`/stocks/setups/${s.key}`} />
                 </span>
                 <span className="label-caps" style={{ textTransform: "none", fontSize: 15 }}>{s.name}</span>
                 <span className="scale-bar" aria-hidden>

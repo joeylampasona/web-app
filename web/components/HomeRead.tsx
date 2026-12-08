@@ -95,7 +95,7 @@ export function HomeRead({
           {read.measured === TOTAL_TESTS
             ? "Four checks on the published numbers, nothing else. Bars are the last twenty sessions."
             : `${read.measured} of ${TOTAL_TESTS} checks had data in the last run.`}{" "}
-          <Link href="/market/breadth" style={{ textDecoration: "underline" }}>
+          <Link href="/markets/breadth" style={{ textDecoration: "underline" }}>
             What each one counts
           </Link>
         </p>
@@ -108,7 +108,7 @@ export function HomeRead({
         <aside className="side stack" style={{ gap: "var(--gap-md)" }}>
           <div className="kicker">Where strength sits · six months</div>
           <h2 style={{ fontSize: "clamp(30px, 3.4vw, 42px)" }}>
-            <Link href="/market/radar">{radar.read.label}</Link>
+            <Link href="/markets/sectors/radar">{radar.read.label}</Link>
           </h2>
           <p className="footnote" style={{ margin: 0, color: "var(--text-secondary)" }}>
             {radar.read.sub} {radar.read.full_share}% of groups fully aligned.

@@ -81,7 +81,7 @@ export function editionCard(date: string): FigureCard | null {
       note: STATE[String(cell.score)], tone: cell.score,
     })),
     tenths: edition.tenths ?? null,
-    path: `/market/editions/${edition.date}`,
+    path: `/research/record/editions/${edition.date}`,
   };
 }
 
@@ -129,7 +129,7 @@ export function screenCard(key: string): FigureCard | null {
     note: screen.stage_help?.[stage] ?? null,
     marked: stage === "fresh_breakout",
   }));
-  const href = `/screens/${key}`;
+  const href = `/stocks/setups/${key}`;
   return {
     dateline: closeLine(screen.as_of),
     kicker: `Screen · ${screen.direction === "short" ? "reads down" : "reads up"}`
@@ -170,7 +170,7 @@ export function breakoutsCard(): FigureCard | null {
       ? "Closed above the level each base was resting under. By screen, still inside the buy window:"
       : "No name closed above its pivot. That is a reading of the day, not a fault.",
     bars: bars.map((bar) => ({ ...bar, marked: bar.value === top })),
-    path: "/market/breakouts",
+    path: "/stocks/setups",
   };
 }
 
@@ -196,7 +196,7 @@ export function followCard(): FigureCard | null {
     tail: " are above where they broke out.",
     sub: "Every breakout the screens flagged, followed afterwards. The four most active screens:",
     cells,
-    path: "/market/followthrough",
+    path: "/research/record/followthrough",
   };
 }
 
@@ -237,7 +237,7 @@ export function calendarCard(): FigureCard | null {
       value: counts.get(day) ?? 0,
       marked: total > 0 && day === busiest?.[0],
     })),
-    path: "/market/calendar",
+    path: "/markets/calendar",
   };
 }
 
@@ -262,7 +262,7 @@ export function breadthCard(): FigureCard | null {
       + "tall bars are above both moving averages, short ones under both.",
     cells,
     ticks: getBarcode()?.ticks ?? null,
-    path: "/market/breadth",
+    path: "/markets/breadth",
   };
 }
 
@@ -285,7 +285,7 @@ export function earningsCard(): FigureCard | null {
       : { marked: "No reports", tail: " read tonight." }),
     sub: "What each quarter's figures say, what is not obvious in them, and what the stock did next.",
     cells: cells.map((cell) => ({ ...cell, label: "Read" })),
-    path: "/market/earnings",
+    path: "/stocks/earnings",
   };
 }
 

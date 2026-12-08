@@ -72,7 +72,7 @@ export function DeskBehind({ meta }: { meta: Meta | null | undefined }) {
       Market Desk.{" "}
       {desk.detail
         || (day ? `Its data here is from ${day}.` : "Its data here is from an earlier run.")}{" "}
-      <Link href="/colophon" style={{ textDecoration: "underline" }}>How this edition was made</Link>
+      <Link href="/research/made/edition" style={{ textDecoration: "underline" }}>How this edition was made</Link>
     </p>
   );
 }

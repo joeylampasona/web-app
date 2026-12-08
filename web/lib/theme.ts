@@ -20,9 +20,10 @@ export type ThemeChoice = Theme | "system";
 const KEY = "theme";
 const EVENT = "themechange";
 
-/** Dark is the default a device gets when it expresses no preference. A
- *  light-first financial site is a tell that nobody who trades built it. */
-const FALLBACK: Theme = "dark";
+/** Day is the default a device gets when it expresses no preference: the
+ *  salmon paper is the site's identity, and night is the same paper under a
+ *  lamp. A device that asks for dark gets night. */
+const FALLBACK: Theme = "light";
 
 export function readChoice(): ThemeChoice {
   try {
@@ -36,8 +37,8 @@ export function readChoice(): ThemeChoice {
 
 export function systemTheme(): Theme {
   try {
-    return window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light" : FALLBACK;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark" : FALLBACK;
   } catch {
     return FALLBACK;
   }
@@ -65,7 +66,7 @@ export function setChoice(choice: ThemeChoice): void {
 /** Calls back whenever the choice changes here, in another tab, or -- while
  *  the reader is on "system" -- when the device itself switches. */
 export function subscribe(onChange: () => void): () => void {
-  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
   const onMedia = () => { if (readChoice() === "system") onChange(); };
 
   window.addEventListener(EVENT, onChange);

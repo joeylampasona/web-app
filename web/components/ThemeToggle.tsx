@@ -5,13 +5,16 @@ import { apply, readChoice, resolve, setChoice, subscribe, type Theme } from "@/
 import { NavIcon } from "./NavIcon";
 
 /**
- * The header's one-tap switch. The stored choice, the resolution of "system"
- * and the persistence all live in lib/theme, so this button and the settings
- * page cannot drift apart: both subscribe, and a change in either reaches the
- * other immediately rather than at the next page load.
+ * The masthead's edition switch: Day or Night.
+ *
+ * Two labelled halves rather than one icon that flips. The old button showed
+ * a sun in dark mode and a moon in light — the thing you would get, not the
+ * thing you had — which half its readers took the other way round. The
+ * stored choice, the resolution of "system" and the persistence all live in
+ * lib/theme, so this and the settings page cannot drift apart.
  */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -23,23 +26,15 @@ export function ThemeToggle() {
     return subscribe(sync);
   }, []);
 
-  // Toggling always picks a side. Someone reaching for this button wants the
-  // other one now, not "follow the device and see what happens"; the settings
-  // page is where "system" lives.
-  const toggle = () => setChoice(theme === "dark" ? "light" : "dark");
-
+  // Pressing a half always picks a side; "follow the device" lives in settings.
   return (
-    <button
-      type="button"
-      className="control footnote"
-      style={{ minHeight: 36, width: 36, padding: 0, flexShrink: 0,
-               display: "grid", placeItems: "center" }}
-      onClick={toggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-    >
-      {/* What pressing it gives you: the sun in dark mode, the moon in light. */}
-      <NavIcon name={theme === "dark" ? "sun" : "moon"} size={17} />
-    </button>
+    <span className="edition" role="group" aria-label="Edition">
+      <button type="button" aria-pressed={theme === "light"} onClick={() => setChoice("light")}>
+        <NavIcon name="sun" size={13} />Day
+      </button>
+      <button type="button" aria-pressed={theme === "dark"} onClick={() => setChoice("dark")}>
+        <NavIcon name="moon" size={13} />Night
+      </button>
+    </span>
   );
 }

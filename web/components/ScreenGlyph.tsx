@@ -39,7 +39,7 @@ function Frame({ children, label, size = SIZE }: {
 }
 
 const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
-  "/screens/vcp": {
+  "/stocks/setups/vcp": {
     label: "Contractions getting smaller",
     // Each swing half the last. That decay is the pattern.
     art: (
@@ -49,7 +49,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/blue_sky": {
+  "/stocks/setups/blue_sky": {
     // No overhead supply: the lid is behind it, not above it.
     label: "Above every prior price",
     art: (
@@ -60,7 +60,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/multi_year": {
+  "/stocks/setups/multi_year": {
     // A lid that has held for years, approached again from far below. Drawn
     // angular on purpose: a smooth bowl here is the cup-and-handle glyph, and
     // at 24px the two were indistinguishable. The decline is a sharp break, the
@@ -73,7 +73,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/ipo": {
+  "/stocks/setups/ipo": {
     // Short history: nothing to the left of the listing.
     art: (
       <>
@@ -83,7 +83,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
     ),
     label: "A recent listing's first base",
   },
-  "/screens/flat_base": {
+  "/stocks/setups/flat_base": {
     // Level, then it lifts. The blurb's own description.
     art: (
       <>
@@ -94,7 +94,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
     ),
     label: "A level shelf, then a lift",
   },
-  "/screens/cup_and_handle": {
+  "/stocks/setups/cup_and_handle": {
     // Rounded bottom, then a shallower pause under the same lid.
     art: (
       <>
@@ -105,7 +105,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
     ),
     label: "A rounded bottom, then a small pause",
   },
-  "/screens/bull_flag": {
+  "/stocks/setups/bull_flag": {
     label: "A sharp rise, then a short drift down",
     // The pole does the talking: steep, then a small tilted pause.
     art: (
@@ -116,7 +116,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/falling_wedge": {
+  "/stocks/setups/falling_wedge": {
     label: "Both lines falling, the upper one faster",
     art: (
       <>
@@ -125,7 +125,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/rising_wedge": {
+  "/stocks/setups/rising_wedge": {
     label: "Both lines rising, the lower one faster",
     art: (
       <>
@@ -134,7 +134,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/triangle": {
+  "/stocks/setups/triangle": {
     label: "Falling highs against rising or level lows",
     art: (
       <>
@@ -143,7 +143,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/descending_triangle": {
+  "/stocks/setups/descending_triangle": {
     label: "Falling highs against a level floor",
     art: (
       <>
@@ -152,7 +152,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/squeeze": {
+  "/stocks/setups/squeeze": {
     label: "The range at its quietest in months",
     // Wide, then pinched: the compression is the whole idea.
     art: (
@@ -162,7 +162,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/reclaim": {
+  "/stocks/setups/reclaim": {
     label: "Under last week's low, then back above it",
     // A floor, a dip through it, and the close back over: the V is the idea.
     art: (
@@ -175,7 +175,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
   // ---- market pages. Same rule as the screens above: draw the idea, not a
   // generic chart squiggle, and keep each one distinguishable from its
   // neighbours at 24px.
-  "/market/breakouts": {
+  "/stocks/setups": {
     label: "Price clearing a level",
     art: (
       <>
@@ -185,7 +185,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/news": {
+  "/news": {
     label: "Headlines",
     art: (
       <>
@@ -196,7 +196,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/calendar": {
+  "/markets/calendar": {
     label: "Dated events",
     art: (
       <>
@@ -208,7 +208,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/followthrough": {
+  "/research/record/followthrough": {
     label: "What happened afterwards",
     // One path forked: the same breakout, two outcomes.
     art: (
@@ -220,7 +220,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/record": {
+  "/research/record": {
     label: "The record",
     // A tally: four strokes and the one that crosses them.
     art: (
@@ -233,7 +233,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/research": {
+  "/research/record/tested": {
     label: "What we tested",
     // A ledger page: entries, one struck through.
     art: (
@@ -246,7 +246,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/editions": {
+  "/research/record/editions": {
     label: "Earlier editions",
     // A stack of pages, the top one ruled.
     art: (
@@ -258,7 +258,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/breadth": {
+  "/markets/breadth": {
     label: "How much is participating",
     art: (
       <>
@@ -270,7 +270,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/rotation": {
+  "/markets/sectors/rotation": {
     label: "Strength against momentum",
     art: (
       <>
@@ -281,7 +281,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/earnings": {
+  "/stocks/earnings": {
     label: "A quarter against the one before",
     art: (
       <>
@@ -294,7 +294,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/screener": {
+  "/stocks/screener": {
     label: "A table being filtered",
     // A funnel over rows: everything in, a few out.
     art: (
@@ -303,7 +303,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/early-leaders": {
+  "/stocks/early": {
     label: "A line turning up early",
     // A long flat line, then a turn, with the point marked where it began.
     art: (
@@ -315,7 +315,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
     ),
   },
   // ---- Sectors tab ------------------------------------------------------
-  "/sectors/etfs": {
+  "/markets/etfs": {
     label: "Funds on a heat map",
     art: (
       <>
@@ -685,7 +685,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/radar": {
+  "/markets/sectors/radar": {
     label: "Ratios against the market",
     art: (
       <>
@@ -696,7 +696,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/leadership": {
+  "/markets/sectors/layers": {
     label: "Stock against its industry",
     art: (
       <>
@@ -708,7 +708,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/sectors": {
+  "/markets/sectors": {
     label: "Strongest and weakest groups",
     art: (
       <>
@@ -718,7 +718,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/map": {
+  "/markets/sectors/map": {
     label: "Every industry by size",
     art: (
       <>
@@ -729,7 +729,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/high-iv": {
+  "/stocks/options": {
     label: "Rich options pricing",
     // A cone opening around a dated event: uncertainty priced in.
     art: (
@@ -741,7 +741,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/gamma": {
+  "/stocks/options/gamma": {
     label: "Gamma by strike",
     // Bars peaking at the money.
     art: (
@@ -754,7 +754,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/options-volume": {
+  "/stocks/options/volume": {
     label: "Option volume against open interest",
     // The day's trading standing over the line of what was already open:
     // two bars under it, one through it.
@@ -767,7 +767,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/gap-fade": {
+  "/stocks/flows/gap-fade": {
     label: "A gap that gives some back",
     // A close, a gap up to a higher open, and a line drifting back toward it.
     art: (
@@ -778,7 +778,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/volume": {
+  "/stocks/flows/volume": {
     label: "Unusual activity",
     art: (
       <>
@@ -790,7 +790,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/insiders": {
+  "/stocks/flows": {
     label: "Who bought and sold",
     art: (
       <>
@@ -799,7 +799,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/positioning": {
+  "/markets/macro/positioning": {
     label: "Who is crowded",
     art: (
       <>
@@ -811,7 +811,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/market/seasonals": {
+  "/markets/macro/seasonals": {
     label: "Month by month",
     art: (
       <>
@@ -823,7 +823,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/combine": {
+  "/stocks/setups/combine": {
     label: "Several screens at once",
     art: (
       <>
@@ -832,7 +832,7 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
-  "/screens/custom": {
+  "/stocks/setups/custom": {
     label: "Move every dial yourself",
     art: (
       <>
@@ -884,11 +884,11 @@ export function hasGlyph(href: string): boolean {
  * the pipeline, so they cannot drift silently.
  */
 const SHORT_SCREENS = new Set([
-  "/screens/rising_wedge", "/screens/descending_triangle",
+  "/stocks/setups/rising_wedge", "/stocks/setups/descending_triangle",
 ]);
 const LONG_SCREENS = new Set([
-  "/screens/bull_flag", "/screens/falling_wedge", "/screens/triangle",
-  "/screens/squeeze", "/screens/reclaim",
+  "/stocks/setups/bull_flag", "/stocks/setups/falling_wedge", "/stocks/setups/triangle",
+  "/stocks/setups/squeeze", "/stocks/setups/reclaim",
 ]);
 
 /** A small arrow saying which way the screen is read. Only on the seven shape

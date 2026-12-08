@@ -49,7 +49,7 @@ function JudgedRow({ row, horizon }: { row: ScreenRecordRow; horizon: string }) 
     <>
       <tr className="record-row">
         <td className="text">
-          <Link href={`/screens/${row.screen}`} className="record-name">{row.name}</Link>
+          <Link href={`/stocks/setups/${row.screen}`} className="record-name">{row.name}</Link>
         </td>
         <td className="text"><RecordMark status={row.status}>{row.label}</RecordMark></td>
         <td className="num">{row.total || "—"}</td>
@@ -215,7 +215,7 @@ export function ScreenRecord({ file }: { file: ScreenRecordFile }) {
             {unmeasured.map((row, index) => (
               <span key={row.screen}>
                 {index > 0 && ", "}
-                <Link href={`/screens/${row.screen}`} className="record-name">{row.name}</Link>
+                <Link href={`/stocks/setups/${row.screen}`} className="record-name">{row.name}</Link>
               </span>
             ))}
             .
@@ -229,11 +229,11 @@ export function ScreenRecord({ file }: { file: ScreenRecordFile }) {
 
       <p className="footnote muted" style={{ margin: 0, maxWidth: "78ch" }}>
         {file.copy.survivorship} Every breakout behind these counts is listed on{" "}
-        <Link href="/market/followthrough" style={{ color: "var(--link)", textDecoration: "underline" }}>
+        <Link href="/research/record/followthrough" style={{ color: "var(--link)", textDecoration: "underline" }}>
           Did it work?
         </Link>{" "}
         What else has been tested, and how it came out, is in{" "}
-        <Link href="/market/research" style={{ color: "var(--link)", textDecoration: "underline" }}>
+        <Link href="/research/record/tested" style={{ color: "var(--link)", textDecoration: "underline" }}>
           the ledger
         </Link>.
       </p>
@@ -254,7 +254,7 @@ export function RecordNote({ row }: { row: ScreenRecordRow | undefined }) {
     return (
       <p className="caption dim record-note">
         <RecordMark status="holding">Holding</RecordMark>{" "}{row.reason}{" "}
-        <Link href="/market/record" style={{ textDecoration: "underline" }}>The record</Link>
+        <Link href="/research/record" style={{ textDecoration: "underline" }}>The record</Link>
       </p>
     );
   }
@@ -264,14 +264,14 @@ export function RecordNote({ row }: { row: ScreenRecordRow | undefined }) {
         <RecordMark status="on_watch">On watch</RecordMark>{" "}
         {row.reason} The screen is unchanged and every name is still on it; this
         says how its last breakouts went.{" "}
-        <Link href="/market/record" style={{ textDecoration: "underline" }}>The record</Link>
+        <Link href="/research/record" style={{ textDecoration: "underline" }}>The record</Link>
       </p>
     );
   }
   return (
     <p className="caption dim record-note">
       <RecordMark status="too_few">Too few to judge</RecordMark>{" "}{row.reason}{" "}
-      <Link href="/market/record" style={{ textDecoration: "underline" }}>The record</Link>
+      <Link href="/research/record" style={{ textDecoration: "underline" }}>The record</Link>
     </p>
   );
 }
@@ -286,7 +286,7 @@ export function RecordLine({ file }: { file: ScreenRecordFile | null }) {
       {file.counts.holding} screens holding, {file.counts.on_watch} on watch
       {watch.length > 0 && ` (${watch.map((row) => row.name).join(", ")})`},{" "}
       {file.counts.too_few} too few to judge.{" "}
-      <Link href="/market/record" style={{ color: "var(--link)", textDecoration: "underline" }}>
+      <Link href="/research/record" style={{ color: "var(--link)", textDecoration: "underline" }}>
         How each screen&rsquo;s breakouts went
       </Link>
     </p>

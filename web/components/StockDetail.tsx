@@ -277,7 +277,7 @@ export function StockDetail({ stock, run, deskNote }: {
           <div className="eyebrow">Also on</div>
           <div className="row wrap" style={{ gap: "var(--gap-xs)" }}>
             {stock.setups.map((s) => (
-              <Link key={s.screen} href={`/screens/${s.screen}`} className="badge">
+              <Link key={s.screen} href={`/stocks/setups/${s.screen}`} className="badge">
                 {s.screen.replace("_", " ")} · {s.stage.replace("_", " ")}
               </Link>
             ))}

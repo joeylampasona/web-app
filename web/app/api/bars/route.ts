@@ -4,7 +4,7 @@ import { barsFor } from "@/lib/data";
 export const dynamic = "force-dynamic";
 
 // One screen can hold nearly three hundred cards. Sending every chart with the
-// page made /screens/vcp a 5MB download, most of it for cards nobody scrolls
+// page made /stocks/setups/vcp a 5MB download, most of it for cards nobody scrolls
 // to. Cards ask for their own chart when they come into view instead, and this
 // is what answers them.
 const MAX = 60;

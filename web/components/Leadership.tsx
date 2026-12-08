@@ -257,7 +257,7 @@ export function LayerBar({ s, names = 6 }: { s: LeadershipSummary; names?: numbe
               {r.symbol}
             </Link>
           ))}
-          <Link href="/market/leadership" style={{ textDecoration: "underline" }}>
+          <Link href="/markets/sectors/layers" style={{ textDecoration: "underline" }}>
             all {now.front}
           </Link>
         </div>

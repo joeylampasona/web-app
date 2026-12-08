@@ -52,7 +52,7 @@ export function HomeNews({ articles: nightly }: { articles: MarketHeadline[] }) 
     <section className="stack" style={{ gap: "var(--gap-md)" }}>
       <div className="ruled-head">
         <h2>In the news</h2>
-        <Link href="/market/news" className="footnote"
+        <Link href="/news" className="footnote"
               style={{ textDecoration: "underline", whiteSpace: "nowrap" }}>
           All headlines
         </Link>

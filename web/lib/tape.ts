@@ -35,7 +35,7 @@ export function buildTape(): TapeData {
     items.push({
       key: row.symbol, label: row.symbol, value: row.close.toFixed(2),
       symbol: row.symbol, close: row.close, changePct: row.change_pct,
-      href: "/market/breadth",
+      href: "/markets/breadth",
     });
   }
   const cards = getBreadth()?.cards ?? [];
@@ -46,24 +46,24 @@ export function buildTape(): TapeData {
   };
   const broke = card("breakouts"), failed = card("failed_pokes");
   add("breakouts", "Cleared a pivot", broke == null ? null : broke.toFixed(0),
-      { href: "/market/breakouts", tone: "up" });
+      { href: "/stocks/setups", tone: "up" });
   add("failed", "Fell back", failed == null ? null : failed.toFixed(0),
-      { href: "/market/breadth", tone: "down" });
-  add("above50", "Above 50-day", pct(card("above_50ma")), { href: "/market/breadth" });
-  add("uptrend", "Confirmed uptrend", pct(card("confirmed_uptrend")), { href: "/market/breadth" });
+      { href: "/markets/breadth", tone: "down" });
+  add("above50", "Above 50-day", pct(card("above_50ma")), { href: "/markets/breadth" });
+  add("uptrend", "Confirmed uptrend", pct(card("confirmed_uptrend")), { href: "/markets/breadth" });
 
   const layers = getLeadership();
   const front = layers?.counts?.front, before = layers?.week_ago?.front;
   if (front != null) {
     const d = before == null ? null : front - before;
     add("front", "Front line", String(front), {
-      href: "/market/leadership",
+      href: "/markets/sectors/layers",
       detail: d == null || d === 0 ? undefined : `${d > 0 ? "▲" : "▼"} ${Math.abs(d)} wk`,
       tone: d == null || d === 0 ? undefined : d > 0 ? "up" : "down",
     });
   }
   const radar = getRadar();
-  if (radar?.read?.label) add("radar", "Radar", radar.read.label, { href: "/market/radar" });
+  if (radar?.read?.label) add("radar", "Radar", radar.read.label, { href: "/markets/sectors/radar" });
 
   return { asOf: meta?.as_of ?? null, universe: meta?.universe_count ?? null, items };
 }

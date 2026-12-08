@@ -33,7 +33,7 @@ function SignIn() {
   const [code, setCode] = useState("");
 
   const reason = params.get("reason") || "Sign up";
-  const next = params.get("next") || "/screens";
+  const next = params.get("next") || "/stocks/setups";
 
   // Signing in is the whole point of this page, so leaving is the success case.
   useEffect(() => {

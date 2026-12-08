@@ -66,10 +66,10 @@ export function RadarRead({ radar, compact = false, front = null }: {
   if (compact) {
     return (
       <p className="caption dim" style={{ margin: 0 }}>
-        Strength radar: <Link href="/market/radar">{read.label}</Link>,{" "}
+        Strength radar: <Link href="/markets/sectors/radar">{read.label}</Link>,{" "}
         {read.full_share}% of groups fully aligned against the S&amp;P 500
         {front != null && (
-          <> · <Link href="/market/leadership">{front.toLocaleString("en-US")} stocks on the front line</Link></>
+          <> · <Link href="/markets/sectors/layers">{front.toLocaleString("en-US")} stocks on the front line</Link></>
         )}.
       </p>
     );

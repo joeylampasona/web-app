@@ -14,7 +14,7 @@ import { CopyTextButton } from "./CopyTextButton";
  * unfurls into, fetched from its address rather than drawn again here.
  */
 export function SharePage({ path, title, card, text }: {
-  /** The page's own path: "/market/breadth". */
+  /** The page's own path: "/markets/breadth". */
   path: string;
   title: string;
   /** The card's address: "/share/breadth.png". */

@@ -77,7 +77,7 @@ export interface FigureCard {
   tenths?: number[] | null;
   /** A drawing set to the right of the headline, already an element. */
   art?: ReactNode;
-  /** The page this card is for, as printed in the foot: "/market/breadth". */
+  /** The page this card is for, as printed in the foot: "/markets/breadth". */
   path: string;
 }
 

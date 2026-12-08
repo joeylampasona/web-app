@@ -142,7 +142,7 @@ export default function AuthCheck() {
         </p>
       </div>
 
-      <Link href="/screens" className="control">Back to the screens</Link>
+      <Link href="/stocks/setups" className="control">Back to the screens</Link>
     </div>
   );
 }

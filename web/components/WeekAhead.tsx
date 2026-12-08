@@ -148,9 +148,9 @@ export function WeekAhead({ events, releases, fomc, pricedHeld }: {
           <><CarriedOver>{staleNight ? `Read ${staleNight}` : "Earlier reads"}</CarriedOver>{" "}
             † priced from a chain last read {staleNight ? `on ${staleNight}` : "on an earlier night"}.{" "}</>
         )}
-        <Link href="/market/calendar" style={{ textDecoration: "underline" }}>Full calendar</Link>
+        <Link href="/markets/calendar" style={{ textDecoration: "underline" }}>Full calendar</Link>
         {" · "}
-        <Link href="/market/earnings" style={{ textDecoration: "underline" }}>Earnings</Link>
+        <Link href="/stocks/earnings" style={{ textDecoration: "underline" }}>Earnings</Link>
       </p>
     </div>
   );

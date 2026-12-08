@@ -39,7 +39,7 @@ export function EditionRun({ index, current }: { index: EditionIndex; current?: 
   return (
     <div className="edition-run" role="list" aria-label="Every edition, oldest first">
       {rows.map((row) => (
-        <Link key={row.date} href={`/market/editions/${row.date}`} role="listitem"
+        <Link key={row.date} href={`/research/record/editions/${row.date}`} role="listitem"
               className={`edition-run-cell edition-tone--${tone(row.headline)}`}
               aria-current={row.date === current ? "page" : undefined}
               title={`${weekday(row.date, false)}: ${row.headline}`}>
@@ -69,10 +69,10 @@ export function EditionView({ edition, index }: { edition: Edition; index: Editi
         </div>
         <nav className="edition-nav" aria-label="Other editions">
           {edition.older
-            ? <Link href={`/market/editions/${edition.older}`} className="control footnote">← {weekday(edition.older, false)}</Link>
+            ? <Link href={`/research/record/editions/${edition.older}`} className="control footnote">← {weekday(edition.older, false)}</Link>
             : <span className="control footnote" aria-disabled style={{ opacity: 0.4 }}>← The first kept</span>}
           {edition.newer
-            ? <Link href={`/market/editions/${edition.newer}`} className="control footnote">{weekday(edition.newer, false)} →</Link>
+            ? <Link href={`/research/record/editions/${edition.newer}`} className="control footnote">{weekday(edition.newer, false)} →</Link>
             : <Link href="/" className="control footnote" aria-pressed="true">Tonight&rsquo;s page →</Link>}
         </nav>
       </header>
@@ -221,7 +221,7 @@ export function EditionView({ edition, index }: { edition: Edition; index: Editi
             <div className="ruled-list">
               {edition.screens.map((row) => (
                 <div key={row.key} className="between footnote">
-                  <Link href={`/screens/${row.key}`}>{row.name}</Link>
+                  <Link href={`/stocks/setups/${row.key}`}>{row.name}</Link>
                   <span className="num" style={{ fontWeight: 600 }}>{row.total}</span>
                 </div>
               ))}

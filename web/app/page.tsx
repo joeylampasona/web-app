@@ -172,7 +172,7 @@ export default function Home() {
                         ticks: getBarcode()?.ticks ?? null,
                         strength: radar?.read.label ?? null,
                       }} />
-                      <Link href="/market/editions" className="footnote"
+                      <Link href="/research/record/editions" className="footnote"
                             style={{ textDecoration: "underline" }}>
                         Back issues
                       </Link>
@@ -186,7 +186,7 @@ export default function Home() {
             <CarriedOver>{short.length === 1 ? "One source short" : `${short.length} sources short`}</CarriedOver>{" "}
             {short.map((s) => s.label).join(", ")}{" "}
             {short.length === 1 ? "is" : "are"} short or behind tonight.{" "}
-            <Link href="/colophon" style={{ textDecoration: "underline" }}>
+            <Link href="/research/made/edition" style={{ textDecoration: "underline" }}>
               How this edition was made
             </Link>
           </p>
@@ -243,7 +243,7 @@ export default function Home() {
       <section className="home-section stack" style={{ gap: "var(--gap-lg)" }}>
         <div className="ruled-head">
           <h2>The screens, on one scale</h2>
-          <Link href="/market/breakouts" className="footnote"
+          <Link href="/stocks/setups" className="footnote"
                 style={{ textDecoration: "underline", whiteSpace: "nowrap" }}>
             Every breakout
           </Link>
@@ -329,7 +329,7 @@ function HomeDisclaimer() {
           Read the full disclaimer
         </Link>
         {" · "}
-        <Link href="/colophon" style={{ color: "var(--link)", textDecoration: "underline" }}>
+        <Link href="/research/made/edition" style={{ color: "var(--link)", textDecoration: "underline" }}>
           How this edition was made
         </Link>
       </p>

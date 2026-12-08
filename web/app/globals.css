@@ -26,20 +26,23 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; margin: 0; line-height: 1.08; }
-h1 { font-size: var(--size-h1); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; margin: 0; line-height: 1.08; text-wrap: balance;
+                 font-variant-numeric: lining-nums; }
+h1 { font-weight: 900; letter-spacing: -0.015em; line-height: 1.02; }
+h1 { font-size: clamp(30px, 5.4vw, var(--size-h1)); }
 h2 { font-size: var(--size-h2); }
-h3 { font-size: var(--size-h3); font-weight: 600; }
+h3 { font-size: var(--size-h3); }
 p { margin: 0 0 var(--gap-md); }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
 /* The only permitted box-shadow. */
-:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; box-shadow: 0 0 0 4px var(--brand); }
+:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
 
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 700;
   font-size: var(--size-caption);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -91,7 +94,7 @@ button { font: inherit; color: inherit; }
 .control:hover { border-color: var(--border-stronger); }
 .control[aria-pressed="true"], .control[data-selected="true"] {
   background: var(--brand);
-  border-color: var(--rule);
+  border-color: var(--brand);
   color: var(--on-brand);
 }
 .control:disabled { color: var(--text-disabled); cursor: not-allowed; }
@@ -99,10 +102,12 @@ button { font: inherit; color: inherit; }
 /* One primary button per view. */
 .primary {
   background: var(--brand);
-  border-color: var(--rule);
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  border-color: var(--brand);
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--on-brand);
 }
 .primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
@@ -184,7 +189,7 @@ button { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: var(--gap-xs);
-  font-family: var(--font-display);
+  font-family: var(--font-label);
   font-weight: 600;
   letter-spacing: 0.03em;
   font-size: 12px;
@@ -278,7 +283,9 @@ button { font: inherit; color: inherit; }
 .page {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--pad-lg) var(--pad-lg) var(--page-bottom);
+  /* The footer under every page carries the clearance for the phone's tab
+     bar now, so the page itself ends where its content does. */
+  padding: var(--pad-xl) calc(var(--pad-lg) + env(safe-area-inset-right)) var(--pad-xl) calc(var(--pad-lg) + env(safe-area-inset-left));
 }
 
 /* Prose does not get wider just because the page did. Cards and tables may run
@@ -288,7 +295,10 @@ button { font: inherit; color: inherit; }
 .page > section > p,
 .page > div > p.muted { max-width: 70ch; }
 
-.shell-width { max-width: var(--page-max); margin: 0 auto; }
+/* The frame's rows carry their gutter outside this box and .page carries it
+   inside, so the frame is narrower by two gutters to line up with the page. */
+.shell-width { max-width: calc(var(--page-max) - 2 * var(--pad-lg)); margin: 0 auto; }
+.page > h1 { margin-bottom: var(--gap-sm); }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-md); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-md); }
@@ -302,18 +312,21 @@ button { font: inherit; color: inherit; }
 table.data { width: 100%; border-collapse: collapse; font-size: var(--size-footnote); }
 table.data th {
   text-align: right;
-  font-weight: var(--weight-regular);
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  font-size: var(--size-caption);
+  font-size: 11px;
   padding: var(--pad-sm) var(--gap-sm);
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 2px solid var(--rule);
   white-space: nowrap;
 }
 table.data th:first-child, table.data td:first-child { text-align: left; }
 table.data td {
   text-align: right;
   padding: var(--pad-sm) var(--gap-sm);
-  border-bottom: 0.5px dotted var(--border);
+  border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -332,12 +345,10 @@ table.data th.text { text-align: left; }
 
 :root {
   --page-max: 780px;
-  --sidenav-w: 0px;
   --page-bottom: 132px;   /* clears the fixed tab bar */
 }
 
 .shell { display: block; }
-.sidenav { display: none; }
 
 /* Defined before the breakpoints: an equally specific rule later in the file
    would win over the media query regardless of the query matching, which is
@@ -371,41 +382,14 @@ table.data th.text { text-align: left; }
   gap: var(--gap-md);
 }
 
-/* The header gear is the phone's way into settings, since the tab bar is
-   full. On desktop the sidebar footer carries it and two entry points in one
-   viewport is one too many. */
-.settings-gear { display: inline-flex; align-items: center; justify-content: center; }
-
 @media (min-width: 1024px) {
-  .settings-gear { display: none; }
 
   :root {
-    --page-max: 1040px;
-    --sidenav-w: 236px;
+    --page-max: 1180px;
     --page-bottom: var(--pad-xl);
   }
 
-  .shell {
-    display: grid;
-    grid-template-columns: var(--sidenav-w) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .sidenav {
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border-right: 1px solid var(--rule);
-    background: var(--surface-0);
-    padding: var(--pad-lg) var(--pad-md);
-    gap: var(--gap-xs);
-  }
-
-  /* The bottom bar and the sheets it opens are phone furniture. */
+  /* The bottom bar is phone furniture; a wide screen has the section tabs. */
   .tabbar { display: none !important; }
 
   /* Two columns for everything below the chart on a stock page. */
@@ -429,36 +413,6 @@ table.data th.text { text-align: left; }
 @media (min-width: 1440px) {
   :root { --page-max: 1280px; }
 }
-
-.sidenav-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  cursor: pointer;
-  border-radius: var(--radius-control);
-  padding: var(--gap-sm) var(--gap-md);
-  color: var(--text-secondary);
-  font-size: var(--size-footnote);
-  min-height: 34px;
-}
-.sidenav-item { font-family: var(--font-display); font-weight: 600; font-size: 15px;
-                letter-spacing: 0.04em; text-transform: uppercase; }
-.sidenav-item:hover { background: var(--surface-2); color: var(--text-primary); }
-.sidenav-item[aria-current="page"],
-.sidenav-item[data-active="true"] { background: var(--brand); color: var(--on-brand); }
-
-.sidenav-link {
-  display: block;
-  padding: 5px var(--gap-md) 5px calc(var(--gap-md) + 18px);
-  border-radius: var(--radius-control);
-  color: var(--text-muted);
-  font-size: var(--size-caption);
-}
-.sidenav-link:hover { background: var(--surface-2); color: var(--text-primary); }
-.sidenav-link[aria-current="page"] { color: var(--text-primary); font-weight: 600;
-                                     box-shadow: inset 3px 0 0 var(--brand-ink); }
 
 /* Sector and theme chips, tinted by the quadrant the group is in. These four
    colours are already computed for every industry and theme and were only ever
@@ -624,28 +578,24 @@ table.data thead th {
    ====================================================================== */
 .hl { background: var(--brand); color: var(--on-brand); padding: 0 0.12em;
       box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.kicker { font-family: var(--font-mono); font-size: var(--size-caption);
+.kicker { font-family: var(--font-label); font-weight: 700; font-size: var(--size-caption);
           letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-.label-caps { font-family: var(--font-display); font-weight: 600; font-size: 13px;
+.label-caps { font-family: var(--font-label); font-weight: 600; font-size: 13px;
               letter-spacing: 0.05em; text-transform: uppercase; }
+/* A department: a hairline rule with a short heavy bar at its left end, the
+   way a financial paper heads a chart. */
+.ruled, .home-section { position: relative; }
+.ruled::before, .home-section::before { content: ""; position: absolute; top: -1px; left: 0;
+                                        width: 44px; height: 4px; background: var(--rule); }
 .ruled { border-top: 1px solid var(--rule); padding-top: var(--pad-xl); }
 .ruled-head { display: flex; flex-wrap: wrap; align-items: baseline;
               justify-content: space-between; gap: 6px 24px; }
 
 /* ---- masthead and tape ------------------------------------------------- */
-.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 26px;
-            letter-spacing: 0.05em; line-height: 1; }
-.wordmark-mark { width: 16px; height: 16px; background: var(--brand);
-                 border: 2px solid var(--rule); display: inline-block; flex: none; }
-.dateline { font-family: var(--font-mono); font-size: var(--size-caption);
-            letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
-.masthead-dateline { display: none; }
-@media (min-width: 900px) { .masthead-dateline { display: block; } }
 .tape {
   display: flex; gap: 28px; overflow-x: auto; white-space: nowrap;
-  padding: 9px var(--pad-lg); scrollbar-width: none;
+  padding: 8px calc(var(--pad-lg) + env(safe-area-inset-right)) 8px calc(var(--pad-lg) + env(safe-area-inset-left)); scrollbar-width: none;
   background: var(--tape-bg); color: var(--tape-ink);
-  border-top: 1px solid var(--tape-edge); border-bottom: 1px solid var(--tape-edge);
   font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.02em;
 }
 .tape::-webkit-scrollbar { display: none; }
@@ -660,7 +610,7 @@ table.data thead th {
 .read-split > .lead { flex: 7 1 460px; min-width: 0; }
 .read-split > .side { flex: 5 1 320px; min-width: 0; }
 .read-headline { font-family: var(--font-display); font-weight: 700; margin: 0;
-                 font-size: clamp(44px, 7.6vw, 104px); line-height: 0.95; letter-spacing: -0.01em; }
+                 font-size: clamp(38px, 6.2vw, 76px); line-height: 1; letter-spacing: -0.015em; }
 .meter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
          border: 1px solid var(--rule); }
 @media (max-width: 760px) { .meter { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -703,11 +653,11 @@ table.data thead th {
 .matrix-row.head > span { text-align: center; }
 .matrix-row.head > span:first-child { text-align: left; }
 .matrix-row.head > span:last-child { text-align: right; }
-.matrix-name { font-family: var(--font-display); font-weight: 500; font-size: 14px;
+.matrix-name { font-family: var(--font-label); font-weight: 500; font-size: 14px;
                white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .matrix-cell { height: 22px; display: flex; align-items: center; justify-content: center;
                font-family: var(--font-mono); font-size: 11px; }
-.matrix-trend { justify-self: end; font-family: var(--font-display); font-weight: 600;
+.matrix-trend { justify-self: end; font-family: var(--font-label); font-weight: 600;
                 font-size: 11px; letter-spacing: 0.02em; padding: 1px 4px; white-space: nowrap;
                 border: 1px solid transparent; }
 .matrix-trend[data-state="full"] { background: var(--brand); color: var(--on-brand); border-color: var(--rule); }
@@ -720,7 +670,7 @@ table.data thead th {
 .weekbar-plot { height: 124px; display: flex; flex-direction: column; justify-content: flex-end;
                 border-bottom: 2px solid var(--rule); }
 .weekbar-plot > .bar { background: var(--text-primary); min-height: 3px; }
-.weekbar-flag { font-family: var(--font-display); font-weight: 600; font-size: 12px;
+.weekbar-flag { font-family: var(--font-label); font-weight: 600; font-size: 12px;
                 letter-spacing: 0.03em; padding: 1px 6px; background: var(--brand);
                 color: var(--on-brand); white-space: nowrap; }
 .weekbar-name { display: flex; flex-direction: column; justify-content: center; min-height: 40px;
@@ -813,7 +763,7 @@ table.data thead th {
 .barcode-tenths > span { text-align: center; border-left: 1px solid var(--border); padding-top: 2px; }
 .barcode-tenths > span:first-child { border-left: 0; }
 .tape .tape-tag { background: var(--brand); color: var(--on-brand); padding: 0 6px;
-                  font-family: var(--font-display); font-weight: 600; letter-spacing: 0.04em;
+                  font-family: var(--font-label); font-weight: 600; letter-spacing: 0.04em;
                   text-transform: uppercase; }
 
 /* The calendar's week: a column per trading day, a chip per name. */
@@ -986,7 +936,7 @@ a.read-name:hover { text-decoration: underline; }
 /* ---- carried over ------------------------------------------------------- */
 /* A boxed word for a figure older or thinner than the page around it. No
    colour: it states a date, it does not raise an alarm. */
-.carried { display: inline-block; font-family: var(--font-display); font-weight: 600;
+.carried { display: inline-block; font-family: var(--font-label); font-weight: 600;
            font-size: 11px; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase;
            padding: 0 5px; border: 1px solid var(--text-secondary); color: var(--text-secondary);
            white-space: nowrap; vertical-align: 1px; }
@@ -1010,7 +960,7 @@ a.read-name:hover { text-decoration: underline; }
                 padding: 12px 0; border-bottom: 1px solid var(--border); }
 .colophon-row--head { padding: 8px 0; color: var(--text-muted); }
 .colophon-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.15; }
-.colophon-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display);
+.colophon-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-label);
                    font-weight: 600; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase;
                    white-space: nowrap; }
 .colophon-swatch { width: 10px; height: 10px; flex: none; display: inline-block; }
@@ -1027,7 +977,7 @@ a.read-name:hover { text-decoration: underline; }
               padding: var(--pad-lg); display: flex; flex-direction: column; gap: var(--gap-md); }
 .stop-press-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-sm) var(--gap-lg); }
 .stop-press-flag { background: var(--brand); color: var(--on-brand); padding: 1px 8px;
-                   font-family: var(--font-display); font-weight: 700; font-size: 15px;
+                   font-family: var(--font-label); font-weight: 700; font-size: 15px;
                    letter-spacing: 0.08em; text-transform: uppercase; }
 .stop-press-title { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; margin: 0; }
 .stop-press-rows { border-top: 1px solid var(--rule); }
@@ -1074,7 +1024,7 @@ a.read-name:hover { text-decoration: underline; }
 /* A verdict is a boxed word in the caps face, like a carried-over mark. No
    colour: colour here means gain and loss, and a screen on watch is neither.
    On watch is the one that is filled, so it is found at a glance. */
-.record-mark { display: inline-block; font-family: var(--font-display); font-weight: 600;
+.record-mark { display: inline-block; font-family: var(--font-label); font-weight: 600;
                font-size: 11px; line-height: 1.5; letter-spacing: 0.06em;
                text-transform: uppercase; padding: 0 5px; white-space: nowrap;
                border: 1px solid var(--text-secondary); color: var(--text-secondary);
@@ -1108,13 +1058,13 @@ table.data th.record-group { text-align: center; border-left: 1px solid var(--bo
                    max-width: 34ch; }
 .ledger-body { display: grid; grid-template-columns: 96px minmax(0, 1fr);
                gap: 6px var(--gap-md); margin: 0; max-width: 78ch; }
-.ledger-body dt { font-family: var(--font-display); font-weight: 600; font-size: 12px;
+.ledger-body dt { font-family: var(--font-label); font-weight: 600; font-size: 12px;
                   letter-spacing: 0.06em; text-transform: uppercase;
                   color: var(--text-muted); padding-top: 3px; }
 .ledger-body dd { margin: 0; font-size: var(--size-footnote); }
 .ledger-source { font-size: var(--size-caption); color: var(--text-secondary);
                  overflow-wrap: anywhere; }
-.ledger-verdict { display: inline-block; font-family: var(--font-display); font-weight: 600;
+.ledger-verdict { display: inline-block; font-family: var(--font-label); font-weight: 600;
                   font-size: 11px; line-height: 1.5; letter-spacing: 0.06em;
                   text-transform: uppercase; padding: 0 5px; white-space: nowrap;
                   border: 1px solid var(--text-secondary); color: var(--text-secondary); }
@@ -1415,3 +1365,133 @@ a.ix-card:hover { border-color: var(--text-primary); }
 .el-mark--no { color: var(--text-muted); }
 .el-mark--na { color: var(--text-disabled, var(--text-muted)); }
 .el-test { border: 2px solid var(--text-primary); padding: var(--pad-md) var(--pad-lg); display: flex; flex-direction: column; gap: var(--gap-sm); max-width: 78ch; }
+
+
+/* ======================================================================
+   The frame (2026-12): dateline, masthead, sections, footer, tab bar.
+   A newspaper's front matter. Phone first; the wide layout is below.
+   ====================================================================== */
+.masthead {
+  padding: env(safe-area-inset-top) calc(var(--pad-lg) + env(safe-area-inset-right)) 0
+           calc(var(--pad-lg) + env(safe-area-inset-left));
+}
+.masthead-date {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-family: var(--font-label); font-weight: 700; font-size: 11.5px;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted);
+}
+.wide-only { display: none; }
+.edition { display: inline-flex; border: 1px solid var(--rule); flex: none; }
+.edition button {
+  background: none; border: 0; cursor: pointer; padding: 0 10px; min-height: 28px;
+  font-family: var(--font-label); font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.edition button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-0); }
+.masthead-bar { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.masthead-mark { display: flex; align-items: center; gap: 10px; flex: none; margin-right: auto; }
+.wordmark-mark { display: grid; grid-template-columns: repeat(2, 5px); gap: 3px; flex: none; }
+.wordmark-mark i { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-ink); }
+.wordmark-mark i:nth-child(3) { opacity: 0.4; }
+.wordmark { display: block; font-family: var(--font-display); font-weight: 900; font-size: 27px;
+            letter-spacing: -0.01em; line-height: 1; }
+.masthead-strap { display: none; font-family: var(--font-prose); font-style: italic; font-size: 13.5px;
+                  color: var(--text-muted); margin-top: 3px; }
+.masthead-search {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex: none;
+  min-height: 40px; min-width: 40px; padding: 0 11px; cursor: pointer;
+  background: var(--surface-3); border: 1px solid var(--rule); color: var(--text-muted);
+}
+.masthead-search span { display: none; font-family: var(--font-prose); font-style: italic; font-size: 16px; }
+.masthead-search kbd { display: none; font-family: var(--font-mono); font-size: 11px;
+                       border: 1px solid var(--text-muted); padding: 0 6px; margin-left: auto; }
+
+.sections {
+  position: sticky; top: 0; z-index: 30; background: var(--surface-0);
+  border-bottom: 4px double var(--rule);
+  padding: 0 calc(var(--pad-lg) + env(safe-area-inset-right)) 0 calc(var(--pad-lg) + env(safe-area-inset-left));
+}
+.section-tabs { display: none; gap: 30px; border-top: 1px solid var(--border); }
+.section-tabs a {
+  padding: 11px 0 9px; border-bottom: 3px solid transparent; white-space: nowrap;
+  font-family: var(--font-label); font-size: 13px; font-weight: 800; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.section-tabs a:hover { color: var(--text-primary); }
+.section-tabs a[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--brand); }
+/* A section's pages run off the edge on a phone and scroll sideways; the
+   negative margin lets them reach the screen edge so the cut-off word is the
+   hint that there is more. */
+.section-pages { overflow-x: auto; scrollbar-width: none;
+                 margin: 0 calc(-1 * var(--pad-lg)); padding: 0 var(--pad-lg); }
+.section-pages::-webkit-scrollbar { display: none; }
+.section-pages > div { display: flex; gap: 22px; white-space: nowrap; }
+.section-pages a {
+  padding: 10px 0 8px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.section-pages a:hover { color: var(--text-primary); }
+.section-pages a[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.tag-new { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0;
+           text-transform: none; background: var(--brand); color: var(--on-brand);
+           padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+
+.colophon-foot {
+  border-top: 4px double var(--rule); margin-top: var(--pad-xl);
+  padding: var(--pad-lg) calc(var(--pad-lg) + env(safe-area-inset-right)) var(--page-bottom)
+           calc(var(--pad-lg) + env(safe-area-inset-left));
+}
+.colophon-foot-head { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline;
+                      font-size: var(--size-footnote); color: var(--text-muted); margin-bottom: var(--gap-md); }
+.colophon-foot-head .wordmark { display: inline; font-size: 21px; color: var(--text-primary); }
+.colophon-foot-head a { text-decoration: underline; text-underline-offset: 3px;
+                        text-decoration-color: var(--border-strong); }
+.colophon-foot p { margin: 0; max-width: 90ch; }
+
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface-0); border-top: 2px solid var(--rule);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tabbar a {
+  min-height: 54px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px; color: var(--text-muted);
+  font-family: var(--font-label); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tabbar a[aria-current="page"] { color: var(--text-primary); }
+.tabbar a[aria-current="page"] svg { color: var(--brand-ink); }
+
+/* The view switch on a page that answers one question several ways: a small
+   boxed row, distinct from the section's underlined pages above it. */
+.view-switch { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); }
+.view-switch a {
+  padding: 0 12px; min-height: 32px; display: inline-flex; align-items: center;
+  font-family: var(--font-label); font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted); white-space: nowrap;
+}
+.view-switch a:hover { color: var(--text-primary); }
+.view-switch a[aria-current="page"] { background: var(--text-primary); color: var(--surface-0); }
+.view-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: var(--gap-sm) var(--gap-lg); margin-bottom: var(--pad-lg); }
+
+@media (min-width: 760px) {
+  .wide-only { display: inline; }
+  .masthead-bar { gap: 24px; padding: 16px 0 14px; }
+  .wordmark-mark { grid-template-columns: repeat(2, 7px); gap: 4px; }
+  .wordmark-mark i { width: 7px; height: 7px; }
+  .wordmark { font-size: 38px; }
+  .masthead-strap { display: block; }
+  .masthead-search { flex: 1 1 auto; max-width: 540px; justify-content: flex-start; padding: 0 14px; }
+  .masthead-search span { display: inline; }
+  .masthead-search kbd { display: inline; }
+}
+@media (min-width: 1024px) {
+  .section-tabs { display: flex; }
+  .section-pages { margin: 0; padding: 0; }
+  .section-pages > div { border-top: 1px solid var(--border); }
+}

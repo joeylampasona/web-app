@@ -123,7 +123,13 @@ export const LEGAL =
 export const SITE_NAME = "The Tape";
 export const SITE_SHORT = "The Tape";
 
-export const TAGLINE = "Bases, breakouts and relative strength, after every close.";
+/** Under the wordmark, in italics: what the paper is, in six words. */
+export const STRAPLINE = "The market, read after every close";
+
+/** The long form, for search engines and link previews. It named bases and
+ *  breakouts only until the site grew past them (2026-12). */
+export const TAGLINE =
+  "The US market, read after every close: screens, sectors, earnings and options for active traders.";
 
 export const RS_NOTE =
   "Relative strength is the default sort because it is the only component of our " +

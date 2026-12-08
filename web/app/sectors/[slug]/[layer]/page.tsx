@@ -43,7 +43,7 @@ export default async function LayerPage({ params }: { params: Promise<{ slug: st
 
       <header className="sx-hero" style={{ ["--sx-accent" as string]: toneVar(layer.tone) }}>
         <nav className="sx-crumbs caption">
-          <Link href="/sectors">Sectors</Link> / <Link href={`/sectors/${sector.slug}`}>{sector.title}</Link>
+          <Link href="/sectors">Sector series</Link> / <Link href={`/sectors/${sector.slug}`}>{sector.title}</Link>
           {" "}/ layer {index + 1} of {sector.layers.length}
         </nav>
         <div className="sx-hero-top">

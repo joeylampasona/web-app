@@ -98,7 +98,7 @@ export function HomeStrongest({
     <section className="stack" style={{ gap: "var(--gap-sm)" }}>
       <div className="between" style={{ alignItems: "baseline", gap: "var(--gap-sm)" }}>
         <div className="eyebrow">Strongest right now</div>
-        <Link href="/market/sectors" className="footnote"
+        <Link href="/markets/sectors" className="footnote"
               style={{ textDecoration: "underline", whiteSpace: "nowrap" }}>
           All of them
         </Link>

@@ -204,7 +204,7 @@ export function StockPassport({ stock }: { stock: StockFile }) {
           {setup ? (
             <>
               <div className="row wrap" style={{ gap: "var(--gap-xs)" }}>
-                <Link href={`/screens/${setup.screen}`} className="badge badge--brand"
+                <Link href={`/stocks/setups/${setup.screen}`} className="badge badge--brand"
                       style={{ textTransform: "capitalize" }}>
                   {setup.screen.replace(/_/g, " ")}
                 </Link>

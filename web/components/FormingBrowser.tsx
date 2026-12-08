@@ -77,7 +77,7 @@ function Counts({ summary, direction }: { summary: FormingSummary; direction: st
   return (
     <div className="row wrap" style={{ gap: "var(--gap-xs)" }}>
       {rows.map(([key, s]) => (
-        <Link key={key} href={`/screens/${key}`} className="badge">
+        <Link key={key} href={`/stocks/setups/${key}`} className="badge">
           {s.name} · {s.count}
         </Link>
       ))}

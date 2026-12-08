@@ -117,7 +117,7 @@ export default function AuthCallback() {
           <>
             <p className="muted footnote" style={{ margin: 0 }}>{failure.detail}</p>
             <div className="row" style={{ gap: "var(--gap-sm)" }}>
-              <Link href="/screens" className="control">Back to the screens</Link>
+              <Link href="/stocks/setups" className="control">Back to the screens</Link>
               {configured && (
                 <Link href="/auth/check" className="control">Check the setup</Link>
               )}
