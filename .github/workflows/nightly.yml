@@ -35,6 +35,10 @@ on:
         description: "Run even if the last completed session is already published"
         type: boolean
         default: true
+      post:
+        description: "Post the edition and the X draft to Discord (off for a rerun of a night already posted)"
+        type: boolean
+        default: true
 
 concurrency:
   group: nightly-scan
@@ -467,7 +471,7 @@ jobs:
         # Only worth a message when something moved. A night where nothing broke
         # out and nothing new formed is a normal night, and a bot that says so
         # every evening is a bot people mute.
-        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_EDITION != ''
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_EDITION != '' && github.event.inputs.post != 'false'
         # The read as a picture with the counts under it, to the edition room;
         # anything amiss (a name dropped for want of a share count, the FOMC
         # list running out, a source that was short) to operations. With one
@@ -496,7 +500,7 @@ jobs:
       - name: Send the X draft to Discord
         id: briefing
         continue-on-error: true
-        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_URL != ''
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_URL != '' && github.event.inputs.post != 'false'
         run: python -m cli briefing --send
 
       # The two steps above may fail without failing the run, and that is how

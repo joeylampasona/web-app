@@ -1045,6 +1045,18 @@ def cmd_publish(args) -> int:
     if sources and not health.summary(sources):
         print(f"  → source report: all {len(sources)} sources ok.", flush=True)
 
+    # The indexes themselves (S&P 500, Nasdaq, Dow, Russell 2000, VIX), which do
+    # not trade and so are not in the stored bars. Yahoo, once; a night it does
+    # not answer marks them missing rather than failing the run. Never for the
+    # offline fixture, whose made-up funds have no real index behind them.
+    from data import index_levels as index_levels_mod
+    if str(settings.get("data.provider", "") or "") == "synthetic":
+        index_levels = {"as_of": market.as_of.isoformat(), "rows": [], "available": 0}
+    else:
+        index_levels = index_levels_mod.fetch(market.as_of)
+        print(f"  → Index levels: {index_levels['available']} of "
+              f"{len(index_levels['rows'])} from Yahoo.", flush=True)
+
     written = writer.publish(market, bundle, result, calendar, iv_rows, changes, backtests,
                              follow=follow, insiders=insider_rows,
                              news=news_rows, desk=desk_rows, desk_run=desk_run,
@@ -1068,6 +1080,7 @@ def cmd_publish(args) -> int:
                              earnings_reads=earnings_reads,
                              reported_dates=reported,
                              eps_records=eps_records,
+                             index_levels=index_levels,
                              sources=sources)
 
     out = settings.out_dir()

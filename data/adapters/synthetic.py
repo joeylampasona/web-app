@@ -95,6 +95,7 @@ class SyntheticAdapter(DataAdapter):
         extra = [str(s) for row in settings.get("rankings.radar_pairs", []) or []
                  for s in row[:2]]
         extra += [str(row[0]) for row in settings.get("rankings.radar_groups", []) or []]
+        extra += settings.etf_symbols()
         self.funds = list(dict.fromkeys([self.benchmark] + self.sector_etfs + extra))
         self.dates = sessions_ending(self.end, self.n_days)
         self._refs: list[TickerRef] | None = None

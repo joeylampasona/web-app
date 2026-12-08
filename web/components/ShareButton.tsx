@@ -11,8 +11,10 @@ import { CopyTextButton } from "./CopyTextButton";
  * where it will not. Desktop browsers mostly will not, so they get a download.
  */
 export function ShareButton({
-  symbol, name, text, close, changePct, stage, rs, rows, getChart,
+  symbol, name, text, close, changePct, stage, rs, rows, getChart, pathBase = "/stocks/",
 }: {
+  /** Where the shared link points: a stock's page, or a fund's. */
+  pathBase?: string;
   symbol: string;
   name: string;
   text: string;
@@ -31,7 +33,7 @@ export function ShareButton({
   };
 
   const onClick = async () => {
-    const url = typeof window === "undefined" ? "" : `${window.location.origin}/stocks/${symbol}`;
+    const url = typeof window === "undefined" ? "" : `${window.location.origin}${pathBase}${symbol}`;
     setState("working");
     try {
       const blob = await renderShareImage({
@@ -87,7 +89,7 @@ export function ShareButton({
       `${name} (${symbol}) $${close.toFixed(2)}${move}`,
       text.replace(`${symbol} — `, ""),
       rows.slice(0, 4).map((row) => `${row.label} ${row.value}`).join(" · "),
-    ], `/stocks/${symbol}`);
+    ], `${pathBase}${symbol}`);
   };
 
   return (

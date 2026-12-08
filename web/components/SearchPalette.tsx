@@ -23,6 +23,8 @@ interface Hit {
   symbol: string; name: string; industry: string; rs_rating: number | string;
   spark: number[] | null; close: number | null; change_pct: number | null;
   layer: LeadershipLayer | null; screens: number;
+  /** Set for a fund: its own page, and no stock RS beside it. */
+  href?: string; fund?: boolean;
 }
 export interface PaletteDestination { href: string; title: string; blurb: string; section: string }
 
@@ -94,7 +96,8 @@ export function SearchPalette({ destinations, disabled }: {
   const count = hits.length + pages.length;
 
   const go = (index: number) => {
-    const href = index < hits.length ? `/stocks/${hits[index].symbol}` : pages[index - hits.length]?.href;
+    const href = index < hits.length ? (hits[index].href ?? `/stocks/${hits[index].symbol}`)
+      : pages[index - hits.length]?.href;
     if (!href) return;
     close();
     router.push(href);
@@ -127,8 +130,8 @@ export function SearchPalette({ destinations, disabled }: {
 
         {needle && count === 0 && (
           <p className="footnote muted" style={{ margin: 0, padding: "var(--pad-md) var(--pad-lg)" }}>
-            Nothing matches. The universe is liquid US common stocks only: under $5,
-            under $300M or thinly traded, and a name is not in it.
+            Nothing matches. The universe is liquid US common stocks, plus the funds on
+            Indexes &amp; ETFs: under $5, under $300M or thinly traded, and a stock is not in it.
           </p>
         )}
 
@@ -152,9 +155,11 @@ export function SearchPalette({ destinations, disabled }: {
                   <Sparkline points={hit.spark} changePct={hit.change_pct} />
                   {hit.close != null && <span className="num">{hit.close.toFixed(2)}</span>}
                   <PriceChange value={hit.change_pct} className="footnote" />
-                  <span className="num palette-rs" title="Relative strength rating">
-                    RS {rsText(hit.rs_rating)}
-                  </span>
+                  {hit.fund
+                    ? <span className="badge">ETF</span>
+                    : <span className="num palette-rs" title="Relative strength rating">
+                        RS {rsText(hit.rs_rating)}
+                      </span>}
                 </span>
               </button>
             ))}

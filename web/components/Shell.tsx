@@ -26,6 +26,8 @@ interface Destination {
 
 const TABS: {
   key: string; label: string; glyph: NavIconName; match: string;
+  /** Other path prefixes that belong to this tab: a fund page is part of Market. */
+  also?: string[];
   href?: string; destinations?: Destination[];
 }[] = [
   { key: "home", label: "Today", glyph: "home", match: "/", href: "/" },
@@ -79,9 +81,13 @@ const TABS: {
     ],
   },
   {
-    key: "sectors", label: "Sectors", glyph: "sectors", match: "/sectors",
+    key: "sectors", label: "Sectors", glyph: "sectors", match: "/sectors", also: ["/etfs/"],
     destinations: [
+      { href: "/sectors/etfs", title: "Indexes & ETFs", blurb: "The indexes and about a hundred funds on one heat map." },
       { href: "/sectors", title: "All sectors", blurb: "Every theme, layer by layer, with tonight's moves." },
+      { href: "/sectors/rotation", title: "Sector rotation", blurb: "Every series ranked by its month, against a week ago." },
+      { href: "/sectors/earnings", title: "Earnings ahead", blurb: "Series names reporting in the next six weeks." },
+      { href: "/sectors/new-listings", title: "New listings", blurb: "IPOs and spin-offs from the last nine months." },
       ...(sectorIndex as { slug: string; title: string; part: string | null; layers: number }[]).map((s) => ({
         href: `/sectors/${s.slug}`,
         title: s.part ? `${s.title} (${s.part})` : s.title,
@@ -131,7 +137,8 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
   // in the list, would win. It matches exactly and nothing else does.
   const active = pathname === "/"
     ? "home"
-    : TABS.find((t) => t.match !== "/" && pathname.startsWith(t.match))?.key ?? "home";
+    : TABS.find((t) => t.match !== "/" && (pathname.startsWith(t.match)
+        || (t.also ?? []).some((p) => pathname.startsWith(p))))?.key ?? "home";
 
   return (
     <div className="shell">

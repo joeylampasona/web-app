@@ -182,6 +182,32 @@ export function getStock(symbol: string): StockFile | null {
   return { ...file, bars: expandBars(file.bars as unknown) };
 }
 
+/** The Indexes & ETFs board: the hand-picked funds and the index levels. */
+export function getEtfBoard(): import("./types").EtfBoard | null {
+  return read<import("./types").EtfBoard>("market/etfs.json");
+}
+
+/** One fund's page file, bars expanded like a stock's. */
+export function getEtf(symbol: string): import("./types").EtfFile | null {
+  if (!/^[A-Za-z.]{1,6}$/.test(symbol)) return null;
+  const file = read<import("./types").EtfFile>(`etfs/${symbol.toUpperCase()}.json`);
+  if (!file) return null;
+  return { ...file, bars: expandBars(file.bars as unknown) };
+}
+
+export function listEtfs(): string[] {
+  const board = getEtfBoard();
+  return [...(board?.groups ?? []).flatMap((g) => g.rows.map((r) => r.symbol)),
+          ...(board?.others ?? []).map((r) => r.symbol)];
+}
+
+/** Every fund with a page, on the map or not, by symbol. */
+export function etfPrices(): Map<string, import("./types").EtfRow> {
+  const board = getEtfBoard();
+  const rows = [...(board?.groups ?? []).flatMap((g) => g.rows), ...(board?.others ?? [])];
+  return new Map(rows.map((r) => [r.symbol, r]));
+}
+
 export function listStocks(): string[] {
   return list("stocks");
 }

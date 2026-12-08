@@ -979,3 +979,73 @@ puts the two serious ones first in the warning colour: 4.02, past results
 can no longer be relied on, and 4.01, an auditor change. Since 2026-12-05
 the desk keeps the item row for those two even when the filing also tripped
 a red-flag keyword, which it used to replace with a bare "red flag".
+
+## A share banner drawn in the site's own style (2026-12-08)
+
+Every page without a card of its own (the Sectors tab, stock lists, the
+legal pages) shared one fixed banner, `og.jpg`: a generated picture of
+glowing chart panels whose small lettering was gibberish ("TIMPLIF CHART")
+and which carried a generator's watermark in its corner. It is replaced by
+`share-banner.png`, set in the site's faces and colours: the lime square and
+wordmark, the tagline, the sections by name, a base that tightens under a
+dashed pivot and breaks out on a volume spike, and a heat strip. It carries
+no figures, so it cannot go stale. A new file name rather than a new picture
+under the old one, because sites that show link previews keep a picture by
+its address. The front page still shares the nightly read card.
+
+## Indexes and ETFs, on a map of their own (2026-12-08)
+
+A page under Market (`/market/etfs`) and a page per fund (`/etfs/<SYMBOL>`).
+
+- **Hand-picked, about a hundred.** `config/etfs.yaml`: broad market, style
+  and factor, the 11 sectors, tech and growth themes, health, cyclicals,
+  energy and materials, abroad, bonds, and commodities, currencies and crypto.
+  No leveraged or inverse funds: they reset daily, so their week and month are
+  not the index's.
+- **No new requests.** Their bars already arrive with the grouped-daily call
+  that stores the whole market. `data/market.load` puts them in `series`
+  beside the universe and never in `universe`, so no fund reaches a screen, a
+  breadth count, a stock's RS or the stock search index. Checked end to end on
+  the offline fixture: none of the 94 is among the stock pages, the search
+  index or any screen.
+- **The reading** (`rankings/etfs.py`): returns over a day, week, month, three
+  months, year to date and a year; distance from the 50- and 200-day lines and
+  from the 52-week high; a three-month shape; and an RS ranked 1 to 99 among
+  these funds only, with the stocks' windows and weights. The page says it is
+  not comparable to a stock's RS. A fund whose recent bars hold a one-day move
+  no fund makes (the radar's own test) shows no figures.
+- **The indexes themselves** (S&P 500, Nasdaq Composite, Dow, Russell 2000,
+  VIX) do not trade, so they come from Yahoo once a night
+  (`data/index_levels.py`). A night Yahoo does not answer, or answers with an
+  older close, marks the index missing and says why; an old level beside
+  tonight's funds would read as tonight's. The VIX is coloured by what it
+  means for stocks: up is red.
+- **The Sectors pages' funds** (78 named, 43 of them not on the map) are read
+  the same way and get pages, so those ETF cards show a price and link to the
+  fund. They stay off the heat map and out of the fund RS ranking.
+- Funds appear in the search box, marked ETF, and open their own page.
+
+## Levels and screens for the funds (2026-12-08)
+
+Each fund page now carries what a stock page does where a fund has it:
+
+- **Levels.** Support and resistance (prices turned at three or more times in
+  120 sessions), last week's high and low, the average daily range, and VWAPs
+  anchored to the breakout and to the first session of the year. The same
+  functions the stocks use, on the fund's bars. No earnings anchor: a fund
+  does not report.
+- **Screens.** The stock screens' detectors and default dials run on the
+  funds, every screen but the IPO base (a fund's launch is a new wrapper, not
+  a new company). Published apart from the stock lists: on the fund's page
+  (every screen it is on, the first drawn on the chart with its base and
+  pivot, and the nine checks) and as a "Fund setups" table on Indexes & ETFs
+  listing what is building or just broke out. A screen's RS floor reads the
+  fund's RS among funds, and the pages say so.
+- Checked on the offline fixture end to end: no fund on a stock page or in a
+  stock screen. On real prices for the 2026-12-07 close, 64 of the 94 funds
+  were on at least one screen and 21 were building or fresh (CIBR a fresh
+  blue-sky breakout, XLU a fresh triangle).
+
+Moved the same day to the Sectors tab, first in its menu, at `/sectors/etfs`;
+fund pages light the Sectors tab. `/market/etfs` redirects, so links already
+shared still work.

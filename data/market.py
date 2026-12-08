@@ -69,10 +69,13 @@ def load(conn: sqlite3.Connection | None = None, include_all: bool = False) -> M
     radar = [str(s) for row in settings.get("rankings.radar_pairs", []) or []
              for s in row[:2]]
     radar += [str(row[0]) for row in settings.get("rankings.radar_groups", []) or []]
+    # The Indexes & ETFs page's funds. Loaded into `series` beside the universe,
+    # never into `universe`, so nothing that ranks or counts stocks sees them.
+    funds = settings.etf_symbols() + list(settings.sector_funds())
     universe = store.universe_symbols(conn)
     wanted = list(dict.fromkeys(
         (store.all_symbols_with_bars(conn) if include_all else universe)
-        + [benchmark] + etfs + indexes + radar))
+        + [benchmark] + etfs + indexes + radar + funds))
 
     series = store.load_many(conn, wanted)
     refs: dict[str, TickerRef] = {}
