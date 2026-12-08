@@ -12,6 +12,7 @@ import { screenCard } from "@/lib/cards/cards";
 import { cardMetadata } from "@/lib/cards/metadata";
 import { PageShare } from "@/lib/cards/share";
 import { ViewSwitch } from "@/components/ViewSwitch";
+import { ScreenPicker } from "@/components/ScreenPicker";
 
 export function generateStaticParams() {
   return SCREEN_KEYS.map((screen) => ({ screen }));
@@ -46,6 +47,7 @@ export default async function ScreenPage({
   return (
     <div className="page">
       <ViewSwitch set="setups" />
+      <ScreenPicker current={screen} />
       <DataBanner meta={meta} />
       {/* The screen's own masthead: its name as a headline, what it looks
           for as the deck, and its shape drawn large enough to read as one. */}

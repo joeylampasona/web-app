@@ -20,7 +20,7 @@ import { TickerLink } from "./StockDrawer";
  * site follows is a different thing from one filed against one.
  */
 
-const MAX = 6;
+const MAX = 4;
 
 function ago(iso: string, now: number): string {
   const then = Date.parse(iso);

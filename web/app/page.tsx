@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { CarriedOver, sourcesShort } from "@/components/CarriedOver";
 import { DataBanner, NoData } from "@/components/DataBanner";
-import { HomeFoldButton, HomeFolded, HomeFoldProvider } from "@/components/HomeFold";
 import { HomeNews } from "@/components/HomeNews";
-import { HomeRead } from "@/components/HomeRead";
+import { IndexStrip } from "@/components/IndexStrip";
+import { LeadRead } from "@/components/LeadRead";
+import { Movers, type Mover } from "@/components/Movers";
 import { ShareRead } from "@/components/ShareRead";
 import { StopPress, type PivotCandidate } from "@/components/StopPress";
-import { HomeStrongest, type StrongestStock } from "@/components/HomeStrongest";
 import { HomeWatchlist } from "@/components/HomeWatchlist";
 import { TickerLink } from "@/components/StockDrawer";
 import type { WatchRow } from "@/components/WatchlistPanel";
 import {
-  getAllScreens, getBarcode, getBreadth, getMarketContext, getDiff, getIndexes, getLeadership, getMeta,
+  getAllScreens, getBarcode, getBreadth, getBreakoutDates, getBreakouts, getEtfBoard, getMarketContext, getDiff, getIndexes, getMeta,
   getNews, getRadar, getReleases,
   getSearchIndex, getSectors, getUpcoming, hasData,
 } from "@/lib/data";
@@ -20,11 +20,10 @@ import { readMarket } from "@/lib/marketRead";
 import { MarketContext } from "@/components/MarketContext";
 import { RecordLine } from "@/components/ScreenRecord";
 import { getScreenRecord } from "@/lib/data";
-import { LayerBar } from "@/components/Leadership";
 import { ScreensScale } from "@/components/ScreensScale";
-import { StrengthMatrix } from "@/components/StrengthMatrix";
 import { WeekAhead } from "@/components/WeekAhead";
 import { SITE_NAME } from "@/lib/copy";
+import { SCREENS } from "@/lib/nav";
 import { SectorSeries } from "@/components/SectorSeries";
 import { listSectors } from "@/lib/sectors";
 import { cardMetadata } from "@/lib/cards/metadata";
@@ -55,6 +54,21 @@ export function generateMetadata() {
   });
 }
 
+/**
+ * Today: the session on one page, for someone who trades.
+ *
+ * Top to bottom it answers, in the order a trader asks — is the market paying
+ * for breakouts (the lead), what is dated this week, where the indexes closed,
+ * what moved most, what cleared a pivot, which groups lead, what is being
+ * written. Then the reader's own names, and the screens on one scale.
+ *
+ * It was longer. The leadership layers, the strength matrix and the strongest
+ * three each have a page under Markets › Sectors & themes and each said here
+ * what that page says better; the home page folded them away on a phone
+ * because there were too many of them. They are links now.
+ */
+const MOVERS = 6;
+
 export default function Home() {
   if (!hasData()) return <NoData />;
 
@@ -67,15 +81,12 @@ export default function Home() {
   const releases = getReleases();
   const news = getNews();
   const radar = getRadar();
-  const layers = getLeadership();
   const context = getMarketContext();
+  const board = getEtfBoard();
 
   const cards = breadth?.cards ?? [];
 
-  // Names that entered a screen's breakout stage on this run, across all six.
-  // Deliberately separate from the market-wide count above it: the market can
-  // have a busy day while nothing in these screens moves at all, and conflating
-  // the two would overstate what the site actually found.
+  // Names that crossed a pivot on this session, across every screen.
   const screenBreakouts = [
     ...new Set(
       Object.values(diff?.screens ?? {}).flatMap((s) => s.broke_out_today),
@@ -86,13 +97,9 @@ export default function Home() {
     (sum, screen) => sum + (screen.stages.fresh_breakout ?? 0), 0,
   );
 
-  // The watchlist strip is a client component, but the rows it filters are
-  // static, so they are assembled here once rather than fetched in the browser.
+  // One pass over the screens for two things: each name's stage, for the
+  // watchlist, and the names still resting under a pivot, for the stop press.
   const stages = new Map<string, { stage: string; days: number | null }>();
-  // Names resting at or under a pivot at the close, for the stop-press box:
-  // the ones a delayed price can carry through it during the session. A screen
-  // that reads its level downward is left out, since "above the pivot" means
-  // the opposite thing there. A name on several screens keeps its nearest.
   const resting = new Map<string, PivotCandidate>();
   for (const file of getAllScreens()) {
     for (const setups of Object.values(file.setups)) {
@@ -116,18 +123,8 @@ export default function Home() {
       }
     }
   }
-  // The strongest industry and theme are the head of a list the pipeline has
-  // already ranked; the strongest stock is not published as such, so it is
-  // picked here from the search index and given the stage it holds in the
-  // screens. A rating without a stage beside it reads as a tip.
   const sectors = getSectors();
   const searchRows = getSearchIndex();
-  const rankedStocks = searchRows.filter(
-    (row): row is typeof row & { rs_rating: number } => typeof row.rs_rating === "number",
-  );
-  const best = rankedStocks.length
-    ? rankedStocks.reduce((top, row) => (row.rs_rating > top.rs_rating ? row : top))
-    : null;
 
   const watchRows: WatchRow[] = searchRows.map((row) => ({
     symbol: row.symbol,
@@ -140,12 +137,22 @@ export default function Home() {
     spark_change_pct: row.spark_change_pct ?? null,
   }));
 
-  const strongestStock: StrongestStock | null = best
-    ? { symbol: best.symbol, name: best.name, rs_rating: best.rs_rating,
-        stage: stages.get(best.symbol)?.stage ?? null }
-    : null;
+  // The session's largest moves in the liquid universe, each way.
+  const moved: Mover[] = searchRows
+    .filter((row) => typeof row.change_pct === "number")
+    .map((row) => ({ symbol: row.symbol, name: row.name, close: row.close ?? null,
+                     change_pct: row.change_pct as number }));
+  const gainers = [...moved].sort((a, b) => b.change_pct - a.change_pct).slice(0, MOVERS);
+  const losers = [...moved].sort((a, b) => a.change_pct - b.change_pct).slice(0, MOVERS);
 
-  // The last twenty sessions of each check's own number, for the meter.
+  // What cleared a pivot on the session, strongest first.
+  const latest = getBreakoutDates()[0];
+  const cleared = latest ? getBreakouts(latest) : null;
+  const screenTitle = new Map(SCREENS.map((s) => [s.key, s.title]));
+  const clearedRows = [...(cleared?.setups ?? [])]
+    .sort((a, b) => (Number(b.rs_rating) || 0) - (Number(a.rs_rating) || 0))
+    .slice(0, MOVERS);
+
   const seriesOf = (key: string) =>
     (cards.find((c) => c.key === key)?.series ?? []).map((point) => point.value);
   const series: Record<string, number[]> = {
@@ -157,13 +164,11 @@ export default function Home() {
   const short = sourcesShort(meta);
 
   return (
-    <HomeFoldProvider>
     <div className="page stack" style={{ gap: "var(--pad-xl)" }}>
       <DataBanner meta={meta} />
 
-      <div className="stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
-        <HomeRead read={read} session={`${shortDate(meta?.as_of)} close`}
-                  series={series} radar={radar}
+      <div className="today-top">
+        <LeadRead read={read} session={`${shortDate(meta?.as_of)} close`} series={series}
                   actions={meta?.as_of && read.tests.length > 0 ? (
                     <>
                       <ShareRead card={{
@@ -178,56 +183,11 @@ export default function Home() {
                       </Link>
                     </>
                   ) : undefined} />
-        <MarketContext file={context} compact />
-        {short.length > 0 && (
-          // Quiet, and only on a night it is true. Which sources, in words,
-          // because "some data may be delayed" is a sentence nobody can act on.
-          <p className="caption home-source-note">
-            <CarriedOver>{short.length === 1 ? "One source short" : `${short.length} sources short`}</CarriedOver>{" "}
-            {short.map((s) => s.label).join(", ")}{" "}
-            {short.length === 1 ? "is" : "are"} short or behind tonight.{" "}
-            <Link href="/research/made/edition" style={{ textDecoration: "underline" }}>
-              How this edition was made
-            </Link>
-          </p>
-        )}
-      </div>
-
-      <section className="home-section stack" style={{ gap: "var(--gap-md)" }}>
-        <div className="ruled-head">
-          <h2>Leading sectors <span className="caption muted" style={{ fontWeight: 400 }}>past month</span></h2>
-          <Link href="/sectors" className="kicker" style={{ textDecoration: "underline" }}>All {listSectors().length} sectors</Link>
-        </div>
-        <SectorSeries compact top={4} />
-      </section>
-
-      <StopPress candidates={[...resting.values()]} />
-
-      {layers?.counts && (
-        <HomeFolded className="home-section stack" style={{ gap: "var(--gap-lg)" }}>
-          <div className="ruled-head">
-            <h2>{layers.n.toLocaleString("en-US")} stocks, each against its own industry</h2>
-            <span className="kicker">Change on the week in brackets</span>
-          </div>
-          <LayerBar s={layers} />
-        </HomeFolded>
-      )}
-
-      <section className="home-section home-split">
-        {radar && (
-          <HomeFolded as="div" className="wide stack" style={{ gap: "var(--gap-lg)" }}>
-            <div className="ruled-head">
-              <h2>The strength matrix</h2>
-              <span className="kicker">Groups against the S&amp;P 500</span>
-            </div>
-            <StrengthMatrix radar={radar} edges={10} />
-          </HomeFolded>
-        )}
         {upcoming && (
-          <div className="narrow stack" style={{ gap: "var(--gap-lg)" }}>
+          <section className="ruled stack" style={{ gap: "var(--gap-lg)", paddingTop: "var(--pad-md)" }}>
             <div className="ruled-head">
               <h2>The week ahead</h2>
-              <span className="kicker">Reports per day</span>
+              <Link href="/markets/calendar" className="more-link">Calendar →</Link>
             </div>
             <WeekAhead
               events={upcoming.events}
@@ -236,17 +196,106 @@ export default function Home() {
               pricedHeld={priced?.n && priced.inside_pct != null
                 ? { n: priced.n, inside_pct: priced.inside_pct } : null}
             />
-          </div>
+          </section>
         )}
+      </div>
+
+      {board?.indexes?.rows?.length ? (
+        <div className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <IndexStrip rows={board.indexes.rows} />
+          <MarketContext file={context} compact />
+          {short.length > 0 && (
+            <p className="caption home-source-note">
+              <CarriedOver>{short.length === 1 ? "One source short" : `${short.length} sources short`}</CarriedOver>{" "}
+              {short.map((s) => s.label).join(", ")}{" "}
+              {short.length === 1 ? "is" : "are"} short or behind tonight.{" "}
+              <Link href="/research/made/edition" style={{ textDecoration: "underline" }}>
+                How this edition was made
+              </Link>
+            </p>
+          )}
+        </div>
+      ) : <MarketContext file={context} compact />}
+
+      {gainers.length > 0 && (
+        <div className="today-two">
+          <section className="ruled stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
+            <div className="ruled-head"><h2>Up the most</h2></div>
+            <Movers rows={gainers} />
+          </section>
+          <section className="ruled stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
+            <div className="ruled-head"><h2>Down the most</h2></div>
+            <Movers rows={losers} />
+          </section>
+        </div>
+      )}
+
+      <div className="today-three">
+        <section className="ruled stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
+          <div className="ruled-head">
+            <h2>Cleared a pivot{cleared?.count ? <span className="tag-new">{cleared.count}</span> : null}</h2>
+            <Link href="/stocks/setups" className="more-link">Setups →</Link>
+          </div>
+          {clearedRows.length ? (
+            <div className="today-rows">
+              {clearedRows.map((s) => (
+                <div key={`${s.symbol}-${s.screen}`} className="today-row">
+                  <TickerLink symbol={s.symbol} className="mono mover-sym">{s.symbol}</TickerLink>
+                  <span className="mover-name">{s.name}</span>
+                  <span className="badge">{screenTitle.get(s.screen) ?? s.screen.replace(/_/g, " ")}</span>
+                  <span className="mono dim">RS {s.rs_rating ?? "—"}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="footnote muted" style={{ margin: 0 }}>Nothing cleared a pivot on this session.</p>
+          )}
+        </section>
+
+        <section className="ruled stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
+          <div className="ruled-head">
+            <h2>Leading groups</h2>
+            <Link href="/markets/sectors" className="more-link">Sectors →</Link>
+          </div>
+          <div className="today-rows">
+            {(sectors?.strongest ?? []).slice(0, MOVERS).map((g) => (
+              <Link key={g.slug} href={`/industries/${g.slug}`} className="today-row today-row--group">
+                <span className="mover-name" style={{ color: "var(--text-primary)" }}>{g.name}</span>
+                {g.rs_change_m1 != null && (
+                  <span className={`mono caption ${g.rs_change_m1 >= 0 ? "gain" : "loss"}`}>
+                    {g.rs_change_m1 >= 0 ? "▲ +" : "▼ −"}{Math.abs(g.rs_change_m1)} 1m
+                  </span>
+                )}
+                <span className="mono">
+                  <span className="rs-bar" aria-hidden><i style={{ width: `${g.rs_rating ?? 0}%` }} /></span>
+                  {g.rs_rating ?? "—"}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="ruled" style={{ paddingTop: "var(--pad-md)" }}>
+          <HomeNews articles={news?.articles ?? []} />
+        </section>
+      </div>
+
+      <StopPress candidates={[...resting.values()]} />
+
+      <HomeWatchlist rows={watchRows} />
+
+      <section className="home-section stack" style={{ gap: "var(--gap-md)" }}>
+        <div className="ruled-head">
+          <h2>Leading series <span className="caption muted" style={{ fontWeight: 400 }}>past month</span></h2>
+          <Link href="/sectors" className="more-link">All {listSectors().length} series →</Link>
+        </div>
+        <SectorSeries compact top={4} />
       </section>
 
       <section className="home-section stack" style={{ gap: "var(--gap-lg)" }}>
         <div className="ruled-head">
           <h2>The screens, on one scale</h2>
-          <Link href="/stocks/setups" className="footnote"
-                style={{ textDecoration: "underline", whiteSpace: "nowrap" }}>
-            Every breakout
-          </Link>
+          <Link href="/stocks/setups" className="more-link">Every breakout →</Link>
         </div>
         <ScreensScale screens={meta?.screens ?? []} />
         <p className="footnote muted" style={{ margin: 0 }}>
@@ -267,38 +316,13 @@ export default function Home() {
         </p>
       </section>
 
-      <HomeFolded as="div" className="home-section">
-        <HomeStrongest
-          industry={sectors?.strongest?.[0] ?? null}
-          theme={sectors?.themes_strongest?.[0] ?? null}
-          stock={strongestStock}
-        />
-      </HomeFolded>
-
-      <HomeWatchlist rows={watchRows} />
-
-      <div className="home-section">
-        <HomeNews articles={news?.articles ?? []} />
-      </div>
-
-      <HomeFoldButton what="The layers, the strength matrix and the strongest three" />
-
       <RecordLine file={getScreenRecord()} />
 
       <HomeDisclaimer />
     </div>
-    </HomeFoldProvider>
   );
 }
 
-/** The short version, where everybody lands. The full text lives at /legal.
- *
- * It sits at the bottom of the home page rather than behind a tab because a
- * disclaimer nobody passes is a disclaimer nobody reads. Three things only:
- * what this is not, what a screen result is not, and where the numbers come
- * from — each the subject of a full section on /legal, which this links to
- * rather than replaces.
- */
 function HomeDisclaimer() {
   return (
     <section

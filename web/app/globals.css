@@ -1495,3 +1495,104 @@ a.ix-card:hover { border-color: var(--text-primary); }
   .section-pages { margin: 0; padding: 0; }
   .section-pages > div { border-top: 1px solid var(--border); }
 }
+
+/* The thirteen screens, on the Setups pages. */
+.screen-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--pad-lg); }
+.screen-picker a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px;
+  border: 1px solid var(--border-strong); font-size: var(--size-footnote); font-weight: 600;
+  white-space: nowrap;
+}
+.screen-picker a:hover { border-color: var(--rule); background: var(--surface-2); }
+.screen-picker a[aria-current="page"] { background: var(--text-primary); color: var(--surface-0); border-color: var(--text-primary); }
+.screen-picker a[aria-current="page"] span { color: inherit; }
+.screen-picker-n { font-size: 11px; color: var(--text-muted); }
+
+/* ======================================================================
+   Today (2026-12): the lead story, the market box, movers, three columns.
+   ====================================================================== */
+.today-top { display: grid; gap: var(--pad-xl) 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.today-two, .today-three { display: grid; gap: var(--pad-xl) 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .today-top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .today-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.more-link { font-family: var(--font-label); font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--link); white-space: nowrap; }
+.more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The lead: a claret slab with a faint halftone, like a printed tint. */
+.lead-read { position: relative; overflow: hidden; border: 0; padding: var(--pad-xl);
+             display: flex; flex-direction: column; gap: 14px; }
+.lead-read::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(rgba(255,241,229,0.16) 1px, transparent 1.4px) 0 0 / 7px 7px;
+  -webkit-mask-image: linear-gradient(105deg, transparent 40%, #000);
+          mask-image: linear-gradient(105deg, transparent 40%, #000); }
+.lead-read > * { position: relative; }
+.lead-read .kicker { color: var(--on-dark-muted); }
+.lead-read-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.lead-read h1 { font-size: clamp(32px, 4.6vw, 52px); margin-top: 8px; }
+.lead-score { text-align: right; flex: none; line-height: 1; }
+.lead-score b { font-family: var(--font-display); font-weight: 900; font-variant-numeric: lining-nums;
+                font-size: clamp(56px, 8vw, 96px); letter-spacing: -0.02em; }
+.lead-score b span { opacity: 0.5; font-size: 0.55em; }
+.lead-score i { display: block; margin-top: 4px; font-style: normal; font-family: var(--font-label);
+                font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.lead-stand { margin: 0; max-width: 50ch; font-family: var(--font-prose); font-style: italic;
+              font-size: 19px; line-height: 1.35; }
+.lead-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 620px) { .lead-checks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lead-check { background: rgba(0,0,0,0.18); border-top: 2px solid var(--on-dark-ink); padding: 10px 12px;
+              display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lead-check b { font-size: 20px; font-weight: 700; }
+.lead-check span { font-size: 12.5px; line-height: 1.25; opacity: 0.92; }
+.lead-check i { font-style: normal; font-family: var(--font-label); font-size: 10.5px; font-weight: 800;
+                letter-spacing: 0.09em; text-transform: uppercase; margin-top: 2px; }
+.lead-check .minibars { height: 22px; margin-top: 6px; }
+.lead-check .minibars > span { background: rgba(255,241,229,0.38); }
+.lead-check .minibars > span:last-child { background: var(--on-dark-ink); }
+.lead-note { margin: 0; color: var(--on-dark-muted); }
+.lead-actions .control { border-color: var(--on-dark-border); color: var(--on-dark-ink); }
+.lead-actions .control:hover { border-color: var(--on-dark-ink); }
+@media (max-width: 620px) {
+  /* The slab runs to the screen edges on a phone, as a front page's splash does. */
+  .lead-read { margin: 0 calc(-1 * var(--pad-lg)); padding: 18px var(--pad-lg); }
+  .lead-stand { font-size: 17px; }
+}
+
+/* Movers and the two lists beside the news share one row shape. */
+.movers, .today-rows { display: flex; flex-direction: column; }
+.mover, .today-row { display: grid; gap: 10px; align-items: center; padding: 8px 0;
+                     border-top: 1px solid var(--border); min-width: 0; }
+.mover:first-child, .today-row:first-child { border-top: 0; }
+.mover { grid-template-columns: 62px minmax(0, 1fr) auto 84px 76px; }
+.today-row { grid-template-columns: 62px minmax(0, 1fr) auto auto; }
+.today-row--group { grid-template-columns: minmax(0, 1fr) auto auto; }
+.today-row--group:hover, .mover:hover, .today-row:hover { background: var(--surface-2);
+  box-shadow: -8px 0 0 var(--surface-2), 8px 0 0 var(--surface-2); }
+.mover-sym { font-weight: 800; text-align: left; cursor: pointer; }
+.mover-sym:hover { color: var(--brand-ink); }
+.mover-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+              color: var(--text-muted); font-size: 13.5px; }
+.mover-bar { height: 9px; } .mover-bar i { display: block; height: 100%; }
+.mover-pct { font-weight: 700; text-align: right; }
+.rs-bar { display: inline-block; width: 54px; height: 7px; background: var(--surface-2);
+          vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.rs-bar i { display: block; height: 100%; background: var(--link); }
+@media (max-width: 620px) {
+  .mover { grid-template-columns: 58px minmax(0, 1fr) auto 76px; } .mover-bar { display: none; }
+}
+
+/* The market box: the indexes in one ruled row, figures set large. */
+.ix-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+            background: var(--border); border-top: 2px solid var(--rule); border-bottom: 1px solid var(--border); }
+@media (min-width: 900px) { .ix-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.ix-card { background: var(--surface-0); border: 0; padding: 12px 14px 10px; gap: 4px; min-width: 0; }
+.ix-strip > :last-child:nth-child(odd) { grid-column: span 2; }
+@media (min-width: 900px) { .ix-strip > :last-child:nth-child(odd) { grid-column: auto; } }
+a.ix-card:hover { background: var(--surface-2); }
+.ix-name { font-family: var(--font-label); font-weight: 800; font-size: 11.5px; letter-spacing: 0.09em;
+           text-transform: uppercase; color: var(--text-muted); }
+.ix-level { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.15;
+            font-variant-numeric: lining-nums tabular-nums; }
