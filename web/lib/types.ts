@@ -1527,3 +1527,22 @@ export interface EarlyLeadersFile {
   gated?: boolean; free_rows?: number;
   counts?: { leaders: number; watch: number; themes: number };
 }
+
+/** Treasury yields (market/rates.json, data/treasury.py). Changes are in
+ *  basis points: hundredths of a percentage point. */
+export interface RatesFile {
+  as_of: string;
+  available: boolean;
+  why?: string;
+  /** The session being published, when the curve's own date is older. */
+  session?: string;
+  stale?: boolean;
+  curve?: { tenor: string; months: number; yield: number;
+            w1: number | null; m1: number | null; m3: number | null }[];
+  spreads?: Record<string, { label: string; now: number | null;
+                             w1: number | null; m1: number | null; m3: number | null }>;
+  inverted?: boolean;
+  /** [date, 3-month, 2-year, 10-year, 2s10s] a session, oldest first. */
+  history?: [string, number | null, number | null, number | null, number | null][];
+  source?: string;
+}

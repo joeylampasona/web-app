@@ -52,8 +52,8 @@ export const TABS: NavTab[] = [
           { href: "/markets/sectors/map", label: "The map", blurb: "Every industry sized by market value." },
         ] },
       { href: "/markets/breadth", label: "Breadth", blurb: "How much of the market is participating." },
-      { href: "/markets/macro/positioning", label: "Macro", match: "/markets/macro",
-        blurb: "Futures positioning, short interest and what each month has done.",
+      { href: "/markets/macro", label: "Macro", isNew: true,
+        blurb: "Treasury yields and the curve, the VIX, put/call, and the releases ahead.",
         views: [
           { href: "/markets/macro/positioning", label: "Positioning", blurb: "How hedge funds are positioned in futures, and where stocks are sold short." },
           { href: "/markets/macro/seasonals", label: "Seasonals", blurb: "What each month did, year by year." },
@@ -215,6 +215,7 @@ export const VIEWS: Record<string, { href: string; label: string; match?: string
     { href: "/markets/sectors/map", label: "Map" },
   ],
   macro: [
+    { href: "/markets/macro", label: "Rates and risk" },
     { href: "/markets/macro/positioning", label: "Positioning" },
     { href: "/markets/macro/seasonals", label: "Seasonals" },
   ],

@@ -1059,6 +1059,17 @@ def cmd_publish(args) -> int:
         print(f"  → Index levels: {index_levels['available']} of "
               f"{len(index_levels['rows'])} from Yahoo.", flush=True)
 
+    # Treasury yields, for the Macro page. One request a night; a night the
+    # Treasury does not answer publishes the page without a curve.
+    from data import treasury as treasury_mod
+    if str(settings.get("data.provider", "") or "") == "synthetic":
+        rates = {"as_of": market.as_of.isoformat(), "available": False,
+                 "why": "the offline fixture has no Treasury behind it"}
+    else:
+        rates = treasury_mod.fetch(market.as_of)
+        print(f"  → Treasury yields: {'as of ' + rates['as_of'] if rates.get('available') else rates.get('why')}.",
+              flush=True)
+
     written = writer.publish(market, bundle, result, calendar, iv_rows, changes, backtests,
                              follow=follow, insiders=insider_rows,
                              news=news_rows, desk=desk_rows, desk_run=desk_run,
@@ -1084,6 +1095,7 @@ def cmd_publish(args) -> int:
                              reported_dates=reported,
                              eps_records=eps_records,
                              index_levels=index_levels,
+                             rates=rates,
                              sources=sources)
 
     out = settings.out_dir()

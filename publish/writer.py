@@ -187,6 +187,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             eps_records: dict[str, dict] | None = None,
             reported_dates: dict[str, list] | None = None,
             index_levels: dict | None = None,
+            rates: dict | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
     out = out or settings.out_dir()
     written: list[pathlib.Path] = []
@@ -452,6 +453,11 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     # The hand-picked funds of config/etfs.yaml, from bars loaded beside the
     # universe, and the indexes themselves where Yahoo answered tonight. A page
     # of their own: nothing here touches a screen or a stock's rating.
+    # The Treasury curve, as fetched. Written even when it did not arrive, so
+    # the Macro page can say why there is no curve rather than show last
+    # night's under tonight's date.
+    if rates is not None:
+        written.append(_write(out / "market" / "rates.json", rates))
     etf_result = etfs_mod.compute(market)
     if etf_result:
         etf_board, etf_files = etf_result

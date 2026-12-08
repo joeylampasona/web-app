@@ -34,7 +34,7 @@ const nextConfig = {
       ["/principles", "/research/made"], ["/colophon", "/research/made/edition"], ["/mcp", "/research/made/ai"],
       // A tab's own address opens its first page.
       ["/markets", "/markets/etfs"], ["/stocks", "/stocks/screener"], ["/research", "/sectors"],
-      ["/markets/macro", "/markets/macro/positioning"], ["/you", "/watchlist"],
+      ["/you", "/watchlist"],
     ];
     return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
   },

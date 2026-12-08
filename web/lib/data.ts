@@ -198,6 +198,11 @@ export function getEarlyLeaders(): import("./types").EarlyLeadersFile | null {
 }
 
 /** The Indexes & ETFs board: the hand-picked funds and the index levels. */
+/** Treasury yields for the Macro page. Null before the first nightly that fetched them. */
+export function getRates(): import("./types").RatesFile | null {
+  return read<import("./types").RatesFile>("market/rates.json");
+}
+
 export function getEtfBoard(): import("./types").EtfBoard | null {
   return read<import("./types").EtfBoard>("market/etfs.json");
 }
