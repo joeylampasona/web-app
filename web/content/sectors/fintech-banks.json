@@ -1,0 +1,626 @@
+{
+ "slug": "fintech-banks",
+ "title": "Fintech + Banks",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "8 layers of financials: money-center banks, investment banks, private credit, regional banks, neobanks, cards and installment credit, payment processors, and exchanges and data.",
+ "note": "Banks had their worst week since April 2025 in the week to Nov 20: the KBW Bank Index fell 9.5% and Goldman Sachs and Morgan Stanley each dropped more than 13%, on the AI rout, a third-party vendor breach touching JPMorgan, Visa and Mastercard data, and expectations of another Fed hike. Big banks sat 3-9% under their 50-day and the regional bank ETF was oversold. Exchanges, data providers and Mastercard were the strong corner. Brokers and crypto-linked payments live in the Crypto series.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "money-center-banks",
+   "name": "Money-Center Banks",
+   "tagline": "The biggest balance sheets",
+   "style": "Bank",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "The largest US banks: lending, deposits, cards, trading.",
+   "what": "The largest US banks. They earn the gap between loan and deposit rates, plus fees from cards, wealth and trading. They kick off earnings season.",
+   "how": [
+    "Take deposits, lend at higher rates",
+    "Fees from cards, wealth and trading",
+    "Higher rates widen lending margins"
+   ],
+   "solid": [
+    {
+     "symbol": "JPM",
+     "role": "JPMorgan: largest US bank",
+     "binary": false
+    },
+    {
+     "symbol": "BAC",
+     "role": "Bank of America: rate-sensitive",
+     "binary": false
+    },
+    {
+     "symbol": "WFC",
+     "role": "Wells Fargo: asset cap lifted",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "C",
+     "role": "Citigroup: restructuring",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Mid-Jan earnings kick off the season",
+    "Higher rates widen margins"
+   ],
+   "risks": [
+    "Worst week since Apr 2025 (Nov 20)",
+    "Credit losses if the economy slows"
+   ],
+   "read": "All four are 3-8% under the 50-day after November. BAC is -26% in 3 months.",
+   "next": "Dec 9: Fed  |  Mid-Jan: JPM, BAC, WFC, C (est.)"
+  },
+  {
+   "slug": "investment-banks",
+   "name": "Investment Banks",
+   "tagline": "Deals and trading",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Investment banks and asset managers. Paid on deals and markets.",
+   "what": "Investment banks that advise on deals, underwrite IPOs and trade, plus the largest asset manager. Revenue swings with markets.",
+   "how": [
+    "Advise on mergers and IPOs",
+    "Trade for clients",
+    "Manage money for a fee"
+   ],
+   "solid": [
+    {
+     "symbol": "GS",
+     "role": "Goldman: -13% in one week (Nov 20)",
+     "binary": false
+    },
+    {
+     "symbol": "MS",
+     "role": "Morgan Stanley: wealth + trading",
+     "binary": false
+    },
+    {
+     "symbol": "BLK",
+     "role": "BlackRock: largest asset manager",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Brokers (HOOD, SCHW, IBKR) are covered in Crypto.",
+   "catalysts": [
+    "IPO and deal pipeline (SpaceX, Quantinuum)",
+    "Mid-Jan earnings"
+   ],
+   "risks": [
+    "Market correction cuts fees",
+    "Rate hikes slow deals"
+   ],
+   "read": "GS and MS fell 13% in one week. BLK sits on its 50-day.",
+   "next": "Mid-Jan: GS, MS, BLK (est.)"
+  },
+  {
+   "slug": "private-credit-alternatives",
+   "name": "Private Credit + Alternatives",
+   "tagline": "Non-bank lenders",
+   "style": "Credit",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Private equity and private credit managers.",
+   "what": "Managers of private equity and private credit. Private credit grew into a giant market by lending to companies banks wouldn't.",
+   "how": [
+    "Raise money from pensions and the wealthy",
+    "Lend directly or acquire companies",
+    "Earn management and performance fees"
+   ],
+   "solid": [
+    {
+     "symbol": "BX",
+     "role": "Blackstone: largest alternative manager",
+     "binary": false
+    },
+    {
+     "symbol": "APO",
+     "role": "Apollo: private credit + insurance",
+     "binary": false
+    },
+    {
+     "symbol": "KKR",
+     "role": "KKR: private equity + credit",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Large managers; the risk is credit quality, not size.",
+   "catalysts": [
+    "Fundraising from wealthy investors",
+    "Deals restarting"
+   ],
+   "risks": [
+    "Private credit defaults",
+    "Exposure to AI debt (data centers)"
+   ],
+   "read": "All three sit on the 50-day but are -19% to -28% YTD.",
+   "next": "Late Jan: BX (est.)  |  Early Feb: APO, KKR (est.)"
+  },
+  {
+   "slug": "regional-banks",
+   "name": "Regional Banks",
+   "tagline": "Main Street lending",
+   "style": "Bank",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Regional banks. Commercial real estate and local lending.",
+   "what": "Regional banks lending to local businesses and commercial real estate. More sensitive to credit losses and deposit costs than the giants.",
+   "how": [
+    "Lend to local businesses and property",
+    "Fund with local deposits",
+    "Credit quality is the swing factor"
+   ],
+   "solid": [
+    {
+     "symbol": "PNC",
+     "role": "PNC: largest regional",
+     "binary": false
+    },
+    {
+     "symbol": "USB",
+     "role": "U.S. Bancorp",
+     "binary": false
+    },
+    {
+     "symbol": "TFC",
+     "role": "Truist",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "WAL",
+     "role": "Western Alliance: higher risk",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Higher rates help margins",
+    "Bank merger approvals"
+   ],
+   "risks": [
+    "Commercial real estate",
+    "Deposit costs rising"
+   ],
+   "read": "KRE has an RSI of 28: oversold. WAL is 13% under its 50-day.",
+   "next": "Mid-Jan: PNC, USB, TFC (est.)  |  Late Jan: WAL (est.)"
+  },
+  {
+   "slug": "neobanks-digital-lending",
+   "name": "Neobanks + Digital Lending",
+   "tagline": "Banks in an app",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "App-first banks and AI lenders.",
+   "what": "App-first banks and lenders. Fast-growing, but valued like tech, so they fall hard when growth stocks slide.",
+   "how": [
+    "Win customers with a mobile app",
+    "Add loans, cards and investing",
+    "AI models approve loans (UPST)"
+   ],
+   "solid": [
+    {
+     "symbol": "NU",
+     "role": "Nu: Latin America's largest digital bank",
+     "binary": false
+    },
+    {
+     "symbol": "SOFI",
+     "role": "SoFi: -52% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CHYM",
+     "role": "Chime: near highs, IPO'd 2025",
+     "binary": false
+    },
+    {
+     "symbol": "UPST",
+     "role": "Upstart: AI lending, -62% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "DAVE",
+     "role": "Dave: cash advances",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Member growth",
+    "Credit performance"
+   ],
+   "risks": [
+    "Rate hikes raise funding costs",
+    "Valued like tech"
+   ],
+   "read": "CHYM is the only one over the 50-day. SOFI and UPST are 16-20% under.",
+   "next": "Late Jan: SOFI (est.)  |  Mid-Feb: UPST, CHYM (est.)  |  Late Feb: NU (est.)"
+  },
+  {
+   "slug": "cards-installment-credit",
+   "name": "Cards + Installment Credit",
+   "tagline": "Consumer credit",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Card networks, card lenders and installment credit.",
+   "what": "Card networks, card lenders and installment credit. Networks take a cut of every swipe; lenders carry the credit risk.",
+   "how": [
+    "Networks earn on every transaction",
+    "Lenders earn interest on balances",
+    "Installment plans split purchases into payments"
+   ],
+   "solid": [
+    {
+     "symbol": "MA",
+     "role": "Mastercard: network, near highs",
+     "binary": false
+    },
+    {
+     "symbol": "AXP",
+     "role": "American Express: premium cards",
+     "binary": false
+    },
+    {
+     "symbol": "COF",
+     "role": "Capital One: owns Discover",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AFRM",
+     "role": "Affirm: installment leader",
+     "binary": false
+    },
+    {
+     "symbol": "KLAR",
+     "role": "Klarna: installment, IPO'd 2025",
+     "binary": false
+    },
+    {
+     "symbol": "SEZL",
+     "role": "Sezzle: installment, +147% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday spending",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Consumer credit losses",
+    "Vendor breach (Nov) hit card names"
+   ],
+   "read": "MA leads, 8% over its 50-day. COF is 9% under. SEZL and KLAR hold.",
+   "next": "Late Jan: MA, AXP, COF (est.)  |  Early Feb: AFRM (est.)"
+  },
+  {
+   "slug": "payment-processors",
+   "name": "Payment Processors",
+   "tagline": "Moving the money",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Merchant processing and bank technology.",
+   "what": "Companies that process payments for merchants and run core systems for banks. Old-line processors are losing share to newer platforms.",
+   "how": [
+    "Charge merchants per transaction",
+    "Run bank core systems on contracts",
+    "Point-of-sale software locks in merchants"
+   ],
+   "solid": [
+    {
+     "symbol": "FISV",
+     "role": "Fiserv: Clover, bank tech (now FISV)",
+     "binary": false
+    },
+    {
+     "symbol": "GPN",
+     "role": "Global Payments: +21% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "FIS",
+     "role": "FIS: -61% YTD, cut outlook",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TOST",
+     "role": "Toast: restaurant POS",
+     "binary": false
+    },
+    {
+     "symbol": "FOUR",
+     "role": "Shift4: hospitality payments",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Restaurant and travel spending",
+    "Early Feb earnings"
+   ],
+   "risks": [
+    "Share losses to newer platforms",
+    "Bank project delays (FIS)"
+   ],
+   "read": "FISV, GPN, TOST and FOUR hold the 50-day. FIS is 19% under.",
+   "next": "Early Feb: FISV, GPN, FIS (est.)  |  Mid-Feb: TOST, FOUR (est.)"
+  },
+  {
+   "slug": "exchanges-data",
+   "name": "Exchanges + Data",
+   "tagline": "The toll roads",
+   "style": "Toll road",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Exchanges, ratings and index providers. Paid in any market.",
+   "what": "Stock exchanges, credit ratings and index providers. They earn on volume, data and licensing whether markets rise or fall.",
+   "how": [
+    "Charge for trading and listings",
+    "License market data subscriptions",
+    "License indexes to ETFs and funds"
+   ],
+   "solid": [
+    {
+     "symbol": "ICE",
+     "role": "ICE: NYSE + mortgage tech",
+     "binary": false
+    },
+    {
+     "symbol": "NDAQ",
+     "role": "Nasdaq: exchange + software",
+     "binary": false
+    },
+    {
+     "symbol": "SPGI",
+     "role": "S&P Global: ratings + indexes",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MSCI",
+     "role": "MSCI: indexes, near highs",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Record volatility and volume",
+    "IPO wave (SpaceX, Quantinuum)"
+   ],
+   "risks": [
+    "Premium valuations",
+    "Volume fades when calm"
+   ],
+   "read": "The strongest layer: every name 7-10% over its 50-day.",
+   "next": "Early Feb: ICE, NDAQ, SPGI (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XLF",
+   "issuer": "SPDR",
+   "holds": "S&P 500 financials: JPM, BRK, V, MA, BAC.",
+   "best_for": "Core financials"
+  },
+  {
+   "symbol": "KBE",
+   "issuer": "SPDR",
+   "holds": "Equal-weight US banks.",
+   "best_for": "Banks broadly"
+  },
+  {
+   "symbol": "KRE",
+   "issuer": "SPDR",
+   "holds": "Equal-weight regional banks.",
+   "best_for": "Regional banks"
+  },
+  {
+   "symbol": "FINX",
+   "issuer": "Global X",
+   "holds": "Fintech: payments, digital banks, software.",
+   "best_for": "Fintech"
+  },
+  {
+   "symbol": "ARKF",
+   "issuer": "ARK",
+   "holds": "Fintech and blockchain, high beta.",
+   "best_for": "High-beta fintech"
+  }
+ ],
+ "shelf": "FAS (3x financials, resets daily)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "A hike was about 95% priced",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "November CPI",
+   "detail": "Inflation report",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "JPM",
+   "binary": false,
+   "title": "JPMorgan",
+   "detail": "Opens bank earnings season",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "C",
+   "binary": false,
+   "title": "Citigroup",
+   "detail": "Restructuring progress",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "WFC",
+   "binary": false,
+   "title": "Wells Fargo",
+   "detail": "Lending growth",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "BAC",
+   "binary": false,
+   "title": "Bank of America",
+   "detail": "Net interest income",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "GS",
+   "binary": false,
+   "title": "Goldman Sachs",
+   "detail": "Trading and deals",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "MS",
+   "binary": false,
+   "title": "Morgan Stanley",
+   "detail": "Wealth and trading",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "PNC",
+   "binary": false,
+   "title": "PNC",
+   "detail": "Regional lending",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "MA",
+   "binary": false,
+   "title": "Mastercard",
+   "detail": "Holiday spending",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "AXP",
+   "binary": false,
+   "title": "American Express",
+   "detail": "Premium spending",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "COF",
+   "binary": false,
+   "title": "Capital One",
+   "detail": "Card credit",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "BX",
+   "binary": false,
+   "title": "Blackstone",
+   "detail": "Private credit",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "SOFI",
+   "binary": false,
+   "title": "SoFi",
+   "detail": "Members and credit",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ICE",
+   "binary": false,
+   "title": "ICE",
+   "detail": "Volumes and data",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "FIS",
+   "binary": false,
+   "title": "FIS",
+   "detail": "Bank tech outlook",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "AFRM",
+   "binary": false,
+   "title": "Affirm",
+   "detail": "Installment volume",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates are estimated from past timing. JPMorgan usually opens bank earnings season in mid-January."
+}
