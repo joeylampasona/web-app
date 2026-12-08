@@ -89,5 +89,12 @@
   "part": null,
   "layers": 8,
   "dek": "8 layers of the US industrial economy: automation, machinery, distribution, railroads, trucking, steel, building materials and engineering."
+ },
+ {
+  "slug": "housing",
+  "title": "Housing",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of the housing market: homebuilders, building products, home improvement, mortgage lenders, title and the GSEs, portals and brokers, and single-family rentals."
  }
 ]

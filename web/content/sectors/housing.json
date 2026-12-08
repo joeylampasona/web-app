@@ -1,0 +1,512 @@
+{
+ "slug": "housing",
+ "title": "Housing",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "7 layers of the housing market: homebuilders, building products, home improvement, mortgage lenders, title and the GSEs, portals and brokers, and single-family rentals.",
+ "note": "Mortgage rates were 7.21% and the 10-year yield near 5%, with a Fed hike expected Dec 9. Even so, 12 of 16 solid names held their 50-day: home improvement and the big builders led as owners remodel instead of moving. Volume-driven names were broken: UWM, Opendoor and the Fannie Mae and Freddie Mac shares (IPOs delayed to 2027) were down 66-82% on the year. Toll Brothers reported after the close on Dec 7, after these figures.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "homebuilders",
+   "name": "Homebuilders",
+   "tagline": "Building new homes",
+   "style": "Rate-sensitive",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Builders of new homes. They subsidize mortgage rates to close deals.",
+   "what": "Builders of new single-family homes. With few existing homes for sale, builders win share by subsidizing their customers' mortgage rates.",
+   "how": [
+    "Acquire land, build, deliver the home",
+    "Subsidize mortgage rates to close deals",
+    "Margins shrink as incentives rise"
+   ],
+   "solid": [
+    {
+     "symbol": "DHI",
+     "role": "D.R. Horton: largest builder",
+     "binary": false
+    },
+    {
+     "symbol": "PHM",
+     "role": "PulteGroup: move-up and active adult",
+     "binary": false
+    },
+    {
+     "symbol": "LEN",
+     "role": "Lennar: reports Dec 16",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KBH",
+     "role": "KB Home: first-time homeowners",
+     "binary": false
+    },
+    {
+     "symbol": "LGIH",
+     "role": "LGI Homes: entry-level",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "LEN Dec 16, KBH mid-Dec",
+    "Any drop in mortgage rates"
+   ],
+   "risks": [
+    "Rate hike Wednesday",
+    "Margins squeezed by incentives"
+   ],
+   "read": "DHI and PHM hold the 50-day with rates above 7%. LEN is 4% under into its report.",
+   "next": "Dec 7: TOL (after close)  |  Dec 16: LEN (confirmed)  |  Mid-Dec: KBH (est.)"
+  },
+  {
+   "slug": "building-products",
+   "name": "Building Products",
+   "tagline": "What goes into the house",
+   "style": "Quality",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Windows, roofing, insulation, faucets, decking.",
+   "what": "The products that go into new and remodeled homes: insulation, roofing, faucets, cabinets, decking and lumber.",
+   "how": [
+    "Supply builders and contractors",
+    "Repair and remodel is half the market",
+    "Price increases pass through costs"
+   ],
+   "solid": [
+    {
+     "symbol": "MAS",
+     "role": "Masco: faucets + paint, +35% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "OC",
+     "role": "Owens Corning: roofing + insulation",
+     "binary": false
+    },
+    {
+     "symbol": "BLDR",
+     "role": "Builders FirstSource: lumber, -45% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TREX",
+     "role": "Trex: composite decking, +50% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Remodeling demand",
+    "Lower lumber costs"
+   ],
+   "risks": [
+    "New construction slowdown (BLDR)",
+    "Tariffs on materials"
+   ],
+   "read": "MAS and TREX lead. BLDR is -45% YTD, tied to new-home starts.",
+   "next": "Early Feb: MAS, OC (est.)  |  Late Feb: BLDR, TREX (est.)"
+  },
+  {
+   "slug": "home-improvement",
+   "name": "Home Improvement",
+   "tagline": "Fixing the house you have",
+   "style": "Quality",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Home improvement retailers and paint. Remodel, don't move.",
+   "what": "Retailers and paint makers that supply homeowners and contractors fixing up homes. With rates high, people remodel instead of moving.",
+   "how": [
+    "Homeowners stay put and renovate",
+    "Pros (contractors) are the growth engine",
+    "Paint and materials price hikes stick"
+   ],
+   "solid": [
+    {
+     "symbol": "HD",
+     "role": "Home Depot: pro contractors",
+     "binary": false
+    },
+    {
+     "symbol": "LOW",
+     "role": "Lowe's: DIY + pro, +14% in 3 months",
+     "binary": false
+    },
+    {
+     "symbol": "SHW",
+     "role": "Sherwin-Williams: paint",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FND",
+     "role": "Floor & Decor: flooring",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Locked-in owners remodel",
+    "Late Feb earnings"
+   ],
+   "risks": [
+    "Big-ticket projects delayed",
+    "Consumer slowdown"
+   ],
+   "read": "The strongest layer: HD, LOW and SHW are 6-11% over the 50-day.",
+   "next": "Late Jan: SHW (est.)  |  Late Feb: HD, LOW, FND (est.)"
+  },
+  {
+   "slug": "mortgage-lenders",
+   "name": "Mortgage Lenders",
+   "tagline": "Funding the loans",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Mortgage originators and servicers. Volume follows rates.",
+   "what": "Companies that originate and service mortgages. Refinancing booms when rates fall and dies when they rise; servicing cushions the drop.",
+   "how": [
+    "Originate loans, pass them to Fannie and Freddie",
+    "Service loans for a monthly fee",
+    "Refi volume swings with rates"
+   ],
+   "solid": [
+    {
+     "symbol": "RKT",
+     "role": "Rocket: owns Mr. Cooper servicing",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "UWMC",
+     "role": "UWM: wholesale lender, -76% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Any rate cut path",
+    "Servicing income"
+   ],
+   "risks": [
+    "Rate hike this week",
+    "Mortgage rates above 7%"
+   ],
+   "read": "RKT is 17% over its 50-day on servicing. UWMC is -76% YTD.",
+   "next": "Dec 9: Fed decision  |  Late Feb: RKT, UWMC (est.)"
+  },
+  {
+   "slug": "title-gses",
+   "name": "Title + GSEs",
+   "tagline": "Insurance and guarantees",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Title insurers, and Fannie and Freddie on the OTC.",
+   "what": "Title insurers that every home sale pays, and Fannie Mae and Freddie Mac, which guarantee most US mortgages and still trade over the counter.",
+   "how": [
+    "Title insurance paid at every closing",
+    "Fannie and Freddie guarantee loans for a fee",
+    "GSE shares depend on a government exit"
+   ],
+   "solid": [
+    {
+     "symbol": "FNF",
+     "role": "Fidelity National: largest title insurer",
+     "binary": false
+    },
+    {
+     "symbol": "FAF",
+     "role": "First American: title",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FNMA",
+     "role": "Fannie Mae (OTC): IPO delayed to 2027",
+     "binary": false
+    },
+    {
+     "symbol": "FMCC",
+     "role": "Freddie Mac (OTC): IPO delayed",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Home sales recovery",
+    "GSE IPO plans in 2027"
+   ],
+   "risks": [
+    "Low transaction volume",
+    "GSE IPO timing and terms"
+   ],
+   "read": "FNMA and FMCC are -66% YTD on IPO doubts. Title tracks sales volume.",
+   "next": "Mid-Feb: FNF, FAF (est.)  |  2027: GSE IPO (no date)"
+  },
+  {
+   "slug": "portals-brokers",
+   "name": "Portals + Brokers",
+   "tagline": "Listing homes",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Home-search portals, brokerages and instant-offer firms.",
+   "what": "Home-search sites, brokerages and instant-offer firms. They earn on transactions, so low sales volume hits them hard.",
+   "how": [
+    "Portals charge agents for leads and ads",
+    "Brokerages take a cut of each sale",
+    "Instant-offer firms flip homes"
+   ],
+   "solid": [
+    {
+     "symbol": "Z",
+     "role": "Zillow: largest home portal",
+     "binary": false
+    },
+    {
+     "symbol": "CSGP",
+     "role": "CoStar: Homes.com + commercial data",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "COMP",
+     "role": "Compass: largest brokerage",
+     "binary": false
+    },
+    {
+     "symbol": "OPEN",
+     "role": "Opendoor: instant-offer firm, -82% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Sales volume recovery",
+    "Listing rule changes"
+   ],
+   "risks": [
+    "Zillow forecasts sales -5.4% in 2027",
+    "Commission pressure"
+   ],
+   "read": "Z and CSGP are -50% YTD; Z sits on its 50-day, CSGP is 8% over.",
+   "next": "Mid-Feb: Z, CSGP, COMP (est.)  |  Late Feb: OPEN (est.)"
+  },
+  {
+   "slug": "single-family-rental",
+   "name": "Single-Family Rental",
+   "tagline": "Renting houses",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Landlords that own and rent tens of thousands of houses.",
+   "what": "Real estate trusts that own and rent tens of thousands of single-family homes. High mortgage rates keep would-be owners renting longer.",
+   "how": [
+    "Own homes across Sun Belt cities",
+    "Raise rents each year on renewal",
+    "Build new rental communities"
+   ],
+   "solid": [
+    {
+     "symbol": "INVH",
+     "role": "Invitation Homes: largest landlord",
+     "binary": false
+    },
+    {
+     "symbol": "AMH",
+     "role": "American Homes 4 Rent",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Rental landlords are steady REITs. Nothing speculative needed.",
+   "catalysts": [
+    "Renters staying longer",
+    "Rent growth"
+   ],
+   "risks": [
+    "Rising bond yields",
+    "Supply of new rentals"
+   ],
+   "read": "Both hold the 50-day. The way to own housing if rates stay high.",
+   "next": "Mid-Feb: INVH, AMH (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "ITB",
+   "issuer": "iShares",
+   "holds": "Homebuilders, cap-weighted: DHI, LEN, PHM, NVR.",
+   "best_for": "Pure homebuilders"
+  },
+  {
+   "symbol": "XHB",
+   "issuer": "SPDR",
+   "holds": "Equal-weight: builders, products and retailers.",
+   "best_for": "Broad housing"
+  },
+  {
+   "symbol": "PKB",
+   "issuer": "Invesco",
+   "holds": "Building and construction: materials and contractors.",
+   "best_for": "Construction"
+  },
+  {
+   "symbol": "HOMZ",
+   "issuer": "Hoya",
+   "holds": "The whole housing chain: builders to lenders to REITs.",
+   "best_for": "All of housing"
+  },
+  {
+   "symbol": "REZ",
+   "issuer": "iShares",
+   "holds": "Residential REITs: rentals, apartments.",
+   "best_for": "Housing through rent"
+  }
+ ],
+ "shelf": "NAIL (3x homebuilders, resets daily)",
+ "calendar": [
+  {
+   "date": "2026-12-07",
+   "when": null,
+   "symbol": "TOL",
+   "binary": false,
+   "title": "Toll Brothers Q4",
+   "detail": "Reported after the close on Dec 7",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "A hike was about 95% priced",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "November CPI",
+   "detail": "Inflation report",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-16",
+   "when": null,
+   "symbol": "LEN",
+   "binary": false,
+   "title": "Lennar Q4",
+   "detail": "Margins and incentives",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "KBH",
+   "binary": false,
+   "title": "KB Home Q4",
+   "detail": "First-time homeowners",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "DHI",
+   "binary": false,
+   "title": "D.R. Horton",
+   "detail": "Orders and incentives",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "PHM",
+   "binary": false,
+   "title": "PulteGroup",
+   "detail": "Orders and incentives",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "SHW",
+   "binary": false,
+   "title": "Sherwin-Williams",
+   "detail": "Remodel demand",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "Z",
+   "binary": false,
+   "title": "Zillow",
+   "detail": "Transaction volume",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "RKT",
+   "binary": false,
+   "title": "Rocket",
+   "detail": "Mortgages and servicing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "INVH",
+   "binary": false,
+   "title": "Invitation Homes",
+   "detail": "Rent growth",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "HD",
+   "binary": false,
+   "title": "Home Depot",
+   "detail": "The remodel read",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "LOW",
+   "binary": false,
+   "title": "Lowe's",
+   "detail": "The remodel read",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Toll Brothers and Lennar dates were announced by the companies; the rest are estimated from past timing."
+}
