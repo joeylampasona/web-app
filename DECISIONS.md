@@ -934,3 +934,32 @@ and the desk row in the source report marked partial with the date, which
 puts it in the edition's "not at full strength" note and the weekly #ops
 post. It needs no setting: a regenerated token brings its new date with it.
 The probe's `desk` section prints the same date on demand.
+
+## Sectors, reworked to lead with the market (2026-12-08)
+
+The Sectors tab arrived as boxes of prose with a 50-day badge on every name,
+and read like a template. It now leads with what the prices did and keeps the
+writing as the second layer:
+
+- **A switch for the window.** Day, week, month, three months. Everything on
+  the sector page answers for the window chosen: the heat map, the leaders
+  and laggards, and the table.
+- **The heat map.** One block per layer, one tile per name, shaded by its
+  return and always printing the figure, so the colour is never the only
+  carrier. Speculative names have a dashed outline; clinical-stage names a
+  star; names outside the universe are hatched and say n/a. Each block shows
+  its middle name's return, not its average, so one outlier does not set the
+  tone of a layer.
+- **The basket line.** Each theme is drawn as an equal-weight basket of its
+  tracked names, indexed to 100 six months back. Equal weight on purpose: a
+  cap-weighted chip basket is mostly Nvidia.
+- **The table** sorts by any column, filters to solid, speculative or names
+  with an event inside the window, shows a three-month shape, a bar for the
+  distance from the 50-day, and the RS rating. It opens at 15 rows.
+- **Event flags** on a layer appear only when its nearest dated event is two
+  weeks out or less. With the two-month window most layers had one, and a
+  flag on most is a flag on none.
+- The 50-day standings stay, as one stacked bar. Dated events run down the
+  page as dates; estimates with no date yet are listed apart from them.
+- The hero uses the ticker tape's dark band, so the section reads as part of
+  The Tape rather than a separate site.

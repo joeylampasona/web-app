@@ -2,6 +2,11 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import { getMeta, getStock } from "./data";
+import {
+  PERIOD_BARS, standingOf, type NameRead, type Period, type Returns, type Standing,
+} from "./sectorShared";
+
+export * from "./sectorShared";
 
 /**
  * Sector research: hand-written breakdowns of a theme into layers, with the
@@ -72,27 +77,9 @@ export function getSector(slug: string): SectorFile | null {
   }
 }
 
-export type Standing = "near" | "extended" | "stretched" | "below" | "untracked";
-
-/** Distance from the 50-day, in words a reader can act on without being told to. */
-export const STANDING: Record<Standing, { label: string; badge: string; blurb: string }> = {
-  near:      { label: "Near 50-day", badge: "badge--gain",  blurb: "0 to 12% above its 50-day average" },
-  extended:  { label: "Extended",    badge: "badge--warn",  blurb: "12 to 20% above its 50-day average" },
-  stretched: { label: "Stretched",   badge: "badge--loss",  blurb: "More than 20% above its 50-day average" },
-  below:     { label: "Below 50-day", badge: "badge--brand", blurb: "Under its 50-day average: a downtrend until it reclaims it" },
-  untracked: { label: "Not tracked", badge: "",             blurb: "Outside the universe this site follows; no figure is shown" },
-};
-
-export interface NameRead {
-  symbol: string; role: string; binary: boolean; tier: "solid" | "speculative";
-  layer: string; layerSlug: string;
-  standing: Standing;
-  close: number | null; change_pct: number | null;
-  sma50: number | null; vs50: number | null;
-  /** The nearest dated event inside the window: a scheduled report from the
-   *  pipeline's roadmap, or an entry from the sector's own calendar. */
-  event: { date: string; days: number; label: string; firm: boolean } | null;
-}
+const NO_RETURNS: Returns = { d1: null, w1: null, m1: null, m3: null };
+const SPARK_BARS = 63;
+const INDEX_BARS = 126;
 
 function daysBetween(fromIso: string, toIso: string): number {
   const a = Date.parse(`${fromIso}T00:00:00Z`);
@@ -113,25 +100,31 @@ function readStock(symbol: string) {
     : null;
   const roadmap = ((stock as unknown as { catalyst_roadmap?: { type: string; date: string; confirmed?: string; type_label?: string; title?: string }[] })
     .catalyst_roadmap ?? []);
+  const ret = { ...NO_RETURNS };
+  for (const [k, n] of Object.entries(PERIOD_BARS) as [Period, number][]) {
+    const base = closes.length > n ? closes[closes.length - 1 - n] : null;
+    ret[k] = base ? Math.round(((last.close / base) - 1) * 10000) / 100 : null;
+  }
+  const tail = closes.slice(-SPARK_BARS);
+  const lo = Math.min(...tail), hi = Math.max(...tail);
+  const spark = tail.length >= 2 && hi > lo ? tail.map((c) => Math.round(((c - lo) / (hi - lo)) * 100)) : null;
+  const series = stock.bars.slice(-INDEX_BARS).map((b) => [b.time, b.close] as [string, number]);
   return {
     close: last.close,
     change_pct: prev && prev.close ? ((last.close / prev.close) - 1) * 100 : null,
     sma50,
     roadmap,
+    ret,
+    spark,
+    series,
+    rs: typeof stock.rs_rating === "number" ? stock.rs_rating : null,
+    name: stock.name ?? null,
   };
 }
 
 function stockFacts(symbol: string) {
   if (!cache.has(symbol)) cache.set(symbol, readStock(symbol));
   return cache.get(symbol) ?? null;
-}
-
-export function standingOf(vs50: number | null): Standing {
-  if (vs50 == null) return "untracked";
-  if (vs50 < 0) return "below";
-  if (vs50 <= 12) return "near";
-  if (vs50 <= 20) return "extended";
-  return "stretched";
 }
 
 export function asOf(): string | null {
@@ -179,6 +172,10 @@ export function readLayer(sector: SectorFile, layer: SectorLayer): NameRead[] {
         close: facts?.close ?? null, change_pct: facts?.change_pct ?? null,
         sma50: facts?.sma50 ?? null, vs50,
         event: isTicker ? nearestEvent(n.symbol, sector, today) : null,
+        ret: facts?.ret ?? NO_RETURNS,
+        spark: facts?.spark ?? null,
+        rs: facts?.rs ?? null,
+        name: facts?.name ?? null,
       });
     }
   }
@@ -230,4 +227,65 @@ export function upcomingCalendar(sector: SectorFile): (CalendarEntry & { days: n
   return sector.calendar
     .map((e) => ({ ...e, days: e.date && today ? daysBetween(today, e.date) : null }))
     .filter((e) => e.days === null || e.days >= 0);
+}
+
+/** The middle of the names' returns for each window: one outlier should not
+ *  set the tone of a whole layer. */
+export function medianReturns(rows: NameRead[]): Returns {
+  const out = { ...NO_RETURNS };
+  for (const k of Object.keys(PERIOD_BARS) as Period[]) {
+    const v = rows.map((r) => r.ret[k]).filter((x): x is number => x != null).sort((a, b) => a - b);
+    if (!v.length) continue;
+    const m = Math.floor(v.length / 2);
+    out[k] = v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+  return out;
+}
+
+export interface SectorLine {
+  /** Equal-weight value, 100 at the first session shown. */
+  values: number[];
+  dates: string[];
+  change: number | null;
+}
+
+/**
+ * The sector as one line: every tracked name weighted equally, each indexed to
+ * 100 on the first session shown and averaged across the names that have a
+ * close that day. Equal weight on purpose: a cap-weighted line of the AI chip
+ * stack is mostly Nvidia, and the page is about the whole map.
+ */
+export function sectorLine(rows: NameRead[]): SectorLine | null {
+  const series = new Map<string, Map<string, number>>();
+  for (const r of rows) {
+    if (series.has(r.symbol)) continue;
+    const f = /^[A-Z.]{1,6}$/.test(r.symbol) ? stockFacts(r.symbol) : null;
+    if (f?.series?.length) series.set(r.symbol, new Map(f.series));
+  }
+  if (!series.size) return null;
+  const dates = [...new Set([...series.values()].flatMap((m) => [...m.keys()]))].sort().slice(-INDEX_BARS);
+  const values: number[] = [];
+  const kept: string[] = [];
+  for (const d of dates) {
+    let sum = 0, n = 0;
+    for (const m of series.values()) {
+      const base = m.get(dates[0]);
+      const c = m.get(d);
+      if (base && c) { sum += c / base; n += 1; }
+    }
+    if (n) { values.push((sum / n) * 100); kept.push(d); }
+  }
+  if (values.length < 2) return null;
+  return { values, dates: kept, change: values[values.length - 1] - 100 };
+}
+
+/** The equal-weight line's own return over each window. */
+export function lineReturns(line: SectorLine | null): Returns {
+  const out: Returns = { d1: null, w1: null, m1: null, m3: null };
+  if (!line) return out;
+  const v = line.values;
+  for (const [k, n] of Object.entries(PERIOD_BARS) as [Period, number][]) {
+    if (v.length > n) out[k] = (v[v.length - 1] / v[v.length - 1 - n] - 1) * 100;
+  }
+  return out;
 }
