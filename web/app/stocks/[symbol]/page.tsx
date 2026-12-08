@@ -52,7 +52,7 @@ export default async function StockPage({
   return (
     <div className="page">
       <DataBanner meta={getMeta()} />
-      <StockDetail stock={stock} run={getMeta()?.desk_run}
+      <StockDetail hub stock={stock} run={getMeta()?.desk_run}
                    deskNote={<DeskBehind meta={getMeta()} />} />
     </div>
   );

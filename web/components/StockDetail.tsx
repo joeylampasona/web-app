@@ -3,7 +3,7 @@
 import { EpsRecord } from "./EpsRecord";
 import { conePoints } from "@/lib/cone";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CatalystCountdown } from "./CatalystCountdown";
 import { CatalystTimeline } from "./CatalystTimeline";
 import { DeskSignals } from "./DeskSignals";
@@ -74,8 +74,28 @@ function plainRead(stock: StockFile): string {
     `Its relative strength rating is ${rank}.`;
 }
 
-export function StockDetail({ stock, run, deskNote }: {
+type HubTab = "overview" | "levels" | "earnings" | "options" | "ownership" | "news";
+const HUB_TABS: { key: HubTab; label: string }[] = [
+  { key: "overview", label: "Overview" },
+  { key: "levels", label: "Chart & levels" },
+  { key: "earnings", label: "Earnings" },
+  { key: "options", label: "Options" },
+  { key: "ownership", label: "Ownership" },
+  { key: "news", label: "News" },
+];
+/** Anchors the passport and older links use, and the tab each now lives on. */
+const HASH_TAB: Record<string, HubTab> = {
+  overview: "overview", industry: "overview", levels: "levels", xray: "levels",
+  earnings: "earnings", roadmap: "earnings", business: "earnings",
+  options: "options", ownership: "ownership", news: "news",
+};
+
+export function StockDetail({ stock, run, deskNote, hub = false }: {
   stock: StockFile;
+  /** On the stock's own page the open tab follows the address, so a tab can
+   *  be linked to. In the drawer it does not: the address there belongs to
+   *  the page underneath. */
+  hub?: boolean;
   /** Which of the market sweep's scanners worked — so an empty signal
    *  set can be told apart from a scanner that did not run. */
   run?: DeskRun | null;
@@ -84,6 +104,29 @@ export function StockDetail({ stock, run, deskNote }: {
   deskNote?: React.ReactNode;
 }) {
   const setup = stock.primary_setup;
+  const [tab, setTab] = useState<HubTab>("overview");
+  useEffect(() => {
+    if (!hub) return;
+    const fromHash = () => {
+      const anchor = window.location.hash.slice(1);
+      const next = HASH_TAB[anchor];
+      if (!next) return;
+      setTab(next);
+      // An anchor inside a tab (the passport's "Against its industry") is
+      // drawn only once its tab is; wait for that, then go to it.
+      requestAnimationFrame(() => {
+        (document.getElementById(anchor) ?? document.getElementById("hub"))
+          ?.scrollIntoView({ block: "start" });
+      });
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, [hub]);
+  const choose = (next: HubTab) => {
+    setTab(next);
+    if (hub) window.history.replaceState(null, "", next === "overview" ? window.location.pathname : `#${next}`);
+  };
   // The shape screens publish a fitted geometry; the base screens do not.
   const shaped = stock.setups.filter((s) => s.shape);
   // The reclaim screen publishes four prices in place of a geometry.
@@ -243,27 +286,27 @@ export function StockDetail({ stock, run, deskNote }: {
         )}
       </div>
 
-      {stock.levels !== undefined && (
-        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
-          <div className="eyebrow">Support and resistance</div>
-          <LevelsPanel summary={stock.levels} symbol={stock.symbol}
-                       onShow={() => {
-                         setLayers((held) => ({ ...held, levels: true }));
-                         document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
-                       }} />
-          <PriceMarkers summary={stock.levels} avwap={stock.avwap} />
-        </section>
-      )}
+      {/* Six tabs under the chart. The page was twenty sections in one scroll;
+          a reader after the options read went past the peers, the business
+          and the insiders to reach it. Price, strength and the chart stay
+          above, whichever tab is open. Only the open tab is drawn, so the
+          subscriber panels in the others are not fetched until asked for. */}
+      <div className="hub-tabs" role="tablist" aria-label="About this stock" id="hub">
+        {HUB_TABS.map((entry) => (
+          <button key={entry.key} type="button" role="tab" aria-selected={tab === entry.key}
+                  onClick={() => choose(entry.key)}>
+            {entry.label}
+          </button>
+        ))}
+      </div>
 
-      {/* Below the chart the page stops being one column on a wide screen.
-          These sections are independent readings of the same stock, so they sit
-          side by side rather than making the reader scroll past six of them to
-          reach the seventh. One column on a phone, unchanged. */}
-      <div className="detail-sections">
+      {tab === "overview" && (
+      <div className="detail-sections" role="tabpanel">
       <section>
         <div className="eyebrow">The read</div>
         <p className="muted footnote">{plainRead(stock)}</p>
       </section>
+
 
       {stock.leadership !== undefined && (
         <section id="industry">
@@ -271,6 +314,7 @@ export function StockDetail({ stock, run, deskNote }: {
           <StockLeadership r={stock.leadership} />
         </section>
       )}
+
 
       {stock.setups.length > 1 && (
         <section>
@@ -284,6 +328,15 @@ export function StockDetail({ stock, run, deskNote }: {
           </div>
         </section>
       )}
+
+
+      {setup?.criteria && (
+        <section>
+          <div className="eyebrow">What lines up</div>
+          <CriteriaMeter criteria={setup.criteria} detailed />
+        </section>
+      )}
+
 
       <section>
         <div className="eyebrow">Peers</div>
@@ -300,61 +353,23 @@ export function StockDetail({ stock, run, deskNote }: {
         </div>
       </section>
 
-      <section id="roadmap">
-        <div className="eyebrow">Catalyst roadmap</div>
-        <div className="stack" style={{ gap: "var(--gap-sm)" }}>
-          <CatalystCountdown events={stock.catalyst_roadmap} />
-          <CatalystTimeline events={stock.catalyst_roadmap} />
-        </div>
-      </section>
+      </div>
+      )}
 
-      <section>
-        <div className="eyebrow">How it moves on earnings</div>
-        <div className="stack" style={{ gap: "var(--gap-sm)" }}>
-          <EarningsPriced next={stock.earnings_priced} last={stock.earnings_priced_last}
-                          usual={stock.earnings_moves} />
-          <GatedEarningsMoves symbol={stock.symbol} moves={stock.earnings_moves}
-                              locked={Boolean(stock.earnings_moves_gated)} />
-          <EpsRecord record={stock.eps_record} />
-        </div>
-      </section>
-
-      {stock.fundamentals !== undefined && (
-        <section id="business">
-          <div className="eyebrow">The business</div>
-          <FundamentalsPanel f={stock.fundamentals} symbol={stock.symbol} name={stock.name} />
+      {tab === "levels" && (
+      <div className="stack" style={{ gap: "var(--pad-xl)" }} role="tabpanel">
+      {stock.levels !== undefined && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Support and resistance</div>
+          <LevelsPanel summary={stock.levels} symbol={stock.symbol}
+                       onShow={() => {
+                         setLayers((held) => ({ ...held, levels: true }));
+                         document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+                       }} />
+          <PriceMarkers summary={stock.levels} avwap={stock.avwap} />
         </section>
       )}
 
-      {stock.holders !== undefined && (
-        <section>
-          <div className="eyebrow">Tracked funds</div>
-          <GatedHolders symbol={stock.symbol} counts={stock.holders}
-                        locked={Boolean(stock.holders_gated)} />
-        </section>
-      )}
-
-      <section>
-        <div className="eyebrow">Flagged by the market sweep</div>
-        {deskNote}
-        <div className="stack" style={{ gap: "var(--gap-sm)" }}>
-          <DeskSignals signals={stock.desk_signals} run={run} story={stock.desk_story} />
-          <ShortInterestBlock held={stock.short_interest} squeeze={stock.squeeze}
-                              volume={stock.short_volume} asOf={stock.as_of} />
-        </div>
-      </section>
-
-      <section>
-        <div className="eyebrow">In the news</div>
-        <NewsPanel news={stock.news} symbol={stock.symbol} />
-      </section>
-
-      <section>
-        <div className="eyebrow">Insiders</div>
-        <InsiderPanel insiders={stock.insiders} />
-      </section>
-
-      <CongressCard trades={stock.congress} />
 
       {reclaimed && (
         <section className="stack" style={{ gap: "var(--gap-sm)" }}>
@@ -366,6 +381,7 @@ export function StockDetail({ stock, run, deskNote }: {
           </p>
         </section>
       )}
+
 
       {shaped.length > 0 && (
         <section>
@@ -406,40 +422,6 @@ export function StockDetail({ stock, run, deskNote }: {
         </section>
       )}
 
-      {setup?.criteria && (
-        <section>
-          <div className="eyebrow">What lines up</div>
-          <CriteriaMeter criteria={setup.criteria} detailed />
-        </section>
-      )}
-
-      <section>
-        <div className="eyebrow">What analysts expect</div>
-        <GatedForecastPanel symbol={stock.symbol} forecast={stock.forecast}
-                            locked={Boolean(stock.forecast_gated)} />
-      </section>
-
-      {stock.options_read && (
-        <section>
-          <div className="eyebrow">The options read</div>
-          <OptionsRead read={stock.options_read} />
-        </section>
-      )}
-
-      {(stock.options_volume || stock.options_volume_gated) && (
-        <section style={{ minWidth: 0 }}>
-          <div className="eyebrow">Options volume</div>
-          <GatedOptionsVolume symbol={stock.symbol} volume={stock.options_volume ?? null}
-                              locked={Boolean(stock.options_volume_gated)} />
-        </section>
-      )}
-
-      <section>
-        <div className="eyebrow">Gamma concentration</div>
-        <GatedGammaPanel symbol={stock.symbol} gamma={stock.gamma}
-                         locked={Boolean(stock.gamma_gated)} />
-      </section>
-      </div>
 
       {/* Full width: it is a chart of every base this stock has built, and
           halving it would defeat the point of showing them together. */}
@@ -450,11 +432,122 @@ export function StockDetail({ stock, run, deskNote }: {
                    total={stock.base_history_total ?? stock.base_history.length}
                    locked={Boolean(stock.xray_gated)} />
       </section>
+      </div>
+      )}
+
+      {tab === "earnings" && (
+      <div className="detail-sections" role="tabpanel">
+      <section id="roadmap">
+        <div className="eyebrow">Catalyst roadmap</div>
+        <div className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <CatalystCountdown events={stock.catalyst_roadmap} />
+          <CatalystTimeline events={stock.catalyst_roadmap} />
+        </div>
+      </section>
+
+
+      <section>
+        <div className="eyebrow">How it moves on earnings</div>
+        <div className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <EarningsPriced next={stock.earnings_priced} last={stock.earnings_priced_last}
+                          usual={stock.earnings_moves} />
+          <GatedEarningsMoves symbol={stock.symbol} moves={stock.earnings_moves}
+                              locked={Boolean(stock.earnings_moves_gated)} />
+          <EpsRecord record={stock.eps_record} />
+        </div>
+      </section>
+
+
+      {stock.fundamentals !== undefined && (
+        <section id="business">
+          <div className="eyebrow">The business</div>
+          <FundamentalsPanel f={stock.fundamentals} symbol={stock.symbol} name={stock.name} />
+        </section>
+      )}
+
+
+      <section>
+        <div className="eyebrow">What analysts expect</div>
+        <GatedForecastPanel symbol={stock.symbol} forecast={stock.forecast}
+                            locked={Boolean(stock.forecast_gated)} />
+      </section>
+
+      </div>
+      )}
+
+      {tab === "options" && (
+      <div className="detail-sections" role="tabpanel">
+      {stock.options_read && (
+        <section>
+          <div className="eyebrow">The options read</div>
+          <OptionsRead read={stock.options_read} />
+        </section>
+      )}
+
+
+      {(stock.options_volume || stock.options_volume_gated) && (
+        <section style={{ minWidth: 0 }}>
+          <div className="eyebrow">Options volume</div>
+          <GatedOptionsVolume symbol={stock.symbol} volume={stock.options_volume ?? null}
+                              locked={Boolean(stock.options_volume_gated)} />
+        </section>
+      )}
+
+
+      <section>
+        <div className="eyebrow">Gamma concentration</div>
+        <GatedGammaPanel symbol={stock.symbol} gamma={stock.gamma}
+                         locked={Boolean(stock.gamma_gated)} />
+      </section>
+      </div>
+      )}
+
+      {tab === "ownership" && (
+      <div className="detail-sections" role="tabpanel">
+      {stock.holders !== undefined && (
+        <section>
+          <div className="eyebrow">Tracked funds</div>
+          <GatedHolders symbol={stock.symbol} counts={stock.holders}
+                        locked={Boolean(stock.holders_gated)} />
+        </section>
+      )}
+
+
+      <section>
+        <div className="eyebrow">Insiders</div>
+        <InsiderPanel insiders={stock.insiders} />
+      </section>
+
+
+      <CongressCard trades={stock.congress} />
+
+      <section>
+        <div className="eyebrow">Short interest</div>
+        <ShortInterestBlock held={stock.short_interest} squeeze={stock.squeeze}
+                            volume={stock.short_volume} asOf={stock.as_of} />
+      </section>
+      </div>
+      )}
+
+      {tab === "news" && (
+      <div className="detail-sections" role="tabpanel">
+      <section>
+        <div className="eyebrow">In the news</div>
+        <NewsPanel news={stock.news} symbol={stock.symbol} />
+      </section>
+
+
+      <section>
+        <div className="eyebrow">Flagged by the market sweep</div>
+        {deskNote}
+        <DeskSignals signals={stock.desk_signals} run={run} story={stock.desk_story} />
+      </section>
+      </div>
+      )}
     </div>
   );
 }
 
-/** What the dotted cone is, in a line. */
 function ConeKey({ move }: { move: number }) {
   return (
     <p className="caption dim" style={{ margin: 0 }}>
