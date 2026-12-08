@@ -295,14 +295,6 @@ jobs:
         if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli fundamentals
 
-      # Dividends and new names' listing dates: context on a page, never part
-      # of a screen. A refused night leaves yesterday's rows in place.
-      - name: Dividends and listing dates
-        id: dividends
-        continue-on-error: true
-        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
-        run: python -m cli dividends
-
       - name: Precompute default backtests and publish
         id: publish
         if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
@@ -522,7 +514,22 @@ jobs:
         if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_URL != '' && github.event.inputs.post != 'false'
         run: python -m cli briefing --send
 
-      # The two steps above may fail without failing the run, and that is how
+      # Dividends and new names' listing dates: context on a page, never part
+      # of a screen. A refused night leaves yesterday's rows in place.
+      #
+      # Last, after the edition is out and Discord has been told. It asks for
+      # up to 520 names at five requests a minute, which is an hour and
+      # three-quarters, and it sat before the publish step: every edition was
+      # that much later for figures the page reads from the database anyway.
+      # Here tonight's answers are on tomorrow's pages, and the edition is not
+      # kept waiting. The database is saved when the job ends, so they keep.
+      - name: Dividends and listing dates
+        id: dividends
+        continue-on-error: true
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
+        run: python -m cli dividends
+
+      # The message steps above may fail without failing the run, and that is how
       # the X draft went missing for the 10/21 and 10/22 sessions with every
       # run green: a TypeError in the composer, swallowed. A step allowed to
       # fail still has to say that it did. If Discord itself is what refused,
