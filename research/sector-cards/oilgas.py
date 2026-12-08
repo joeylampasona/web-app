@@ -1,0 +1,60 @@
+from engine import *
+S={"Major":BLUE,"Oil beta":GOLD,"Cyclical":RED,"Toll road":GREEN,"Spec":PURP}
+def p(t,r,b=False): return (t,r,b)
+L=[
+dict(n="INTEGRATED MAJORS",s="Oil from well to pump",st="Major",hot=True,short="The giants: production, refining, chemicals and dividends.",
+ what="The largest oil companies. They pump, refine and sell, so a lower oil price is partly offset by refining. Big dividends and buybacks.",
+ how=["Pump oil and gas worldwide","Refine it and sell fuel and chemicals","Return cash through dividends and buybacks"],
+ solid=[p("XOM","Exxon: largest US major"),p("CVX","Chevron: owns Hess"),p("SHEL","Shell: LNG leader")],spec=[p("BP","BP: turnaround"),p("TTE","TotalEnergies: on its 50-day")],
+ cat=["Late Jan earnings and 2027 budgets","Hormuz risk keeps a floor under crude"],risk=["WTI -11% in a month on glut fears","Record US output"],
+ read="The steadiest layer. TTE and SHEL sit on the 50-day. XOM is 4% under.",next="Late Jan: XOM, CVX (est.)  |  Early Feb: SHEL, BP, TTE (est.)"),
+dict(n="PERMIAN + SHALE E&Ps",s="Pure oil price exposure",st="Oil beta",hot=True,short="US shale producers. Profits move with crude.",
+ what="US producers that drill shale wells, mostly in the Permian. No refining cushion, so they move more than the majors when oil moves.",
+ how=["Drill and frack shale wells","Sell oil at the market price","Pay variable dividends from free cash"],
+ solid=[p("COP","ConocoPhillips: largest US E&P"),p("EOG","EOG: low-cost driller"),p("FANG","Diamondback: Permian pure play")],spec=[p("OXY","Occidental: Permian + debt"),p("PR","Permian Resources: +55% YTD"),p("APA","APA: +81% YTD")],
+ cat=["2027 budgets in Feb","Crude holding the low \\$80s"],risk=["WTI \\$81, down from \\$119","OPEC+ adds barrels"],
+ read="COP and EOG are 1-2% under the 50-day. OXY and FANG 4-6% under.",next="Early Feb: COP, EOG (est.)  |  Late Feb: FANG, OXY (est.)"),
+dict(n="OILFIELD SERVICES",s="Picks and shovels",st="Cyclical",short="Drilling services, equipment and frack crews.",
+ what="The companies hired to drill and complete wells. Paid on activity, so they lag when producers cut budgets.",
+ how=["Rent rigs, crews and equipment","Sell drilling tech and data","International and offshore contracts last longer"],
+ solid=[p("SLB","SLB: largest services firm"),p("HAL","Halliburton: North America fracking"),p("BKR","Baker Hughes: LNG equipment")],spec=[p("PTEN","Patterson-UTI: rigs, +78% YTD"),p("WHD","Cactus: wellheads"),p("LBRT","Liberty: power for data centers")],
+ cat=["Mid-Jan earnings and 2027 outlooks","BKR gas and power orders"],risk=["Producers cut 2027 budgets","OIH -19% in 3 months"],
+ read="Weakest large layer: SLB, HAL and BKR are -16% to -25% in 3 months.",next="Mid-Jan: SLB, HAL (est.)  |  Late Jan: BKR (est.)"),
+dict(n="OFFSHORE + SUBSEA",s="Deepwater projects",st="Cyclical",short="Offshore rigs, subsea systems and supply vessels.",
+ what="Deepwater drilling and subsea equipment. Projects run for years, so contracts are sticky, but the stocks swing hard.",
+ how=["Lease rigs on multi-year day rates","Build subsea systems for big projects","Supply boats serve offshore fields"],
+ solid=[p("FTI","TechnipFMC: subsea leader")],spec=[p("NE","Noble: offshore driller"),p("TDW","Tidewater: supply vessels"),p("RIG","Transocean: deepwater, high debt")],
+ cat=["Rig contract awards","Deepwater project approvals"],risk=["Contracts get pushed when oil falls","RIG carries heavy debt"],
+ read="FTI, NE and TDW are 4-7% under the 50-day. RIG is 12% under.",next="Mid-Feb: FTI, NE, TDW (est.)"),
+dict(n="REFINERS",s="Turning crude into fuel",st="Cyclical",hot=True,short="Refiners earn the spread between crude and fuel.",
+ what="Refiners buy crude and sell gasoline and diesel. They earn the spread, which blew out this year when the war cut fuel supply.",
+ how=["Buy crude, sell gasoline and diesel","Earn the 'crack spread' between them","Lower crude can widen margins"],
+ solid=[p("MPC","Marathon: +127% YTD"),p("VLO","Valero: +115% YTD"),p("PSX","Phillips 66: refining + midstream")],spec=[p("DINO","HF Sinclair"),p("PBF","PBF: +123% YTD"),p("PARR","Par Pacific")],
+ cat=["Late Jan earnings","Low fuel inventories"],risk=["Margins fade as fuel supply returns","DINO and PBF 16-17% under 50-day"],
+ read="Best YTD layer, now cooling. MPC and VLO are 9-11% under the 50-day.",next="Late Jan: VLO, PSX (est.)  |  Early Feb: MPC (est.)"),
+dict(n="MIDSTREAM",s="Pipelines and NGLs",st="Toll road",hot=True,short="Pipelines and processing. Paid on volume, not price.",
+ what="Pipelines, storage and gas processing. Fee-based contracts pay on volume, so they hold up when the oil price falls.",
+ how=["Charge fees to move and store oil and gas","Process natural gas liquids","Pay high, steady distributions"],
+ solid=[p("EPD","Enterprise Products: largest MLP"),p("TRGP","Targa: Permian NGLs, near highs"),p("OKE","ONEOK: NGLs + pipelines")],spec=[p("KNTK","Kinetik: Permian gas, +20% in a month"),p("MPLX","MPLX: high yield")],none_note="Gas pipelines and LNG (KMI, WMB, LNG) are in Nuclear + Energy.",
+ cat=["Record US output means record volumes","Permian gas pipes coming online"],risk=["Rate hikes pressure yield names","Volume dips if drilling slows"],
+ read="The only layer above the 50-day. TRGP and KNTK are 2-3% from highs.",next="Early Feb: EPD, TRGP (est.)  |  Late Feb: OKE (est.)"),
+dict(n="CANADA + INTERNATIONAL",s="Oil sands + abroad",st="Oil beta",short="Canadian oil sands and foreign producers on US exchanges.",
+ what="Canada's oil sands giants and large foreign producers. Long-life reserves; some carry political risk.",
+ how=["Oil sands: decades of reserves","Pay big dividends","Priced off WTI and Brent"],
+ solid=[p("SU","Suncor: oil sands + refining"),p("CNQ","Canadian Natural: oil sands"),p("EQNR","Equinor: Norway, +66% YTD")],spec=[p("CVE","Cenovus: oil sands"),p("PBR","Petrobras: state-controlled"),p("VIST","Vista: Argentina shale")],
+ cat=["Canadian export pipeline expansion","Brent premium to WTI"],risk=["State control (PBR)","Argentina risk (VIST)"],
+ read="SU and CNQ are 4-5% under the 50-day. PBR and VIST are 19-20% under.",next="Early Feb: SU, CNQ, EQNR (est.)"),
+dict(n="MINERALS + ROYALTIES",s="Own the land, not the rigs",st="Spec",short="Royalty owners paid on every barrel, with no drilling costs.",
+ what="Companies that own mineral rights and collect royalties. No drilling costs, high margins, but paid only on what others drill.",
+ how=["Collect a cut of every barrel","No capital spending on wells","TPL also sells water and land"],
+ solid=[p("VNOM","Viper: Diamondback's royalties")],spec=[p("TPL","Texas Pacific Land: -50% from high")],
+ cat=["Permian drilling activity","TPL water and data center land"],risk=["Paid only if others drill","TPL valuation still rich"],
+ read="VNOM sits on its 50-day. TPL is 12% under and half its high.",next="Early Feb: VNOM (est.)  |  Mid-Feb: TPL (est.)"),
+]
+cfg=dict(layers=L,styles=S,series="OIL + GAS MAP",map_title="OIL + GAS",flag=("Catalyst within 60 days",GOLD),
+ map_foot1="War sent WTI to \\$119. It is \\$81 now, -11% in a month on glut fears. Midstream is the strong corner.",map_foot2="Major = cushioned  |  Oil beta = moves with crude  |  Toll road = paid on volume")
+if __name__=="__main__":
+    import os; os.makedirs("oilgas",exist_ok=True)
+    build_map(cfg,"oilgas/OilGas_Map.png")
+    for i,d in enumerate(L): build_layer(cfg,i,f"oilgas/OilGas_Layer_{i+1:02d}_{slug(d['n'])}.png")
+    print("done")

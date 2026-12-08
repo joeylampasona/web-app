@@ -43,6 +43,11 @@
      "symbol": "URG",
      "role": "Ur-Energy: small Wyoming producer",
      "binary": false
+    },
+    {
+     "symbol": "EU",
+     "role": "enCore: US in-situ uranium",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -82,6 +87,11 @@
     {
      "symbol": "DNN",
      "role": "Denison: in-situ project in Canada's Athabasca Basin",
+     "binary": false
+    },
+    {
+     "symbol": "UROY",
+     "role": "Uranium Royalty: royalties + physical",
      "binary": false
     }
    ],
@@ -260,6 +270,11 @@
      "symbol": "MIR",
      "role": "Mirion: radiation detection",
      "binary": false
+    },
+    {
+     "symbol": "LTBR",
+     "role": "Lightbridge: advanced nuclear fuel",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -292,6 +307,11 @@
     {
      "symbol": "CEG",
      "role": "Constellation: largest US fleet, Microsoft and Meta deals",
+     "binary": false
+    },
+    {
+     "symbol": "PEG",
+     "role": "PSEG: New Jersey nuclear fleet",
      "binary": false
     }
    ],
@@ -390,6 +410,11 @@
      "symbol": "POWL",
      "role": "Powell: switchgear, smaller cap",
      "binary": false
+    },
+    {
+     "symbol": "MYRG",
+     "role": "MYR Group: transmission builder",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -478,6 +503,16 @@
      "symbol": "DUK",
      "role": "Duke: Carolinas growth",
      "binary": false
+    },
+    {
+     "symbol": "ETR",
+     "role": "Entergy: Gulf Coast data centers",
+     "binary": false
+    },
+    {
+     "symbol": "AEP",
+     "role": "AEP: largest transmission grid",
+     "binary": false
     }
    ],
    "speculative": [
@@ -522,6 +557,11 @@
     {
      "symbol": "EXE",
      "role": "Expand Energy",
+     "binary": false
+    },
+    {
+     "symbol": "RRC",
+     "role": "Range: Appalachian gas",
      "binary": false
     }
    ],
@@ -573,6 +613,16 @@
     {
      "symbol": "LNG",
      "role": "Cheniere: largest US LNG exporter",
+     "binary": false
+    },
+    {
+     "symbol": "OKE",
+     "role": "ONEOK: NGLs + gas pipelines",
+     "binary": false
+    },
+    {
+     "symbol": "TRGP",
+     "role": "Targa: Permian gas processing",
      "binary": false
     }
    ],
@@ -631,6 +681,21 @@
      "symbol": "FLNC",
      "role": "Fluence: grid batteries",
      "binary": false
+    },
+    {
+     "symbol": "RUN",
+     "role": "Sunrun: residential solar",
+     "binary": false
+    },
+    {
+     "symbol": "ARRY",
+     "role": "Array: solar trackers",
+     "binary": false
+    },
+    {
+     "symbol": "SEDG",
+     "role": "SolarEdge: inverters",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -675,6 +740,11 @@
     {
      "symbol": "Fusion",
      "role": "CFS, Helion, TAE: private, watch list",
+     "binary": false
+    },
+    {
+     "symbol": "PLUG",
+     "role": "Plug: hydrogen",
      "binary": false
     }
    ],

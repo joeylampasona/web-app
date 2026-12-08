@@ -54,5 +54,61 @@
   "part": null,
   "layers": 11,
   "dek": "11 layers from the defense primes and missile defense to launch, satellites and space infrastructure."
+ },
+ {
+  "slug": "quantum",
+  "title": "Quantum Computing",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers: the qubit approaches (superconducting, trapped ion, neutral atom and photonic, the long shots), the software and enablers around them, and post-quantum security."
+ },
+ {
+  "slug": "crypto",
+  "title": "Crypto Equities",
+  "part": null,
+  "layers": 6,
+  "dek": "6 layers of the public crypto trade: exchanges, brokers, stablecoins and payments, treasury companies, miners and market infrastructure."
+ },
+ {
+  "slug": "critical-minerals",
+  "title": "Critical Minerals + Metals",
+  "part": null,
+  "layers": 8,
+  "dek": "8 layers: copper, the diversified miners and aluminum, gold and silver miners, royalties, rare earths, lithium and the strategic long shots."
+ },
+ {
+  "slug": "medtech",
+  "title": "Medtech",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of medical devices: surgical robotics, heart and vascular, diabetes tech, orthopedics, imaging, specialty devices and hospital supplies."
+ },
+ {
+  "slug": "industrials",
+  "title": "Reshoring + Industrials",
+  "part": null,
+  "layers": 8,
+  "dek": "8 layers of the US industrial economy: automation, machinery, distribution, railroads, trucking, steel, building materials and engineering."
+ },
+ {
+  "slug": "housing",
+  "title": "Housing",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of the housing market: homebuilders, building products, home improvement, mortgage lenders, title and the GSEs, portals and brokers, and single-family rentals."
+ },
+ {
+  "slug": "fintech-banks",
+  "title": "Fintech + Banks",
+  "part": null,
+  "layers": 8,
+  "dek": "8 layers of financials: money-center banks, investment banks, private credit, regional banks, neobanks, cards and installment credit, payment processors, and exchanges and data."
+ },
+ {
+  "slug": "oil-gas",
+  "title": "Oil + Gas",
+  "part": null,
+  "layers": 8,
+  "dek": "8 layers of oil: integrated majors, shale producers, oilfield services, offshore and subsea, refiners, midstream, Canada and international, and royalties."
  }
 ]

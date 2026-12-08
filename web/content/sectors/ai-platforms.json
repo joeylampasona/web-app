@@ -94,6 +94,16 @@
      "symbol": "RDDT",
      "role": "Reddit: data licensing to AI labs",
      "binary": false
+    },
+    {
+     "symbol": "TTD",
+     "role": "Trade Desk: ad platform, -63% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "PINS",
+     "role": "Pinterest: visual search ads",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -294,6 +304,21 @@
      "symbol": "PONY",
      "role": "Pony AI: China robotaxis, -80% YTD",
      "binary": false
+    },
+    {
+     "symbol": "AUR",
+     "role": "Aurora: driverless trucks",
+     "binary": false
+    },
+    {
+     "symbol": "LYFT",
+     "role": "Lyft: robotaxi partners",
+     "binary": false
+    },
+    {
+     "symbol": "WRD",
+     "role": "WeRide: China robotaxis",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -338,6 +363,16 @@
     {
      "symbol": "RCAT",
      "role": "Red Cat: Army drone program",
+     "binary": false
+    },
+    {
+     "symbol": "ONDS",
+     "role": "Ondas: drones + rail networks",
+     "binary": false
+    },
+    {
+     "symbol": "UMAC",
+     "role": "Unusual Machines: drone parts",
      "binary": false
     }
    ],

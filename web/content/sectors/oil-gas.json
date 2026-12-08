@@ -1,0 +1,688 @@
+{
+ "slug": "oil-gas",
+ "title": "Oil + Gas",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "8 layers of oil: integrated majors, shale producers, oilfield services, offshore and subsea, refiners, midstream, Canada and international, and royalties.",
+ "note": "The US-Iran war and the Hormuz disruption sent WTI crude to about $119 this year. By Dec 7 it was near $81, down 11% in a month and three sessions in a row, as record US output and glut fears outweighed tanker attacks near the UAE. Refiners led the year (MPC +127%, VLO +115%) but are now 9-17% under their 50-day. Oilfield services fell 16-25% in three months. Midstream was the only layer holding its 50-day. Gas producers, gas pipelines and LNG export live in the Nuclear + Energy series.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "integrated-majors",
+   "name": "Integrated Majors",
+   "tagline": "Oil from well to pump",
+   "style": "Major",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "The giants: production, refining, chemicals and dividends.",
+   "what": "The largest oil companies. They pump, refine and market fuel, so a lower oil price is partly offset by refining. Big dividends and share repurchases.",
+   "how": [
+    "Pump oil and gas worldwide",
+    "Refine it into fuel and chemicals",
+    "Return cash through dividends and share repurchases"
+   ],
+   "solid": [
+    {
+     "symbol": "XOM",
+     "role": "Exxon: largest US major",
+     "binary": false
+    },
+    {
+     "symbol": "CVX",
+     "role": "Chevron: owns Hess",
+     "binary": false
+    },
+    {
+     "symbol": "SHEL",
+     "role": "Shell: LNG leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BP",
+     "role": "BP: turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "TTE",
+     "role": "TotalEnergies: on its 50-day",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late Jan earnings and 2027 budgets",
+    "Hormuz risk keeps a floor under crude"
+   ],
+   "risks": [
+    "WTI -11% in a month on glut fears",
+    "Record US output"
+   ],
+   "read": "The steadiest layer. TTE and SHEL sit on the 50-day. XOM is 4% under.",
+   "next": "Late Jan: XOM, CVX (est.)  |  Early Feb: SHEL, BP, TTE (est.)"
+  },
+  {
+   "slug": "permian-shale-e-ps",
+   "name": "Permian + Shale E&Ps",
+   "tagline": "Pure oil price exposure",
+   "style": "Oil beta",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "US shale producers. Profits move with crude.",
+   "what": "US producers that drill shale wells, mostly in the Permian. No refining cushion, so they move more than the majors when oil moves.",
+   "how": [
+    "Drill and frack shale wells",
+    "Get the market price for their oil",
+    "Pay variable dividends from free cash"
+   ],
+   "solid": [
+    {
+     "symbol": "COP",
+     "role": "ConocoPhillips: largest US E&P",
+     "binary": false
+    },
+    {
+     "symbol": "EOG",
+     "role": "EOG: low-cost driller",
+     "binary": false
+    },
+    {
+     "symbol": "FANG",
+     "role": "Diamondback: Permian pure play",
+     "binary": false
+    },
+    {
+     "symbol": "DVN",
+     "role": "Devon: multi-basin E&P",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "OXY",
+     "role": "Occidental: Permian + debt",
+     "binary": false
+    },
+    {
+     "symbol": "PR",
+     "role": "Permian Resources: +55% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "APA",
+     "role": "APA: +81% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "OVV",
+     "role": "Ovintiv: +58% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "SM",
+     "role": "SM Energy: +70% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "MTDR",
+     "role": "Matador: Delaware Basin",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "2027 budgets in Feb",
+    "Crude holding the low $80s"
+   ],
+   "risks": [
+    "WTI $81, down from $119",
+    "OPEC+ adds barrels"
+   ],
+   "read": "COP and EOG are 1-2% under the 50-day. OXY and FANG 4-6% under.",
+   "next": "Early Feb: COP, EOG (est.)  |  Late Feb: FANG, OXY (est.)"
+  },
+  {
+   "slug": "oilfield-services",
+   "name": "Oilfield Services",
+   "tagline": "Picks and shovels",
+   "style": "Cyclical",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Drilling services, equipment and frack crews.",
+   "what": "The companies hired to drill and complete wells. Paid on activity, so they lag when producers cut budgets.",
+   "how": [
+    "Rent rigs, crews and equipment",
+    "License drilling tech and data",
+    "International and offshore contracts last longer"
+   ],
+   "solid": [
+    {
+     "symbol": "SLB",
+     "role": "SLB: largest services firm",
+     "binary": false
+    },
+    {
+     "symbol": "HAL",
+     "role": "Halliburton: North America fracking",
+     "binary": false
+    },
+    {
+     "symbol": "BKR",
+     "role": "Baker Hughes: LNG equipment",
+     "binary": false
+    },
+    {
+     "symbol": "NOV",
+     "role": "NOV: rigs and equipment",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PTEN",
+     "role": "Patterson-UTI: rigs, +78% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "WHD",
+     "role": "Cactus: wellheads",
+     "binary": false
+    },
+    {
+     "symbol": "LBRT",
+     "role": "Liberty: power for data centers",
+     "binary": false
+    },
+    {
+     "symbol": "WFRD",
+     "role": "Weatherford: international",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Mid-Jan earnings and 2027 outlooks",
+    "BKR gas and power orders"
+   ],
+   "risks": [
+    "Producers cut 2027 budgets",
+    "OIH -19% in 3 months"
+   ],
+   "read": "Weakest large layer: SLB, HAL and BKR are -16% to -25% in 3 months.",
+   "next": "Mid-Jan: SLB, HAL (est.)  |  Late Jan: BKR (est.)"
+  },
+  {
+   "slug": "offshore-subsea",
+   "name": "Offshore + Subsea",
+   "tagline": "Deepwater projects",
+   "style": "Cyclical",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Offshore rigs, subsea systems and supply vessels.",
+   "what": "Deepwater drilling and subsea equipment. Projects run for years, so contracts are sticky, but the stocks swing hard.",
+   "how": [
+    "Lease rigs on multi-year day rates",
+    "Build subsea systems for big projects",
+    "Supply boats serve offshore fields"
+   ],
+   "solid": [
+    {
+     "symbol": "FTI",
+     "role": "TechnipFMC: subsea leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "NE",
+     "role": "Noble: offshore driller",
+     "binary": false
+    },
+    {
+     "symbol": "TDW",
+     "role": "Tidewater: supply vessels",
+     "binary": false
+    },
+    {
+     "symbol": "RIG",
+     "role": "Transocean: deepwater, high debt",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rig contract awards",
+    "Deepwater project approvals"
+   ],
+   "risks": [
+    "Contracts get pushed when oil falls",
+    "RIG carries heavy debt"
+   ],
+   "read": "FTI, NE and TDW are 4-7% under the 50-day. RIG is 12% under.",
+   "next": "Mid-Feb: FTI, NE, TDW (est.)"
+  },
+  {
+   "slug": "refiners",
+   "name": "Refiners",
+   "tagline": "Turning crude into fuel",
+   "style": "Cyclical",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Refiners earn the spread between crude and fuel.",
+   "what": "Refiners turn crude into gasoline and diesel. They earn the spread, which blew out this year when the war cut fuel supply.",
+   "how": [
+    "Turn crude into gasoline and diesel",
+    "Earn the 'crack spread' between them",
+    "Lower crude can widen margins"
+   ],
+   "solid": [
+    {
+     "symbol": "MPC",
+     "role": "Marathon: +127% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "VLO",
+     "role": "Valero: +115% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "PSX",
+     "role": "Phillips 66: refining + midstream",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DINO",
+     "role": "HF Sinclair",
+     "binary": false
+    },
+    {
+     "symbol": "PBF",
+     "role": "PBF: +123% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "PARR",
+     "role": "Par Pacific",
+     "binary": false
+    },
+    {
+     "symbol": "CVI",
+     "role": "CVR Energy: 36% under its 50-day",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late Jan earnings",
+    "Low fuel inventories"
+   ],
+   "risks": [
+    "Margins fade as fuel supply returns",
+    "DINO and PBF 16-17% under 50-day"
+   ],
+   "read": "Best YTD layer, now cooling. MPC and VLO are 9-11% under the 50-day.",
+   "next": "Late Jan: VLO, PSX (est.)  |  Early Feb: MPC (est.)"
+  },
+  {
+   "slug": "midstream",
+   "name": "Midstream",
+   "tagline": "Pipelines and NGLs",
+   "style": "Toll road",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Pipelines and processing. Paid on volume, not price.",
+   "what": "Pipelines, storage and gas processing. Fee-based contracts pay on volume, so they hold up when the oil price falls.",
+   "how": [
+    "Charge fees to move and store oil and gas",
+    "Process natural gas liquids",
+    "Pay high, steady distributions"
+   ],
+   "solid": [
+    {
+     "symbol": "EPD",
+     "role": "Enterprise Products: largest MLP",
+     "binary": false
+    },
+    {
+     "symbol": "TRGP",
+     "role": "Targa: Permian NGLs, near highs",
+     "binary": false
+    },
+    {
+     "symbol": "OKE",
+     "role": "ONEOK: NGLs + pipelines",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KNTK",
+     "role": "Kinetik: Permian gas, +20% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "MPLX",
+     "role": "MPLX: high yield",
+     "binary": false
+    },
+    {
+     "symbol": "WES",
+     "role": "Western Midstream: Permian gathering",
+     "binary": false
+    }
+   ],
+   "none_note": "Gas pipelines and LNG (KMI, WMB, LNG) are in Nuclear + Energy.",
+   "catalysts": [
+    "Record US output means record volumes",
+    "Permian gas pipes coming online"
+   ],
+   "risks": [
+    "Rate hikes pressure yield names",
+    "Volume dips if drilling slows"
+   ],
+   "read": "The only layer above the 50-day. TRGP and KNTK are 2-3% from highs.",
+   "next": "Early Feb: EPD, TRGP (est.)  |  Late Feb: OKE (est.)"
+  },
+  {
+   "slug": "canada-international",
+   "name": "Canada + International",
+   "tagline": "Oil sands + abroad",
+   "style": "Oil beta",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Canadian oil sands and foreign producers on US exchanges.",
+   "what": "Canada's oil sands giants and large foreign producers. Long-life reserves; some carry political risk.",
+   "how": [
+    "Oil sands: decades of reserves",
+    "Pay big dividends",
+    "Priced off WTI and Brent"
+   ],
+   "solid": [
+    {
+     "symbol": "SU",
+     "role": "Suncor: oil sands + refining",
+     "binary": false
+    },
+    {
+     "symbol": "CNQ",
+     "role": "Canadian Natural: oil sands",
+     "binary": false
+    },
+    {
+     "symbol": "EQNR",
+     "role": "Equinor: Norway, +66% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CVE",
+     "role": "Cenovus: oil sands",
+     "binary": false
+    },
+    {
+     "symbol": "PBR",
+     "role": "Petrobras: state-controlled",
+     "binary": false
+    },
+    {
+     "symbol": "VIST",
+     "role": "Vista: Argentina shale",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Canadian export pipeline expansion",
+    "Brent premium to WTI"
+   ],
+   "risks": [
+    "State control (PBR)",
+    "Argentina risk (VIST)"
+   ],
+   "read": "SU and CNQ are 4-5% under the 50-day. PBR and VIST are 19-20% under.",
+   "next": "Early Feb: SU, CNQ, EQNR (est.)"
+  },
+  {
+   "slug": "minerals-royalties",
+   "name": "Minerals + Royalties",
+   "tagline": "Own the land, not the rigs",
+   "style": "Spec",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Royalty owners paid on every barrel, with no drilling costs.",
+   "what": "Companies that own mineral rights and collect royalties. No drilling costs, high margins, but paid only on what others drill.",
+   "how": [
+    "Collect a cut of every barrel",
+    "No capital spending on wells",
+    "TPL also earns on water and land"
+   ],
+   "solid": [
+    {
+     "symbol": "VNOM",
+     "role": "Viper: Diamondback's royalties",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TPL",
+     "role": "Texas Pacific Land: -50% from high",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Permian drilling activity",
+    "TPL water and data center land"
+   ],
+   "risks": [
+    "Paid only if others drill",
+    "TPL valuation still rich"
+   ],
+   "read": "VNOM sits on its 50-day. TPL is 12% under and half its high.",
+   "next": "Early Feb: VNOM (est.)  |  Mid-Feb: TPL (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XLE",
+   "issuer": "SPDR",
+   "holds": "S&P 500 energy: XOM, CVX, COP, heavy on majors.",
+   "best_for": "Core energy"
+  },
+  {
+   "symbol": "XOP",
+   "issuer": "SPDR",
+   "holds": "Equal-weight oil and gas producers.",
+   "best_for": "Oil price beta"
+  },
+  {
+   "symbol": "OIH",
+   "issuer": "VanEck",
+   "holds": "Oilfield services: SLB, BKR, HAL.",
+   "best_for": "Services"
+  },
+  {
+   "symbol": "AMLP",
+   "issuer": "Alerian",
+   "holds": "Midstream MLPs: EPD, MPLX, WES.",
+   "best_for": "Income"
+  },
+  {
+   "symbol": "USO",
+   "issuer": "US Commodity",
+   "holds": "WTI crude futures, no stocks.",
+   "best_for": "Crude itself"
+  }
+ ],
+ "shelf": "ERX / GUSH (2x energy, resets daily)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "EIA weekly crude inventories",
+   "detail": "Every Wednesday",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "Rates move the dollar and oil",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "",
+   "binary": false,
+   "title": "OPEC and IEA monthly oil reports",
+   "detail": "Supply and demand outlook",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "SLB",
+   "binary": false,
+   "title": "SLB",
+   "detail": "Opens energy earnings; 2027 outlook",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "HAL",
+   "binary": false,
+   "title": "Halliburton",
+   "detail": "North America activity",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "BKR",
+   "binary": false,
+   "title": "Baker Hughes",
+   "detail": "Equipment and LNG orders",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "VLO",
+   "binary": false,
+   "title": "Valero",
+   "detail": "Refining margins",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "PSX",
+   "binary": false,
+   "title": "Phillips 66",
+   "detail": "Refining and midstream",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "XOM",
+   "binary": false,
+   "title": "Exxon Mobil",
+   "detail": "2027 budget and repurchases",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CVX",
+   "binary": false,
+   "title": "Chevron",
+   "detail": "2027 budget and repurchases",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "COP",
+   "binary": false,
+   "title": "ConocoPhillips",
+   "detail": "Shale budget",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "EOG",
+   "binary": false,
+   "title": "EOG Resources",
+   "detail": "Shale budget",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "MPC",
+   "binary": false,
+   "title": "Marathon Petroleum",
+   "detail": "Refining margins",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "EPD",
+   "binary": false,
+   "title": "Enterprise Products",
+   "detail": "Midstream volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "TRGP",
+   "binary": false,
+   "title": "Targa Resources",
+   "detail": "Permian NGL volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "FTI",
+   "binary": false,
+   "title": "TechnipFMC",
+   "detail": "Subsea backlog",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates are estimated from past timing. SLB usually opens energy earnings in mid-January."
+}

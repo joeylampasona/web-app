@@ -98,7 +98,7 @@ function readStock(symbol: string) {
   const sma50 = closes.length >= 50
     ? closes.slice(-50).reduce((s, c) => s + c, 0) / 50
     : null;
-  const roadmap = ((stock as unknown as { catalyst_roadmap?: { type: string; date: string; confirmed?: string; type_label?: string; title?: string }[] })
+  const roadmap = ((stock as unknown as { catalyst_roadmap?: { type: string; date: string; confirmed?: string; type_label?: string; title?: string; readthrough?: unknown }[] })
     .catalyst_roadmap ?? []);
   const ret = { ...NO_RETURNS };
   for (const [k, n] of Object.entries(PERIOD_BARS) as [Period, number][]) {
@@ -144,7 +144,9 @@ function nearestEvent(symbol: string, sector: SectorFile, today: string | null) 
   }
   for (const item of stockFacts(symbol)?.roadmap ?? []) {
     // Earnings only: an ex-dividend date is not the kind of event this flags.
-    if (!item.date || item.type !== "earnings") continue;
+    // And the company's own: a readthrough is a peer reporting (MU's date on
+    // STX), which read as STX's earnings when it was let through.
+    if (!item.date || item.type !== "earnings" || item.readthrough) continue;
     const days = daysBetween(today, item.date);
     if (days >= 0 && days <= EVENT_WINDOW_DAYS) {
       found.push({ date: item.date, days, label: item.type_label ?? item.title ?? "Scheduled event",

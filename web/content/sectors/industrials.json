@@ -1,0 +1,642 @@
+{
+ "slug": "industrials",
+ "title": "Reshoring + Industrials",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "8 layers of the US industrial economy: automation, machinery, distribution, railroads, trucking, steel, building materials and engineering.",
+ "note": "The ISM manufacturing index read 55.4 in November, an 11th straight month of expansion and near a four-year high, with new orders and hiring rising. 21 of 31 solid names held their 50-day. Caterpillar was the exception, down about 44% since June as the AI-power trade unwound despite a record backlog. Union Pacific's deal for Norfolk Southern was under STB review with no decision date. Data-center builders and grid names live in the AI and Nuclear + Energy series.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "factory-automation",
+   "name": "Factory Automation",
+   "tagline": "Making factories smarter",
+   "style": "Quality",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Controls, sensors and vision systems for new factories.",
+   "what": "Controls, sensors, instruments and machine vision that run modern factories. Every reshored plant is built automated from day one.",
+   "how": [
+    "Controllers and drives run the line",
+    "Sensors and vision inspect every part",
+    "Software ties the plant together"
+   ],
+   "solid": [
+    {
+     "symbol": "ROK",
+     "role": "Rockwell: factory controls",
+     "binary": false
+    },
+    {
+     "symbol": "EMR",
+     "role": "Emerson: process automation",
+     "binary": false
+    },
+    {
+     "symbol": "AME",
+     "role": "Ametek: instruments",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CGNX",
+     "role": "Cognex: machine vision",
+     "binary": false
+    },
+    {
+     "symbol": "ZBRA",
+     "role": "Zebra: scanners + warehouse robots",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New US plant construction",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Factory capex delays",
+    "Tariff costs on parts"
+   ],
+   "read": "EMR sits on its 50-day; ROK is 6% under. Automation lags the PMI.",
+   "next": "Late Jan: ROK, EMR (est.)  |  Early Feb: AME, CGNX (est.)"
+  },
+  {
+   "slug": "machinery",
+   "name": "Machinery",
+   "tagline": "Heavy equipment",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Construction, farm and motion-control equipment.",
+   "what": "Construction, mining and farm equipment, plus the motion and hydraulics parts inside every machine.",
+   "how": [
+    "Machines reach customers through dealers",
+    "Earn on parts and service for decades",
+    "Orders follow construction and farm cycles"
+   ],
+   "solid": [
+    {
+     "symbol": "CAT",
+     "role": "Caterpillar: -44% since June, AI trade unwound",
+     "binary": false
+    },
+    {
+     "symbol": "DE",
+     "role": "Deere: farm + construction, +42% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "PH",
+     "role": "Parker: motion control, aerospace",
+     "binary": false
+    },
+    {
+     "symbol": "PCAR",
+     "role": "PACCAR: heavy trucks",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TEX",
+     "role": "Terex: lifts and cranes",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Record CAT backlog",
+    "Infrastructure spending"
+   ],
+   "risks": [
+    "CAT's AI-power premium is gone",
+    "Farm incomes"
+   ],
+   "read": "DE and PH hold the 50-day. CAT is 16% under after the AI unwind.",
+   "next": "Late Jan: CAT, PH (est.)  |  Mid-Feb: DE (est.)"
+  },
+  {
+   "slug": "industrial-distribution",
+   "name": "Industrial Distribution",
+   "tagline": "Supplying every plant",
+   "style": "Quality",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Distributors of the parts and supplies factories use daily.",
+   "what": "Distributors that supply the fasteners, tools, safety gear and MRO parts every factory and job site uses daily. Early read on activity.",
+   "how": [
+    "Stock millions of parts near customers",
+    "Vending machines inside customer plants",
+    "Volume tracks factory activity"
+   ],
+   "solid": [
+    {
+     "symbol": "FAST",
+     "role": "Fastenal: fasteners, monthly sales",
+     "binary": false
+    },
+    {
+     "symbol": "GWW",
+     "role": "Grainger: MRO leader, +46% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "WCC",
+     "role": "Wesco: electrical + data center",
+     "binary": false
+    },
+    {
+     "symbol": "MSM",
+     "role": "MSC Industrial: MRO",
+     "binary": false
+    },
+    {
+     "symbol": "AIT",
+     "role": "Applied Industrial: bearings + automation",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DXPE",
+     "role": "DXP: pumps + industrial services",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "FAST reports first in mid-Jan",
+    "ISM near a 4-year high"
+   ],
+   "risks": [
+    "Tariffs raising costs",
+    "Slowing construction"
+   ],
+   "read": "FAST and GWW both hold the 50-day. The steadiest read on factories.",
+   "next": "Mid-Jan: FAST (est.)  |  Early Feb: GWW (est.)"
+  },
+  {
+   "slug": "railroads",
+   "name": "Railroads",
+   "tagline": "Moving freight by rail",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Freight railroads. A merger is reshaping the industry.",
+   "what": "Freight railroads moving coal, grain, chemicals and containers. Union Pacific's deal for Norfolk Southern would create the first coast-to-coast railroad.",
+   "how": [
+    "Own track, charge per carload",
+    "Pricing power on routes with no rival",
+    "Volumes follow industrial output"
+   ],
+   "solid": [
+    {
+     "symbol": "UNP",
+     "role": "Union Pacific: acquiring Norfolk Southern",
+     "binary": false
+    },
+    {
+     "symbol": "CSX",
+     "role": "CSX: eastern rail, +42% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "NSC",
+     "role": "Norfolk Southern: being acquired",
+     "binary": false
+    },
+    {
+     "symbol": "CP",
+     "role": "CPKC: US-Canada-Mexico rail",
+     "binary": false
+    },
+    {
+     "symbol": "CNI",
+     "role": "CN: Canadian rail",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Railroads are a closed club. No small-cap rail stocks.",
+   "catalysts": [
+    "STB review of UP-NS",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Merger rejected or delayed",
+    "Freight recession"
+   ],
+   "read": "All three sit 2-3% over the 50-day. UP-NS has no decision date yet.",
+   "next": "Late Jan: CSX, UNP, NSC (est.)  |  STB schedule: pending"
+  },
+  {
+   "slug": "trucking-logistics",
+   "name": "Trucking + Logistics",
+   "tagline": "Freight on the road",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Truckers and freight brokers. The freight cycle in real time.",
+   "what": "Trucking companies and freight brokers. Less-than-truckload carriers have pricing power; truckload is a commodity.",
+   "how": [
+    "Carry freight by truck and intermodal",
+    "LTL carriers consolidate small shipments",
+    "Pricing follows the freight cycle"
+   ],
+   "solid": [
+    {
+     "symbol": "ODFL",
+     "role": "Old Dominion: LTL leader",
+     "binary": false
+    },
+    {
+     "symbol": "JBHT",
+     "role": "J.B. Hunt: intermodal",
+     "binary": false
+    },
+    {
+     "symbol": "SAIA",
+     "role": "Saia: LTL",
+     "binary": false
+    },
+    {
+     "symbol": "CHRW",
+     "role": "C.H. Robinson: freight brokerage",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "XPO",
+     "role": "XPO: LTL, +46% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "KNX",
+     "role": "Knight-Swift: truckload",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Freight recovery",
+    "Mid-Jan earnings (JBHT first)"
+   ],
+   "risks": [
+    "Weak goods demand",
+    "Tariff-driven import drop"
+   ],
+   "read": "XPO leads, 7% over the 50-day. ODFL sits right on it.",
+   "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO (est.)"
+  },
+  {
+   "slug": "steel",
+   "name": "Steel",
+   "tagline": "Tariff-protected metal",
+   "style": "Commodity",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "US steelmakers protected by tariffs.",
+   "what": "US steelmakers. Tariffs on imported steel keep domestic prices high, and mini-mills (NUE, STLD) have the lowest costs.",
+   "how": [
+    "Mini-mills melt scrap with electricity",
+    "Tariffs keep imports out",
+    "Prices follow construction and autos"
+   ],
+   "solid": [
+    {
+     "symbol": "NUE",
+     "role": "Nucor: largest US steelmaker, +61% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "STLD",
+     "role": "Steel Dynamics: mini-mills",
+     "binary": false
+    },
+    {
+     "symbol": "CMC",
+     "role": "Commercial Metals: rebar",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CLF",
+     "role": "Cleveland-Cliffs: autos, high debt",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Steel tariffs",
+    "Infrastructure and data center demand"
+   ],
+   "risks": [
+    "Tariff rollbacks",
+    "Auto slowdown"
+   ],
+   "read": "NUE is +61% YTD and 4% over its 50-day. The tariff winner.",
+   "next": "Late Jan: NUE, STLD (est.)  |  Mid-Feb: CLF (est.)"
+  },
+  {
+   "slug": "building-materials",
+   "name": "Building Materials",
+   "tagline": "Aggregates and cement",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Stone, sand, cement. Local monopolies with pricing power.",
+   "what": "Crushed stone, sand, asphalt and cement. Quarries are local monopolies, so prices rise every year whatever the volume.",
+   "how": [
+    "Own quarries near growing cities",
+    "Heavy material, so no imports compete",
+    "Price hikes every year"
+   ],
+   "solid": [
+    {
+     "symbol": "VMC",
+     "role": "Vulcan: largest aggregates producer",
+     "binary": false
+    },
+    {
+     "symbol": "MLM",
+     "role": "Martin Marietta: aggregates",
+     "binary": false
+    },
+    {
+     "symbol": "CRH",
+     "role": "CRH: materials, S&P 500",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "USLM",
+     "role": "US Lime: lime, small cap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Infrastructure bill spending",
+    "Data center and plant construction"
+   ],
+   "risks": [
+    "Housing slowdown",
+    "Weather"
+   ],
+   "read": "Every name holds its 50-day. Pricing power in any market.",
+   "next": "Mid-Feb: VMC, MLM, CRH (est.)"
+  },
+  {
+   "slug": "engineering-infrastructure",
+   "name": "Engineering + Infrastructure",
+   "tagline": "The designers",
+   "style": "Growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Engineers and contractors on roads, water and plants.",
+   "what": "Engineering firms that design and manage infrastructure (roads, water, transit, plants) and the contractors that build it.",
+   "how": [
+    "Design and manage big projects",
+    "Paid on long government and corporate contracts",
+    "Backlog gives years of visibility"
+   ],
+   "solid": [
+    {
+     "symbol": "ACM",
+     "role": "AECOM: record backlog, beat Nov 17",
+     "binary": false
+    },
+    {
+     "symbol": "J",
+     "role": "Jacobs: water, infrastructure",
+     "binary": false
+    },
+    {
+     "symbol": "FLR",
+     "role": "Fluor: engineering + construction",
+     "binary": false
+    },
+    {
+     "symbol": "KBR",
+     "role": "KBR: government + engineering",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "GVA",
+     "role": "Granite: roads and bridges",
+     "binary": false
+    },
+    {
+     "symbol": "PRIM",
+     "role": "Primoris: utility + energy builds",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Record backlogs",
+    "Federal infrastructure dollars"
+   ],
+   "risks": [
+    "Government funding lapses",
+    "Project delays"
+   ],
+   "read": "ACM is +32% in a month, 26% over its 50-day. Stretched.",
+   "next": "Early Feb: ACM, J (est.)  |  Late Feb: GVA, PRIM (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XLI",
+   "issuer": "SPDR",
+   "holds": "S&P 500 industrials: GE, CAT, UNP, RTX.",
+   "best_for": "Core industrials"
+  },
+  {
+   "symbol": "PAVE",
+   "issuer": "Global X",
+   "holds": "US infrastructure: materials, machinery, construction.",
+   "best_for": "The infrastructure build"
+  },
+  {
+   "symbol": "AIRR",
+   "issuer": "First Trust",
+   "holds": "US industrial renaissance: small and mid caps.",
+   "best_for": "Reshoring small caps"
+  },
+  {
+   "symbol": "IYT",
+   "issuer": "iShares",
+   "holds": "Transports: rail, trucking, airlines.",
+   "best_for": "The freight cycle"
+  },
+  {
+   "symbol": "SLX",
+   "issuer": "VanEck",
+   "holds": "Steel producers worldwide.",
+   "best_for": "Steel and tariffs"
+  }
+ ],
+ "shelf": "MADE (US manufacturing); XAR and ITA are covered in Defense + Space",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "A hike was about 95% priced",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Early Jan",
+   "symbol": "",
+   "binary": false,
+   "title": "December ISM manufacturing",
+   "detail": "November read 55.4, an 11th month of growth",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "FAST",
+   "binary": false,
+   "title": "Fastenal",
+   "detail": "First read on factory activity",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "JBHT",
+   "binary": false,
+   "title": "J.B. Hunt",
+   "detail": "Intermodal freight",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CSX",
+   "binary": false,
+   "title": "CSX",
+   "detail": "Rail volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "UNP",
+   "binary": false,
+   "title": "Union Pacific",
+   "detail": "Rail; Norfolk Southern deal update",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "NSC",
+   "binary": false,
+   "title": "Norfolk Southern",
+   "detail": "Rail",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "ROK",
+   "binary": false,
+   "title": "Rockwell",
+   "detail": "Factory automation",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CAT",
+   "binary": false,
+   "title": "Caterpillar",
+   "detail": "Backlog after the AI unwind",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "NUE",
+   "binary": false,
+   "title": "Nucor",
+   "detail": "Steel pricing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "GWW",
+   "binary": false,
+   "title": "Grainger",
+   "detail": "Distribution",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ODFL",
+   "binary": false,
+   "title": "Old Dominion",
+   "detail": "LTL trucking",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ACM",
+   "binary": false,
+   "title": "AECOM",
+   "detail": "Engineering backlog",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "DE",
+   "binary": false,
+   "title": "Deere",
+   "detail": "Farm and construction",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "VMC",
+   "binary": false,
+   "title": "Vulcan",
+   "detail": "Aggregates pricing",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates are estimated from past timing. Fastenal is usually the first industrial to report each season."
+}

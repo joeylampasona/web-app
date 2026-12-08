@@ -1,0 +1,547 @@
+{
+ "slug": "medtech",
+ "title": "Medtech",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "7 layers of medical devices: surgical robotics, heart and vascular, diabetes tech, orthopedics, imaging, specialty devices and hospital supplies.",
+ "note": "Medtech was the healthy corner of the market: 13 of 18 solid names sat at or over their 50-day and XLV was up about 20% on the year. The exceptions were Boston Scientific, down 54% on slowing Watchman referrals and AFib share losses, and Insulet, down 53% after its type 2 diabetes push stumbled. Boston Scientific's $374-a-share deal for Penumbra was still pending, so PEN is left out of the picks.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "surgical-robotics",
+   "name": "Surgical Robotics",
+   "tagline": "Robots in the OR",
+   "style": "Growth",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Robots that assist surgeons. Paid per procedure for years.",
+   "what": "Robot systems that assist surgeons. The real money is the instruments and service paid on every procedure for years after the sale.",
+   "how": [
+    "Place the robot (outright or leased)",
+    "Earn on instruments used in every surgery",
+    "Service contracts for the life of the system"
+   ],
+   "solid": [
+    {
+     "symbol": "ISRG",
+     "role": "Intuitive: da Vinci, procedures +13-15%",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PRCT",
+     "role": "Procept: robotic prostate surgery",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "JPM Healthcare conference (Jan)",
+    "Procedure growth in late Jan report"
+   ],
+   "risks": [
+    "Medtronic and others entering",
+    "Slower growth than 2025"
+   ],
+   "read": "ISRG is -26% YTD but only 2% under its 50-day. PRCT is +26% over.",
+   "next": "Mid-Jan: JPM conference  |  Late Jan: ISRG (est.)  |  Late Feb: PRCT (est.)"
+  },
+  {
+   "slug": "heart-vascular",
+   "name": "Heart + Vascular",
+   "tagline": "Valves, rhythm, ablation",
+   "style": "Turnaround",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Heart valves, AFib ablation, rhythm monitoring.",
+   "what": "Heart valves, AFib ablation, stroke prevention and heart monitoring. The fastest-growing big device market, and the most competitive.",
+   "how": [
+    "Replace valves without open-heart surgery",
+    "Ablate AFib with pulsed field energy",
+    "Monitor rhythm with wearable patches"
+   ],
+   "solid": [
+    {
+     "symbol": "BSX",
+     "role": "Boston Sci: -54% YTD, acquiring Penumbra",
+     "binary": false
+    },
+    {
+     "symbol": "EW",
+     "role": "Edwards: heart valves, near highs",
+     "binary": false
+    },
+    {
+     "symbol": "MDT",
+     "role": "Medtronic: ablation, pacing",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "IRTC",
+     "role": "iRhythm: heart-rhythm patches",
+     "binary": false
+    },
+    {
+     "symbol": "TMDX",
+     "role": "TransMedics: organ transport",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "BSX's restructuring",
+    "Penumbra deal closing"
+   ],
+   "risks": [
+    "Rivals taking AFib share from BSX",
+    "Watchman referrals slowing"
+   ],
+   "read": "Split: EW is 13% over its 50-day; BSX is -54% YTD on EP and Watchman.",
+   "next": "Late Jan: EW (est.)  |  Early Feb: BSX (est.)  |  Mid-Feb: MDT (est.)"
+  },
+  {
+   "slug": "diabetes-tech",
+   "name": "Diabetes Tech",
+   "tagline": "Sensors and pumps",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Glucose sensors and insulin pumps.",
+   "what": "Continuous glucose monitors and insulin pumps. Growth is moving into type 2 diabetes, which is a bigger market but harder to keep customers in.",
+   "how": [
+    "Sensors read glucose every few minutes",
+    "Pumps adjust insulin automatically",
+    "Recurring revenue on disposable sensors and pods"
+   ],
+   "solid": [
+    {
+     "symbol": "ABT",
+     "role": "Abbott: FreeStyle Libre",
+     "binary": false
+    },
+    {
+     "symbol": "DXCM",
+     "role": "Dexcom: G7 sensors",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PODD",
+     "role": "Insulet: Omnipod, -53% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "TNDM",
+     "role": "Tandem: insulin pumps",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Type 2 adoption",
+    "Late Jan / Feb earnings"
+   ],
+   "risks": [
+    "Type 2 users dropping off (PODD)",
+    "GLP-1 drugs changing the market"
+   ],
+   "read": "ABT holds its 50-day. PODD is -53% YTD after its type 2 stumble.",
+   "next": "Late Jan: ABT (est.)  |  Mid-Feb: DXCM, PODD (est.)"
+  },
+  {
+   "slug": "orthopedics-spine",
+   "name": "Orthopedics + Spine",
+   "tagline": "Joints and backs",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Knee, hip and spine implants. Aging populations drive volume.",
+   "what": "Knee, hip and spine implants plus the robots that place them. Volume grows steadily with aging populations.",
+   "how": [
+    "Implants paid per surgery",
+    "Robots (Mako) lock in surgeons",
+    "Steady, mid-single-digit growth"
+   ],
+   "solid": [
+    {
+     "symbol": "SYK",
+     "role": "Stryker: Mako robot, implants",
+     "binary": false
+    },
+    {
+     "symbol": "ZBH",
+     "role": "Zimmer Biomet: knees + hips",
+     "binary": false
+    },
+    {
+     "symbol": "GMED",
+     "role": "Globus: spine",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SIBN",
+     "role": "SI-BONE: pelvic and spine implants",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Procedure volumes",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Hospital capital budgets",
+    "Pricing pressure"
+   ],
+   "read": "Healthy: SYK, ZBH and SIBN hold the 50-day. ZBH is +21% YTD.",
+   "next": "Late Jan: SYK (est.)  |  Early Feb: ZBH (est.)  |  Late Feb: GMED, SIBN (est.)"
+  },
+  {
+   "slug": "imaging",
+   "name": "Imaging",
+   "tagline": "Scanners and ultrasound",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "CT, MRI, X-ray and ultrasound systems.",
+   "what": "CT, MRI, X-ray and ultrasound systems, increasingly with AI built in to read the images faster.",
+   "how": [
+    "Install scanners in hospitals",
+    "Earn on service contracts",
+    "AI software speeds up reading"
+   ],
+   "solid": [
+    {
+     "symbol": "GEHC",
+     "role": "GE HealthCare: imaging leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BFLY",
+     "role": "Butterfly: handheld ultrasound",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Hospital equipment upgrades",
+    "AI-assisted imaging"
+   ],
+   "risks": [
+    "China sales",
+    "Tariffs on components"
+   ],
+   "read": "GEHC is 11% over its 50-day, +24% in 3 months.",
+   "next": "Early Feb: GEHC (est.)"
+  },
+  {
+   "slug": "sleep-neuro-eye",
+   "name": "Sleep, Neuro + Eye",
+   "tagline": "Specialty devices",
+   "style": "Spec growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Sleep apnea, neuromodulation and glaucoma devices.",
+   "what": "Specialty devices: sleep apnea machines and implants, nerve stimulation and glaucoma implants. GLP-1 drugs are reshaping the sleep market.",
+   "how": [
+    "CPAP machines and masks (recurring)",
+    "Implants that stimulate nerves",
+    "Micro-implants for glaucoma"
+   ],
+   "solid": [
+    {
+     "symbol": "RMD",
+     "role": "ResMed: CPAP leader",
+     "binary": false
+    },
+    {
+     "symbol": "LIVN",
+     "role": "LivaNova: neuromodulation, +60% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "COO",
+     "role": "Cooper: contact lenses",
+     "binary": false
+    },
+    {
+     "symbol": "ALGN",
+     "role": "Align: clear aligners",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "INSP",
+     "role": "Inspire: sleep apnea implant",
+     "binary": false
+    },
+    {
+     "symbol": "GKOS",
+     "role": "Glaukos: glaucoma, +136% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New product cycles",
+    "Glaucoma and neuro growth"
+   ],
+   "risks": [
+    "GLP-1 drugs shrinking sleep apnea",
+    "INSP -36% YTD"
+   ],
+   "read": "GKOS is +136% YTD and 28% over its 50-day. INSP is the GLP-1 casualty.",
+   "next": "Late Jan: RMD (est.)  |  Late Feb: GKOS, INSP, LIVN (est.)"
+  },
+  {
+   "slug": "hospital-supplies",
+   "name": "Hospital Supplies",
+   "tagline": "What every hospital uses",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Syringes, IV systems, sterilization. Steady demand.",
+   "what": "The supplies and equipment every hospital uses daily: syringes, IV systems, catheters and sterilization. Defensive and steady.",
+   "how": [
+    "Supply consumables used every day",
+    "Long contracts with hospital systems",
+    "Low growth, high predictability"
+   ],
+   "solid": [
+    {
+     "symbol": "BDX",
+     "role": "Becton Dickinson: +44% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "BAX",
+     "role": "Baxter: IV systems, turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "STE",
+     "role": "Steris: sterilization",
+     "binary": false
+    },
+    {
+     "symbol": "ICUI",
+     "role": "ICU Medical: IV therapy",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TFX",
+     "role": "Teleflex: catheters, +38% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "MMSI",
+     "role": "Merit Medical: catheters",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Defensive rotation",
+    "Cost cuts and spin-offs"
+   ],
+   "risks": [
+    "Tariffs on imported supplies",
+    "Low growth"
+   ],
+   "read": "The strongest layer: every name is over its 50-day. BDX sits near highs.",
+   "next": "Early Feb: BDX, BAX, STE (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "IHI",
+   "issuer": "iShares",
+   "holds": "US medical devices, cap-weighted: ISRG, ABT, SYK, BSX.",
+   "best_for": "Core medtech"
+  },
+  {
+   "symbol": "XHE",
+   "issuer": "SPDR",
+   "holds": "Equal-weight healthcare equipment, more mid caps.",
+   "best_for": "Mid-cap medtech"
+  },
+  {
+   "symbol": "XLV",
+   "issuer": "SPDR",
+   "holds": "All of healthcare: pharma, insurers, devices.",
+   "best_for": "A defensive core"
+  },
+  {
+   "symbol": "IBB",
+   "issuer": "iShares",
+   "holds": "Biotech, for pairing with medtech.",
+   "best_for": "Pairing with biotech"
+  }
+ ],
+ "shelf": "XHS (healthcare services); BBH and XBI are covered in the Biotech series",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "",
+   "binary": false,
+   "title": "JPM Healthcare conference",
+   "detail": "Companies often preview full-year sales",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "ISRG",
+   "binary": false,
+   "title": "Intuitive Surgical",
+   "detail": "Procedure growth",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "ABT",
+   "binary": false,
+   "title": "Abbott",
+   "detail": "Libre, diversified medtech",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "SYK",
+   "binary": false,
+   "title": "Stryker",
+   "detail": "Mako, orthopedics",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "EW",
+   "binary": false,
+   "title": "Edwards",
+   "detail": "Heart valves",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "RMD",
+   "binary": false,
+   "title": "ResMed",
+   "detail": "CPAP",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "BSX",
+   "binary": false,
+   "title": "Boston Scientific",
+   "detail": "2027 guide after a -54% year",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ZBH",
+   "binary": false,
+   "title": "Zimmer Biomet",
+   "detail": "Orthopedics",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "GEHC",
+   "binary": false,
+   "title": "GE HealthCare",
+   "detail": "Imaging",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "BDX",
+   "binary": false,
+   "title": "Becton Dickinson",
+   "detail": "Hospital supplies",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "DXCM",
+   "binary": false,
+   "title": "Dexcom",
+   "detail": "Glucose sensors",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "PODD",
+   "binary": false,
+   "title": "Insulet",
+   "detail": "Type 2 adoption",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "MDT",
+   "binary": false,
+   "title": "Medtronic",
+   "detail": "Fiscal Q3",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "GKOS",
+   "binary": false,
+   "title": "Glaukos",
+   "detail": "Glaucoma",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "INSP",
+   "binary": false,
+   "title": "Inspire",
+   "detail": "Sleep apnea implant",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates are estimated from past timing. The JPM Healthcare conference in mid-January is where many device makers first preview full-year sales."
+}
