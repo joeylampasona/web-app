@@ -82,5 +82,12 @@
   "part": null,
   "layers": 7,
   "dek": "7 layers of medical devices: surgical robotics, heart and vascular, diabetes tech, orthopedics, imaging, specialty devices and hospital supplies."
+ },
+ {
+  "slug": "industrials",
+  "title": "Reshoring + Industrials",
+  "part": null,
+  "layers": 8,
+  "dek": "8 layers of the US industrial economy: automation, machinery, distribution, railroads, trucking, steel, building materials and engineering."
  }
 ]
