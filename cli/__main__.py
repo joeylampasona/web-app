@@ -60,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("gated", help="upload the staged gated/ documents to Supabase")
     sub.add_parser("fundamentals",
                    help="refresh XBRL fundamentals for the most traded stale names")
+    sub.add_parser("dividends",
+                   help="refresh each company's latest regular dividend, and new listings' dates")
     p_brief = sub.add_parser("briefing",
                              help="compose the X post draft from the published tree")
     p_brief.add_argument("--send", action="store_true",

@@ -295,6 +295,14 @@ jobs:
         if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         run: python -m cli fundamentals
 
+      # Dividends and new names' listing dates: context on a page, never part
+      # of a screen. A refused night leaves yesterday's rows in place.
+      - name: Dividends and listing dates
+        id: dividends
+        continue-on-error: true
+        if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
+        run: python -m cli dividends
+
       - name: Precompute default backtests and publish
         id: publish
         if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'

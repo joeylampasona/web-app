@@ -1,0 +1,438 @@
+{
+ "slug": "small-cap-leaders",
+ "title": "Small-Cap Leaders",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "5 layers of the strongest Russell 2000 names over three months: software and cyber, biotech, medtech and care, consumer comebacks, and industrials and fintech.",
+ "note": "Picked on Dec 8 from the Russell 2000's best three-month moves among companies worth $1B+ that trade 500K+ shares a day. The index itself is weak: IWM is -8% in three months and under its 50-day. The leaders are not: most of these are 10-40% over their 50-day and within 10% of highs. That is narrow leadership, and extended names pull back. Small caps already in another series (TENB, QLYS, ATEN, RPD in Cybersecurity) are repeated here on purpose.",
+ "highlight_label": "Within 3% of highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "software-cyber",
+   "name": "Software + Cyber",
+   "tagline": "Small-cap tech leaders",
+   "style": "Momentum",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Security and app software on the move.",
+   "what": "Small software companies, mostly security and data tools, that broke out while big software fell.",
+   "how": [
+    "Subscriptions with high gross margins",
+    "Security budgets hold up",
+    "Small enough to be taken over"
+   ],
+   "solid": [
+    {
+     "symbol": "TENB",
+     "role": "Tenable: +143% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "QLYS",
+     "role": "Qualys",
+     "binary": false
+    },
+    {
+     "symbol": "BOX",
+     "role": "Box: content cloud",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ATEN",
+     "role": "A10 Networks: +61% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "BRZE",
+     "role": "Braze: marketing",
+     "binary": false
+    },
+    {
+     "symbol": "AMPL",
+     "role": "Amplitude: analytics",
+     "binary": false
+    },
+    {
+     "symbol": "OSPN",
+     "role": "OneSpan",
+     "binary": false
+    },
+    {
+     "symbol": "RPD",
+     "role": "Rapid7",
+     "binary": false
+    },
+    {
+     "symbol": "APPN",
+     "role": "Appian",
+     "binary": false
+    },
+    {
+     "symbol": "AVPT",
+     "role": "AvePoint",
+     "binary": false
+    },
+    {
+     "symbol": "GDYN",
+     "role": "Grid Dynamics",
+     "binary": false
+    },
+    {
+     "symbol": "EXTR",
+     "role": "Extreme Networks",
+     "binary": false
+    },
+    {
+     "symbol": "PUBM",
+     "role": "PubMatic: ads",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Takeover interest",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Extended: 15-39% over the 50-day",
+    "Software drawdowns"
+   ],
+   "read": "TENB, QLYS and BRZE are within 2% of highs. ATEN is 39% over the 50-day.",
+   "next": "Early Feb: TENB, QLYS, BOX (est.)"
+  },
+  {
+   "slug": "small-cap-biotech",
+   "name": "Small-cap Biotech",
+   "tagline": "Data-driven runs",
+   "style": "Binary",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Clinical-stage biotechs after big data.",
+   "what": "Small drug developers that ran on trial data. One readout can double or halve them.",
+   "how": [
+    "Trial data moves the stock",
+    "Partnerships and takeovers",
+    "Raise cash after a run"
+   ],
+   "solid": [
+    {
+     "symbol": "XERS",
+     "role": "Xeris: drugs on market, +135% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KOD",
+     "role": "Kodiak: eye drugs, +307% YTD",
+     "binary": true
+    },
+    {
+     "symbol": "REPL",
+     "role": "Replimune: cancer",
+     "binary": true
+    },
+    {
+     "symbol": "VRDN",
+     "role": "Viridian: thyroid eye",
+     "binary": true
+    },
+    {
+     "symbol": "CDNA",
+     "role": "CareDx: +354% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "KYMR",
+     "role": "Kymera",
+     "binary": false
+    },
+    {
+     "symbol": "XNCR",
+     "role": "Xencor",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Trial readouts",
+    "Takeovers"
+   ],
+   "risks": [
+    "Stock offerings after runs",
+    "Failed data"
+   ],
+   "read": "REPL is 40% over the 50-day, VRDN 44%. KOD is +307% YTD.",
+   "next": "Readout dates vary"
+  },
+  {
+   "slug": "medtech-care",
+   "name": "Medtech + Care",
+   "tagline": "Devices and services",
+   "style": "Momentum",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Small device makers and care providers.",
+   "what": "Small medical device makers and care providers with fast growth: eye, nerve repair, fertility benefits and surgery centers.",
+   "how": [
+    "Device revenue per procedure",
+    "Surgery centers paid per case",
+    "Employer benefits (PGNY)"
+   ],
+   "solid": [
+    {
+     "symbol": "GKOS",
+     "role": "Glaukos: eye, +133% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "SGRY",
+     "role": "Surgery Partners",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VCEL",
+     "role": "Vericel: at its high",
+     "binary": false
+    },
+    {
+     "symbol": "AXGN",
+     "role": "Axogen: nerve repair",
+     "binary": false
+    },
+    {
+     "symbol": "PGNY",
+     "role": "Progyny: fertility",
+     "binary": false
+    },
+    {
+     "symbol": "ARDT",
+     "role": "Ardent Health: hospitals",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Feb earnings",
+    "New product launches"
+   ],
+   "risks": [
+    "Reimbursement changes",
+    "Extended charts"
+   ],
+   "read": "VCEL, AXGN and PGNY are within 2.5% of highs. GKOS is 25% over the 50-day.",
+   "next": "Late Feb: GKOS, VCEL, AXGN (est.)"
+  },
+  {
+   "slug": "consumer-comebacks",
+   "name": "Consumer Comebacks",
+   "tagline": "Turnarounds that turned",
+   "style": "Comeback",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Consumer brands bouncing off lows.",
+   "what": "Consumer brands that fell hard and came back: salads, dating, watches, crafting, uniforms, supplements and expedition cruises.",
+   "how": [
+    "Cost cuts lift margins",
+    "Short covering",
+    "New products or new owners"
+   ],
+   "solid": [
+    {
+     "symbol": "SG",
+     "role": "Sweetgreen: +103% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "FIGS",
+     "role": "FIGS: scrubs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BMBL",
+     "role": "Bumble: at its high",
+     "binary": false
+    },
+    {
+     "symbol": "FOSL",
+     "role": "Fossil: +150% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "BRBR",
+     "role": "BellRing: +86% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "CRCT",
+     "role": "Cricut",
+     "binary": false
+    },
+    {
+     "symbol": "HLF",
+     "role": "Herbalife",
+     "binary": false
+    },
+    {
+     "symbol": "OSW",
+     "role": "OneSpaWorld",
+     "binary": false
+    },
+    {
+     "symbol": "LIND",
+     "role": "Lindblad: +180% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday sales",
+    "Short covering"
+   ],
+   "risks": [
+    "Comebacks stall",
+    "BRBR still -34% YTD"
+   ],
+   "read": "BMBL is at its high. BRBR is 59% over the 50-day after an 86% month.",
+   "next": "Late Feb: SG, BMBL, FIGS earnings (est.)"
+  },
+  {
+   "slug": "industrials-fintech",
+   "name": "Industrials + Fintech",
+   "tagline": "Glass, transit, freight, loans",
+   "style": "Cyclical",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Small industrial, transport and lending names.",
+   "what": "Small industrial, transit-software, freight brokerage and consumer-lending names breaking out.",
+   "how": [
+    "Building products (TGLS)",
+    "Transit software (VIA)",
+    "Freight brokerage (RXO)"
+   ],
+   "solid": [
+    {
+     "symbol": "TGLS",
+     "role": "Tecnoglass: windows",
+     "binary": false
+    },
+    {
+     "symbol": "RXO",
+     "role": "RXO: freight broker",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VIA",
+     "role": "Via: transit tech",
+     "binary": false
+    },
+    {
+     "symbol": "UPBD",
+     "role": "Upbound: lease-to-own",
+     "binary": false
+    },
+    {
+     "symbol": "OPRT",
+     "role": "Oportun: loans",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate cuts help housing and lenders",
+    "Freight recovery"
+   ],
+   "risks": [
+    "Credit losses (OPRT, UPBD)",
+    "Housing slowdown"
+   ],
+   "read": "RXO is 2% from its high. TGLS is 31% over the 50-day, UPBD 36%.",
+   "next": "Early Feb: RXO (est.)  |  Late Feb: TGLS (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "IWM",
+   "issuer": "iShares",
+   "holds": "The Russell 2000: 2,000 small caps.",
+   "best_for": "Core small caps"
+  },
+  {
+   "symbol": "IJR",
+   "issuer": "iShares",
+   "holds": "S&P 600: small caps with profits.",
+   "best_for": "Quality small"
+  },
+  {
+   "symbol": "IWO",
+   "issuer": "iShares",
+   "holds": "Russell 2000 growth.",
+   "best_for": "Small growth"
+  },
+  {
+   "symbol": "IWN",
+   "issuer": "iShares",
+   "holds": "Russell 2000 value.",
+   "best_for": "Small value"
+  },
+  {
+   "symbol": "VB",
+   "issuer": "Vanguard",
+   "holds": "Broad US small caps.",
+   "best_for": "Broad small"
+  }
+ ],
+ "shelf": "TNA (3x Russell 2000, resets daily)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "Small caps feel rates most",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "TENB",
+   "binary": false,
+   "title": "Tenable",
+   "detail": "Security software",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "RXO",
+   "binary": false,
+   "title": "RXO",
+   "detail": "Freight brokerage",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "GKOS",
+   "binary": false,
+   "title": "Glaukos",
+   "detail": "Eye devices",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates estimated from past timing. The list was picked on Dec 8; the numbers update nightly."
+}

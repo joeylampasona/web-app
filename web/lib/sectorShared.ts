@@ -37,6 +37,9 @@ export interface NameRead {
   spark: number[] | null;
   rs: number | null;
   name: string | null;
+  /** Latest regular dividend times its frequency, over tonight's close. Null
+   *  for a company that pays none or has not been asked yet. */
+  yield: number | null;
 }
 
 export type Period = "d1" | "w1" | "m1" | "m3";

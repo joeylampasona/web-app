@@ -180,5 +180,26 @@
   "part": null,
   "layers": 4,
   "dek": "4 layers of the farm economy: farm equipment, crop inputs, grain traders, and protein producers."
+ },
+ {
+  "slug": "healthcare-services",
+  "title": "Healthcare Services + Insurers",
+  "part": null,
+  "layers": 6,
+  "dek": "6 layers of how care gets paid for and delivered: insurers, government-plan specialists, hospitals, distributors, labs and care at home, and health tech."
+ },
+ {
+  "slug": "transportation",
+  "title": "Transportation + Shipping",
+  "part": null,
+  "layers": 6,
+  "dek": "6 layers of moving goods: railroads, trucking, parcel and logistics, container shipping, oil tankers, and dry bulk and gas carriers."
+ },
+ {
+  "slug": "small-cap-leaders",
+  "title": "Small-Cap Leaders",
+  "part": null,
+  "layers": 5,
+  "dek": "5 layers of the strongest Russell 2000 names over three months: software and cyber, biotech, medtech and care, consumer comebacks, and industrials and fintech."
  }
 ]

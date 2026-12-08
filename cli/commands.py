@@ -1010,6 +1010,8 @@ def cmd_publish(args) -> int:
     # Filed figures, from the fundamentals step's cache. Never fetched here.
     from data import fundamentals as fundamentals_mod
     filed = fundamentals_mod.load(conn)
+    from data import dividends as dividends_mod
+    paying = dividends_mod.load(conn, market.as_of)
 
     # How each company has moved across its recent reports, from the bars we
     # already hold and the report dates the earnings cache already keeps.
@@ -1077,6 +1079,7 @@ def cmd_publish(args) -> int:
                              volatility=volatility,
                              congress=congress_trades,
                              fundamentals=filed,
+                             dividends=paying,
                              earnings_reads=earnings_reads,
                              reported_dates=reported,
                              eps_records=eps_records,
@@ -2020,6 +2023,30 @@ def cmd_fundamentals(args) -> int:
             asked=result["asked"], answered=result["asked"] - refused)
     except Exception as exc:                      # noqa: BLE001 - never cost the stage
         print(f"  source report not kept: {type(exc).__name__}")
+    return 0
+
+
+def cmd_dividends(args) -> int:
+    """Latest regular dividends, a budget a night, plus listing dates for new names.
+
+    Both are context on a page, never part of a screen, so a refused request
+    costs nothing but a stale row: the nightly runs this with continue-on-error.
+    """
+    from data import dividends, listdates
+    from data.adapters import get_adapter
+    conn = _conn()
+    adapter = get_adapter()
+    if not hasattr(adapter, "_get"):
+        print(f"  {adapter.name} serves no dividend reference; nothing to do")
+        return 0
+    rows = sorted(store.universe_rows(conn), key=lambda r: -(r["adv20"] or 0.0))
+    _banner(f"Dividends — {len(rows):,} names in the universe")
+    result = dividends.refresh(conn, adapter, [r["symbol"] for r in rows],
+                               notice=lambda m: print(m, flush=True))
+    print(f"  asked {result['asked']}: {result['stored']} paying, {result['refused']} refused; "
+          f"{result['remaining']} still to ask")
+    found = listdates.refresh(conn, adapter, notice=lambda m: print(m, flush=True))
+    print(f"  listing dates: asked {found['asked']}, found {found['found']}")
     return 0
 
 

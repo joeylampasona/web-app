@@ -181,6 +181,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             volatility: dict | None = None,
             congress: dict | None = None,
             fundamentals: dict[str, dict] | None = None,
+            dividends: dict[str, dict] | None = None,
             earnings_reads: list[dict] | None = None,
             eps_records: dict[str, dict] | None = None,
             reported_dates: dict[str, list] | None = None,
@@ -661,6 +662,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              desk_story=story_by_symbol.get(symbol),
                                              fundamentals=(fundamentals or {}).get(symbol),
                                              fundamentals_known=symbol in (fundamentals or {}),
+                                             dividend=(dividends or {}).get(symbol),
                                              leadership=layer_of.get(symbol),
                                              earnings_read=reads_by_symbol.get(symbol),
                                              eps_record=(eps_records or {}).get(symbol),
@@ -1370,6 +1372,12 @@ def _range_52w(market: Market, symbol: str) -> dict | None:
             "sessions": len(bars)}
 
 
+def _dividend_view(dividend: dict | None, market, symbol: str) -> dict | None:
+    from data import dividends as dividends_mod
+    bars = market.series.get(symbol) or []
+    return dividends_mod.view(dividend, bars[-1].close if bars else None)
+
+
 def _fundamentals_view(payload: dict | None, cap: float | None,
                        latest_read: dict | None = None,
                        symbol: str | None = None) -> dict | None:
@@ -1440,6 +1448,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    desk_story: dict | None = None,
                    fundamentals: dict | None = None,
                    fundamentals_known: bool = False,
+                   dividend: dict | None = None,
                    leadership: dict | None = None,
                    earnings_read: dict | None = None,
                    eps_record: dict | None = None,
@@ -1474,6 +1483,9 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         "industry_slug": classify.slugify(industry),
         "themes": themes,
         "list_date": ref.list_date.isoformat() if ref and ref.list_date else None,
+        # The latest regular payout and its yield at tonight's close; null
+        # for a company that pays none or has not been asked yet.
+        "dividend": _dividend_view(dividend, market, symbol),
         "as_of": market.as_of.isoformat(),
         "rs_rating": bundle.now.get(symbol),
         "rs_change_m1": bundle.change(symbol, "m1"),

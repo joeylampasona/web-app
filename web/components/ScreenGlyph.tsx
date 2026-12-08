@@ -608,6 +608,35 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
+  "/sectors/healthcare-services": {
+    label: "A medical cross",
+    art: (
+      <>
+        <path d="M9.5 4 H14.5 V9.5 H20 V14.5 H14.5 V20 H9.5 V14.5 H4 V9.5 H9.5 Z" />
+      </>
+    ),
+  },
+  "/sectors/transportation": {
+    label: "A truck",
+    art: (
+      <>
+        <path d="M3 6.5 H14 V16 H3 Z" />
+        <path d="M14 9.5 H18 L21 12.5 V16 H14" opacity={0.7} />
+        <circle cx="7" cy="17.5" r="1.6" />
+        <circle cx="17.5" cy="17.5" r="1.6" />
+      </>
+    ),
+  },
+  "/sectors/small-cap-leaders": {
+    label: "A sprout",
+    art: (
+      <>
+        <path d="M12 20.5 V11" />
+        <path d="M12 12 C12 8 9 6 5 6 C5 10 8 12 12 12 Z" opacity={0.75} />
+        <path d="M12 10 C12 6.5 14.5 4 19 4 C19 8 16.5 10 12 10 Z" />
+      </>
+    ),
+  },
   "/market/radar": {
     label: "Ratios against the market",
     art: (

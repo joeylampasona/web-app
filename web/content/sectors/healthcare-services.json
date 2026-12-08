@@ -1,0 +1,452 @@
+{
+ "slug": "healthcare-services",
+ "title": "Healthcare Services + Insurers",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "6 layers of how care gets paid for and delivered: insurers, government-plan specialists, hospitals, distributors, labs and care at home, and health tech.",
+ "note": "A split month. Insurers fell on Medicare policy headlines, including a CMS audit proposal: UNH, ELV and CI are 6-7% under their 50-day, CNC fell 15% and OSCR 24% in a month. The middlemen are the strong corner: MCK, COR and CAH sit within 6% of highs, and the labs DGX and LH are 1% from theirs. CYH fell 50% in a month.",
+ "highlight_label": "Near highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "managed-care",
+   "name": "Managed Care",
+   "tagline": "The big health insurers",
+   "style": "Policy-driven",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "National health insurers.",
+   "what": "Insurers that run employer, Medicare and Medicaid plans. They profit when premiums outrun medical costs; Washington sets much of both.",
+   "how": [
+    "Collect premiums, pay claims",
+    "Medicare Advantage rates set by CMS",
+    "Own pharmacies, clinics and PBMs"
+   ],
+   "solid": [
+    {
+     "symbol": "UNH",
+     "role": "UnitedHealth",
+     "binary": false
+    },
+    {
+     "symbol": "ELV",
+     "role": "Elevance",
+     "binary": false
+    },
+    {
+     "symbol": "CI",
+     "role": "Cigna: Evernorth PBM",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CVS",
+     "role": "CVS: Aetna + pharmacies",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "2027 Medicare Advantage rates (early Apr)",
+    "Mid-Jan earnings (UNH)"
+   ],
+   "risks": [
+    "Medicare audit and rate policy",
+    "Medical costs rising"
+   ],
+   "read": "UNH, ELV and CI are 6-7% under the 50-day. UNH is 22% off its high.",
+   "next": "Mid-Jan: UNH earnings (est.)  |  Late Jan: ELV, CI, CVS (est.)"
+  },
+  {
+   "slug": "government-plans",
+   "name": "Government Plans",
+   "tagline": "Medicare, Medicaid, ACA",
+   "style": "Policy-driven",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Insurers built on government plans.",
+   "what": "Insurers that live on Medicare Advantage, Medicaid and the ACA exchanges. Subsidy and rate decisions swing their stocks hardest.",
+   "how": [
+    "Medicare Advantage plans (HUM)",
+    "Medicaid contracts by state (CNC, MOH)",
+    "ACA exchange plans (OSCR)"
+   ],
+   "solid": [
+    {
+     "symbol": "HUM",
+     "role": "Humana: Medicare, +64% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "MOH",
+     "role": "Molina: Medicaid",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CNC",
+     "role": "Centene",
+     "binary": false
+    },
+    {
+     "symbol": "OSCR",
+     "role": "Oscar: ACA, -24% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "ALHC",
+     "role": "Alignment: -68% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "ACA enrollment numbers (Jan)",
+    "Medicare rates (Apr)"
+   ],
+   "risks": [
+    "ACA subsidies and Medicaid cuts",
+    "OSCR 18% under the 50-day"
+   ],
+   "read": "HUM and MOH hold the 50-day. CNC is 9% under, OSCR 18%.",
+   "next": "Early Feb: HUM, CNC, MOH, OSCR earnings (est.)"
+  },
+  {
+   "slug": "hospitals",
+   "name": "Hospitals",
+   "tagline": "Beds and surgeries",
+   "style": "Volume",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Hospital and surgery-center operators.",
+   "what": "For-profit hospital chains and surgery centers. Patient volume and the payer mix (private vs Medicaid) drive profit.",
+   "how": [
+    "Paid per admission and procedure",
+    "Private insurance pays the most",
+    "Surgery centers carry high margins"
+   ],
+   "solid": [
+    {
+     "symbol": "HCA",
+     "role": "HCA: largest chain",
+     "binary": false
+    },
+    {
+     "symbol": "THC",
+     "role": "Tenet: surgery centers",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "UHS",
+     "role": "Universal Health",
+     "binary": false
+    },
+    {
+     "symbol": "CYH",
+     "role": "Community Health: -50% in a month",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings (HCA)",
+    "Steady patient volumes"
+   ],
+   "risks": [
+    "Medicaid cuts hit payer mix",
+    "CYH debt"
+   ],
+   "read": "THC holds the 50-day, HCA sits 1% under. CYH is 52% under after a 50% month.",
+   "next": "Late Jan: HCA, THC, UHS earnings (est.)"
+  },
+  {
+   "slug": "distributors",
+   "name": "Distributors",
+   "tagline": "Drugs to every pharmacy",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Drug wholesalers.",
+   "what": "Three companies move most US prescription drugs from makers to pharmacies. Paid a thin cut on huge volume, and GLP-1 volume helps.",
+   "how": [
+    "A small margin on every drug shipped",
+    "Specialty drugs and oncology clinics",
+    "Generic drug programs"
+   ],
+   "solid": [
+    {
+     "symbol": "MCK",
+     "role": "McKesson",
+     "binary": false
+    },
+    {
+     "symbol": "COR",
+     "role": "Cencora",
+     "binary": false
+    },
+    {
+     "symbol": "CAH",
+     "role": "Cardinal Health",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Three companies own it.",
+   "catalysts": [
+    "GLP-1 volumes",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Opioid settlements",
+    "Drug pricing rules"
+   ],
+   "read": "All three are 4-8% over the 50-day and within 6% of highs.",
+   "next": "Early Feb: MCK, COR, CAH earnings (est.)"
+  },
+  {
+   "slug": "labs-care-at-home",
+   "name": "Labs + Care At Home",
+   "tagline": "Tests, rehab, dialysis",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Labs, rehab, dialysis and home care.",
+   "what": "Diagnostic labs, rehab hospitals, nursing homes, dialysis and home infusion. Aging patients mean steady volume.",
+   "how": [
+    "Paid per test or treatment",
+    "Medicare is the main payer",
+    "Aging population adds volume"
+   ],
+   "solid": [
+    {
+     "symbol": "DGX",
+     "role": "Quest: 1% from high",
+     "binary": false
+    },
+    {
+     "symbol": "LH",
+     "role": "Labcorp: 1% from high",
+     "binary": false
+    },
+    {
+     "symbol": "EHC",
+     "role": "Encompass: rehab",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ENSG",
+     "role": "Ensign: nursing homes",
+     "binary": false
+    },
+    {
+     "symbol": "ACHC",
+     "role": "Acadia: +149% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "DVA",
+     "role": "DaVita: dialysis",
+     "binary": false
+    },
+    {
+     "symbol": "OPCH",
+     "role": "Option Care: home infusion",
+     "binary": false
+    },
+    {
+     "symbol": "CHE",
+     "role": "Chemed: hospice",
+     "binary": false
+    },
+    {
+     "symbol": "BKD",
+     "role": "Brookdale: senior living",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings (DGX)",
+    "Aging population"
+   ],
+   "risks": [
+    "Medicare rate cuts",
+    "DVA 10% under the 50-day"
+   ],
+   "read": "DGX and LH are 1% from highs, 9-10% over the 50-day. DVA is 10% under.",
+   "next": "Late Jan: DGX, LH (est.)  |  Mid-Feb: DVA, EHC (est.)"
+  },
+  {
+   "slug": "health-tech",
+   "name": "Health Tech",
+   "tagline": "Software for care and billing",
+   "style": "Growth",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Software and benefits for doctors and payers.",
+   "what": "Software for doctors, hospital billing and health savings accounts. Paid on subscriptions and transactions.",
+   "how": [
+    "Doctor network and telehealth (DOCS)",
+    "Claims and billing software (WAY)",
+    "HSA custody fees (HQY)"
+   ],
+   "solid": [
+    {
+     "symbol": "HQY",
+     "role": "HealthEquity: HSAs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DOCS",
+     "role": "Doximity",
+     "binary": false
+    },
+    {
+     "symbol": "WAY",
+     "role": "Waystar: billing",
+     "binary": false
+    },
+    {
+     "symbol": "EVH",
+     "role": "Evolent",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI tools for doctors",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Hospital budgets",
+    "DOCS -33% YTD"
+   ],
+   "read": "HQY is 4% over the 50-day. DOCS is 3% under, -33% YTD.",
+   "next": "Early Feb: DOCS, WAY (est.)  |  Mid-Mar: HQY (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XLV",
+   "issuer": "SPDR",
+   "holds": "All of health care: LLY, UNH, JNJ.",
+   "best_for": "Broad health"
+  },
+  {
+   "symbol": "IHF",
+   "issuer": "iShares",
+   "holds": "Providers and insurers: UNH, ELV, CVS.",
+   "best_for": "Services"
+  },
+  {
+   "symbol": "XHS",
+   "issuer": "SPDR",
+   "holds": "Equal-weight providers and services.",
+   "best_for": "Breadth"
+  },
+  {
+   "symbol": "IHI",
+   "issuer": "iShares",
+   "holds": "Medical devices (see Medtech).",
+   "best_for": "Devices"
+  },
+  {
+   "symbol": "XBI",
+   "issuer": "SPDR",
+   "holds": "Equal-weight biotech.",
+   "best_for": "Biotech"
+  }
+ ],
+ "shelf": "Leveraged health care ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "UNH",
+   "binary": false,
+   "title": "UnitedHealth",
+   "detail": "Opens health earnings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "",
+   "binary": false,
+   "title": "ACA enrollment totals",
+   "detail": "Exchange sign-ups",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "ELV",
+   "binary": false,
+   "title": "Elevance",
+   "detail": "Medical cost trend",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "HCA",
+   "binary": false,
+   "title": "HCA Healthcare",
+   "detail": "Patient volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "HUM",
+   "binary": false,
+   "title": "Humana",
+   "detail": "Medicare Advantage",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "MCK",
+   "binary": false,
+   "title": "McKesson",
+   "detail": "Drug volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "",
+   "binary": false,
+   "title": "CMS advance notice",
+   "detail": "Proposed 2027 Medicare Advantage rates",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Apr",
+   "symbol": "",
+   "binary": false,
+   "title": "CMS final rate notice",
+   "detail": "Final 2027 Medicare Advantage rates",
+   "kind": "event",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

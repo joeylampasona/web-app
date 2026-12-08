@@ -219,7 +219,9 @@ function NamesTable({ rows, period, showLayer }: { rows: NameRead[]; period: Per
                     {r.binary && <span className="sx-star" title="Clinical stage: one result can make or break it">★</span>}
                     {r.tier === "speculative" && <span className="sx-spec-tag">spec</span>}
                   </div>
-                  <div className="caption muted sx-role">{r.role}</div>
+                  <div className="caption muted sx-role">
+                    {r.role}{r.yield != null && <span className="sx-yield" title="Latest regular dividend times its frequency, over tonight's close"> · {r.yield.toFixed(1)}% yield</span>}
+                  </div>
                 </td>
                 {showLayer && <td className="text caption muted sx-hide-sm">{r.layer}</td>}
                 <td>

@@ -128,5 +128,5 @@ if __name__ == "__main__":
     only = sys.argv[2] if len(sys.argv) > 2 else ""
     if only != "--site":
         print("cards:", cards(M))
-    if only != "--cards":
+    if only != "--cards" and not getattr(M, "CARDS_ONLY", False):
         site(M)

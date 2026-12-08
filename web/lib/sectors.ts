@@ -119,6 +119,10 @@ function readStock(symbol: string) {
     series,
     rs: typeof stock.rs_rating === "number" ? stock.rs_rating : null,
     name: stock.name ?? null,
+    yield: (() => {
+      const y = (stock as unknown as { dividend?: { yield_pct?: number } | null }).dividend?.yield_pct;
+      return typeof y === "number" && y > 0 ? y : null;
+    })(),
   };
 }
 
@@ -167,8 +171,15 @@ export function readLayer(sector: SectorFile, layer: SectorLayer): NameRead[] {
       const isTicker = /^[A-Z.]{1,6}$/.test(n.symbol);
       const facts = isTicker ? stockFacts(n.symbol) : null;
       const vs50 = facts?.sma50 ? ((facts.close / facts.sma50) - 1) * 100 : null;
+      // The dividend series wrote each yield into the role when it was
+      // researched. Once tonight's yield is known, that dated figure comes out
+      // of the words and the live one is shown beside them instead.
+      const live = facts?.yield ?? null;
+      const role = live != null && sector.slug === "dividend-stocks"
+        ? n.role.replace(/(?::|,)\s\d{1,2}\.\d%(?=,|$)/, "").replace(/^([^:]+), /, "$1: ")
+        : n.role;
       rows.push({
-        symbol: n.symbol, role: n.role, binary: n.binary, tier,
+        symbol: n.symbol, role, binary: n.binary, tier,
         layer: layer.name, layerSlug: layer.slug,
         standing: standingOf(vs50),
         close: facts?.close ?? null, change_pct: facts?.change_pct ?? null,
@@ -178,6 +189,7 @@ export function readLayer(sector: SectorFile, layer: SectorLayer): NameRead[] {
         spark: facts?.spark ?? null,
         rs: facts?.rs ?? null,
         name: facts?.name ?? null,
+        yield: live,
       });
     }
   }
@@ -227,8 +239,26 @@ export function summarise(rows: NameRead[]): SectorSummary {
 export function upcomingCalendar(sector: SectorFile): (CalendarEntry & { days: number | null })[] {
   const today = asOf();
   return sector.calendar
+    .map((e) => firmUp(e, today))
     .map((e) => ({ ...e, days: e.date && today ? daysBetween(today, e.date) : null }))
     .filter((e) => e.days === null || e.days >= 0);
+}
+
+/**
+ * An earnings entry written as a window ("Late Jan") or an estimate takes the
+ * company's own next report date from tonight's calendar once there is one, so
+ * the page stops guessing the day after the company has said it. Only the
+ * company's own report counts, and only one inside the next four months.
+ */
+function firmUp(e: CalendarEntry, today: string | null): CalendarEntry {
+  if (e.kind !== "earnings" || e.date_firm || !e.symbol || !today) return e;
+  const next = (stockFacts(e.symbol)?.roadmap ?? [])
+    .filter((i) => i.date && i.type === "earnings" && !i.readthrough)
+    .map((i) => ({ i, days: daysBetween(today, i.date) }))
+    .filter((x) => x.days >= 0 && x.days <= 120)
+    .sort((a, b) => a.days - b.days)[0];
+  if (!next) return e;
+  return { ...e, date: next.i.date, when: null, date_firm: next.i.confirmed === "confirmed" };
 }
 
 /** The middle of the names' returns for each window: one outlier should not
@@ -376,6 +406,11 @@ export interface NewListing {
   symbol: string; name: string | null; first: string; sessions: number;
   firstClose: number; close: number; sinceFirst: number; fromHigh: number;
   vs50: number | null; lockup: string | null; lockupDays: number | null;
+  /** "listed": the exchange's listing date matches the first session (an IPO
+   *  or a spin-off). "moved": it is older, so the stock traded before under
+   *  another ticker or venue and has no lockup. "unknown": no date yet. */
+  kind: "listed" | "moved" | "unknown";
+  listDate: string | null;
 }
 
 /**
@@ -387,13 +422,14 @@ export interface NewListing {
 export function newListings(): NewListing[] {
   const today = asOf();
   const firsts = new Map<string, number>();
-  const rows: { symbol: string; bars: { time: string; close: number; high: number }[]; name: string | null }[] = [];
+  const rows: { symbol: string; bars: { time: string; close: number; high: number }[]; name: string | null; listDate: string | null }[] = [];
   for (const symbol of listStocks()) {
     const s = getStock(symbol);
     if (!s?.bars?.length) continue;
     const t0 = s.bars[0].time;
     firsts.set(t0, (firsts.get(t0) ?? 0) + 1);
-    rows.push({ symbol, bars: s.bars, name: s.name ?? null });
+    rows.push({ symbol, bars: s.bars, name: s.name ?? null,
+                listDate: (s as unknown as { list_date?: string | null }).list_date ?? null });
   }
   if (!rows.length) return [];
   const common = [...firsts.entries()].sort((a, b) => b[1] - a[1])[0][0];
@@ -406,8 +442,11 @@ export function newListings(): NewListing[] {
     const high = Math.max(...r.bars.map((b) => b.high ?? b.close));
     const sma50 = closes.length >= 50 ? closes.slice(-50).reduce((a, c) => a + c, 0) / 50 : null;
     const lock = new Date(Date.parse(`${first}T00:00:00Z`) + 180 * 86_400_000).toISOString().slice(0, 10);
-    const lockDays = today ? daysBetween(today, lock) : null;
+    const gap = r.listDate ? daysBetween(r.listDate, first) : null;
+    const kind: NewListing["kind"] = gap == null ? "unknown" : gap > 10 ? "moved" : "listed";
+    const lockDays = today && kind !== "moved" ? daysBetween(today, lock) : null;
     out.push({
+      kind, listDate: r.listDate,
       symbol: r.symbol, name: r.name, first, sessions: r.bars.length,
       firstClose: closes[0], close: last,
       sinceFirst: (last / closes[0] - 1) * 100,

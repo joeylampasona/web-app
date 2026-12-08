@@ -2,3 +2,4 @@
 !site/
 prices.json
 __pycache__/
+yields.json

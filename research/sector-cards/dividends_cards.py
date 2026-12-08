@@ -5,6 +5,17 @@ from matplotlib.patches import FancyBboxPatch
 from div_data import DV
 D.update(DV)
 N="Prices: Mon Dec 7 close."
+# Tonight's yields when refresh.py has fetched them; otherwise the yield written
+# when the series was researched, which stays in the role text below.
+import json as _j, os as _o, re as _re
+_Y = _j.load(open("yields.json")) if _o.path.exists("yields.json") else {}
+def _live(rows):
+    out = []
+    for t, role in rows:
+        if t in _Y:
+            role = _re.sub(r", [0-9.]+%", f", {_Y[t]:.1f}%", role, count=1)
+        out.append((t, role))
+    return out
 sol=[("PG","Staples, 2.5%"),("KO","Staples, 2.2%"),("PEP","Staples, 4.3%"),("MO","Tobacco, 5.6%"),("JNJ","Healthcare, 2.0%"),
      ("ABBV","Healthcare, 2.5%"),("MRK","Healthcare, 2.5%"),("DUK","Utility, 3.3%"),("SO","Utility, 3.2%"),("NEE","Utility, 2.9%"),
      ("O","REIT, 5.4% monthly"),("PLD","REIT, 3.4%"),("VZ","Telecom, 5.8%"),("XOM","Energy, 2.6%"),("EPD","Pipelines, 6.1%"),
@@ -13,6 +24,7 @@ spc=[("KMB","Staples, 4.7%"),("CLX","Staples, 4.4%"),("GIS","Staples, 7.3%"),("P
      ("PFE","Healthcare, 5.9%"),("BMY","Healthcare, 3.9%"),("D","Utility, 3.9%"),("ED","Utility, 2.9%"),("VICI","REIT, 7.5%"),
      ("ADC","REIT, 4.5% monthly"),("T","Telecom, 4.8%"),("CMCSA","Cable, 5.2%"),("MPLX","Pipelines, 8.5%"),("TROW","Asset mgr, 5.1%"),
      ("IBM","Tech, 2.5%"),("UPS","Industrial, 5.7%"),("TGT","Retail, 2.6%"),("ARCC","BDC, 10.2%"),("AGNC","mREIT, 18.6%")]
+sol, spc = _live(sol), _live(spc)
 watchlist("DIVIDEND WATCHLIST","Solid picks: status vs the 50-day, yield in the layer column",sol,"SOLID",NAVY,
   ("Defensives hold the 50-day: PG is 9% over, DUK 6%, VZ 7%.","MSFT is 11% under, JPM and XOM 4-5%. Those are the ones to watch for a turn."),"dividends/Dividends_Watchlist_Solid.png",note=N)
 watchlist("DIVIDEND WATCHLIST","Speculative picks: status vs the 50-day, yield in the layer column",spc,"SPECULATIVE",PURP,

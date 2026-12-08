@@ -1,0 +1,453 @@
+{
+ "slug": "transportation",
+ "title": "Transportation + Shipping",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "6 layers of moving goods: railroads, trucking, parcel and logistics, container shipping, oil tankers, and dry bulk and gas carriers.",
+ "note": "Tankers had the year: FRO +143% YTD, INSW +127%, DHT and TRMD +88%, as the war and Hormuz disruption stretched oil routes. Railroads are the steady layer, all five sitting 1-2% over their 50-day. Trucking is still waiting on a freight recovery: WERN and HUBG fell 35-43% in three months. Logistics names RXO and EXPD sit within 2% of highs.",
+ "highlight_label": "Near highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "railroads",
+   "name": "Railroads",
+   "tagline": "The steel highways",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "North America's freight railroads.",
+   "what": "The big freight railroads. A duopoly in each region with pricing power; volumes follow industrial output and imports.",
+   "how": [
+    "Paid per carload and container",
+    "Price increases above inflation",
+    "Merger reshapes the US map (UNP + NSC)"
+   ],
+   "solid": [
+    {
+     "symbol": "UNP",
+     "role": "Union Pacific: merging with NSC",
+     "binary": false
+    },
+    {
+     "symbol": "CSX",
+     "role": "CSX: +40% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "CP",
+     "role": "CPKC: US-Canada-Mexico",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "NSC",
+     "role": "Norfolk Southern",
+     "binary": false
+    },
+    {
+     "symbol": "CNI",
+     "role": "Canadian National",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "UNP-NSC merger review",
+    "Mid-Jan earnings"
+   ],
+   "risks": [
+    "Weak industrial volumes",
+    "Merger blocked or delayed"
+   ],
+   "read": "All five sit 1-2% over the 50-day and within 8% of highs.",
+   "next": "Mid-Jan: CSX (est.)  |  Late Jan: UNP, NSC, CP, CNI (est.)"
+  },
+  {
+   "slug": "trucking",
+   "name": "Trucking",
+   "tagline": "LTL and truckload",
+   "style": "Freight cycle",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Less-than-truckload and truckload carriers.",
+   "what": "LTL carriers move many small shipments through terminal networks; truckload carriers move full trailers. Both wait on a freight upturn.",
+   "how": [
+    "LTL prices per shipment and weight",
+    "Truckload paid per mile",
+    "Pricing lifts when capacity leaves"
+   ],
+   "solid": [
+    {
+     "symbol": "ODFL",
+     "role": "Old Dominion: LTL leader",
+     "binary": false
+    },
+    {
+     "symbol": "XPO",
+     "role": "XPO: LTL, +47% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "JBHT",
+     "role": "J.B. Hunt: intermodal",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SAIA",
+     "role": "Saia: LTL",
+     "binary": false
+    },
+    {
+     "symbol": "KNX",
+     "role": "Knight-Swift: truckload",
+     "binary": false
+    },
+    {
+     "symbol": "WERN",
+     "role": "Werner: -35% in 3 months",
+     "binary": false
+    },
+    {
+     "symbol": "ARCB",
+     "role": "ArcBest: LTL",
+     "binary": false
+    },
+    {
+     "symbol": "HUBG",
+     "role": "Hub Group: intermodal",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Freight recovery",
+    "Mid-Jan earnings (JBHT)"
+   ],
+   "risks": [
+    "Freight recession drags on",
+    "Fuel spikes"
+   ],
+   "read": "XPO is 7% over the 50-day. ODFL and SAIA are 2-4% under, both 31-35% off highs.",
+   "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO, SAIA (est.)"
+  },
+  {
+   "slug": "parcel-logistics",
+   "name": "Parcel + Logistics",
+   "tagline": "Boxes and brokers",
+   "style": "Asset-light",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Parcel carriers, freight brokers and forwarders.",
+   "what": "Parcel networks plus the brokers and forwarders that arrange freight without owning trucks or ships.",
+   "how": [
+    "Parcel rates and surcharges (UPS, FDX)",
+    "Brokers earn the spread on loads",
+    "Forwarders book air and ocean space"
+   ],
+   "solid": [
+    {
+     "symbol": "UPS",
+     "role": "UPS",
+     "binary": false
+    },
+    {
+     "symbol": "FDX",
+     "role": "FedEx: parcel + freight",
+     "binary": false
+    },
+    {
+     "symbol": "EXPD",
+     "role": "Expeditors: 2% from high",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CHRW",
+     "role": "C.H. Robinson",
+     "binary": false
+    },
+    {
+     "symbol": "RXO",
+     "role": "RXO: +132% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "GXO",
+     "role": "GXO: warehouses",
+     "binary": false
+    },
+    {
+     "symbol": "LSTR",
+     "role": "Landstar: trucking network",
+     "binary": false
+    },
+    {
+     "symbol": "R",
+     "role": "Ryder: fleet leasing",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "FDX earnings mid-Dec (est.)",
+    "Peak season volumes"
+   ],
+   "risks": [
+    "Tariffs cut trade volumes",
+    "UPS cutting Amazon volume"
+   ],
+   "read": "EXPD and RXO are within 2% of highs. UPS is 9% over the 50-day, GXO 13%.",
+   "next": "Mid-Dec: FDX (est.)  |  Late Jan: UPS, CHRW (est.)"
+  },
+  {
+   "slug": "container-shipping",
+   "name": "Container Shipping",
+   "tagline": "Boxes on boats",
+   "style": "Rate-driven",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Container lines and marine services.",
+   "what": "Container shipping lines and marine logistics. Profits swing with spot container rates, which jump when routes are disrupted.",
+   "how": [
+    "Spot and contract container rates",
+    "Longer routes soak up ships",
+    "Big payouts in good years (ZIM)"
+   ],
+   "solid": [
+    {
+     "symbol": "MATX",
+     "role": "Matson: Pacific + Hawaii",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ZIM",
+     "role": "ZIM: at its high",
+     "binary": false
+    },
+    {
+     "symbol": "KEX",
+     "role": "Kirby: barges",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Red Sea and Hormuz route changes",
+    "Container rate indexes (weekly)"
+   ],
+   "risks": [
+    "New ships flood capacity",
+    "Rates fall when routes reopen"
+   ],
+   "read": "ZIM is at its high, 10% over the 50-day. MATX is 7% under.",
+   "next": "Weekly: container rate indexes  |  Mid-Mar: ZIM (est.)"
+  },
+  {
+   "slug": "oil-tankers",
+   "name": "Oil Tankers",
+   "tagline": "Crude and products by sea",
+   "style": "Rate-driven",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Crude and product tankers.",
+   "what": "Ships that carry crude oil and refined fuel. Disrupted routes make voyages longer, which ties up ships and lifts day rates.",
+   "how": [
+    "Day rates for each voyage",
+    "Longer routes lift demand for ships",
+    "Most pay out much of their cash"
+   ],
+   "solid": [
+    {
+     "symbol": "FRO",
+     "role": "Frontline: +143% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "INSW",
+     "role": "International Seaways",
+     "binary": false
+    },
+    {
+     "symbol": "DHT",
+     "role": "DHT: VLCCs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "STNG",
+     "role": "Scorpio: product tankers",
+     "binary": false
+    },
+    {
+     "symbol": "TNK",
+     "role": "Teekay Tankers",
+     "binary": false
+    },
+    {
+     "symbol": "TRMD",
+     "role": "TORM",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Hormuz and sanctions headlines",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Peace or a reopened route cuts rates",
+    "Oil demand slows"
+   ],
+   "read": "Up 63-143% YTD, all six sit within 3% of the 50-day, 13-15% off highs.",
+   "next": "Early Feb: STNG, INSW (est.)  |  Late Feb: FRO, DHT (est.)"
+  },
+  {
+   "slug": "dry-bulk-gas-ships",
+   "name": "Dry Bulk + Gas Ships",
+   "tagline": "Iron ore, grain, LNG",
+   "style": "Rate-driven",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Dry bulk and LNG carriers.",
+   "what": "Ships carrying iron ore, coal and grain, plus LNG carriers. Rates follow China's steel output and gas trade.",
+   "how": [
+    "Day rates per voyage",
+    "China's iron ore imports drive bulk",
+    "LNG ships on long charters"
+   ],
+   "solid": [
+    {
+     "symbol": "SBLK",
+     "role": "Star Bulk",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "GNK",
+     "role": "Genco",
+     "binary": false
+    },
+    {
+     "symbol": "FLNG",
+     "role": "Flex LNG",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "China steel output",
+    "New LNG export plants"
+   ],
+   "risks": [
+    "Weak China demand",
+    "FLNG 14% under the 50-day"
+   ],
+   "read": "SBLK holds the 50-day, +49% YTD. FLNG is 14% under.",
+   "next": "Mid-Feb: SBLK, GNK earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "IYT",
+   "issuer": "iShares",
+   "holds": "US transports: UNP, UBER, UPS, FDX.",
+   "best_for": "Core transports"
+  },
+  {
+   "symbol": "XTN",
+   "issuer": "SPDR",
+   "holds": "Equal-weight transportation.",
+   "best_for": "Breadth"
+  },
+  {
+   "symbol": "BOAT",
+   "issuer": "SonicShares",
+   "holds": "Global shipping companies.",
+   "best_for": "Shipping"
+  },
+  {
+   "symbol": "JETS",
+   "issuer": "US Global",
+   "holds": "Airlines (see Travel + Leisure).",
+   "best_for": "Airlines"
+  },
+  {
+   "symbol": "XLI",
+   "issuer": "SPDR",
+   "holds": "Industrials, incl. rails and parcel.",
+   "best_for": "Broad industrials"
+  }
+ ],
+ "shelf": "Leveraged transport ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "FDX",
+   "binary": false,
+   "title": "FedEx",
+   "detail": "Peak season read",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "JBHT",
+   "binary": false,
+   "title": "J.B. Hunt",
+   "detail": "Opens transport earnings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "UNP",
+   "binary": false,
+   "title": "Union Pacific",
+   "detail": "Volumes and the NSC deal",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "UPS",
+   "binary": false,
+   "title": "UPS",
+   "detail": "Parcel volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ODFL",
+   "binary": false,
+   "title": "Old Dominion",
+   "detail": "LTL tonnage",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "FRO",
+   "binary": false,
+   "title": "Frontline",
+   "detail": "Tanker rates",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

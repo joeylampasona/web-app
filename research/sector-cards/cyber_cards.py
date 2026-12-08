@@ -16,24 +16,4 @@ D.update({
 "CIBR":(107.64,49.6,14.7,14.7,101.0696,61.9,112.5),"HACK":(138.59,71.6,20.9,26.0,123.061,65.3,143.96),"BUG":(55.49,81.1,23.3,35.7,47.8489,65.3,58.71),
 "IHAK":(82.99,71.6,21.5,32.9,71.4174,68.4,86.3),"WCBR":(52.59,87.3,21.9,33.2,46.581974,63.9,55.53),
 })
-N="Prices: Mon Dec 7 close."
-sol=[("CRWD","Endpoint"),("PANW","Network"),("FTNT","Network"),("ZS","Zero-trust cloud"),("NET","Zero-trust cloud"),("OKTA","Identity"),
-     ("MSFT","Identity + platform"),("CVLT","Data + recovery"),("QLYS","Exposure mgmt"),("TENB","Exposure mgmt"),("CSCO","Security ops"),
-     ("FFIV","App + API"),("GEN","Consumer"),("RMBS","Security chips"),("LSCC","Security chips"),("LDOS","Government"),("CACI","Government")]
-spc=[("S","Endpoint"),("CHKP","Network"),("RDWR","Network"),("NTSK","Zero-trust cloud"),("AKAM","Edge security"),("SAIL","Identity"),
-     ("YOU","Identity"),("RBRK","Data + recovery"),("VRNS","Data security"),("RPD","Exposure mgmt"),("ATEN","App + API"),("LAES","Security chips"),
-     ("ARQQ","Post-quantum"),("BAH","Government"),("SAIC","Government"),("TLS","Government")]
-import os; os.makedirs("cyber",exist_ok=True)
-watchlist("CYBERSECURITY WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("15 of 17 hold the 50-day. PANW, ZS, TENB and LSCC are 22-25% over.","MSFT and RMBS are 11% under. Extended names: wait for a pullback."),"cyber/Cyber_Watchlist_Solid.png",note=N)
-watchlist("CYBERSECURITY WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("Only RBRK is under the 50-day. LAES is 107% over, NTSK and TLS 51-57%.","Most are stretched after a +20% month. Let them base first."),"cyber/Cyber_Watchlist_Spec.png",note=N)
-etf_card("CYBERSECURITY ETFs","Ways to own the whole theme",
- [("CIBR","First Trust","Large caps: AVGO, CSCO, CRWD, PANW.","Core cyber",NAVY),
-  ("HACK","Amplify","Cyber software and hardware, broad.","Broad cyber",BLUE),
-  ("BUG","Global X","Pure-play cyber software.","Pure play",GREEN),
-  ("IHAK","iShares","Global cyber and data security.","Global",GOLD),
-  ("WCBR","WisdomTree","Cloud-first cyber, smaller names.","Higher beta",PURP)],
- "UCYB (2x cyber: trade only, never hold)",
- ("HACK and IHAK are +21% in a month. CIBR is 7% over its 50-day.","CIBR is the least extended way in. The rest need a pullback."),"cyber/Cyber_ETFs.png",note=N)
-print("ok")
+# Watchlist, ETF and calendar cards are drawn by series_cyber.py through series_runner.py.

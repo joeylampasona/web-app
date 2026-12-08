@@ -19,7 +19,7 @@ export function fundRead(r: EtfRow, groupName: string): NameRead {
     standing: r.suspect ? "untracked" : vs50 == null ? "near" : standingOf(vs50),
     close: r.close, change_pct: ret.d1, sma50: null, vs50,
     event: null, ret, spark: r.suspect ? null : r.spark ?? null,
-    rs: r.rs, name: r.name,
+    rs: r.rs, name: r.name, yield: null,
   };
 }
 
