@@ -81,7 +81,7 @@ const TABS: {
   {
     key: "sectors", label: "Sectors", glyph: "sectors", match: "/sectors",
     destinations: [
-      { href: "/sectors", title: "Sector research", blurb: "Every theme, layer by layer, against tonight's close." },
+      { href: "/sectors", title: "All sectors", blurb: "Every theme, layer by layer, with tonight's moves." },
       ...(sectorIndex as { slug: string; title: string; part: string | null; layers: number }[]).map((s) => ({
         href: `/sectors/${s.slug}`,
         title: s.part ? `${s.title} (${s.part})` : s.title,

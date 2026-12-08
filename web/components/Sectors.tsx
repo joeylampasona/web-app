@@ -1,11 +1,11 @@
-import Link from "next/link";
-import { TickerLink } from "@/components/StockDrawer";
+import { shortDate } from "@/lib/format";
 import {
-  STANDING, type NameRead, type SectorFile, type SectorLayer, type SectorSummary, type Standing,
+  PERIOD_LABEL, STANDING, type CalendarEntry, type Period, type Returns, type SectorLine,
+  type SectorSummary, type Standing,
 } from "@/lib/sectors";
 
-/** The colour a layer's style is drawn in, down its left edge. Decoration,
- *  not data: the style is also written out in words on every layer. */
+/** The colour a layer's style is drawn in. Decoration, not data: the style is
+ *  always written out in words beside it. */
 export function toneVar(tone: string): string {
   switch (tone) {
     case "gain": return "var(--gain)";
@@ -18,166 +18,135 @@ export function toneVar(tone: string): string {
   }
 }
 
-export function StandingBadge({ standing }: { standing: Standing }) {
-  const s = STANDING[standing];
-  return (
-    <span className={`badge ${s.badge}`} title={s.blurb} style={standing === "untracked" ? { opacity: 0.7 } : undefined}>
-      {s.label}
-    </span>
-  );
+export { pct as signedPct } from "@/lib/sectorShared";
+import { pct as signedPct } from "@/lib/sectorShared";
+
+function toneClass(v: number | null | undefined): string {
+  return v == null || v === 0 ? "muted" : v > 0 ? "gain" : "loss";
 }
 
-export function Flags({ row }: { row: NameRead }) {
-  return (
-    <>
-      {row.event && (
-        <span className="badge badge--warn" title={`${row.event.label}, ${row.event.date}${row.event.firm ? "" : " (estimated)"}`}>
-          {row.event.days === 0 ? "Event today" : `Event in ${row.event.days}d`}
-        </span>
-      )}
-      {row.binary && (
-        <span className="badge badge--loss" title="Clinical stage: one trial result or FDA decision can make or break it">
-          Binary
-        </span>
-      )}
-    </>
-  );
-}
-
-function pct(v: number | null, digits = 0): string {
-  if (v == null) return "—";
-  const r = Number(v.toFixed(digits));
-  return `${r > 0 ? "+" : ""}${r.toFixed(digits)}%`;
-}
-
-function price(v: number | null): string {
-  if (v == null) return "—";
-  return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-/** One row per name: what it is, where it sits against its 50-day, and what is dated. */
-export function NameTable({ rows, showLayer = false }: { rows: NameRead[]; showLayer?: boolean }) {
-  return (
-    <div className="scroll-x">
-      <table className="data">
-        <thead>
-          <tr>
-            <th className="text">Name</th>
-            {showLayer && <th className="text sector-col-layer">Layer</th>}
-            <th>Close</th>
-            <th>vs 50-day</th>
-            <th className="text">Standing</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={`${r.tier}-${r.symbol}`}>
-              <td className="text">
-                <div className="row" style={{ gap: "var(--gap-xs)", flexWrap: "wrap", alignItems: "center" }}>
-                  {/^[A-Z.]{1,6}$/.test(r.symbol) && r.standing !== "untracked"
-                    ? <TickerLink symbol={r.symbol} className="badge badge--ticker">{r.symbol}</TickerLink>
-                    : <span className="badge" style={{ fontFamily: "var(--font-mono, monospace)" }}>{r.symbol}</span>}
-                </div>
-                <div className="caption muted" style={{ marginTop: 2 }}>{r.role}</div>
-              </td>
-              {showLayer && (
-                <td className="text caption sector-col-layer">
-                  <Link href={`#${r.layerSlug}`} className="muted">{r.layer}</Link>
-                </td>
-              )}
-              <td>{price(r.close)}</td>
-              <td className={r.vs50 == null ? "dim" : r.vs50 < 0 ? "loss" : ""}>{pct(r.vs50)}</td>
-              <td className="text">
-                <div className="row" style={{ gap: "var(--gap-xs)", flexWrap: "wrap" }}>
-                  <StandingBadge standing={r.standing} />
-                  <Flags row={r} />
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export function StandingKey() {
-  const keys: Standing[] = ["near", "extended", "stretched", "below", "untracked"];
-  return (
-    <div className="row footnote muted" style={{ gap: "var(--gap-md)", flexWrap: "wrap" }}>
-      {keys.map((k) => (
-        <span key={k} className="row" style={{ gap: "var(--gap-xs)", alignItems: "center" }}>
-          <StandingBadge standing={k} /> {STANDING[k].blurb.toLowerCase()}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-export function SummaryStrip({ s }: { s: SectorSummary }) {
-  const cells: [string, number, string][] = [
-    ["Near 50-day", s.counts.near, "gain"],
-    ["Extended", s.counts.extended, "warn"],
-    ["Stretched", s.counts.stretched, "loss"],
-    ["Below 50-day", s.counts.below, ""],
-  ];
-  return (
-    <div className="sector-strip">
-      {cells.map(([label, n, cls]) => (
-        <div key={label} className="sector-strip-cell">
-          <div className={`sector-strip-figure mono ${cls}`}>{n}</div>
-          <div className="caption muted">{label}</div>
-        </div>
-      ))}
-      <div className="sector-strip-cell">
-        <div className="sector-strip-figure mono">{s.untracked}</div>
-        <div className="caption muted">Not tracked</div>
-      </div>
-    </div>
-  );
-}
-
-/** A layer as a tile on the sector map. */
-export function LayerTile({
-  sector, layer, index, rows, highlighted,
-}: {
-  sector: SectorFile; layer: SectorLayer; index: number; rows: NameRead[]; highlighted: boolean;
+/**
+ * The sector as one equal-weight line, drawn large enough to read a trend
+ * from. The dashed rule is where it started; above it the basket is up.
+ */
+export function SectorLineChart({ line, height = 132, uid = "sx", caption = true }: {
+  line: SectorLine | null; height?: number; uid?: string; caption?: boolean;
 }) {
-  const bySymbol = new Map(rows.map((r) => [r.symbol, r]));
-  const chip = (symbol: string) => {
-    const r = bySymbol.get(symbol);
-    const tone = r ? STANDING[r.standing].badge : "";
-    return (
-      <span key={symbol} className={`badge ${tone}`} title={r ? STANDING[r.standing].blurb : undefined}
-            style={{ fontFamily: "var(--font-mono, monospace)" }}>
-        {symbol}{r?.binary ? "*" : ""}
-      </span>
-    );
-  };
+  if (!line) return null;
+  const v = line.values;
+  const lo = Math.min(...v, 100), hi = Math.max(...v, 100);
+  const W = 600, H = 100, PAD = 6;
+  const y = (x: number) => PAD + (1 - (x - lo) / (hi - lo || 1)) * (H - PAD * 2);
+  const pts = v.map((x, i) => `${((i / (v.length - 1)) * W).toFixed(1)},${y(x).toFixed(1)}`);
+  const up = (line.change ?? 0) >= 0;
+  const colour = up ? "var(--gain)" : "var(--loss)";
   return (
-    <Link href={`/sectors/${sector.slug}/${layer.slug}`} id={layer.slug}
-          className={`card sector-tile${highlighted ? " sector-tile--hl" : ""}`}
-          style={{ borderLeftColor: toneVar(layer.tone) }}>
-      <div className="between" style={{ alignItems: "baseline", gap: "var(--gap-sm)" }}>
-        <span className="card-name" style={{ fontSize: 16 }}>{index + 1}. {layer.name}</span>
-        <span className="caption muted" style={{ whiteSpace: "nowrap" }}>{layer.style}</span>
+    <figure className="sx-line" style={{ margin: 0 }}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height={height}
+           role="img" aria-label={`Equal-weight basket since ${shortDate(line.dates[0])}: ${signedPct(line.change)}`}>
+        <defs>
+          <linearGradient id={`${uid}-fill`} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor={colour} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={colour} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <line x1="0" x2={W} y1={y(100)} y2={y(100)} stroke="currentColor" strokeOpacity="0.35"
+              strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+        <path d={`M0,${H} L${pts.join(" L")} L${W},${H} Z`} fill={`url(#${uid}-fill)`} />
+        <path d={`M${pts.join(" L")}`} fill="none" stroke={colour} strokeWidth="2"
+              strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+      {caption && <figcaption className="between caption sx-line-cap">
+        <span>{shortDate(line.dates[0])}</span>
+        <span>Equal-weight basket of every tracked name</span>
+        <span>{shortDate(line.dates[line.dates.length - 1])}</span>
+      </figcaption>}
+    </figure>
+  );
+}
+
+/** Four windows of the basket's return, as a row of figures. */
+export function ReturnRow({ ret, big = false, periods = ["d1", "w1", "m1", "m3"] }: {
+  ret: Returns; big?: boolean; periods?: Period[];
+}) {
+  return (
+    <div className={`sx-returns${big ? " sx-returns--big" : ""}`}>
+      {periods.map((p) => (
+        <div key={p}>
+          <div className={`mono sx-returns-fig ${toneClass(ret[p])}`}>{signedPct(ret[p])}</div>
+          <div className="caption sx-returns-label">{PERIOD_LABEL[p]}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const STANDING_ORDER: Exclude<Standing, "untracked">[] = ["below", "near", "extended", "stretched"];
+const STANDING_COLOUR: Record<Exclude<Standing, "untracked">, string> = {
+  below: "var(--text-muted)", near: "var(--gain)", extended: "var(--warn)", stretched: "var(--loss)",
+};
+
+/** Every tracked name against its own 50-day, as one bar. */
+export function StandingBar({ s }: { s: SectorSummary }) {
+  const total = s.tracked || 1;
+  return (
+    <div className="stack" style={{ gap: "var(--gap-xs)" }}>
+      <div className="sx-stack" role="img"
+           aria-label={STANDING_ORDER.map((k) => `${s.counts[k]} ${STANDING[k].label.toLowerCase()}`).join(", ")}>
+        {STANDING_ORDER.map((k) => s.counts[k] > 0 && (
+          <span key={k} style={{ flexGrow: s.counts[k], background: STANDING_COLOUR[k] }}
+                title={`${s.counts[k]} ${STANDING[k].label.toLowerCase()}: ${STANDING[k].blurb.toLowerCase()}`}>
+            {s.counts[k] / total >= 0.08 ? s.counts[k] : ""}
+          </span>
+        ))}
       </div>
-      <p className="footnote muted" style={{ margin: "var(--gap-xs) 0 var(--gap-sm)" }}>{layer.summary}</p>
-      <div className="stack" style={{ gap: "var(--gap-xs)" }}>
-        <div className="row" style={{ gap: "var(--gap-xs)", flexWrap: "wrap", alignItems: "center" }}>
-          <span className="label-caps caption">Solid</span>
-          {layer.solid.length ? layer.solid.map((n) => chip(n.symbol)) : <span className="caption dim">none</span>}
-        </div>
-        <div className="row" style={{ gap: "var(--gap-xs)", flexWrap: "wrap", alignItems: "center" }}>
-          <span className="label-caps caption">Speculative</span>
-          {layer.speculative.length ? layer.speculative.map((n) => chip(n.symbol)) : <span className="caption dim">none</span>}
-        </div>
+      <div className="sx-stack-key caption muted">
+        {STANDING_ORDER.map((k) => (
+          <span key={k} title={STANDING[k].blurb}>
+            <span className="sx-swatch" style={{ background: STANDING_COLOUR[k] }} />
+            {STANDING[k].label} <span className="mono">{s.counts[k]}</span>
+          </span>
+        ))}
+        {s.untracked > 0 && <span title={STANDING.untracked.blurb}>Not tracked <span className="mono">{s.untracked}</span></span>}
       </div>
-      {highlighted && (
-        <div className="caption" style={{ marginTop: "var(--gap-sm)", color: "var(--warn)" }}>
-          {sector.highlight_label}
-        </div>
-      )}
-    </Link>
+    </div>
+  );
+}
+
+const KIND: Record<CalendarEntry["kind"], string> = { fda: "FDA decision", data: "Trial data", earnings: "Report" };
+
+/** The research's own dated events, as a run of dates down the page. */
+export function EventList({ items }: { items: (CalendarEntry & { days: number | null })[] }) {
+  return (
+    <ol className="sx-events">
+      {items.map((e, i) => {
+        const d = e.date ? new Date(`${e.date}T12:00:00Z`) : null;
+        return (
+          <li key={`${e.symbol}-${i}`} className={`sx-event-row${e.days != null && e.days <= 14 ? " sx-event-row--soon" : ""}`}>
+            <div className="sx-event-date">
+              {d ? (
+                <>
+                  <span className="sx-event-mon">{d.toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</span>
+                  <span className="sx-event-day mono">{d.getUTCDate()}</span>
+                </>
+              ) : <span className="sx-event-when">{e.when}</span>}
+            </div>
+            <div className="sx-event-body">
+              <div className="row" style={{ gap: "var(--gap-xs)", alignItems: "baseline", flexWrap: "wrap" }}>
+                <span className="mono sx-sym">{e.symbol}</span>
+                <span>{e.title}</span>
+                {e.binary && <span className="sx-star" title="Clinical stage: one result can make or break it">★</span>}
+              </div>
+              <div className="caption muted">
+                {KIND[e.kind]} · {e.detail} · {e.date_firm ? "date set" : "estimated"}
+              </div>
+            </div>
+            <div className="sx-event-count mono caption">
+              {e.days == null ? "" : e.days === 0 ? "today" : `${e.days}d`}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
