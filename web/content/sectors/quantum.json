@@ -1,0 +1,486 @@
+{
+ "slug": "quantum",
+ "title": "Quantum Computing",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "7 layers: the qubit approaches (superconducting, trapped ion, neutral atom and photonic, the long shots), the software and enablers around them, and post-quantum security.",
+ "note": "Quantum rebounded after the NSA told national security systems on Dec 2 to move to post-quantum encryption. Quantinuum (QNT, public since June) was up 60% in a month and the post-quantum security names spiked; most pure plays were still 3-14% under their 50-day. Xanadu fell 76% on the year after registering 294 million shares for resale. Four quantum companies listed in 2026: Infleqtion, Horizon Quantum, Xanadu and Quantinuum.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "superconducting",
+   "name": "Superconducting",
+   "tagline": "Chips colder than space",
+   "style": "Platform",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Qubits on chips cooled near absolute zero. IBM and Google lead.",
+   "what": "Qubits built on chips and cooled to near absolute zero. The most mature approach: IBM and Google lead, Rigetti is the pure play.",
+   "how": [
+    "Qubits are tiny superconducting circuits",
+    "Dilution fridges cool them below -273C",
+    "Fast gates, but errors need correcting"
+   ],
+   "solid": [
+    {
+     "symbol": "IBM",
+     "role": "IBM: largest quantum roadmap",
+     "binary": false
+    },
+    {
+     "symbol": "GOOGL",
+     "role": "Alphabet: Willow chip, error correction",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RGTI",
+     "role": "Rigetti: superconducting pure play",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Error-correction milestones",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Fault-tolerant machines are years away",
+    "RGTI -52% YTD"
+   ],
+   "read": "IBM is 11% over its 50-day. RGTI is 6% under.",
+   "next": "Late Jan: IBM (est.)  |  Early Feb: GOOGL (est.)  |  Late Feb: RGTI (est.)"
+  },
+  {
+   "slug": "trapped-ion",
+   "name": "Trapped Ion",
+   "tagline": "Atoms held by lasers",
+   "style": "Pure play",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Charged atoms held and controlled with lasers. Highest accuracy.",
+   "what": "Charged atoms trapped and controlled with lasers. Slower than superconducting, but the most accurate qubits built so far.",
+   "how": [
+    "Ions are held in electromagnetic traps",
+    "Lasers set and read each qubit",
+    "Identical atoms mean fewer errors"
+   ],
+   "solid": [
+    {
+     "symbol": "HON",
+     "role": "Honeywell: majority owner of Quantinuum",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "QNT",
+     "role": "Quantinuum: IPO'd June at $60",
+     "binary": false
+    },
+    {
+     "symbol": "IONQ",
+     "role": "IonQ: revenue +336%, $1.2B backlog",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "IonQ UK and Utah deals (Dec 5-7)",
+    "QNT raised its outlook"
+   ],
+   "risks": [
+    "QNT +60% in a month, stretched",
+    "Pre-profit, rich valuations"
+   ],
+   "read": "QNT is 31% over its 50-day after +60% in a month. IONQ is 3% under.",
+   "next": "Late Jan: HON (est.)  |  Late Feb: IONQ (est.)  |  Mar: QNT (est.)"
+  },
+  {
+   "slug": "neutral-atom-photonic",
+   "name": "Neutral Atom + Photonic",
+   "tagline": "Atoms and light",
+   "style": "Pure play",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Qubits from neutral atoms or particles of light.",
+   "what": "Two newer approaches: neutral atoms held by laser tweezers, and photonic qubits made of light that can run at room temperature.",
+   "how": [
+    "Neutral atoms scale to thousands of qubits",
+    "Photonic qubits travel over fiber",
+    "Both are earlier stage than ions or chips"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "INFQ",
+     "role": "Infleqtion: neutral atom, IPO'd Feb",
+     "binary": false
+    },
+    {
+     "symbol": "XNDU",
+     "role": "Xanadu: photonic, -76% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "QUBT",
+     "role": "Quantum Computing Inc: photonic chips",
+     "binary": false
+    }
+   ],
+   "none_note": "All recent listings or pre-scale. No steady name.",
+   "catalysts": [
+    "Qubit-count milestones",
+    "Government contracts"
+   ],
+   "risks": [
+    "Share overhang (XNDU registered 294M for resale)",
+    "Cash burn"
+   ],
+   "read": "XNDU is -76% YTD on share supply. INFQ sits 3% under its 50-day.",
+   "next": "Mar: INFQ, XNDU, QUBT (est.)"
+  },
+  {
+   "slug": "other-approaches",
+   "name": "Other Approaches",
+   "tagline": "Big bets, long odds",
+   "style": "Platform",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Topological, cat qubits and annealing.",
+   "what": "Big-tech moonshots (Microsoft's topological qubits, Amazon's cat qubits) and annealing, which solves optimization problems today.",
+   "how": [
+    "Topological qubits promise built-in stability",
+    "Cat qubits cut error-correction overhead",
+    "Annealers solve optimization now"
+   ],
+   "solid": [
+    {
+     "symbol": "MSFT",
+     "role": "Microsoft: Majorana topological chip",
+     "binary": false
+    },
+    {
+     "symbol": "AMZN",
+     "role": "Amazon: Ocelot cat-qubit chip",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "QBTS",
+     "role": "D-Wave: annealing + gate model",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Big-tech research papers",
+    "Annealing customer wins"
+   ],
+   "risks": [
+    "Quantum is a small slice of MSFT and AMZN",
+    "QBTS -63% YTD"
+   ],
+   "read": "AMZN sits on its 50-day. MSFT is 11% under, QBTS 13% under.",
+   "next": "Late Jan: MSFT (est.)  |  Early Feb: AMZN (est.)  |  Late Feb: QBTS (est.)"
+  },
+  {
+   "slug": "software-hybrid",
+   "name": "Software + Hybrid",
+   "tagline": "Linking quantum to GPUs",
+   "style": "Enabler",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Software that programs quantum machines and links them to GPUs.",
+   "what": "Software to program quantum computers and run them alongside GPUs. Error correction needs fast classical computing next to the qubits.",
+   "how": [
+    "Write programs once, run on any hardware",
+    "GPUs decode errors in real time",
+    "Cloud access to many machines"
+   ],
+   "solid": [
+    {
+     "symbol": "NVDA",
+     "role": "Nvidia: CUDA-Q, NVQLink",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "HQ",
+     "role": "Horizon Quantum: software, IPO'd March",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "GPU-quantum integration (QNT decoding milestone)",
+    "Cloud quantum access"
+   ],
+   "risks": [
+    "NVDA's own slide",
+    "Small software market today"
+   ],
+   "read": "Hybrid is the near-term path. NVDA is 32% under its 50-day.",
+   "next": "Late Feb: NVDA (est.)"
+  },
+  {
+   "slug": "enablers",
+   "name": "Enablers",
+   "tagline": "Lasers, fridges, test",
+   "style": "Enabler",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Lasers, cryogenics and test gear every quantum lab needs.",
+   "what": "The lasers, optics, cryogenic probes and control electronics every quantum lab needs, whichever approach wins.",
+   "how": [
+    "Lasers control ions and atoms",
+    "Cryogenic probes test chips cold",
+    "Control electronics drive each qubit"
+   ],
+   "solid": [
+    {
+     "symbol": "KEYS",
+     "role": "Keysight: quantum control + test",
+     "binary": false
+    },
+    {
+     "symbol": "COHR",
+     "role": "Coherent: lasers and optics",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FORM",
+     "role": "FormFactor: cryogenic probing",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Lab build-outs",
+    "Government quantum funding"
+   ],
+   "risks": [
+    "Quantum is a small part of revenue",
+    "Semis cycle"
+   ],
+   "read": "Paid whoever wins. COHR is 2% under its 50-day.",
+   "next": "Early Feb: COHR (est.)  |  Late Feb: KEYS (est.)"
+  },
+  {
+   "slug": "post-quantum-security",
+   "name": "Post-Quantum Security",
+   "tagline": "Quantum-safe",
+   "style": "Security",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "New encryption built to survive quantum computers.",
+   "what": "New encryption designed to resist quantum attacks. On Dec 2 the NSA told national security systems to speed up the switch.",
+   "how": [
+    "Replace RSA and ECC with new algorithms",
+    "Upgrade chips, networks and software",
+    "Government deadlines force spending"
+   ],
+   "solid": [
+    {
+     "symbol": "PANW",
+     "role": "Palo Alto: quantum-safe network security",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LAES",
+     "role": "SEALSQ: post-quantum chips",
+     "binary": false
+    },
+    {
+     "symbol": "ARQQ",
+     "role": "Arqit: quantum-safe encryption",
+     "binary": false
+    },
+    {
+     "symbol": "BTQ",
+     "role": "BTQ: post-quantum security",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "NSA push (Dec 2)",
+    "Big tech backing the transition"
+   ],
+   "risks": [
+    "Stretched after the spike",
+    "Tiny revenue (LAES, ARQQ, BTQ)"
+   ],
+   "read": "The hot layer: LAES +190% in a month. Late to chase.",
+   "next": "Ongoing: NSA and NIST migration deadlines"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "QTUM",
+   "issuer": "Defiance",
+   "holds": "About 70 names: quantum plus the chips and cloud behind it.",
+   "best_for": "Broad, lower-risk exposure"
+  },
+  {
+   "symbol": "QTUP",
+   "issuer": "Defiance",
+   "holds": "Pure-play quantum companies only.",
+   "best_for": "Pure-play exposure"
+  },
+  {
+   "symbol": "CQTM",
+   "issuer": "Corgi",
+   "holds": "Quantum computing names, concentrated.",
+   "best_for": "Concentrated quantum exposure"
+  },
+  {
+   "symbol": "CHPX",
+   "issuer": "Global X",
+   "holds": "AI semiconductors plus quantum.",
+   "best_for": "Chips with a quantum tilt"
+  }
+ ],
+ "shelf": "QPUX (2x pure quantum, resets daily, down 90% this year), XQBT (very thin volume)",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "IBM",
+   "binary": false,
+   "title": "IBM",
+   "detail": "Quantum roadmap inside the report",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "MSFT",
+   "binary": false,
+   "title": "Microsoft",
+   "detail": "Majorana updates, if any",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "HON",
+   "binary": false,
+   "title": "Honeywell",
+   "detail": "Quantinuum's majority owner",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "GOOGL",
+   "binary": false,
+   "title": "Alphabet",
+   "detail": "Willow updates, if any",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "AMZN",
+   "binary": false,
+   "title": "Amazon",
+   "detail": "Ocelot updates, if any",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "IONQ",
+   "binary": false,
+   "title": "IonQ",
+   "detail": "Revenue and backlog",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "RGTI",
+   "binary": false,
+   "title": "Rigetti",
+   "detail": "Superconducting pure play",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "QBTS",
+   "binary": false,
+   "title": "D-Wave",
+   "detail": "Annealing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "QUBT",
+   "binary": false,
+   "title": "Quantum Computing Inc",
+   "detail": "Photonic chips",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "NVDA",
+   "binary": false,
+   "title": "Nvidia",
+   "detail": "CUDA-Q and NVQLink",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "March",
+   "symbol": "QNT",
+   "binary": false,
+   "title": "Quantinuum",
+   "detail": "First full-year report",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "March",
+   "symbol": "INFQ",
+   "binary": false,
+   "title": "Infleqtion",
+   "detail": "Neutral atom",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "March",
+   "symbol": "XNDU",
+   "binary": false,
+   "title": "Xanadu",
+   "detail": "Photonic",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "No quantum company has announced its next report date yet; all are estimated from past timing. Until late January quantum trades on headlines: contracts, milestones, policy."
+}

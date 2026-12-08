@@ -54,5 +54,12 @@
   "part": null,
   "layers": 11,
   "dek": "11 layers from the defense primes and missile defense to launch, satellites and space infrastructure."
+ },
+ {
+  "slug": "quantum",
+  "title": "Quantum Computing",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers: the qubit approaches (superconducting, trapped ion, neutral atom and photonic, the long shots), the software and enablers around them, and post-quantum security."
  }
 ]
