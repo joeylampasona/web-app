@@ -2026,6 +2026,26 @@ def cmd_fundamentals(args) -> int:
     return 0
 
 
+def cmd_sectorcross(args) -> int:
+    """Names on the sector maps that crossed their 50-day, from the published tree."""
+    import pathlib
+    from publish import discord, sector_cross
+    out = settings.out_dir()
+    sectors_dir = pathlib.Path(__file__).resolve().parent.parent / "web" / "content" / "sectors"
+    meta = json.loads((out / "meta.json").read_text()) if (out / "meta.json").exists() else {}
+    found = sector_cross.crosses(out, sectors_dir)
+    text = sector_cross.message(found, meta.get("as_of", "?"), discord.site())
+    _banner(f"Sector 50-day crosses — {len(found['up'])} up, {len(found['down'])} down "
+            f"of {found['tracked']} names")
+    print(text or "  No crosses tonight; nothing to post.")
+    if text and getattr(args, "send", False):
+        # Its own room when one is set, otherwise the edition room.
+        room = "sectors" if os.environ.get("DISCORD_WEBHOOK_SECTORS") else "edition"
+        posted = discord.post(room, text)
+        print(f"  posted to {room}" if posted else "  no webhook set; not posted")
+    return 0
+
+
 def cmd_dividends(args) -> int:
     """Latest regular dividends, a budget a night, plus listing dates for new names.
 

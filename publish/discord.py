@@ -31,6 +31,7 @@ ROOMS = {
     "stop_press": "DISCORD_WEBHOOK_STOP_PRESS",
     "ops": "DISCORD_WEBHOOK_OPS",
     "earnings": "DISCORD_WEBHOOK_EARNINGS",
+    "sectors": "DISCORD_WEBHOOK_SECTORS",
 }
 # Discord's edge refuses the default Python-urllib agent with a 403.
 AGENT = "base-and-breakout-nightly/1.0"

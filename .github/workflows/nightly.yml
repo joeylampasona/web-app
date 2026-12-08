@@ -497,6 +497,17 @@ jobs:
             || mkdir -p last
           python -m cli edition --send --behind "${SESSIONS_BEHIND:-0}"
 
+      # Sector-map names that crossed their 50-day tonight, one line each.
+      # Its own room when DISCORD_WEBHOOK_SECTORS is set, else the edition
+      # room. Quiet on a night with no crosses.
+      - name: Sector 50-day crosses to Discord
+        id: sectorcross
+        continue-on-error: true
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_EDITION != '' && github.event.inputs.post != 'false'
+        env:
+          DISCORD_WEBHOOK_SECTORS: ${{ secrets.DISCORD_WEBHOOK_SECTORS }}
+        run: python -m cli sectorcross --send
+
       # The X post, as a draft, to Discord. After the summary so it is the
       # last message there and the easiest to find and copy.
       #
