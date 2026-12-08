@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import { getMeta, getStock } from "./data";
+import { getMeta, getStock, listStocks } from "./data";
 import {
   PERIOD_BARS, standingOf, type NameRead, type Period, type Returns, type Standing,
 } from "./sectorShared";
@@ -290,4 +290,132 @@ export function lineReturns(line: SectorLine | null): Returns {
     if (v.length > n) out[k] = (v[v.length - 1] / v[v.length - 1 - n] - 1) * 100;
   }
   return out;
+}
+
+/* ── Across the series ─────────────────────────────────────────────────── */
+
+export interface RotationRow {
+  slug: string; title: string; part: string | null; names: number;
+  ret: Returns;
+  /** Share of tracked names over their 50-day, 0-100. */
+  above: number | null;
+  rank: number;
+  /** The rank on one-month return a week ago; null when the line is too short. */
+  rankWeekAgo: number | null;
+}
+
+/** Every series ranked by its equal-weight basket's one-month return, with
+ *  where it ranked on the same measure five sessions earlier. */
+export function rotationBoard(): RotationRow[] {
+  const raw = listSectors().map((row) => {
+    const sector = getSector(row.slug);
+    const rows = sector ? readSector(sector) : [];
+    const line = sectorLine(rows);
+    const v = line?.values ?? [];
+    const m1Ago = v.length > 27 ? (v[v.length - 6] / v[v.length - 6 - 21] - 1) * 100 : null;
+    const tracked = rows.filter((r) => r.vs50 != null);
+    return {
+      slug: row.slug, title: row.title, part: row.part, names: rows.length,
+      ret: lineReturns(line),
+      above: tracked.length ? Math.round((tracked.filter((r) => (r.vs50 ?? 0) > 0).length / tracked.length) * 100) : null,
+      m1Ago,
+    };
+  });
+  const order = (key: (x: typeof raw[number]) => number | null) =>
+    [...raw].filter((x) => key(x) != null).sort((a, b) => (key(b) ?? 0) - (key(a) ?? 0)).map((x) => x.slug);
+  const now = order((x) => x.ret.m1);
+  const before = order((x) => x.m1Ago);
+  return raw
+    .map((x) => ({
+      slug: x.slug, title: x.title, part: x.part, names: x.names, ret: x.ret, above: x.above,
+      rank: now.indexOf(x.slug) + 1 || raw.length,
+      rankWeekAgo: before.includes(x.slug) ? before.indexOf(x.slug) + 1 : null,
+    }))
+    .sort((a, b) => a.rank - b.rank);
+}
+
+export interface SeriesEarning {
+  date: string; days: number; firm: boolean; symbol: string; name: string | null;
+  series: string; seriesSlug: string; layer: string; vs50: number | null; m1: number | null;
+}
+
+/** Every company's own next report inside the window, once each, under the
+ *  first series and layer that lists it. Peer readthroughs are left out. */
+export function seriesEarnings(windowDays = 45): SeriesEarning[] {
+  const today = asOf();
+  if (!today) return [];
+  const seen = new Set<string>();
+  const out: SeriesEarning[] = [];
+  for (const row of listSectors()) {
+    const sector = getSector(row.slug);
+    if (!sector) continue;
+    for (const layer of sector.layers) {
+      for (const n of [...layer.solid, ...layer.speculative]) {
+        if (seen.has(n.symbol) || !/^[A-Z.]{1,6}$/.test(n.symbol)) continue;
+        seen.add(n.symbol);
+        const f = stockFacts(n.symbol);
+        if (!f) continue;
+        const next = f.roadmap
+          .filter((i) => i.date && i.type === "earnings" && !i.readthrough)
+          .map((i) => ({ i, days: daysBetween(today, i.date) }))
+          .filter((x) => x.days >= 0 && x.days <= windowDays)
+          .sort((a, b) => a.days - b.days)[0];
+        if (!next) continue;
+        out.push({
+          date: next.i.date, days: next.days, firm: next.i.confirmed === "confirmed",
+          symbol: n.symbol, name: f.name, series: row.title, seriesSlug: row.slug, layer: layer.name,
+          vs50: f.sma50 ? ((f.close / f.sma50) - 1) * 100 : null, m1: f.ret.m1,
+        });
+      }
+    }
+  }
+  return out.sort((a, b) => a.days - b.days || a.symbol.localeCompare(b.symbol));
+}
+
+export interface NewListing {
+  symbol: string; name: string | null; first: string; sessions: number;
+  firstClose: number; close: number; sinceFirst: number; fromHigh: number;
+  vs50: number | null; lockup: string | null; lockupDays: number | null;
+}
+
+/**
+ * Names whose price history starts after the rest of the universe's: new
+ * listings over the window the nightly files keep (IPOs, spin-offs and some
+ * ticker changes look alike from bars alone). The lockup date is the usual
+ * 180 days after the first session, an estimate that only applies to IPOs.
+ */
+export function newListings(): NewListing[] {
+  const today = asOf();
+  const firsts = new Map<string, number>();
+  const rows: { symbol: string; bars: { time: string; close: number; high: number }[]; name: string | null }[] = [];
+  for (const symbol of listStocks()) {
+    const s = getStock(symbol);
+    if (!s?.bars?.length) continue;
+    const t0 = s.bars[0].time;
+    firsts.set(t0, (firsts.get(t0) ?? 0) + 1);
+    rows.push({ symbol, bars: s.bars, name: s.name ?? null });
+  }
+  if (!rows.length) return [];
+  const common = [...firsts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const out: NewListing[] = [];
+  for (const r of rows) {
+    const first = r.bars[0].time;
+    if (first <= common) continue;
+    const closes = r.bars.map((b) => b.close);
+    const last = closes[closes.length - 1];
+    const high = Math.max(...r.bars.map((b) => b.high ?? b.close));
+    const sma50 = closes.length >= 50 ? closes.slice(-50).reduce((a, c) => a + c, 0) / 50 : null;
+    const lock = new Date(Date.parse(`${first}T00:00:00Z`) + 180 * 86_400_000).toISOString().slice(0, 10);
+    const lockDays = today ? daysBetween(today, lock) : null;
+    out.push({
+      symbol: r.symbol, name: r.name, first, sessions: r.bars.length,
+      firstClose: closes[0], close: last,
+      sinceFirst: (last / closes[0] - 1) * 100,
+      fromHigh: (last / high - 1) * 100,
+      vs50: sma50 ? (last / sma50 - 1) * 100 : null,
+      lockup: lockDays != null && lockDays >= 0 ? lock : null,
+      lockupDays: lockDays != null && lockDays >= 0 ? lockDays : null,
+    });
+  }
+  return out.sort((a, b) => b.first.localeCompare(a.first));
 }

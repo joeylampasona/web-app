@@ -1,0 +1,523 @@
+{
+ "slug": "autos-evs",
+ "title": "Autos, EVs + Robotaxi",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "7 layers of the car business: automakers, EV makers, luxury and powersports, parts suppliers, aftermarket parts, dealers, and robotaxi.",
+ "note": "A rough year for anything EV or autonomous: LCID -78% YTD, PONY -80%, QS -73%, WRD -65%, MBLY -60%, RIVN -40%, TSLA -21%. The steady corner was the old guard and the dealers: GM, HMC, PAG and ALSN are up, and AZO and ORLY sit near flat. China's EV makers (NIO, XPEV, LI) are in China + EM ADRs.",
+ "highlight_label": "Holding the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "automakers",
+   "name": "Automakers",
+   "tagline": "Gas, hybrid and EV",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "The big carmakers.",
+   "what": "Global carmakers. Trucks and hybrids pay the bills; EV plans were scaled back after the US tax credit ended.",
+   "how": [
+    "Profit on trucks and SUVs",
+    "Hybrids bridge to EVs",
+    "Finance arms lend to drivers"
+   ],
+   "solid": [
+    {
+     "symbol": "GM",
+     "role": "GM: trucks + Cruise exit",
+     "binary": false
+    },
+    {
+     "symbol": "TM",
+     "role": "Toyota: hybrid leader",
+     "binary": false
+    },
+    {
+     "symbol": "HMC",
+     "role": "Honda: +16% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "F",
+     "role": "Ford: trucks + EV losses",
+     "binary": false
+    },
+    {
+     "symbol": "STLA",
+     "role": "Stellantis: -71% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings and 2027 guides",
+    "Tariff relief"
+   ],
+   "risks": [
+    "Tariffs on parts and imports",
+    "STLA in a turnaround"
+   ],
+   "read": "GM, TM and HMC hold the 50-day. STLA is 21% under it and -71% YTD.",
+   "next": "Late Jan: GM, F earnings (est.)  |  Early Feb: TM, HMC (est.)"
+  },
+  {
+   "slug": "ev-makers",
+   "name": "EV Makers",
+   "tagline": "Battery-only",
+   "style": "Growth bet",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Pure EV makers.",
+   "what": "Companies that build only EVs. They need volume to reach profit, and US demand slowed after the tax credit ended.",
+   "how": [
+    "EV revenue and software",
+    "Regulatory credits",
+    "Cash raises until profitable"
+   ],
+   "solid": [
+    {
+     "symbol": "TSLA",
+     "role": "Tesla: EVs + robotaxi + robots",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RIVN",
+     "role": "Rivian: R2 launch",
+     "binary": false
+    },
+    {
+     "symbol": "LCID",
+     "role": "Lucid: -78% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "QS",
+     "role": "QuantumScape: solid-state batteries",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Tesla Q4 deliveries (Jan 2)",
+    "Rivian R2 launch"
+   ],
+   "risks": [
+    "No US tax credit",
+    "LCID cash burn"
+   ],
+   "read": "TSLA is 5% under the 50-day and -21% YTD. LCID is 27% under.",
+   "next": "Jan 2: TSLA Q4 deliveries (est.)  |  Late Jan: TSLA earnings (est.)"
+  },
+  {
+   "slug": "luxury-powersports",
+   "name": "Luxury + Powersports",
+   "tagline": "Toys for adults",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Supercars, motorcycles and RVs.",
+   "what": "Luxury cars and leisure vehicles. Ferrari's wait lists make it steady; RVs and bikes swing with rates and confidence.",
+   "how": [
+    "Pricing power on scarce cars (RACE)",
+    "Financing drives RV and bike demand",
+    "Parts and gear add margin"
+   ],
+   "solid": [
+    {
+     "symbol": "RACE",
+     "role": "Ferrari: wait lists",
+     "binary": false
+    },
+    {
+     "symbol": "HOG",
+     "role": "Harley: +56% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "THO",
+     "role": "Thor: RVs",
+     "binary": false
+    },
+    {
+     "symbol": "WGO",
+     "role": "Winnebago: RVs",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate cuts help RV financing",
+    "Early-Feb earnings (RACE)"
+   ],
+   "risks": [
+    "RV demand slump",
+    "THO -34% YTD"
+   ],
+   "read": "RACE and HOG are over the 50-day. THO is 7% under, -34% YTD.",
+   "next": "Early Feb: RACE, HOG (est.)  |  Early Mar: THO (est.)"
+  },
+  {
+   "slug": "parts-suppliers",
+   "name": "Parts Suppliers",
+   "tagline": "What goes into the car",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Suppliers of parts to carmakers.",
+   "what": "Companies that make seats, electronics, safety systems and drivetrains for carmakers. They live on production volumes.",
+   "how": [
+    "Contracts tied to car models",
+    "More electronics per car",
+    "Price pass-through lags costs"
+   ],
+   "solid": [
+    {
+     "symbol": "MGA",
+     "role": "Magna: contract maker",
+     "binary": false
+    },
+    {
+     "symbol": "ALV",
+     "role": "Autoliv: airbags",
+     "binary": false
+    },
+    {
+     "symbol": "APTV",
+     "role": "Aptiv: electronics",
+     "binary": false
+    },
+    {
+     "symbol": "ALSN",
+     "role": "Allison: transmissions",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BWA",
+     "role": "BorgWarner: drivetrains",
+     "binary": false
+    },
+    {
+     "symbol": "LEA",
+     "role": "Lear: seats",
+     "binary": false
+    },
+    {
+     "symbol": "VC",
+     "role": "Visteon: cockpit tech",
+     "binary": false
+    },
+    {
+     "symbol": "DAN",
+     "role": "Dana: drivetrains",
+     "binary": false
+    },
+    {
+     "symbol": "GNTX",
+     "role": "Gentex: mirrors + sensors",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "2027 production schedules",
+    "Late-Jan earnings"
+   ],
+   "risks": [
+    "Carmakers cut output",
+    "Tariffs on parts"
+   ],
+   "read": "ALV holds the 50-day, MGA sits near it. APTV and LEA are 11% under.",
+   "next": "Late Jan: ALV (est.)  |  Early Feb: APTV, LEA, BWA (est.)"
+  },
+  {
+   "slug": "aftermarket-parts",
+   "name": "Aftermarket Parts",
+   "tagline": "Fixing older cars",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Parts stores for repairs.",
+   "what": "Auto parts retailers. The average car keeps getting older, so repairs grow no matter how new-car demand goes.",
+   "how": [
+    "Parts to repair shops and DIYers",
+    "Older cars need more repairs",
+    "Steady share repurchases"
+   ],
+   "solid": [
+    {
+     "symbol": "AZO",
+     "role": "AutoZone",
+     "binary": false
+    },
+    {
+     "symbol": "ORLY",
+     "role": "O'Reilly",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AAP",
+     "role": "Advance Auto: turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "LKQ",
+     "role": "LKQ: salvage parts",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Aging car fleet",
+    "Tariffs raise new-car prices"
+   ],
+   "risks": [
+    "Shrinking margins on imports",
+    "AAP turnaround slips"
+   ],
+   "read": "ORLY sits on the 50-day, AZO 2% under. AAP is 7% under.",
+   "next": "Early Feb: ORLY (est.)  |  Early Mar: AZO (est.)"
+  },
+  {
+   "slug": "dealers-used-cars",
+   "name": "Dealers + Used Cars",
+   "tagline": "Where cars change hands",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "New and used car dealers.",
+   "what": "Dealer groups and used-car retailers. Service bays and financing carry the profit when car demand slows.",
+   "how": [
+    "Margin on new and used cars",
+    "Service and parts are steady",
+    "Finance and insurance fees"
+   ],
+   "solid": [
+    {
+     "symbol": "PAG",
+     "role": "Penske: +34% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "AN",
+     "role": "AutoNation",
+     "binary": false
+    },
+    {
+     "symbol": "KMX",
+     "role": "CarMax: used cars",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CVNA",
+     "role": "Carvana: online used cars",
+     "binary": false
+    },
+    {
+     "symbol": "LAD",
+     "role": "Lithia",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate cuts help car loans",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Used car prices falling",
+    "Credit losses on car loans"
+   ],
+   "read": "CVNA is 16% over the 50-day. PAG and AN hold it. LAD is 4% under.",
+   "next": "Mid-Feb: CVNA, PAG (est.)  |  Early Feb: AN (est.)"
+  },
+  {
+   "slug": "robotaxi-sensors",
+   "name": "Robotaxi + Sensors",
+   "tagline": "Self-driving bets",
+   "style": "Broken",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Self-driving tech and robotaxi operators.",
+   "what": "Self-driving software, chips, lidar sensors and robotaxi operators. Big promise, small revenue, and the stocks fell hard this year.",
+   "how": [
+    "Chips and software for driver assist",
+    "Lidar sensors per vehicle",
+    "Robotaxi fares in test cities"
+   ],
+   "solid": [
+    {
+     "symbol": "MBLY",
+     "role": "Mobileye: driver-assist chips",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PONY",
+     "role": "Pony.ai: China robotaxis",
+     "binary": false
+    },
+    {
+     "symbol": "WRD",
+     "role": "WeRide",
+     "binary": false
+    },
+    {
+     "symbol": "AUR",
+     "role": "Aurora: self-driving trucks",
+     "binary": false
+    },
+    {
+     "symbol": "HSAI",
+     "role": "Hesai: lidar",
+     "binary": false
+    },
+    {
+     "symbol": "OUST",
+     "role": "Ouster: lidar",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New city launches",
+    "Waymo and Tesla progress"
+   ],
+   "risks": [
+    "Cash burn",
+    "PONY -80% YTD"
+   ],
+   "read": "Worst layer: MBLY is 30% under the 50-day, PONY 37%. All four are -4% to -80% YTD.",
+   "next": "Mid-Feb: MBLY earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "CARZ",
+   "issuer": "First Trust",
+   "holds": "Global automakers: TSLA, TM, GM.",
+   "best_for": "Automakers"
+  },
+  {
+   "symbol": "DRIV",
+   "issuer": "Global X",
+   "holds": "EVs, batteries and self-driving.",
+   "best_for": "EV + autonomy"
+  },
+  {
+   "symbol": "KARS",
+   "issuer": "KraneShares",
+   "holds": "EV makers and battery supply chain.",
+   "best_for": "EV pure play"
+  },
+  {
+   "symbol": "XLY",
+   "issuer": "SPDR",
+   "holds": "Consumer discretionary: AMZN, TSLA, HD.",
+   "best_for": "Broad consumer"
+  },
+  {
+   "symbol": "PEJ",
+   "issuer": "Invesco",
+   "holds": "Leisure, incl. powersports.",
+   "best_for": "Leisure"
+  }
+ ],
+ "shelf": "TSLL (2x Tesla, resets daily)",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Jan 2",
+   "symbol": "TSLA",
+   "binary": false,
+   "title": "Tesla Q4 deliveries",
+   "detail": "Sets the tone for EVs",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Jan",
+   "symbol": "GM",
+   "binary": false,
+   "title": "Q4 US auto deliveries",
+   "detail": "Automaker delivery reports",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "TSLA",
+   "binary": false,
+   "title": "Tesla",
+   "detail": "Earnings and robotaxi",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "GM",
+   "binary": false,
+   "title": "General Motors",
+   "detail": "2027 guidance",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "F",
+   "binary": false,
+   "title": "Ford",
+   "detail": "2027 guidance",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "RACE",
+   "binary": false,
+   "title": "Ferrari",
+   "detail": "Orders",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CVNA",
+   "binary": false,
+   "title": "Carvana",
+   "detail": "Units delivered",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "RIVN",
+   "binary": false,
+   "title": "Rivian",
+   "detail": "R2 timing",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

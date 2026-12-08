@@ -15,6 +15,8 @@ import glob, json, os, re, subprocess, sys, zipfile, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 COLS = ["close", "Perf.YTD", "Perf.1M", "Perf.3M", "SMA50", "RSI", "price_52_week_high"]
 SCRIPTS = sorted(glob.glob(os.path.join(HERE, "*_cards.py"))) + [os.path.join(HERE, "build_wl.py")]
+# Series built with series_runner.py keep everything in one series_<name>.py file.
+SERIES = sorted(p for p in glob.glob(os.path.join(HERE, "series_*.py")) if not p.endswith("series_runner.py"))
 
 
 def _load(name, default):
@@ -61,9 +63,9 @@ def ingest(files):
 
 def stats():
     blob = _load("prices.json", {"prices": {}})["prices"]
-    for path in SCRIPTS:
+    for path in SCRIPTS + SERIES:
         src = open(path).read()
-        names = list(dict.fromkeys(re.findall(r'\("([A-Z0-9.\-]{1,7})","', src)))
+        names = list(dict.fromkeys(re.findall(r'\("([A-Z0-9.\-]{1,7})", ?"', src)))
         print(f"\n== {os.path.basename(path)}")
         for t in names:
             if t not in blob:
@@ -86,6 +88,15 @@ def build(label):
             print(f"FAILED {os.path.basename(path)}:\n{r.stderr[-800:]}")
             continue
         made += re.findall(r'"([a-z0-9]+/[A-Za-z0-9_]*(?:Watchlist|ETFs)[A-Za-z0-9_]*\.png)"', src)
+    for path in SERIES:
+        name = os.path.basename(path)[len("series_"):-3]
+        r = subprocess.run([sys.executable, os.path.join(HERE, "series_runner.py"), name, "--cards"], cwd=HERE, capture_output=True, text=True)
+        if r.returncode:
+            print(f"FAILED series {name}:\n{r.stderr[-800:]}")
+            continue
+        d = r.stdout.split("cards:", 1)[-1].split()[0] if "cards:" in r.stdout else None
+        if d:
+            made += [os.path.relpath(f, HERE) for f in glob.glob(os.path.join(HERE, d, "*.png")) if "Watchlist" in f or "ETFs" in f]
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     stamp = dt.date.today().isoformat()
     zpath = os.path.join(HERE, "out", f"Sector_Cards_Refresh_{stamp}.zip")

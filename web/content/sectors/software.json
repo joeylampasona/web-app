@@ -1,0 +1,701 @@
+{
+ "slug": "software",
+ "title": "Software + SaaS",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "10 layers of software: CRM, IT workflow, finance and HR suites, payroll, design, databases, DevOps, vertical software, documents and chip design.",
+ "note": "2026 has been the year AI agents put per-seat software on trial. The big seat-based names fell hard: INTU -57% YTD, ORCL -51%, NOW -44%, HUBS -52%, MNDY -54%, CRM -31%. The winners were narrower: vertical software (MANH at its high, PCOR), developer tools (GTLB, FROG near highs), payroll (PCTY, PAYC) and documents (BOX, DOCU). Cybersecurity has its own series.",
+ "highlight_label": "Holding near highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "crm-front-office",
+   "name": "Crm + Front Office",
+   "tagline": "Sales and marketing tools",
+   "style": "Seat-based",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Sales, service and marketing software.",
+   "what": "Software sales and support teams live in all day. Priced per user, which is why AI agents that replace reps are a threat.",
+   "how": [
+    "Charge per user per month",
+    "Add more modules to the same customers",
+    "Add AI agents as a paid upgrade"
+   ],
+   "solid": [
+    {
+     "symbol": "CRM",
+     "role": "Salesforce: the CRM leader",
+     "binary": false
+    },
+    {
+     "symbol": "HUBS",
+     "role": "HubSpot: small-business CRM",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FRSH",
+     "role": "Freshworks: low-cost CRM",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Agentforce adoption numbers",
+    "Early-Mar earnings (CRM)"
+   ],
+   "risks": [
+    "AI agents mean fewer paid seats",
+    "HUBS -52% YTD"
+   ],
+   "read": "CRM is 16% under the 50-day, HUBS 13%. HUBS is -52% YTD.",
+   "next": "Late Feb: CRM earnings (est.)  |  Mid-Feb: HUBS (est.)"
+  },
+  {
+   "slug": "it-workflow",
+   "name": "It Workflow",
+   "tagline": "Tickets, projects, automation",
+   "style": "Seat-based",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Workflow tools for IT and project teams.",
+   "what": "Software that routes work: IT tickets, project boards, approvals and bots. Hit hardest by the idea that AI agents do the work.",
+   "how": [
+    "Per-seat licenses for IT and project teams",
+    "Expand across departments",
+    "Charge for AI agents on top"
+   ],
+   "solid": [
+    {
+     "symbol": "NOW",
+     "role": "ServiceNow: IT workflow leader",
+     "binary": false
+    },
+    {
+     "symbol": "TEAM",
+     "role": "Atlassian: Jira + Confluence",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MNDY",
+     "role": "monday.com: work boards",
+     "binary": false
+    },
+    {
+     "symbol": "ASAN",
+     "role": "Asana: project tracking",
+     "binary": false
+    },
+    {
+     "symbol": "PATH",
+     "role": "UiPath: automation bots",
+     "binary": false
+    },
+    {
+     "symbol": "PEGA",
+     "role": "Pegasystems: workflow",
+     "binary": false
+    },
+    {
+     "symbol": "NTNX",
+     "role": "Nutanix: hybrid cloud",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings (NOW)",
+    "AI agent pricing"
+   ],
+   "risks": [
+    "AI agents replace seats",
+    "NOW -44% YTD"
+   ],
+   "read": "Hardest hit: NOW is 27% under the 50-day, TEAM 21%, MNDY 19%.",
+   "next": "Late Jan: NOW earnings (est.)  |  Early Feb: TEAM (est.)"
+  },
+  {
+   "slug": "finance-hr-suites",
+   "name": "Finance + Hr Suites",
+   "tagline": "Taxes, books, payroll suites",
+   "style": "Platform",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Back-office suites for finance and HR.",
+   "what": "The suites companies and households run their money and people through: taxes, accounting, HR and ERP.",
+   "how": [
+    "Subscriptions for tax, accounting, HR",
+    "Hard to switch once installed",
+    "Upsell payments and AI assistants"
+   ],
+   "solid": [
+    {
+     "symbol": "INTU",
+     "role": "Intuit: TurboTax, QuickBooks",
+     "binary": false
+    },
+    {
+     "symbol": "WDAY",
+     "role": "Workday: HR + finance",
+     "binary": false
+    },
+    {
+     "symbol": "SAP",
+     "role": "SAP: global ERP",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "The small caps here sit in Payroll + Spend.",
+   "catalysts": [
+    "Tax season starts in Jan (INTU)",
+    "Late-Feb earnings (WDAY)"
+   ],
+   "risks": [
+    "AI tax and bookkeeping tools",
+    "INTU -57% YTD"
+   ],
+   "read": "INTU is -57% YTD and 9% under the 50-day. SAP and WDAY are 5-7% under.",
+   "next": "Late Feb: INTU, WDAY earnings (est.)  |  Late Jan: SAP (est.)"
+  },
+  {
+   "slug": "payroll-spend",
+   "name": "Payroll + Spend",
+   "tagline": "Pay people, pay bills",
+   "style": "Vertical",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Payroll and bill-pay software for mid-size firms.",
+   "what": "Payroll, HR and bill-pay for small and mid-size companies. Paid per employee and per payment, so AI does not cut the count.",
+   "how": [
+    "Charge per employee on payroll",
+    "Earn interest on client funds",
+    "Take a fee on every bill paid"
+   ],
+   "solid": [
+    {
+     "symbol": "PAYC",
+     "role": "Paycom: payroll, +64% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "PCTY",
+     "role": "Paylocity: payroll + HR",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BILL",
+     "role": "BILL: small-business bill pay",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Hiring holding up",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Rate cuts lower interest on client cash",
+    "Layoffs shrink headcount"
+   ],
+   "read": "All three are over the 50-day. PCTY is 1% from its high.",
+   "next": "Early Feb: PAYC, PCTY earnings (est.)  |  Early Feb: BILL (est.)"
+  },
+  {
+   "slug": "creative-design",
+   "name": "Creative + Design",
+   "tagline": "Design, video, 3D",
+   "style": "Seat-based",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Tools for designers, engineers and game makers.",
+   "what": "Software for design, video, architecture and game engines. AI image and video tools are now competing for the same work.",
+   "how": [
+    "Per-seat creative and engineering licenses",
+    "Game engine fees per install",
+    "Add AI generation credits"
+   ],
+   "solid": [
+    {
+     "symbol": "ADBE",
+     "role": "Adobe: Photoshop, Premiere",
+     "binary": false
+    },
+    {
+     "symbol": "ADSK",
+     "role": "Autodesk: AutoCAD, Revit",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FIG",
+     "role": "Figma: product design",
+     "binary": false
+    },
+    {
+     "symbol": "U",
+     "role": "Unity: game engine",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "ADBE earnings mid-Dec (est.)",
+    "AI credits as a new revenue line"
+   ],
+   "risks": [
+    "AI image and video tools",
+    "FIG -53% YTD"
+   ],
+   "read": "ADBE is -37% YTD. ADSK sits on the 50-day. U is 4% from its high.",
+   "next": "Mid-Dec: ADBE earnings (est.)  |  Late Feb: ADSK (est.)"
+  },
+  {
+   "slug": "databases-data-cloud",
+   "name": "Databases + Data Cloud",
+   "tagline": "Where the data lives",
+   "style": "Usage-based",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Databases and data warehouses, paid by usage.",
+   "what": "Databases and data clouds that store and query company data. Paid by how much they compute, so AI workloads can add usage.",
+   "how": [
+    "Charge by compute and storage used",
+    "AI apps need more data queries",
+    "ORCL also rents AI data centers"
+   ],
+   "solid": [
+    {
+     "symbol": "ORCL",
+     "role": "Oracle: database + AI cloud",
+     "binary": false
+    },
+    {
+     "symbol": "SNOW",
+     "role": "Snowflake: data cloud",
+     "binary": false
+    },
+    {
+     "symbol": "MDB",
+     "role": "MongoDB: app database",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ESTC",
+     "role": "Elastic: search",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "ORCL earnings mid-Dec (est.)",
+    "AI workloads lift usage"
+   ],
+   "risks": [
+    "ORCL debt for AI data centers",
+    "Usage slows if budgets tighten"
+   ],
+   "read": "ORCL is -51% YTD and 22% under the 50-day. SNOW is 3% under it.",
+   "next": "Mid-Dec: ORCL earnings (est.)  |  Late Feb: SNOW (est.)"
+  },
+  {
+   "slug": "observability-devops",
+   "name": "Observability + Devops",
+   "tagline": "Tools for software builders",
+   "style": "Usage-based",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Monitoring and developer tools.",
+   "what": "Tools developers use to ship and monitor code. More AI-written code means more code to test, store and watch.",
+   "how": [
+    "Charge per server, log or pipeline",
+    "Grow with cloud usage",
+    "AI coding adds more code to manage"
+   ],
+   "solid": [
+    {
+     "symbol": "DDOG",
+     "role": "Datadog: monitoring leader",
+     "binary": false
+    },
+    {
+     "symbol": "GTLB",
+     "role": "GitLab: DevOps platform",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DT",
+     "role": "Dynatrace: monitoring",
+     "binary": false
+    },
+    {
+     "symbol": "FROG",
+     "role": "JFrog: software supply chain",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI coding means more code",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Cloud cost cutting",
+    "DDOG 15% under the 50-day"
+   ],
+   "read": "GTLB and FROG are 2-4% from highs. DDOG is 15% under the 50-day.",
+   "next": "Early Feb: DDOG, DT (est.)  |  Mid-Feb: FROG (est.)"
+  },
+  {
+   "slug": "vertical-software",
+   "name": "Vertical Software",
+   "tagline": "One industry, done deep",
+   "style": "Vertical",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Software built for one industry.",
+   "what": "Software built for a single industry: pharma, government, warehouses, construction, insurance. Deep workflows AI cannot easily replace.",
+   "how": [
+    "Own one industry's core workflow",
+    "Very high switching costs",
+    "Price per site, contract or volume"
+   ],
+   "solid": [
+    {
+     "symbol": "VEEV",
+     "role": "Veeva: pharma",
+     "binary": false
+    },
+    {
+     "symbol": "TYL",
+     "role": "Tyler: local government",
+     "binary": false
+    },
+    {
+     "symbol": "MANH",
+     "role": "Manhattan: warehouses",
+     "binary": false
+    },
+    {
+     "symbol": "ROP",
+     "role": "Roper: software roll-up",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PCOR",
+     "role": "Procore: construction",
+     "binary": false
+    },
+    {
+     "symbol": "GWRE",
+     "role": "Guidewire: insurance",
+     "binary": false
+    },
+    {
+     "symbol": "IOT",
+     "role": "Samsara: fleets",
+     "binary": false
+    },
+    {
+     "symbol": "APPF",
+     "role": "AppFolio: property",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Sticky, mission-critical contracts",
+    "Late-Jan earnings (MANH)"
+   ],
+   "risks": [
+    "Slower IT budgets",
+    "Valuations still rich"
+   ],
+   "read": "MANH is at its high, PCOR 4% off. VEEV and GWRE are under the 50-day.",
+   "next": "Late Jan: MANH (est.)  |  Early Mar: VEEV (est.)"
+  },
+  {
+   "slug": "docs-communication",
+   "name": "Docs + Communication",
+   "tagline": "Sign, store, call, text",
+   "style": "Seat-based",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "E-signature, file storage, video and messaging.",
+   "what": "Software for signing, storing and talking: e-signatures, cloud files, video calls and texting APIs.",
+   "how": [
+    "Per-seat plans for docs and meetings",
+    "TWLO charges per message",
+    "Upsell AI search and summaries"
+   ],
+   "solid": [
+    {
+     "symbol": "DOCU",
+     "role": "DocuSign: e-signature",
+     "binary": false
+    },
+    {
+     "symbol": "ZM",
+     "role": "Zoom: video + phone",
+     "binary": false
+    },
+    {
+     "symbol": "TWLO",
+     "role": "Twilio: messaging APIs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BOX",
+     "role": "Box: content cloud",
+     "binary": false
+    },
+    {
+     "symbol": "RNG",
+     "role": "RingCentral: cloud phones",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI agreement tools (DOCU)",
+    "Early-Mar earnings (DOCU, BOX)"
+   ],
+   "risks": [
+    "Microsoft bundles rivals",
+    "TWLO 20% under the 50-day"
+   ],
+   "read": "BOX is 2% from its high, DOCU 5%. TWLO is 20% under the 50-day.",
+   "next": "Early Mar: DOCU, BOX (est.)  |  Late Feb: ZM (est.)"
+  },
+  {
+   "slug": "chip-design-software",
+   "name": "Chip Design Software",
+   "tagline": "The EDA duopoly",
+   "style": "Platform",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Software every chip is designed with.",
+   "what": "Two companies make the software used to design nearly every chip. AI chip demand drives their bookings.",
+   "how": [
+    "Multi-year licenses to chipmakers",
+    "License IP blocks for chip designs",
+    "Grow with every new AI chip"
+   ],
+   "solid": [
+    {
+     "symbol": "CDNS",
+     "role": "Cadence",
+     "binary": false
+    },
+    {
+     "symbol": "SNPS",
+     "role": "Synopsys: owns Ansys",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "A two-company duopoly; no small names worth listing.",
+   "catalysts": [
+    "AI chip design starts",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "China export limits",
+    "SNPS 9% under the 50-day"
+   ],
+   "read": "CDNS is 6% and SNPS 9% under the 50-day.",
+   "next": "Mid-Feb: CDNS, SNPS earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "IGV",
+   "issuer": "iShares",
+   "holds": "Large software: MSFT, ORCL, CRM, NOW, PLTR.",
+   "best_for": "Core software"
+  },
+  {
+   "symbol": "XSW",
+   "issuer": "SPDR",
+   "holds": "Equal-weight software, more mid caps.",
+   "best_for": "Breadth"
+  },
+  {
+   "symbol": "WCLD",
+   "issuer": "WisdomTree",
+   "holds": "Equal-weight cloud SaaS.",
+   "best_for": "Pure SaaS"
+  },
+  {
+   "symbol": "SKYY",
+   "issuer": "First Trust",
+   "holds": "Cloud infrastructure and software.",
+   "best_for": "Cloud"
+  },
+  {
+   "symbol": "CLOU",
+   "issuer": "Global X",
+   "holds": "Cloud software and services.",
+   "best_for": "Cloud SaaS"
+  }
+ ],
+ "shelf": "Leveraged software ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "ORCL",
+   "binary": false,
+   "title": "Oracle",
+   "detail": "AI cloud backlog and debt",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "ADBE",
+   "binary": false,
+   "title": "Adobe",
+   "detail": "AI credits vs AI rivals",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "NOW",
+   "binary": false,
+   "title": "ServiceNow",
+   "detail": "AI agent pricing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "SAP",
+   "binary": false,
+   "title": "SAP",
+   "detail": "ERP cloud",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "MANH",
+   "binary": false,
+   "title": "Manhattan Associates",
+   "detail": "Supply chain software",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "TEAM",
+   "binary": false,
+   "title": "Atlassian",
+   "detail": "Seats vs AI",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "DDOG",
+   "binary": false,
+   "title": "Datadog",
+   "detail": "Usage growth",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "PAYC",
+   "binary": false,
+   "title": "Paycom",
+   "detail": "Payroll",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CDNS",
+   "binary": false,
+   "title": "Cadence",
+   "detail": "Chip design bookings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "CRM",
+   "binary": false,
+   "title": "Salesforce",
+   "detail": "Agentforce",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "WDAY",
+   "binary": false,
+   "title": "Workday",
+   "detail": "HR and finance",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "INTU",
+   "binary": false,
+   "title": "Intuit",
+   "detail": "Tax season read",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "SNOW",
+   "binary": false,
+   "title": "Snowflake",
+   "detail": "Usage growth",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Mar",
+   "symbol": "DOCU",
+   "binary": false,
+   "title": "DocuSign",
+   "detail": "AI agreements",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All software earnings dates here are estimated from past timing."
+}

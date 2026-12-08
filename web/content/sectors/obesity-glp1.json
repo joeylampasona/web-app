@@ -1,0 +1,330 @@
+{
+ "slug": "obesity-glp1",
+ "title": "Obesity + GLP-1",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "5 layers of the weight-loss drug trade: the two leaders, the next-gen pipeline, telehealth, the supply chain, and the names said to lose.",
+ "note": "Lilly won 2026: its pill Foundayo was approved Apr 1, and LLY is +33% YTD, 3% from its high, while NVO is -20%. Telehealth broke: HIMS fell 45% in a month after a Q3 loss and an FDA vow to restrict copycat GLP-1 pills. The feared losers held up: MDLZ is 3% from its high and RMD sits over its 50-day. LLY and NVO also appear in Biotech.",
+ "highlight_label": "Within 5% of highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "the-leaders",
+   "name": "The Leaders",
+   "tagline": "Lilly vs Novo",
+   "style": "Leader",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "The two companies that own the market.",
+   "what": "Lilly (Zepbound, Mounjaro, the Foundayo pill) and Novo (Wegovy, Ozempic) make nearly all GLP-1 drugs. Lilly has taken the lead.",
+   "how": [
+    "Weekly shots and now daily pills",
+    "Cash-pay direct-to-patient pharmacies",
+    "Medicare and employer coverage widen the market"
+   ],
+   "solid": [
+    {
+     "symbol": "LLY",
+     "role": "Lilly: Zepbound + Foundayo pill",
+     "binary": false
+    },
+    {
+     "symbol": "NVO",
+     "role": "Novo: Wegovy, -20% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "The pure-play challengers sit in Next-Gen Pipeline.",
+   "catalysts": [
+    "Foundayo pill launch ramp",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Price cuts for coverage",
+    "NVO losing share"
+   ],
+   "read": "LLY is 3% from its high, 8% over the 50-day. NVO is 36% off its high.",
+   "next": "Early Feb: LLY, NVO earnings (est.)"
+  },
+  {
+   "slug": "next-gen-pipeline",
+   "name": "Next-gen Pipeline",
+   "tagline": "Who is third",
+   "style": "Pipeline",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Drugs aiming to be better, longer or cheaper.",
+   "what": "The next wave: monthly shots, new pills and muscle-sparing drugs. Data readouts move these stocks 30-50% in a day.",
+   "how": [
+    "Trial data drives the stock",
+    "Partnership or takeover by big pharma",
+    "Approval years away for most"
+   ],
+   "solid": [
+    {
+     "symbol": "AMGN",
+     "role": "Amgen: MariTide monthly shot",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VKTX",
+     "role": "Viking: shot + pill",
+     "binary": true
+    },
+    {
+     "symbol": "RYTM",
+     "role": "Rhythm: rare obesity",
+     "binary": false
+    },
+    {
+     "symbol": "GPCR",
+     "role": "Structure: pill, -74% YTD",
+     "binary": true
+    },
+    {
+     "symbol": "ALT",
+     "role": "Altimmune: -61% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Trial readouts",
+    "Takeovers by big pharma"
+   ],
+   "risks": [
+    "Failed or messy data",
+    "GPCR and ALT down 61-74% YTD"
+   ],
+   "read": "AMGN is 1% from its high. RYTM is 17% over the 50-day. GPCR is 15% under.",
+   "next": "Data readouts through 2027 (dates vary)"
+  },
+  {
+   "slug": "telehealth",
+   "name": "Telehealth",
+   "tagline": "Cash-pay weight loss",
+   "style": "Said to lose",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Online clinics prescribing GLP-1s.",
+   "what": "Online clinics that prescribe weight-loss drugs for cash. Copycat compounded drugs built the business; the FDA is now closing that door.",
+   "how": [
+    "Monthly subscriptions",
+    "Compounded or branded drugs",
+    "Add other treatments"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "HIMS",
+     "role": "Hims & Hers: -45% in a month",
+     "binary": true
+    }
+   ],
+   "none_note": "No solid pick here after the FDA crackdown.",
+   "catalysts": [
+    "Branded drug partnerships",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "FDA limits on copycat GLP-1s",
+    "Profit outlook cut in Q3"
+   ],
+   "read": "HIMS is 39% under the 50-day and -57% YTD.",
+   "next": "Late Feb: HIMS earnings (est.)"
+  },
+  {
+   "slug": "supply-chain",
+   "name": "Supply Chain",
+   "tagline": "Pens, vials, plants",
+   "style": "Picks + shovels",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Makers of pens, vials and manufacturing tools.",
+   "what": "Companies that supply the injection pens, vial parts and manufacturing tools behind GLP-1 drugs. Paid on volume whoever wins.",
+   "how": [
+    "Pen and vial components per dose",
+    "Lab and production equipment",
+    "Long contracts with drugmakers"
+   ],
+   "solid": [
+    {
+     "symbol": "TMO",
+     "role": "Thermo Fisher: tools + manufacturing",
+     "binary": false
+    },
+    {
+     "symbol": "WST",
+     "role": "West: injection components",
+     "binary": false
+    },
+    {
+     "symbol": "BDX",
+     "role": "Becton Dickinson: syringes",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Big, diversified names only.",
+   "catalysts": [
+    "GLP-1 volume growth",
+    "Late-Jan earnings"
+   ],
+   "risks": [
+    "Drugmakers bring work in-house",
+    "WST 6% under the 50-day"
+   ],
+   "read": "TMO and BDX are within 3% of highs. WST is 6% under the 50-day.",
+   "next": "Late Jan: TMO (est.)  |  Early Feb: BDX, WST (est.)"
+  },
+  {
+   "slug": "said-to-lose",
+   "name": "Said To Lose",
+   "tagline": "Snacks, sleep, gyms",
+   "style": "Said to lose",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "The names the market feared GLP-1s would hurt.",
+   "what": "Snack makers, sleep-apnea devices and gyms fell when GLP-1s took off. So far, most have held up.",
+   "how": [
+    "Fewer calories eaten (snacks)",
+    "Weight loss can ease sleep apnea (RMD)",
+    "Gyms could gain new members"
+   ],
+   "solid": [
+    {
+     "symbol": "MDLZ",
+     "role": "Mondelez: Oreo, 3% from high",
+     "binary": false
+    },
+    {
+     "symbol": "HSY",
+     "role": "Hershey",
+     "binary": false
+    },
+    {
+     "symbol": "RMD",
+     "role": "ResMed: CPAP",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KHC",
+     "role": "Kraft Heinz",
+     "binary": false
+    },
+    {
+     "symbol": "CAG",
+     "role": "Conagra",
+     "binary": false
+    },
+    {
+     "symbol": "PLNT",
+     "role": "Planet Fitness",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Volumes holding up",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Volumes fall as pill use grows",
+    "CAG -17% YTD"
+   ],
+   "read": "MDLZ is 3% from its high. HSY is 7% over the 50-day, RMD 1%.",
+   "next": "Late Jan: RMD (est.)  |  Early Feb: MDLZ, HSY (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XLV",
+   "issuer": "SPDR",
+   "holds": "Health care: LLY, JNJ, ABBV, UNH.",
+   "best_for": "Core health care"
+  },
+  {
+   "symbol": "IBB",
+   "issuer": "iShares",
+   "holds": "Large biotech: AMGN, VRTX, GILD.",
+   "best_for": "Large biotech"
+  },
+  {
+   "symbol": "XBI",
+   "issuer": "SPDR",
+   "holds": "Equal-weight biotech, more small caps.",
+   "best_for": "Pipeline bets"
+  },
+  {
+   "symbol": "XLP",
+   "issuer": "SPDR",
+   "holds": "Staples, incl. snack makers.",
+   "best_for": "The other side"
+  },
+  {
+   "symbol": "PBJ",
+   "issuer": "Invesco",
+   "holds": "Food and beverage companies.",
+   "best_for": "Food"
+  }
+ ],
+ "shelf": "LLYX (2x Lilly, resets daily)",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "LLY",
+   "binary": false,
+   "title": "JPM Healthcare Conference",
+   "detail": "2027 outlooks",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "LLY",
+   "binary": false,
+   "title": "Eli Lilly",
+   "detail": "Foundayo launch numbers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "NVO",
+   "binary": false,
+   "title": "Novo Nordisk",
+   "detail": "Wegovy share",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "AMGN",
+   "binary": false,
+   "title": "Amgen",
+   "detail": "MariTide update",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "HIMS",
+   "binary": false,
+   "title": "Hims & Hers",
+   "detail": "After the FDA move",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing. Trial readout dates vary."
+}

@@ -1,0 +1,318 @@
+{
+ "slug": "agriculture-food",
+ "title": "Agriculture + Food Supply",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "4 layers of the farm economy: farm equipment, crop inputs, grain traders, and protein producers.",
+ "note": "A split year for the farm economy. DE is +40% YTD and CF +51%, but the past three months turned down: ADM, BG, AGCO and ANDE fell 23-41% and sit 9-26% under their 50-day. FMC is -73% YTD. TSN is the one name in an uptrend. Corteva split into two companies this year, so its price history is not comparable and it is not on the cards.",
+ "highlight_label": "Over the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "farm-equipment",
+   "name": "Farm Equipment",
+   "tagline": "Tractors and combines",
+   "style": "Equipment",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Tractors, combines and irrigation.",
+   "what": "Makers of tractors, combines and irrigation. Farmers replace equipment when crop prices and incomes are high.",
+   "how": [
+    "Big-ticket equipment on long cycles",
+    "Precision ag software and parts",
+    "Finance arms lend to farmers"
+   ],
+   "solid": [
+    {
+     "symbol": "DE",
+     "role": "Deere: +40% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "CNH",
+     "role": "CNH: Case, New Holland",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AGCO",
+     "role": "AGCO: Fendt, Massey",
+     "binary": false
+    },
+    {
+     "symbol": "LNN",
+     "role": "Lindsay: irrigation",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Farm aid and trade deals",
+    "Mid-Feb earnings (DE)"
+   ],
+   "risks": [
+    "Low crop prices cut orders",
+    "Tariffs on steel"
+   ],
+   "read": "DE sits on the 50-day, 10% off its high. AGCO is 9% under, LNN 10%.",
+   "next": "Mid-Feb: DE earnings (est.)  |  Early Feb: AGCO, CNH (est.)"
+  },
+  {
+   "slug": "crop-inputs",
+   "name": "Crop Inputs",
+   "tagline": "Fertilizer and crop chemicals",
+   "style": "Inputs",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Fertilizer and crop protection.",
+   "what": "Nitrogen, potash and phosphate fertilizer, plus crop chemicals. Prices follow natural gas, crop prices and planted acres.",
+   "how": [
+    "Nitrogen made from natural gas (CF)",
+    "Potash and phosphate mines (NTR, MOS)",
+    "Crop chemicals by the acre (FMC)"
+   ],
+   "solid": [
+    {
+     "symbol": "CF",
+     "role": "CF Industries: nitrogen, +51% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "NTR",
+     "role": "Nutrien: potash + retail",
+     "binary": false
+    },
+    {
+     "symbol": "MOS",
+     "role": "Mosaic: phosphate",
+     "binary": false
+    },
+    {
+     "symbol": "CTVA",
+     "role": "Corteva: seeds + chemicals (split this year)",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FMC",
+     "role": "FMC: -73% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "IPI",
+     "role": "Intrepid Potash",
+     "binary": false
+    },
+    {
+     "symbol": "SMG",
+     "role": "Scotts: lawn + garden",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Spring planting orders",
+    "Corn acres outlook"
+   ],
+   "risks": [
+    "Cheap gas abroad",
+    "FMC debt and dividend cut"
+   ],
+   "read": "CF and MOS sit near the 50-day. FMC is 35% under.",
+   "next": "Mid-Feb: CF, NTR, MOS earnings (est.)"
+  },
+  {
+   "slug": "grain-traders",
+   "name": "Grain Traders",
+   "tagline": "Store, ship, crush",
+   "style": "Commodity",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Companies that move and process grain.",
+   "what": "Global grain merchants that store, ship and crush crops into oil and feed. Margins depend on crop flows and biofuel rules.",
+   "how": [
+    "Margin on moving and processing grain",
+    "Soybean crushing for oil and meal",
+    "Biofuel rules drive demand"
+   ],
+   "solid": [
+    {
+     "symbol": "ADM",
+     "role": "ADM",
+     "binary": false
+    },
+    {
+     "symbol": "BG",
+     "role": "Bunge",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ANDE",
+     "role": "Andersons: grain + ethanol",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Biofuel blending rules",
+    "Late-Jan earnings"
+   ],
+   "risks": [
+    "Trade disputes",
+    "Weak crush margins"
+   ],
+   "read": "ADM is 13% under the 50-day, BG 10%, ANDE 26%.",
+   "next": "Late Jan: ADM (est.)  |  Early Feb: BG, ANDE (est.)"
+  },
+  {
+   "slug": "protein-eggs",
+   "name": "Protein + Eggs",
+   "tagline": "Chicken, beef, eggs",
+   "style": "Food",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Meat and egg producers.",
+   "what": "Chicken, beef, pork and egg producers. Feed costs and animal prices set the margins.",
+   "how": [
+    "Margin between feed and meat prices",
+    "Branded foods steady the swings",
+    "Egg prices swing on bird flu"
+   ],
+   "solid": [
+    {
+     "symbol": "TSN",
+     "role": "Tyson Foods",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CALM",
+     "role": "Cal-Maine: eggs",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Cheap feed",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Beef cattle shortage",
+    "Bird flu"
+   ],
+   "read": "TSN is 10% over the 50-day. CALM is 3% over.",
+   "next": "Early Feb: TSN earnings (est.)  |  Early Jan: CALM (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "MOO",
+   "issuer": "VanEck",
+   "holds": "Agribusiness: DE, ZTS, NTR, ADM.",
+   "best_for": "Core ag"
+  },
+  {
+   "symbol": "DBA",
+   "issuer": "Invesco",
+   "holds": "Ag futures: corn, soybeans, sugar, cattle.",
+   "best_for": "Crop prices"
+  },
+  {
+   "symbol": "VEGI",
+   "issuer": "iShares",
+   "holds": "Ag producers and equipment.",
+   "best_for": "Ag stocks"
+  },
+  {
+   "symbol": "SOYB",
+   "issuer": "Teucrium",
+   "holds": "Soybean futures.",
+   "best_for": "Soybeans"
+  },
+  {
+   "symbol": "CORN",
+   "issuer": "Teucrium",
+   "holds": "Corn futures.",
+   "best_for": "Corn"
+  }
+ ],
+ "shelf": "WEAT (wheat futures)",
+ "calendar": [
+  {
+   "date": null,
+   "when": "~Dec 10",
+   "symbol": "",
+   "binary": false,
+   "title": "USDA WASDE crop report",
+   "detail": "Monthly supply and demand",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "",
+   "binary": false,
+   "title": "USDA final 2026 crop report",
+   "detail": "Corn and soybean totals",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "ADM",
+   "binary": false,
+   "title": "ADM",
+   "detail": "Grain margins",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "TSN",
+   "binary": false,
+   "title": "Tyson",
+   "detail": "Protein margins",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "DE",
+   "binary": false,
+   "title": "Deere",
+   "detail": "2027 equipment outlook",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CF",
+   "binary": false,
+   "title": "CF Industries",
+   "detail": "Nitrogen",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "",
+   "binary": false,
+   "title": "USDA Ag Outlook Forum",
+   "detail": "2027 planted acres",
+   "kind": "event",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Dates estimated from past timing."
+}

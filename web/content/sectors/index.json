@@ -117,5 +117,68 @@
   "part": null,
   "layers": 13,
   "dek": "13 layers of income: staples, tobacco, healthcare, utilities, REITs, telecom, energy, banks, insurers, tech, industrials, retail and high-yield lenders."
+ },
+ {
+  "slug": "software",
+  "title": "Software + SaaS",
+  "part": null,
+  "layers": 10,
+  "dek": "10 layers of software: CRM, IT workflow, finance and HR suites, payroll, design, databases, DevOps, vertical software, documents and chip design."
+ },
+ {
+  "slug": "consumer-internet",
+  "title": "Consumer Internet + E-commerce",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of the online consumer: marketplaces, commerce software, delivery, social ads, ad tech, subscriptions, and online autos and homes."
+ },
+ {
+  "slug": "travel-leisure",
+  "title": "Travel + Leisure",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of spending on experiences: airlines, cruises, hotels, online travel, casinos, online betting and live events."
+ },
+ {
+  "slug": "media-gaming",
+  "title": "Media, Streaming + Gaming",
+  "part": null,
+  "layers": 5,
+  "dek": "5 layers of media: streaming, music and audio, TV and news, video games, and movie theaters."
+ },
+ {
+  "slug": "autos-evs",
+  "title": "Autos, EVs + Robotaxi",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of the car business: automakers, EV makers, luxury and powersports, parts suppliers, aftermarket parts, dealers, and robotaxi."
+ },
+ {
+  "slug": "brands-restaurants",
+  "title": "Brands, Apparel + Restaurants",
+  "part": null,
+  "layers": 6,
+  "dek": "6 layers of consumer brands: athletic and footwear, fashion and luxury, beauty, fast casual, quick service, and sit-down dining and coffee."
+ },
+ {
+  "slug": "obesity-glp1",
+  "title": "Obesity + GLP-1",
+  "part": null,
+  "layers": 5,
+  "dek": "5 layers of the weight-loss drug trade: the two leaders, the next-gen pipeline, telehealth, the supply chain, and the names said to lose."
+ },
+ {
+  "slug": "china-em-adrs",
+  "title": "China + EM ADRs",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of US-listed emerging-market stocks: China e-commerce, China internet, China consumer, China EVs, India, Latin America, and Southeast Asia and Korea."
+ },
+ {
+  "slug": "agriculture-food",
+  "title": "Agriculture + Food Supply",
+  "part": null,
+  "layers": 4,
+  "dek": "4 layers of the farm economy: farm equipment, crop inputs, grain traders, and protein producers."
  }
 ]

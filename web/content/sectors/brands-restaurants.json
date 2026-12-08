@@ -1,0 +1,448 @@
+{
+ "slug": "brands-restaurants",
+ "title": "Brands, Apparel + Restaurants",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "6 layers of consumer brands: athletic and footwear, fashion and luxury, beauty, fast casual, quick service, and sit-down dining and coffee.",
+ "note": "Two different years. Athletic brands were crushed: LULU -54% YTD, NKE -47%, ONON -35%, DECK -27%. Restaurants did the opposite: every restaurant in the series except BROS is over its 50-day, and YUM, QSR, DRI and SBUX are within 3% of their highs. CROX (+83%) and ELF (+58%) were the standout brands.",
+ "highlight_label": "Over the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "athletic-footwear",
+   "name": "Athletic + Footwear",
+   "tagline": "Sneakers and activewear",
+   "style": "Turnaround",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Sportswear and shoe brands.",
+   "what": "Athletic apparel and footwear brands. Newer brands took share from the giants, then tariffs and slower demand hit everyone.",
+   "how": [
+    "Wholesale to stores plus own stores",
+    "Direct online orders carry margin",
+    "New products drive the cycle"
+   ],
+   "solid": [
+    {
+     "symbol": "NKE",
+     "role": "Nike: turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "LULU",
+     "role": "Lululemon: -54% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "DECK",
+     "role": "Deckers: HOKA, UGG",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ONON",
+     "role": "On: running shoes",
+     "binary": false
+    },
+    {
+     "symbol": "CROX",
+     "role": "Crocs: +83% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "BIRK",
+     "role": "Birkenstock",
+     "binary": false
+    },
+    {
+     "symbol": "UAA",
+     "role": "Under Armour",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "NKE earnings mid-Dec (est.)",
+    "Holiday sales"
+   ],
+   "risks": [
+    "Tariffs on shoes from Asia",
+    "Discounting to clear stock"
+   ],
+   "read": "CROX is 12% over the 50-day. NKE, LULU, DECK and ONON are 5-9% under.",
+   "next": "Mid-Dec: NKE earnings (est.)  |  Late Jan: DECK (est.)"
+  },
+  {
+   "slug": "fashion-luxury",
+   "name": "Fashion + Luxury",
+   "tagline": "Handbags, denim, polo",
+   "style": "Brand",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Apparel and accessories brands.",
+   "what": "Fashion and accessible luxury. Brand heat and pricing power decide who grows.",
+   "how": [
+    "Pricing power on iconic products",
+    "Own stores and online",
+    "Lower discounting lifts margins"
+   ],
+   "solid": [
+    {
+     "symbol": "RL",
+     "role": "Ralph Lauren",
+     "binary": false
+    },
+    {
+     "symbol": "TPR",
+     "role": "Tapestry: Coach",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LEVI",
+     "role": "Levi's: denim",
+     "binary": false
+    },
+    {
+     "symbol": "VFC",
+     "role": "VF: North Face, turnaround",
+     "binary": false
+    },
+    {
+     "symbol": "CPRI",
+     "role": "Capri: Michael Kors",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday sales",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Tariffs",
+    "China luxury demand"
+   ],
+   "read": "RL and TPR sit on the 50-day. CPRI is 6% under and -34% YTD.",
+   "next": "Early Feb: RL, TPR earnings (est.)"
+  },
+  {
+   "slug": "beauty",
+   "name": "Beauty",
+   "tagline": "Makeup and skincare",
+   "style": "Trend-driven",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Cosmetics brands and stores.",
+   "what": "Cosmetics brands and beauty stores. Beauty holds up when other spending slows: a small treat people keep paying for.",
+   "how": [
+    "Brands win on social media",
+    "ULTA earns on every brand it carries",
+    "Prestige vs mass pricing"
+   ],
+   "solid": [
+    {
+     "symbol": "ULTA",
+     "role": "Ulta: beauty stores",
+     "binary": false
+    },
+    {
+     "symbol": "EL",
+     "role": "Estee Lauder: turnaround",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ELF",
+     "role": "e.l.f.: +58% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday sales",
+    "Mid-Mar earnings (ULTA)"
+   ],
+   "risks": [
+    "Trends fade fast",
+    "China travel retail (EL)"
+   ],
+   "read": "All three are 7-8% over the 50-day. ELF is 6% from its high.",
+   "next": "Early Feb: EL, ELF (est.)  |  Mid-Mar: ULTA (est.)"
+  },
+  {
+   "slug": "fast-casual",
+   "name": "Fast Casual",
+   "tagline": "Bowls and burritos",
+   "style": "Traffic",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Fast casual chains.",
+   "what": "Fast casual chains: order at the counter, better food than fast food. Growth comes from opening stores and same-store traffic.",
+   "how": [
+    "Open new stores fast",
+    "Same-store sales from traffic",
+    "Digital orders and loyalty"
+   ],
+   "solid": [
+    {
+     "symbol": "CMG",
+     "role": "Chipotle",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CAVA",
+     "role": "CAVA",
+     "binary": false
+    },
+    {
+     "symbol": "SG",
+     "role": "Sweetgreen: +100% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "SHAK",
+     "role": "Shake Shack",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Early-Feb earnings",
+    "New store openings"
+   ],
+   "risks": [
+    "Traffic slows with jobs",
+    "Beef and labor costs"
+   ],
+   "read": "SG is 20% over the 50-day, CMG 14%. CAVA is still 38% off its high.",
+   "next": "Early Feb: CMG (est.)  |  Late Feb: CAVA, SG (est.)"
+  },
+  {
+   "slug": "quick-service",
+   "name": "Quick Service",
+   "tagline": "Burgers, pizza, chicken",
+   "style": "Traffic",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Fast food franchisors.",
+   "what": "Fast food brands that mostly franchise. Franchise fees make earnings steady; value menus fight for traffic.",
+   "how": [
+    "Royalties from franchisees",
+    "Value menus drive visits",
+    "Delivery adds orders"
+   ],
+   "solid": [
+    {
+     "symbol": "MCD",
+     "role": "McDonald's",
+     "binary": false
+    },
+    {
+     "symbol": "YUM",
+     "role": "Yum: Taco Bell, KFC",
+     "binary": false
+    },
+    {
+     "symbol": "QSR",
+     "role": "Restaurant Brands: Burger King",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DPZ",
+     "role": "Domino's",
+     "binary": false
+    },
+    {
+     "symbol": "WING",
+     "role": "Wingstop",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Value menu traffic",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Low-income diners cut back",
+    "Price wars"
+   ],
+   "read": "All five are 7-12% over the 50-day. YUM and QSR are within 3% of highs.",
+   "next": "Early Feb: MCD, YUM, QSR (est.)  |  Late Feb: DPZ, WING (est.)"
+  },
+  {
+   "slug": "sit-down-coffee",
+   "name": "Sit-down + Coffee",
+   "tagline": "Steakhouses and lattes",
+   "style": "Traffic",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Casual dining and coffee chains.",
+   "what": "Sit-down restaurants and coffee chains. Higher checks, more labor, and loyal regulars.",
+   "how": [
+    "Same-store sales and new units",
+    "Loyalty apps (SBUX)",
+    "Value pricing keeps traffic"
+   ],
+   "solid": [
+    {
+     "symbol": "DRI",
+     "role": "Darden: Olive Garden",
+     "binary": false
+    },
+    {
+     "symbol": "TXRH",
+     "role": "Texas Roadhouse",
+     "binary": false
+    },
+    {
+     "symbol": "SBUX",
+     "role": "Starbucks: turnaround",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BROS",
+     "role": "Dutch Bros: -41% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "DRI earnings mid-Dec (est.)",
+    "SBUX turnaround progress"
+   ],
+   "risks": [
+    "Beef prices (TXRH)",
+    "Coffee costs"
+   ],
+   "read": "DRI and SBUX are within 3% of highs. BROS is 6% under the 50-day.",
+   "next": "Mid-Dec: DRI earnings (est.)  |  Late Jan: SBUX (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XRT",
+   "issuer": "SPDR",
+   "holds": "Equal-weight retail.",
+   "best_for": "Broad retail"
+  },
+  {
+   "symbol": "XLY",
+   "issuer": "SPDR",
+   "holds": "Consumer discretionary: AMZN, TSLA, MCD.",
+   "best_for": "Big consumer"
+  },
+  {
+   "symbol": "PEJ",
+   "issuer": "Invesco",
+   "holds": "Leisure: restaurants, hotels, events.",
+   "best_for": "Restaurants"
+  },
+  {
+   "symbol": "FDN",
+   "issuer": "First Trust",
+   "holds": "Internet, for online retail.",
+   "best_for": "Online"
+  },
+  {
+   "symbol": "XLP",
+   "issuer": "SPDR",
+   "holds": "Staples: food, beverage, household.",
+   "best_for": "Defensive"
+  }
+ ],
+ "shelf": "Leveraged retail ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "NKE",
+   "binary": false,
+   "title": "Nike",
+   "detail": "Turnaround read",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "DRI",
+   "binary": false,
+   "title": "Darden",
+   "detail": "Casual dining traffic",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "",
+   "binary": false,
+   "title": "Holiday retail sales",
+   "detail": "December spending",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "SBUX",
+   "binary": false,
+   "title": "Starbucks",
+   "detail": "Turnaround",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "MCD",
+   "binary": false,
+   "title": "McDonald's",
+   "detail": "Traffic",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "CMG",
+   "binary": false,
+   "title": "Chipotle",
+   "detail": "Same-store sales",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "RL",
+   "binary": false,
+   "title": "Ralph Lauren",
+   "detail": "Holiday quarter",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "CAVA",
+   "binary": false,
+   "title": "CAVA",
+   "detail": "Store growth",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

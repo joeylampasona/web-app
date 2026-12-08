@@ -1337,3 +1337,14 @@ button.ticker-link.sx-sym { text-decoration: underline; text-decoration-color: v
   .sx-pager-mid { display: none; }
   .sx-line-cap span:nth-child(2) { display: none; }
 }
+
+/* Sector research views: series, rotation, earnings ahead, new listings. */
+.sx-tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); width: fit-content; max-width: 100%; }
+.sx-tab {
+  padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--text-secondary); text-decoration: none;
+  border-right: 1px solid var(--border-strong);
+}
+.sx-tab:last-child { border-right: 0; }
+.sx-tab:hover { color: var(--text-primary); background: var(--surface-2); }
+.sx-tab.is-on { background: var(--brand); color: var(--on-brand); }
+.sx-table-wrap { overflow-x: auto; }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { SectorMovers, SectorSeries } from "@/components/SectorSeries";
+import { SectorsNav } from "@/components/SectorsNav";
 import { getMeta, hasData } from "@/lib/data";
 import { shortDate } from "@/lib/format";
 import { SITE_NAME } from "@/lib/copy";
@@ -23,6 +24,7 @@ export default function SectorsPage() {
           The writing is dated; every number moves with tonight&apos;s close.
         </p>
       </header>
+      <SectorsNav active="/sectors" />
 
       <section className="stack" style={{ gap: "var(--gap-md)" }}>
         <div className="ruled-head"><h2>The series</h2><span className="kicker">Equal-weight baskets · {shortDate(asOf)} close</span></div>

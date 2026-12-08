@@ -1,0 +1,502 @@
+{
+ "slug": "consumer-internet",
+ "title": "Consumer Internet + E-commerce",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "7 layers of the online consumer: marketplaces, commerce software, delivery, social ads, ad tech, subscriptions, and online autos and homes.",
+ "note": "A flat year for the group: FDN is about unchanged YTD. The spread inside it is wide. CART, MTCH and ETSY are up 26-45% YTD, while RDDT (-59%), TTD (-60%) and Z (-56%) collapsed. APP and TTD bounced 20% in the past month. Online travel sits in Travel + Leisure, China's platforms in China + EM ADRs.",
+ "highlight_label": "Over the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "marketplaces",
+   "name": "Marketplaces",
+   "tagline": "Where people shop online",
+   "style": "Platform",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Online stores and marketplaces.",
+   "what": "The big online marketplaces. They earn from product margins, merchant fees, ads and fast shipping memberships.",
+   "how": [
+    "Take a cut of every order",
+    "Ads from merchants",
+    "Lock in shoppers with memberships"
+   ],
+   "solid": [
+    {
+     "symbol": "AMZN",
+     "role": "Amazon: US e-commerce leader",
+     "binary": false
+    },
+    {
+     "symbol": "MELI",
+     "role": "MercadoLibre: Latin America",
+     "binary": false
+    },
+    {
+     "symbol": "EBAY",
+     "role": "eBay: resale + collectibles",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ETSY",
+     "role": "Etsy: handmade, +45% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "CPNG",
+     "role": "Coupang: Korea",
+     "binary": false
+    },
+    {
+     "symbol": "W",
+     "role": "Wayfair: furniture",
+     "binary": false
+    },
+    {
+     "symbol": "CHWY",
+     "role": "Chewy: pet supplies",
+     "binary": false
+    },
+    {
+     "symbol": "RVLV",
+     "role": "Revolve: fashion",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday sales data",
+    "Late-Jan earnings (AMZN)"
+   ],
+   "risks": [
+    "Tariffs on imported goods",
+    "Shoppers trading down"
+   ],
+   "read": "AMZN sits 2% over the 50-day. MELI is 11% under, W 13% under.",
+   "next": "Late Jan: AMZN earnings (est.)  |  Late Feb: MELI, EBAY (est.)"
+  },
+  {
+   "slug": "commerce-software",
+   "name": "Commerce Software",
+   "tagline": "Tools for online stores",
+   "style": "Transaction",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Software that runs other people's stores.",
+   "what": "Software and payments that power online stores for brands and small merchants. Paid on subscriptions plus a cut of sales.",
+   "how": [
+    "Store software subscriptions",
+    "A cut of payments processed",
+    "Cross-border checkout fees"
+   ],
+   "solid": [
+    {
+     "symbol": "SHOP",
+     "role": "Shopify: store platform",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "GLBE",
+     "role": "Global-e: cross-border",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday volume (Black Friday data)",
+    "Mid-Feb earnings (SHOP)"
+   ],
+   "risks": [
+    "Tariffs hit small merchants",
+    "Payments margin pressure"
+   ],
+   "read": "SHOP is 2% under the 50-day, +9% in 3 months. GLBE is 6% under.",
+   "next": "Mid-Feb: SHOP, GLBE earnings (est.)"
+  },
+  {
+   "slug": "delivery-rides",
+   "name": "Delivery + Rides",
+   "tagline": "Gig apps",
+   "style": "Transaction",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Food, grocery and ride apps.",
+   "what": "Apps that match drivers with orders and rides. Paid a fee on every trip or delivery, plus ads and memberships.",
+   "how": [
+    "Take a fee on every order or ride",
+    "Memberships for free delivery",
+    "Ads inside the app"
+   ],
+   "solid": [
+    {
+     "symbol": "DASH",
+     "role": "DoorDash: delivery leader",
+     "binary": false
+    },
+    {
+     "symbol": "UBER",
+     "role": "Uber: rides + delivery",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CART",
+     "role": "Instacart: groceries, +26% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "LYFT",
+     "role": "Lyft: US rides",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Robotaxi partnerships",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Robotaxis could cut out the app",
+    "Driver pay rules"
+   ],
+   "read": "UBER is 8% under the 50-day and -24% YTD. CART is 5% over it.",
+   "next": "Early Feb: UBER, DASH, LYFT earnings (est.)"
+  },
+  {
+   "slug": "social-search-ads",
+   "name": "Social + Search Ads",
+   "tagline": "Attention, priced by the click",
+   "style": "Ad-driven",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Social and search platforms paid by ads.",
+   "what": "Social apps and search engines that earn ads against attention. AI is changing both how ads are made and how people search.",
+   "how": [
+    "Ads against time spent",
+    "AI targeting lifts ad prices",
+    "Search ads on every query"
+   ],
+   "solid": [
+    {
+     "symbol": "META",
+     "role": "Meta: Facebook, Instagram",
+     "binary": false
+    },
+    {
+     "symbol": "GOOGL",
+     "role": "Alphabet: Google Search, YouTube",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PINS",
+     "role": "Pinterest",
+     "binary": false
+    },
+    {
+     "symbol": "SNAP",
+     "role": "Snap",
+     "binary": false
+    },
+    {
+     "symbol": "RDDT",
+     "role": "Reddit: -59% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings",
+    "AI ad tools lift prices"
+   ],
+   "risks": [
+    "AI chat replaces search",
+    "RDDT 20% under the 50-day"
+   ],
+   "read": "META sits on the 50-day. GOOGL is 7% under. RDDT is 20% under.",
+   "next": "Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)"
+  },
+  {
+   "slug": "ad-tech",
+   "name": "Ad Tech",
+   "tagline": "The pipes ads run through",
+   "style": "Ad-driven",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Software that places ads.",
+   "what": "Software that places ads for brands across apps, sites and TV. Paid as a cut of the ad spend.",
+   "how": [
+    "Take a cut of every ad dollar",
+    "AI picks which ad wins",
+    "Grow with connected TV"
+   ],
+   "solid": [
+    {
+     "symbol": "APP",
+     "role": "AppLovin: app ads",
+     "binary": false
+    },
+    {
+     "symbol": "TTD",
+     "role": "Trade Desk: open-web ads",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Small ad tech names are too thin to list.",
+   "catalysts": [
+    "Both up 20% in a month",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Amazon's ad business competes",
+    "TTD -60% YTD"
+   ],
+   "read": "APP is 31% over the 50-day, TTD 13% over. Both are still -38% to -60% YTD.",
+   "next": "Mid-Feb: APP, TTD earnings (est.)"
+  },
+  {
+   "slug": "apps-subscriptions",
+   "name": "Apps + Subscriptions",
+   "tagline": "Paid apps people keep",
+   "style": "Platform",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Dating and learning apps paid monthly.",
+   "what": "Consumer apps that charge a monthly subscription: dating and language learning.",
+   "how": [
+    "Monthly subscriptions",
+    "Pay more for premium features",
+    "AI features raise prices"
+   ],
+   "solid": [
+    {
+     "symbol": "MTCH",
+     "role": "Match: Tinder, Hinge",
+     "binary": false
+    },
+    {
+     "symbol": "DUOL",
+     "role": "Duolingo: languages",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BMBL",
+     "role": "Bumble: +66% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Paying-user growth",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "Users leaving dating apps",
+    "AI tutors compete with DUOL"
+   ],
+   "read": "All three are over the 50-day. BMBL is at its high, MTCH 8% off.",
+   "next": "Early Feb: MTCH (est.)  |  Late Feb: DUOL (est.)"
+  },
+  {
+   "slug": "online-autos-homes",
+   "name": "Online Autos + Homes",
+   "tagline": "Big-ticket purchases, online",
+   "style": "Turnaround",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Online car dealers and home search.",
+   "what": "Online used-car retailers and home search sites. Tied to interest rates and big-ticket spending.",
+   "how": [
+    "Margin on every car (CVNA)",
+    "Ads from agents and landlords (Z, CSGP)",
+    "Rate cuts help both"
+   ],
+   "solid": [
+    {
+     "symbol": "CVNA",
+     "role": "Carvana: online used cars",
+     "binary": false
+    },
+    {
+     "symbol": "Z",
+     "role": "Zillow: home search",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CSGP",
+     "role": "CoStar: Homes.com + data",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate cuts",
+    "Spring housing season"
+   ],
+   "risks": [
+    "High mortgage rates",
+    "Z -56% YTD"
+   ],
+   "read": "CVNA is 16% over the 50-day. Z and CSGP are 51-61% under their highs.",
+   "next": "Mid-Feb: CVNA, Z earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "FDN",
+   "issuer": "First Trust",
+   "holds": "US internet leaders: AMZN, META, GOOGL.",
+   "best_for": "Core internet"
+  },
+  {
+   "symbol": "ONLN",
+   "issuer": "ProShares",
+   "holds": "Online retail: AMZN, BABA, CPNG, EBAY.",
+   "best_for": "E-commerce"
+  },
+  {
+   "symbol": "IBUY",
+   "issuer": "Amplify",
+   "holds": "Equal-weight online retail.",
+   "best_for": "Breadth"
+  },
+  {
+   "symbol": "EMQQ",
+   "issuer": "EMQQ",
+   "holds": "Emerging-market internet.",
+   "best_for": "Global"
+  },
+  {
+   "symbol": "XLC",
+   "issuer": "SPDR",
+   "holds": "Communication services: META, GOOGL.",
+   "best_for": "Big ads"
+  }
+ ],
+ "shelf": "Leveraged internet ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "",
+   "binary": false,
+   "title": "December retail sales",
+   "detail": "Holiday spending read",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "META",
+   "binary": false,
+   "title": "Meta",
+   "detail": "Ad spending",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "GOOGL",
+   "binary": false,
+   "title": "Alphabet",
+   "detail": "Search and YouTube ads",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "AMZN",
+   "binary": false,
+   "title": "Amazon",
+   "detail": "Holiday quarter",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "UBER",
+   "binary": false,
+   "title": "Uber",
+   "detail": "Rides and robotaxi",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "DASH",
+   "binary": false,
+   "title": "DoorDash",
+   "detail": "Delivery volume",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "SHOP",
+   "binary": false,
+   "title": "Shopify",
+   "detail": "Holiday volume",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "APP",
+   "binary": false,
+   "title": "AppLovin",
+   "detail": "App ads",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "TTD",
+   "binary": false,
+   "title": "Trade Desk",
+   "detail": "Open-web ads",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CVNA",
+   "binary": false,
+   "title": "Carvana",
+   "detail": "Used car units",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "MELI",
+   "binary": false,
+   "title": "MercadoLibre",
+   "detail": "Latin America",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

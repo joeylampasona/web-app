@@ -1,0 +1,363 @@
+{
+ "slug": "media-gaming",
+ "title": "Media, Streaming + Gaming",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "5 layers of media: streaming, music and audio, TV and news, video games, and movie theaters.",
+ "note": "A sharp turn in the past month: DIS is +16% and at its high, SPOT 1% from its high, RBLX +46%, CHTR +53%, CMCSA +12%. NFLX is the outlier at -37% YTD and 7% under its 50-day. EA was taken private and Roku is no longer listed, so neither is here. Live events (LYV, TKO) sit in Travel + Leisure.",
+ "highlight_label": "Over the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "streaming",
+   "name": "Streaming",
+   "tagline": "Who wins the TV screen",
+   "style": "Subscription",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Streaming video services.",
+   "what": "Streaming services paid monthly, now adding ads and live sports. Scale and a library of hits decide the winners.",
+   "how": [
+    "Monthly subscriptions",
+    "Cheaper ad-supported tiers",
+    "Live sports to cut churn"
+   ],
+   "solid": [
+    {
+     "symbol": "NFLX",
+     "role": "Netflix: global leader",
+     "binary": false
+    },
+    {
+     "symbol": "DIS",
+     "role": "Disney: parks + streaming",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SKYD",
+     "role": "Skydance: Paramount + CBS",
+     "binary": false
+    },
+    {
+     "symbol": "FUBO",
+     "role": "Fubo: live TV",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Ad tier growth",
+    "Live sports rights"
+   ],
+   "risks": [
+    "Sports rights costs keep rising",
+    "NFLX -37% YTD"
+   ],
+   "read": "DIS is at its high, 15% over the 50-day. NFLX is 7% under and -37% YTD.",
+   "next": "Mid-Jan: NFLX earnings (est.)  |  Early Feb: DIS (est.)"
+  },
+  {
+   "slug": "music-audio",
+   "name": "Music + Audio",
+   "tagline": "Every stream pays",
+   "style": "Subscription",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Streaming music, labels and radio.",
+   "what": "Music streaming, record labels and satellite radio. Labels earn on every stream; Spotify now earns more by raising prices.",
+   "how": [
+    "Subscriptions and price increases",
+    "Royalties on every stream (WMG)",
+    "Ads on free tiers and podcasts"
+   ],
+   "solid": [
+    {
+     "symbol": "SPOT",
+     "role": "Spotify: 1% from its high",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "WMG",
+     "role": "Warner Music",
+     "binary": false
+    },
+    {
+     "symbol": "SIRI",
+     "role": "SiriusXM: +62% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Price increases",
+    "Early-Feb earnings (SPOT)"
+   ],
+   "risks": [
+    "AI-made music floods streams",
+    "Label royalty fights"
+   ],
+   "read": "SPOT is 1% from its high. WMG and SIRI are 8-10% over the 50-day.",
+   "next": "Early Feb: SPOT, WMG (est.)  |  Late Jan: SIRI (est.)"
+  },
+  {
+   "slug": "tv-cable-news",
+   "name": "TV, Cable + News",
+   "tagline": "The old guard",
+   "style": "Legacy",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Cable, broadcast TV and news.",
+   "what": "Cable networks, broadband and newspapers. Cord cutting shrinks TV; broadband, sports and digital news subscriptions are what grow.",
+   "how": [
+    "Broadband and TV bills (CMCSA, CHTR)",
+    "Ads and fees for TV channels",
+    "Digital news subscriptions (NYT)"
+   ],
+   "solid": [
+    {
+     "symbol": "CMCSA",
+     "role": "Comcast: broadband + NBC",
+     "binary": false
+    },
+    {
+     "symbol": "FOXA",
+     "role": "Fox: news + sports",
+     "binary": false
+    },
+    {
+     "symbol": "NYT",
+     "role": "New York Times",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CHTR",
+     "role": "Charter: +53% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "NWSA",
+     "role": "News Corp",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Broadband pricing",
+    "Late-Jan earnings"
+   ],
+   "risks": [
+    "Cord cutting",
+    "Wireless broadband competition"
+   ],
+   "read": "CHTR is 43% over the 50-day after a 53% month. CMCSA is 16% over.",
+   "next": "Late Jan: CMCSA, CHTR earnings (est.)  |  Early Feb: FOXA, NYT (est.)"
+  },
+  {
+   "slug": "video-games",
+   "name": "Video Games",
+   "tagline": "Hits and platforms",
+   "style": "Hit-driven",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Game publishers and platforms.",
+   "what": "Game publishers live on big releases; platforms like Roblox take a cut of what players spend inside games.",
+   "how": [
+    "Big releases drive the year",
+    "In-game spending never stops",
+    "Platforms take a cut of creators' earnings"
+   ],
+   "solid": [
+    {
+     "symbol": "TTWO",
+     "role": "Take-Two: GTA VI",
+     "binary": false
+    },
+    {
+     "symbol": "SONY",
+     "role": "Sony: PlayStation",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RBLX",
+     "role": "Roblox: +46% in a month",
+     "binary": false
+    },
+    {
+     "symbol": "GENI",
+     "role": "Genius Sports: sports data",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "GTA VI launch-window sales (Nov 19 date)",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Slow year after a mega-hit",
+    "Child safety rules (RBLX)"
+   ],
+   "read": "RBLX is 37% over the 50-day after a 46% month. TTWO is 12% over.",
+   "next": "Early Feb: TTWO, RBLX earnings (est.)"
+  },
+  {
+   "slug": "movie-theaters",
+   "name": "Movie Theaters",
+   "tagline": "The big screen",
+   "style": "Hit-driven",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Theaters and premium screens.",
+   "what": "Movie theaters and premium-format screens. Attendance lives and dies on the release slate.",
+   "how": [
+    "Ticket revenue split with studios",
+    "Food and drinks carry margins",
+    "Premium screens charge more (IMAX)"
+   ],
+   "solid": [
+    {
+     "symbol": "IMAX",
+     "role": "IMAX: premium screens",
+     "binary": false
+    },
+    {
+     "symbol": "CNK",
+     "role": "Cinemark: +67% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AMC",
+     "role": "AMC: debt-heavy, +108% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday box office",
+    "2027 release slate"
+   ],
+   "risks": [
+    "Streaming windows shrink",
+    "AMC's debt"
+   ],
+   "read": "CNK and IMAX sit on the 50-day. AMC is +108% YTD.",
+   "next": "Holiday box office  |  Late Feb: IMAX, CNK earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "XLC",
+   "issuer": "SPDR",
+   "holds": "Communication services: META, GOOGL, NFLX, DIS.",
+   "best_for": "Core media"
+  },
+  {
+   "symbol": "ESPO",
+   "issuer": "VanEck",
+   "holds": "Video game and esports companies.",
+   "best_for": "Games"
+  },
+  {
+   "symbol": "HERO",
+   "issuer": "Global X",
+   "holds": "Video games and esports.",
+   "best_for": "Games"
+  },
+  {
+   "symbol": "PEJ",
+   "issuer": "Invesco",
+   "holds": "Leisure and entertainment.",
+   "best_for": "Entertainment"
+  },
+  {
+   "symbol": "FDN",
+   "issuer": "First Trust",
+   "holds": "Internet, incl. NFLX.",
+   "best_for": "Streaming"
+  }
+ ],
+ "shelf": "Leveraged media ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Late Dec",
+   "symbol": "",
+   "binary": false,
+   "title": "Holiday box office",
+   "detail": "Theater attendance read",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "NFLX",
+   "binary": false,
+   "title": "Netflix",
+   "detail": "Opens media earnings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CMCSA",
+   "binary": false,
+   "title": "Comcast",
+   "detail": "Broadband adds",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "DIS",
+   "binary": false,
+   "title": "Disney",
+   "detail": "Parks and streaming",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "SPOT",
+   "binary": false,
+   "title": "Spotify",
+   "detail": "Subscribers and pricing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "TTWO",
+   "binary": false,
+   "title": "Take-Two",
+   "detail": "GTA VI timing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "RBLX",
+   "binary": false,
+   "title": "Roblox",
+   "detail": "Bookings",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

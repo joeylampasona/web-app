@@ -1,0 +1,451 @@
+{
+ "slug": "china-em-adrs",
+ "title": "China + EM ADRs",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "7 layers of US-listed emerging-market stocks: China e-commerce, China internet, China consumer, China EVs, India, Latin America, and Southeast Asia and Korea.",
+ "note": "China's internet names had a bad year: KWEB -38% YTD, BIDU -57%, BABA -43%, BILI -53%, and the EV makers fell 38-61%. India was the strong corner: IBN sits at its high and INDA is 3% from its high. Latin American fintech (NU, STNE, PAGS) is under its 50-day. US-listed ADRs carry delisting and capital-control risks that US stocks do not.",
+ "highlight_label": "Over the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "china-e-commerce",
+   "name": "China E-commerce",
+   "tagline": "Taobao, Temu, JD",
+   "style": "Policy-driven",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "China's online shopping giants.",
+   "what": "China's largest online retailers, plus PDD's Temu abroad. Price wars at home and tariffs on cheap parcels abroad hit margins.",
+   "how": [
+    "Marketplace fees and ads",
+    "Cloud and AI (BABA)",
+    "Temu ships direct to US shoppers (PDD)"
+   ],
+   "solid": [
+    {
+     "symbol": "BABA",
+     "role": "Alibaba: e-commerce + cloud",
+     "binary": false
+    },
+    {
+     "symbol": "PDD",
+     "role": "PDD: Pinduoduo + Temu",
+     "binary": false
+    },
+    {
+     "symbol": "JD",
+     "role": "JD.com",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "The big three cover it.",
+   "catalysts": [
+    "China stimulus",
+    "Singles Day and Q4 results"
+   ],
+   "risks": [
+    "Price war at home",
+    "US tariffs on small parcels"
+   ],
+   "read": "PDD is 10% over the 50-day. BABA is 12% under and -43% YTD.",
+   "next": "Mid-Feb: BABA earnings (est.)  |  Mid-Mar: PDD, JD (est.)"
+  },
+  {
+   "slug": "china-internet-games",
+   "name": "China Internet + Games",
+   "tagline": "Search, games, music, video",
+   "style": "Policy-driven",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Search, gaming, music and video platforms.",
+   "what": "Search, gaming, music and video platforms. Game approvals and ad spending decide the year.",
+   "how": [
+    "Ads and search (BIDU)",
+    "Game licenses (NTES)",
+    "Music subscriptions (TME)"
+   ],
+   "solid": [
+    {
+     "symbol": "NTES",
+     "role": "NetEase: games",
+     "binary": false
+    },
+    {
+     "symbol": "BIDU",
+     "role": "Baidu: search + AI, -57% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TME",
+     "role": "Tencent Music",
+     "binary": false
+    },
+    {
+     "symbol": "BILI",
+     "role": "Bilibili: video",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Game approvals",
+    "AI model launches"
+   ],
+   "risks": [
+    "Regulation",
+    "Weak ad market"
+   ],
+   "read": "TME is 14% over the 50-day. BIDU is 18% under, NTES 10% under.",
+   "next": "Late Feb: BIDU, NTES earnings (est.)"
+  },
+  {
+   "slug": "china-consumer-services",
+   "name": "China Consumer + Services",
+   "tagline": "Homes, fast food, travel, parcels",
+   "style": "Value",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Consumer services inside China.",
+   "what": "Businesses that live on Chinese household spending: home sales, fast food, travel and parcel delivery.",
+   "how": [
+    "Home deal fees (BEKE)",
+    "KFC and Pizza Hut in China (YUMC)",
+    "Parcel volumes (ZTO)"
+   ],
+   "solid": [
+    {
+     "symbol": "YUMC",
+     "role": "Yum China",
+     "binary": false
+    },
+    {
+     "symbol": "ZTO",
+     "role": "ZTO Express: parcels",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BEKE",
+     "role": "KE Holdings: homes",
+     "binary": false
+    },
+    {
+     "symbol": "TCOM",
+     "role": "Trip.com: travel",
+     "binary": false
+    },
+    {
+     "symbol": "FUTU",
+     "role": "Futu: online brokerage",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Property stimulus",
+    "Travel demand"
+   ],
+   "risks": [
+    "Property slump",
+    "Consumer confidence"
+   ],
+   "read": "BEKE is 5% from its high. YUMC is 10% over the 50-day.",
+   "next": "Early Feb: YUMC (est.)  |  Mid-Mar: BEKE, ZTO (est.)"
+  },
+  {
+   "slug": "china-evs",
+   "name": "China EVs",
+   "tagline": "Price-war carmakers",
+   "style": "Speculative",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Chinese EV makers listed in the US.",
+   "what": "Chinese EV startups competing with BYD in a brutal price war. Deliveries come out monthly.",
+   "how": [
+    "EV deliveries in China, then Europe",
+    "Monthly delivery numbers move the stock",
+    "Raise cash to fund losses"
+   ],
+   "solid": [
+    {
+     "symbol": "LI",
+     "role": "Li Auto: hybrids",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "NIO",
+     "role": "NIO: -56% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "XPEV",
+     "role": "XPeng: -61% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Monthly deliveries (1st of month)",
+    "Price-war truce"
+   ],
+   "risks": [
+    "Price war with BYD",
+    "Cash burn (NIO)"
+   ],
+   "read": "NIO is 25% under the 50-day, XPEV 15%. LI is 6% under.",
+   "next": "Jan 1: December deliveries"
+  },
+  {
+   "slug": "india",
+   "name": "India",
+   "tagline": "Banks and IT services",
+   "style": "Growth",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "India's banks and IT services.",
+   "what": "India's largest private banks and IT service firms. Credit growth drives the banks; global tech budgets drive IT services.",
+   "how": [
+    "Loan growth in a fast-growing economy",
+    "IT services billed by the hour",
+    "Rupee moves affect US returns"
+   ],
+   "solid": [
+    {
+     "symbol": "IBN",
+     "role": "ICICI Bank: at its high",
+     "binary": false
+    },
+    {
+     "symbol": "HDB",
+     "role": "HDFC Bank",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "INFY",
+     "role": "Infosys: IT services",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate cuts in India",
+    "Mid-Jan earnings"
+   ],
+   "risks": [
+    "Rupee weakness",
+    "AI cuts IT services demand"
+   ],
+   "read": "IBN is at its high, 19% over the 50-day. HDB is 17% over, INFY 12%.",
+   "next": "Mid-Jan: INFY, HDB, IBN earnings (est.)"
+  },
+  {
+   "slug": "latin-america",
+   "name": "Latin America",
+   "tagline": "Fintech and e-commerce",
+   "style": "Growth",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Latin America's digital winners.",
+   "what": "Latin America's e-commerce and digital banking leaders. Fast growth, but tied to Brazil's rates and currency.",
+   "how": [
+    "Marketplace plus payments (MELI)",
+    "Digital bank accounts and cards (NU)",
+    "Merchant payments (STNE, PAGS)"
+   ],
+   "solid": [
+    {
+     "symbol": "MELI",
+     "role": "MercadoLibre",
+     "binary": false
+    },
+    {
+     "symbol": "NU",
+     "role": "Nu: digital bank",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "STNE",
+     "role": "StoneCo",
+     "binary": false
+    },
+    {
+     "symbol": "PAGS",
+     "role": "PagSeguro",
+     "binary": false
+    },
+    {
+     "symbol": "GLOB",
+     "role": "Globant: IT services",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Brazil rate cuts",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "Brazil's currency and rates",
+    "Credit losses"
+   ],
+   "read": "Under the 50-day: MELI 11%, NU 8%, STNE 20%. GLOB is 10% over.",
+   "next": "Late Feb: MELI, NU earnings (est.)"
+  },
+  {
+   "slug": "southeast-asia-korea",
+   "name": "Southeast Asia + Korea",
+   "tagline": "Shopee and Coupang",
+   "style": "Growth",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "E-commerce and gaming in SE Asia and Korea.",
+   "what": "Sea runs Shopee, Garena games and a digital bank across Southeast Asia; Coupang is Korea's Amazon.",
+   "how": [
+    "Marketplace fees and ads",
+    "Gaming (Sea's Free Fire)",
+    "Fast delivery memberships (CPNG)"
+   ],
+   "solid": [
+    {
+     "symbol": "SE",
+     "role": "Sea: Shopee + Garena",
+     "binary": false
+    },
+    {
+     "symbol": "CPNG",
+     "role": "Coupang: Korea",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "The two leaders cover it.",
+   "catalysts": [
+    "Shopee margin gains",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "Competition from TikTok Shop",
+    "SE -44% YTD"
+   ],
+   "read": "CPNG is 14% over the 50-day. SE is 8% under and -44% YTD.",
+   "next": "Late Feb: CPNG (est.)  |  Early Mar: SE (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "KWEB",
+   "issuer": "KraneShares",
+   "holds": "China internet: BABA, PDD, Tencent.",
+   "best_for": "China internet"
+  },
+  {
+   "symbol": "FXI",
+   "issuer": "iShares",
+   "holds": "China large caps, banks heavy.",
+   "best_for": "China large caps"
+  },
+  {
+   "symbol": "MCHI",
+   "issuer": "iShares",
+   "holds": "Broad China.",
+   "best_for": "Broad China"
+  },
+  {
+   "symbol": "INDA",
+   "issuer": "iShares",
+   "holds": "Broad India.",
+   "best_for": "India"
+  },
+  {
+   "symbol": "EEM",
+   "issuer": "iShares",
+   "holds": "Emerging markets: TSMC, Tencent, Samsung.",
+   "best_for": "Broad EM"
+  }
+ ],
+ "shelf": "EWZ (Brazil)  |  EMQQ (EM internet)  |  YINN (3x China: trade only)",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "",
+   "binary": false,
+   "title": "China Central Economic Work Conference",
+   "detail": "2027 policy priorities",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Jan 1",
+   "symbol": "NIO",
+   "binary": false,
+   "title": "December EV deliveries",
+   "detail": "NIO, XPEV, LI monthly numbers",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "IBN",
+   "binary": false,
+   "title": "India bank earnings",
+   "detail": "ICICI, HDFC",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "BABA",
+   "binary": false,
+   "title": "Alibaba",
+   "detail": "E-commerce and cloud",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "MELI",
+   "binary": false,
+   "title": "MercadoLibre",
+   "detail": "Latin America",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Mar",
+   "symbol": "",
+   "binary": false,
+   "title": "China National People's Congress",
+   "detail": "Growth target",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Mar",
+   "symbol": "PDD",
+   "binary": false,
+   "title": "PDD Holdings",
+   "detail": "Temu and Pinduoduo",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

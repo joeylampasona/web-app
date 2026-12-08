@@ -1,0 +1,508 @@
+{
+ "slug": "travel-leisure",
+ "title": "Travel + Leisure",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "7 layers of spending on experiences: airlines, cruises, hotels, online travel, casinos, online betting and live events.",
+ "note": "Hotels, cruises and live events led 2026: MAR and LYV sit at their highs, HLT is 2% off, VIK is +41% YTD. Airlines lagged on fuel costs, and online betting collapsed (FLUT -68%, DKNG -49% YTD) as prediction markets took sports wagers. PEJ, the leisure ETF, is 1% from its high.",
+ "highlight_label": "At or near highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "airlines",
+   "name": "Airlines",
+   "tagline": "Seats in the sky",
+   "style": "Fuel-sensitive",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "US carriers. Fuel and fares decide the year.",
+   "what": "US airlines. Profit swings on jet fuel and fares. The premium cabin and credit card deals carry the big three.",
+   "how": [
+    "Fill seats at the highest fare",
+    "Premium cabins and card partners",
+    "Fuel is the biggest swing cost"
+   ],
+   "solid": [
+    {
+     "symbol": "DAL",
+     "role": "Delta: premium leader",
+     "binary": false
+    },
+    {
+     "symbol": "UAL",
+     "role": "United: long-haul",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LUV",
+     "role": "Southwest: overhaul",
+     "binary": false
+    },
+    {
+     "symbol": "AAL",
+     "role": "American: debt-heavy",
+     "binary": false
+    },
+    {
+     "symbol": "ALK",
+     "role": "Alaska: owns Hawaiian",
+     "binary": false
+    },
+    {
+     "symbol": "JBLU",
+     "role": "JetBlue: -28% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Oil down 11% in a month",
+    "Mid-Jan earnings (DAL opens)"
+   ],
+   "risks": [
+    "Fuel spikes on Hormuz headlines",
+    "Weak economy hits fares"
+   ],
+   "read": "DAL is 4% under the 50-day, UAL 6%. AAL and ALK are 8-9% under.",
+   "next": "Mid-Jan: DAL earnings (est.)  |  Late Jan: UAL, AAL, LUV (est.)"
+  },
+  {
+   "slug": "cruises",
+   "name": "Cruises",
+   "tagline": "Floating resorts",
+   "style": "Capacity",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Cruise lines booked months ahead.",
+   "what": "Cruise lines book trips months ahead, so bookings show demand early. Paying down pandemic debt is the other story.",
+   "how": [
+    "Book trips months in advance",
+    "Onboard spending lifts margins",
+    "Cash flow pays down debt"
+   ],
+   "solid": [
+    {
+     "symbol": "RCL",
+     "role": "Royal Caribbean: leader",
+     "binary": false
+    },
+    {
+     "symbol": "CCL",
+     "role": "Carnival: largest fleet",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VIK",
+     "role": "Viking: river + ocean, +41% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "NCLH",
+     "role": "Norwegian",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Wave season (Jan-Mar booking peak)",
+    "Late-Jan earnings (RCL)"
+   ],
+   "risks": [
+    "Fuel costs",
+    "Debt (CCL, NCLH)"
+   ],
+   "read": "All four are over the 50-day. VIK is 13% over, RCL 8%.",
+   "next": "Late Dec: CCL earnings (est.)  |  Late Jan: RCL (est.)"
+  },
+  {
+   "slug": "hotels",
+   "name": "Hotels",
+   "tagline": "Fees on every room",
+   "style": "Asset-light",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Hotel brands that franchise, not own.",
+   "what": "Hotel brands that mostly franchise and manage rather than own. They earn fees on every room night, so capital needs are light.",
+   "how": [
+    "Franchise fees on room revenue",
+    "Loyalty programs and co-brand cards",
+    "Little capital tied up in buildings"
+   ],
+   "solid": [
+    {
+     "symbol": "MAR",
+     "role": "Marriott: at its high",
+     "binary": false
+    },
+    {
+     "symbol": "HLT",
+     "role": "Hilton: 2% from high",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "H",
+     "role": "Hyatt: luxury",
+     "binary": false
+    },
+    {
+     "symbol": "WH",
+     "role": "Wyndham: economy",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Pipeline of new rooms",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Business travel slowdown",
+    "Room rates flatten"
+   ],
+   "read": "MAR is at its high, HLT 2% off. Both are +31-39% YTD.",
+   "next": "Early Feb: HLT (est.)  |  Mid-Feb: MAR, H (est.)"
+  },
+  {
+   "slug": "online-travel",
+   "name": "Online Travel",
+   "tagline": "Booking the trip",
+   "style": "Asset-light",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Booking sites and home rentals.",
+   "what": "Online travel agents and home rentals. Paid a commission on every booking, with no hotels or planes to own.",
+   "how": [
+    "Commission on every booking",
+    "Ads from hotels and airlines",
+    "AI trip planning is the new front door"
+   ],
+   "solid": [
+    {
+     "symbol": "BKNG",
+     "role": "Booking: global leader",
+     "binary": false
+    },
+    {
+     "symbol": "ABNB",
+     "role": "Airbnb: home rentals",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "EXPE",
+     "role": "Expedia",
+     "binary": false
+    },
+    {
+     "symbol": "TCOM",
+     "role": "Trip.com: China",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI trip planners as partners",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "AI agents book direct",
+    "BKNG -30% YTD"
+   ],
+   "read": "ABNB is 7% over the 50-day. BKNG is 3% under and -30% YTD.",
+   "next": "Late Feb: BKNG, ABNB, EXPE earnings (est.)"
+  },
+  {
+   "slug": "casinos",
+   "name": "Casinos",
+   "tagline": "Las Vegas and Macau",
+   "style": "Regulated",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Casino resorts in Las Vegas and Macau.",
+   "what": "Casino resorts. Las Vegas runs on conventions and tourism; Macau runs on Chinese visitors.",
+   "how": [
+    "Gaming wins plus rooms and shows",
+    "Macau visits drive LVS and WYNN",
+    "Licenses limit new competition"
+   ],
+   "solid": [
+    {
+     "symbol": "LVS",
+     "role": "Las Vegas Sands: Macau + Singapore",
+     "binary": false
+    },
+    {
+     "symbol": "CZR",
+     "role": "Caesars: Las Vegas + regional",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "WYNN",
+     "role": "Wynn: Macau + UAE resort",
+     "binary": false
+    },
+    {
+     "symbol": "MGM",
+     "role": "MGM Resorts",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Monthly Macau revenue (1st of month)",
+    "Wynn's UAE resort opening"
+   ],
+   "risks": [
+    "China's economy",
+    "Las Vegas visits slowing"
+   ],
+   "read": "CZR is 4% from its high. LVS is -43% YTD and 2% under the 50-day.",
+   "next": "Jan 1: December Macau revenue  |  Late Jan: LVS earnings (est.)"
+  },
+  {
+   "slug": "online-betting",
+   "name": "Online Betting",
+   "tagline": "Sports betting apps",
+   "style": "Regulated",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Sportsbooks and online casinos.",
+   "what": "Sports betting and online casino apps. Prediction markets now offer sports contracts across all 50 states, which hit the sportsbooks hard.",
+   "how": [
+    "Keep a cut of every wager",
+    "Online casino has higher margins",
+    "State taxes take a big share"
+   ],
+   "solid": [
+    {
+     "symbol": "FLUT",
+     "role": "Flutter: FanDuel",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DKNG",
+     "role": "DraftKings",
+     "binary": false
+    },
+    {
+     "symbol": "PENN",
+     "role": "Penn: regional casinos",
+     "binary": false
+    },
+    {
+     "symbol": "RSI",
+     "role": "Rush Street",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New states legalizing",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Prediction markets take share",
+    "Higher state taxes"
+   ],
+   "read": "Worst layer: FLUT is -68% YTD, DKNG -49%. Both are 8-9% under the 50-day.",
+   "next": "Mid-Feb: DKNG, FLUT earnings (est.)"
+  },
+  {
+   "slug": "live-events",
+   "name": "Live Events",
+   "tagline": "Tickets and fights",
+   "style": "Asset-light",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Concerts, sports and entertainment.",
+   "what": "Concert promoters and sports entertainment. People keep paying for live experiences, and media rights add steady income.",
+   "how": [
+    "Ticket fees on every show",
+    "Sponsors and media rights",
+    "Owning the venue and the event"
+   ],
+   "solid": [
+    {
+     "symbol": "LYV",
+     "role": "Live Nation: concerts + Ticketmaster",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TKO",
+     "role": "TKO: UFC + WWE",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "2027 tour announcements",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "DOJ case vs Ticketmaster",
+    "Consumer slowdown"
+   ],
+   "read": "LYV is at its high, +36% YTD. TKO is 15% over the 50-day.",
+   "next": "Late Feb: LYV, TKO earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "PEJ",
+   "issuer": "Invesco",
+   "holds": "Leisure: hotels, cruises, events.",
+   "best_for": "Core leisure"
+  },
+  {
+   "symbol": "JETS",
+   "issuer": "US Global",
+   "holds": "Airlines plus airports and makers.",
+   "best_for": "Airlines"
+  },
+  {
+   "symbol": "BETZ",
+   "issuer": "Roundhill",
+   "holds": "Sports betting and online casinos.",
+   "best_for": "Betting"
+  },
+  {
+   "symbol": "XLY",
+   "issuer": "SPDR",
+   "holds": "Consumer discretionary, AMZN and TSLA heavy.",
+   "best_for": "Broad consumer"
+  },
+  {
+   "symbol": "FDN",
+   "issuer": "First Trust",
+   "holds": "Internet, incl. BKNG and ABNB.",
+   "best_for": "Online travel"
+  }
+ ],
+ "shelf": "Leveraged travel ETFs, resets daily",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Late Dec",
+   "symbol": "CCL",
+   "binary": false,
+   "title": "Carnival",
+   "detail": "2027 bookings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Jan 1",
+   "symbol": "LVS",
+   "binary": false,
+   "title": "December Macau gaming revenue",
+   "detail": "Monthly casino read",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "DAL",
+   "binary": false,
+   "title": "Delta",
+   "detail": "Opens airline earnings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "UAL",
+   "binary": false,
+   "title": "United",
+   "detail": "Fares and fuel",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "RCL",
+   "binary": false,
+   "title": "Royal Caribbean",
+   "detail": "Wave season bookings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "HLT",
+   "binary": false,
+   "title": "Hilton",
+   "detail": "Room revenue",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "MAR",
+   "binary": false,
+   "title": "Marriott",
+   "detail": "Room revenue",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "DKNG",
+   "binary": false,
+   "title": "DraftKings",
+   "detail": "Handle vs prediction markets",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "BKNG",
+   "binary": false,
+   "title": "Booking",
+   "detail": "Room nights",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "ABNB",
+   "binary": false,
+   "title": "Airbnb",
+   "detail": "Nights booked",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "LYV",
+   "binary": false,
+   "title": "Live Nation",
+   "detail": "2027 tour pipeline",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}
