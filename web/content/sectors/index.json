@@ -103,5 +103,12 @@
   "part": null,
   "layers": 8,
   "dek": "8 layers of financials: money-center banks, investment banks, private credit, regional banks, neobanks, cards and installment credit, payment processors, and exchanges and data."
+ },
+ {
+  "slug": "oil-gas",
+  "title": "Oil + Gas",
+  "part": null,
+  "layers": 8,
+  "dek": "8 layers of oil: integrated majors, shale producers, oilfield services, offshore and subsea, refiners, midstream, Canada and international, and royalties."
  }
 ]

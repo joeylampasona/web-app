@@ -196,7 +196,7 @@ export default function Home() {
           <h2>Sector research</h2>
           <Link href="/sectors" className="kicker" style={{ textDecoration: "underline" }}>All {listSectors().length} sectors</Link>
         </div>
-        <SectorSeries compact latest={5} />
+        <SectorSeries compact latest={4} />
       </section>
 
       <StopPress candidates={[...resting.values()]} />
