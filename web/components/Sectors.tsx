@@ -113,7 +113,7 @@ export function StandingBar({ s }: { s: SectorSummary }) {
   );
 }
 
-const KIND: Record<CalendarEntry["kind"], string> = { fda: "FDA decision", data: "Trial data", earnings: "Report" };
+const KIND: Record<CalendarEntry["kind"], string> = { fda: "FDA decision", data: "Trial data", earnings: "Report", event: "Event" };
 
 /** The research's own dated events, as a run of dates down the page. */
 export function EventList({ items }: { items: (CalendarEntry & { days: number | null })[] }) {
@@ -133,7 +133,7 @@ export function EventList({ items }: { items: (CalendarEntry & { days: number | 
             </div>
             <div className="sx-event-body">
               <div className="row" style={{ gap: "var(--gap-xs)", alignItems: "baseline", flexWrap: "wrap" }}>
-                <span className="mono sx-sym">{e.symbol}</span>
+                {e.symbol ? <span className="mono sx-sym">{e.symbol}</span> : <span className="caption muted">Sector-wide</span>}
                 <span>{e.title}</span>
                 {e.binary && <span className="sx-star" title="Clinical stage: one result can make or break it">★</span>}
               </div>

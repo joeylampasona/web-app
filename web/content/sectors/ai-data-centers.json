@@ -1,0 +1,687 @@
+{
+ "slug": "ai-data-centers",
+ "title": "AI Data Center Buildout",
+ "part": "Part 3 of 4",
+ "written": "2026-12-07",
+ "dek": "9 layers of the physical build-out: AI clouds, miners turned AI hosts, data center landlords, servers, storage, cooling, electrical gear, on-site power and the builders.",
+ "note": "Only Modine sat above its 50-day, on reports of Samsung takeover talks. Oracle was down 52% on the year after a report that OpenAI's revenue was running about 20% below plan, with about $125 billion of debt behind its build-out; neoclouds and miners turned AI hosts were down 51-71% in three months. Pure Storage now trades as Everpure (P).",
+ "highlight_label": "Report within 60 days",
+ "highlight_mode": "events",
+ "layers": [
+  {
+   "slug": "ai-clouds-neoclouds",
+   "name": "AI Clouds + Neoclouds",
+   "tagline": "Renting out GPUs",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Clouds built to rent GPUs to AI labs. Funded with debt.",
+   "what": "Clouds built to rent GPUs to AI labs. Oracle is the big one; CoreWeave and Nebius are the pure plays. Most of it is funded with debt against long contracts.",
+   "how": [
+    "Sign multi-year GPU contracts with AI labs",
+    "Borrow to build the data centers",
+    "Collect rent as capacity comes online"
+   ],
+   "solid": [
+    {
+     "symbol": "ORCL",
+     "role": "Oracle: $664B backlog, $125B debt",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CRWV",
+     "role": "CoreWeave: largest neocloud",
+     "binary": false
+    },
+    {
+     "symbol": "NBIS",
+     "role": "Nebius: neocloud, Microsoft contract",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "ORCL earnings Dec 14",
+    "Backlog turning into revenue"
+   ],
+   "risks": [
+    "OpenAI revenue running ~20% below plan",
+    "Debt costs rising"
+   ],
+   "read": "ORCL is -52% YTD. Dec 14 is the test for the whole build-out.",
+   "next": "Dec 14: ORCL earnings (confirmed)  |  Mid-Feb: CRWV, NBIS (est.)"
+  },
+  {
+   "slug": "miners-turned-ai-hosts",
+   "name": "Miners Turned AI Hosts",
+   "tagline": "Power sites, new tenants",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Bitcoin miners leasing their power and sites to AI clouds.",
+   "what": "Bitcoin miners converting their power-connected sites into AI data centers, then leasing them to hyperscalers and neoclouds.",
+   "how": [
+    "Already own the scarcest input: grid power",
+    "Convert mining halls into AI data halls",
+    "Sign 10-15 year leases with AI tenants"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "IREN",
+     "role": "IREN: Microsoft GPU contract",
+     "binary": false
+    },
+    {
+     "symbol": "CIFR",
+     "role": "Cipher Digital: AI leases, renamed",
+     "binary": false
+    },
+    {
+     "symbol": "APLD",
+     "role": "Applied Digital: CoreWeave leases",
+     "binary": false
+    }
+   ],
+   "none_note": "All levered conversions. No steady name yet.",
+   "catalysts": [
+    "New hyperscaler leases",
+    "Financing closed on new sites"
+   ],
+   "risks": [
+    "Tenant concentration",
+    "25-47% under the 50-day"
+   ],
+   "read": "Down 52-71% in 3 months. They trade with CRWV and bitcoin.",
+   "next": "Early Jan: APLD (est.)  |  Feb: IREN, CIFR (est.)"
+  },
+  {
+   "slug": "data-center-reits",
+   "name": "Data Center REITs",
+   "tagline": "The landlords",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Landlords that own and lease data center space.",
+   "what": "Real estate trusts that own data centers and lease space, power and connections. Slower growth, steadier rent, dividends.",
+   "how": [
+    "Build or acquire data center campuses",
+    "Lease space and power on long contracts",
+    "Pay most income out as dividends"
+   ],
+   "solid": [
+    {
+     "symbol": "EQIX",
+     "role": "Equinix: interconnection leader",
+     "binary": false
+    },
+    {
+     "symbol": "DLR",
+     "role": "Digital Realty: hyperscale campuses",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "IRM",
+     "role": "Iron Mountain: growing data center arm",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Record leasing",
+    "Pricing power on scarce power"
+   ],
+   "risks": [
+    "Interest rates",
+    "Hyperscalers building their own"
+   ],
+   "read": "EQIX sits right at its 50-day. The calmest place in the build-out.",
+   "next": null
+  },
+  {
+   "slug": "ai-servers",
+   "name": "AI Servers",
+   "tagline": "Racking the GPUs",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Server makers that build and ship full AI racks.",
+   "what": "Companies that build GPU servers and full AI racks for clouds and enterprises. High revenue, thin margins.",
+   "how": [
+    "Source GPUs, memory and networking",
+    "Assemble and test full racks",
+    "Ship to clouds, enterprises and sovereigns"
+   ],
+   "solid": [
+    {
+     "symbol": "DELL",
+     "role": "Dell: AI server leader, +160% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SMCI",
+     "role": "Super Micro: AI racks, accounting history",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI server backlog",
+    "Enterprise and sovereign AI"
+   ],
+   "risks": [
+    "Thin margins",
+    "GPU supply and pricing"
+   ],
+   "read": "DELL is 22% under its 50-day after a +160% year.",
+   "next": "Early Feb: SMCI (est.)  |  Late Feb: DELL (est.)"
+  },
+  {
+   "slug": "storage",
+   "name": "Storage",
+   "tagline": "Where the data lives",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Hard drives and flash systems storing AI data.",
+   "what": "Hard drives and flash systems that store the data AI models train on and generate. Hard drive supply has been tight all year.",
+   "how": [
+    "Hard drives hold the bulk of data cheaply",
+    "Flash systems serve the fast tier",
+    "Clouds sign supply deals a year out"
+   ],
+   "solid": [
+    {
+     "symbol": "STX",
+     "role": "Seagate: high-capacity drives, +81% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "WDC",
+     "role": "WD: hard drives, +69% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "P",
+     "role": "Everpure (was Pure Storage): flash",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Drive pricing up",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Capacity additions",
+    "Down 37-42% in 3 months"
+   ],
+   "read": "Huge YTD winners, now -14% to -20% under the 50-day.",
+   "next": "Late Jan: STX, WDC (est.)  |  Late Feb: P (est.)"
+  },
+  {
+   "slug": "cooling",
+   "name": "Cooling",
+   "tagline": "Removing the heat",
+   "style": "Industrial",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Liquid cooling and thermal systems for AI racks.",
+   "what": "Liquid cooling and thermal systems. AI racks run so hot that air cooling no longer works; liquid goes straight to the chip.",
+   "how": [
+    "Coolant runs to plates on each chip",
+    "Pumps and heat exchangers move the heat out",
+    "Chillers and towers reject it outside"
+   ],
+   "solid": [
+    {
+     "symbol": "VRT",
+     "role": "Vertiv: power + cooling leader",
+     "binary": false
+    },
+    {
+     "symbol": "NVT",
+     "role": "nVent: liquid cooling, enclosures",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MOD",
+     "role": "Modine (Modexus): Samsung takeover talks",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Liquid cooling adoption",
+    "Samsung-Modine deal talks"
+   ],
+   "risks": [
+    "Deal talks can collapse (MOD)",
+    "VRT -54% from its high"
+   ],
+   "read": "MOD is +32% over its 50-day on takeover talk. VRT is -17% under.",
+   "next": "Early Feb: NVT, MOD (est.)  |  Mid-Feb: VRT (est.)"
+  },
+  {
+   "slug": "electrical-gear",
+   "name": "Electrical Gear",
+   "tagline": "Power inside the building",
+   "style": "Industrial",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Switchgear, transformers and power distribution.",
+   "what": "Switchgear, transformers, busways and power distribution that carry power from the grid connection to every rack.",
+   "how": [
+    "Step down grid power at the site",
+    "Switchgear routes and protects it",
+    "Busways feed each row of racks"
+   ],
+   "solid": [
+    {
+     "symbol": "ETN",
+     "role": "Eaton: data center power leader",
+     "binary": false
+    },
+    {
+     "symbol": "HUBB",
+     "role": "Hubbell: utility + electrical",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "POWL",
+     "role": "Powell: custom switchgear",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Data center order backlog",
+    "Late Jan, early Feb earnings"
+   ],
+   "risks": [
+    "Long lead times easing",
+    "Capex pullback"
+   ],
+   "read": "HUBB and POWL sit within 3% of the 50-day.",
+   "next": "Late Jan: HUBB (est.)  |  Early Feb: ETN, POWL (est.)"
+  },
+  {
+   "slug": "on-site-power",
+   "name": "On-Site Power",
+   "tagline": "Power without the grid wait",
+   "style": "Industrial",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Turbines, engines and fuel cells powering sites directly.",
+   "what": "Generators, gas engines and fuel cells that power data centers on-site, either as backup or as the main supply while the grid catches up.",
+   "how": [
+    "Backup generators at every data center",
+    "Gas engines run sites before the grid arrives",
+    "Fuel cells deploy fast, no grid needed"
+   ],
+   "solid": [
+    {
+     "symbol": "CAT",
+     "role": "Caterpillar: gensets, gas turbines",
+     "binary": false
+    },
+    {
+     "symbol": "CMI",
+     "role": "Cummins: backup generators",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BE",
+     "role": "Bloom: fuel cells, +116% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Grid connection delays",
+    "Late Jan, early Feb earnings"
+   ],
+   "risks": [
+    "Gas prices",
+    "Grid catching up"
+   ],
+   "read": "BE and CMI are within 11% of the 50-day. CAT is -16%.",
+   "next": "Late Jan: CAT (est.)  |  Early Feb: CMI (est.)  |  Late Feb: BE (est.)"
+  },
+  {
+   "slug": "builders-engineering",
+   "name": "Builders + Engineering",
+   "tagline": "Building the campuses",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Contractors that wire, cool and build the data centers.",
+   "what": "The contractors that build the data centers: electrical and mechanical work, site prep and construction.",
+   "how": [
+    "Site prep and foundations",
+    "Electrical and mechanical install",
+    "Paid as each phase completes"
+   ],
+   "solid": [
+    {
+     "symbol": "EME",
+     "role": "EMCOR: electrical + mechanical",
+     "binary": false
+    },
+    {
+     "symbol": "FIX",
+     "role": "Comfort Systems: mechanical, modular",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "STRL",
+     "role": "Sterling: site prep, -72% from high",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Backlog growth",
+    "New campus announcements"
+   ],
+   "risks": [
+    "Project delays",
+    "Labor costs"
+   ],
+   "read": "Backlog is still growing. EME is 6% under its 50-day.",
+   "next": "Late Feb: EME, FIX, STRL (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "DTCR",
+   "issuer": "Global X",
+   "holds": "Data center REITs, towers and digital infrastructure.",
+   "best_for": "Broad data center exposure"
+  },
+  {
+   "symbol": "SRVR",
+   "issuer": "Pacer",
+   "holds": "Data center and infrastructure REITs, with dividends.",
+   "best_for": "Landlord exposure"
+  },
+  {
+   "symbol": "AIPO",
+   "issuer": "Defiance",
+   "holds": "AI power and infrastructure: cooling, electrical, power.",
+   "best_for": "Picks-and-shovels exposure"
+  },
+  {
+   "symbol": "GRID",
+   "issuer": "First Trust",
+   "holds": "Grid and electrical: ETN, PWR, ABB, Schneider.",
+   "best_for": "The electrical build-out"
+  },
+  {
+   "symbol": "WGMI",
+   "issuer": "CoinShares",
+   "holds": "Bitcoin miners and AI hosts.",
+   "best_for": "Miners turned AI hosts"
+  }
+ ],
+ "shelf": "No neocloud ETF yet; CRWV and NBIS trade on their own",
+ "calendar": [
+  {
+   "date": "2026-12-14",
+   "when": null,
+   "symbol": "ORCL",
+   "binary": false,
+   "title": "Oracle Q2",
+   "detail": "Backlog, capex and debt: the test for the build-out",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Early Jan",
+   "symbol": "APLD",
+   "binary": false,
+   "title": "Applied Digital",
+   "detail": "CoreWeave leases",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "STX",
+   "binary": false,
+   "title": "Seagate",
+   "detail": "Hard drive pricing and AI demand",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "WDC",
+   "binary": false,
+   "title": "WD",
+   "detail": "Hard drives",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "HUBB",
+   "binary": false,
+   "title": "Hubbell",
+   "detail": "Electrical gear",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CAT",
+   "binary": false,
+   "title": "Caterpillar",
+   "detail": "Gensets and gas turbines",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ETN",
+   "binary": false,
+   "title": "Eaton",
+   "detail": "Data center power",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "CMI",
+   "binary": false,
+   "title": "Cummins",
+   "detail": "Backup generators",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "NVT",
+   "binary": false,
+   "title": "nVent",
+   "detail": "Liquid cooling",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "MOD",
+   "binary": false,
+   "title": "Modine",
+   "detail": "Cooling; Samsung talks reported",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "SMCI",
+   "binary": false,
+   "title": "Super Micro",
+   "detail": "AI servers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "DLR",
+   "binary": false,
+   "title": "Digital Realty",
+   "detail": "Hyperscale campuses",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "IREN",
+   "binary": false,
+   "title": "IREN",
+   "detail": "Miner to AI host",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "POWL",
+   "binary": false,
+   "title": "Powell",
+   "detail": "Switchgear",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "VRT",
+   "binary": false,
+   "title": "Vertiv",
+   "detail": "Power and cooling",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "EQIX",
+   "binary": false,
+   "title": "Equinix",
+   "detail": "Interconnection",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CRWV",
+   "binary": false,
+   "title": "CoreWeave",
+   "detail": "Backlog and financing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "NBIS",
+   "binary": false,
+   "title": "Nebius",
+   "detail": "Backlog and financing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "DELL",
+   "binary": false,
+   "title": "Dell",
+   "detail": "AI servers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "P",
+   "binary": false,
+   "title": "Everpure",
+   "detail": "Flash storage",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "EME",
+   "binary": false,
+   "title": "EMCOR",
+   "detail": "Builder backlog",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "FIX",
+   "binary": false,
+   "title": "Comfort Systems",
+   "detail": "Builder backlog",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "BE",
+   "binary": false,
+   "title": "Bloom Energy",
+   "detail": "Fuel cells",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "STRL",
+   "binary": false,
+   "title": "Sterling",
+   "detail": "Site prep",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Oracle's date is confirmed. The rest are estimated from past timing. The site's own data lists Seagate and WD for Dec 17; WD reported its last quarter on Oct 22, so late January is the likelier date."
+}

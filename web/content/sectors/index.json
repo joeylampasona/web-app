@@ -26,5 +26,33 @@
   "part": "Part 1 of 4",
   "layers": 11,
   "dek": "11 layers of the AI chip stack: GPUs, custom chips, foundry, packaging, equipment, test, materials, memory, design IP, power chips and the hardware makers."
+ },
+ {
+  "slug": "ai-connectivity",
+  "title": "AI Connectivity + Photonics",
+  "part": "Part 2 of 4",
+  "layers": 9,
+  "dek": "9 layers of how AI data moves: switches, network chips, transceivers, lasers, silicon photonics, optical systems, fiber, test and the fiber carriers."
+ },
+ {
+  "slug": "ai-data-centers",
+  "title": "AI Data Center Buildout",
+  "part": "Part 3 of 4",
+  "layers": 9,
+  "dek": "9 layers of the physical build-out: AI clouds, miners turned AI hosts, data center landlords, servers, storage, cooling, electrical gear, on-site power and the builders."
+ },
+ {
+  "slug": "ai-platforms",
+  "title": "AI Platforms + Physical AI",
+  "part": "Part 4 of 4",
+  "layers": 7,
+  "dek": "7 layers where AI meets customers and the real world: hyperscalers, AI ads and consumer, AI software, data infrastructure, robotics, autonomous vehicles and defense drones."
+ },
+ {
+  "slug": "defense-space",
+  "title": "Defense + Space",
+  "part": null,
+  "layers": 11,
+  "dek": "11 layers from the defense primes and missile defense to launch, satellites and space infrastructure."
  }
 ]

@@ -1,0 +1,642 @@
+{
+ "slug": "ai-connectivity",
+ "title": "AI Connectivity + Photonics",
+ "part": "Part 2 of 4",
+ "written": "2026-12-07",
+ "dek": "9 layers of how AI data moves: switches, network chips, transceivers, lasers, silicon photonics, optical systems, fiber, test and the fiber carriers.",
+ "note": "Only Arista, Cisco and Extreme held their 50-day; optics names were down 15-67% in three months after Marvell's and Credo's reports failed to lift the group. Marvell agreed on Nov 2 to acquire Lumentum for 4.5 Marvell shares each, closing in the first half of 2028, so LITE now moves with MRVL.",
+ "highlight_label": "Report within 60 days",
+ "highlight_mode": "events",
+ "layers": [
+  {
+   "slug": "switches-routers",
+   "name": "Switches + Routers",
+   "tagline": "Moving data between GPUs",
+   "style": "Leader",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Ethernet switches that wire thousands of GPUs into one cluster.",
+   "what": "The switches that connect thousands of GPUs into one cluster and link clusters together. Ethernet is winning over InfiniBand for AI.",
+   "how": [
+    "Every GPU rack plugs into leaf and spine switches",
+    "Faster switches every 18-24 months (800G to 1.6T)",
+    "Software and support keep customers locked in"
+   ],
+   "solid": [
+    {
+     "symbol": "ANET",
+     "role": "Arista: AI Ethernet leader, Meta + Microsoft",
+     "binary": false
+    },
+    {
+     "symbol": "CSCO",
+     "role": "Cisco: hyperscaler AI orders, +44% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "HPE",
+     "role": "HPE: owns Juniper, AI servers",
+     "binary": false
+    },
+    {
+     "symbol": "EXTR",
+     "role": "Extreme: enterprise networking, +66% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Hyperscaler capex guides in late Jan",
+    "800G and 1.6T upgrade cycle"
+   ],
+   "risks": [
+    "Nvidia offering its own switches",
+    "Customer concentration (ANET)"
+   ],
+   "read": "The strongest layer in AI. ANET and CSCO hold the 50-day.",
+   "next": "Mid-Feb: ANET, CSCO earnings (est.)  |  Early Mar: HPE (est.)"
+  },
+  {
+   "slug": "network-chips",
+   "name": "Network Chips",
+   "tagline": "Switch silicon + connectivity",
+   "style": "Leader",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Switch chips, DSPs, retimers and cables inside every rack.",
+   "what": "The chips inside the network: switch silicon, optical DSPs, PCIe retimers and active electrical cables that carry data between GPUs.",
+   "how": [
+    "Switch chips route every packet (Tomahawk)",
+    "DSPs clean the signal inside optical modules",
+    "Retimers and AECs carry data inside the rack"
+   ],
+   "solid": [
+    {
+     "symbol": "AVGO",
+     "role": "Broadcom: Tomahawk switch chips, CPO",
+     "binary": false
+    },
+    {
+     "symbol": "MRVL",
+     "role": "Marvell: optical DSPs, acquiring Lumentum",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ALAB",
+     "role": "Astera Labs: retimers, PCIe + UALink",
+     "binary": false
+    },
+    {
+     "symbol": "CRDO",
+     "role": "Credo: active electrical cables",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AVGO earnings Dec 9",
+    "Scale-up networks (UALink, NVLink)"
+   ],
+   "risks": [
+    "Short product cycles",
+    "Down 27-38% from the 50-day (MRVL, ALAB, CRDO)"
+   ],
+   "read": "CRDO beat, guided up, and fell 11%. Good news isn't working.",
+   "next": "Dec 9: AVGO earnings (confirmed)  |  Early Feb: ALAB (est.)  |  Early Mar: MRVL, CRDO (est.)"
+  },
+  {
+   "slug": "optical-transceivers",
+   "name": "Optical Transceivers",
+   "tagline": "Light in, light out",
+   "style": "Optics cycle",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Plug-in modules that turn electrical signals into light.",
+   "what": "The plug-in modules that turn electrical signals into light and back. Every GPU link longer than a few meters needs a pair.",
+   "how": [
+    "Laser, DSP and photodetector in one module",
+    "800G now, 1.6T ramping in 2026-27",
+    "Contract makers assemble them in volume"
+   ],
+   "solid": [
+    {
+     "symbol": "COHR",
+     "role": "Coherent: transceivers + lasers, +27% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "FN",
+     "role": "Fabrinet: builds optics for Nvidia",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AAOI",
+     "role": "Applied Opto: US-made modules, $550M share sale",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "1.6T module ramp",
+    "Nvidia and hyperscaler orders"
+   ],
+   "risks": [
+    "Price cuts from Chinese makers",
+    "Dilution (AAOI)"
+   ],
+   "read": "COHR is 2% under its 50-day. AAOI is -67% in 3 months.",
+   "next": "Early Feb: COHR, FN (est.)  |  Late Feb: AAOI (est.)"
+  },
+  {
+   "slug": "lasers-optical-chips",
+   "name": "Lasers + Optical Chips",
+   "tagline": "The parts inside the module",
+   "style": "Optics cycle",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Lasers, drivers and amplifiers inside every optical module.",
+   "what": "The lasers, drivers and amplifier chips inside every module. Indium phosphide lasers are one of the tightest supply bottlenecks in AI.",
+   "how": [
+    "Lasers (EML, CW) create the light",
+    "Driver and TIA chips push and read the signal",
+    "Few factories can make the lasers at scale"
+   ],
+   "solid": [
+    {
+     "symbol": "LITE",
+     "role": "Lumentum: EML lasers, Marvell deal pending",
+     "binary": false
+    },
+    {
+     "symbol": "MTSI",
+     "role": "MACOM: drivers and amplifiers",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SMTC",
+     "role": "Semtech: linear optics chips",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Laser supply shortage",
+    "Marvell deal progress (LITE)"
+   ],
+   "risks": [
+    "Deal risk: LITE sits 16% under deal value",
+    "Optics cycle peaking"
+   ],
+   "read": "LITE trades like MRVL now: 4.5 MRVL shares each, close 1H 2028.",
+   "next": "Early Feb: LITE, MTSI (est.)  |  Early Mar: SMTC (est.)"
+  },
+  {
+   "slug": "silicon-photonics-cpo",
+   "name": "Silicon Photonics + CPO",
+   "tagline": "Optics on the chip",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Optics built into silicon, then into the switch package itself.",
+   "what": "Optics built on silicon wafers, and next, co-packaged optics (CPO) that put the optics right inside the switch or GPU package.",
+   "how": [
+    "Build optical parts on standard wafers",
+    "CPO moves optics next to the chip",
+    "Cuts power per bit by up to 3x"
+   ],
+   "solid": [
+    {
+     "symbol": "TSEM",
+     "role": "Tower Semi: silicon photonics foundry",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "POET",
+     "role": "POET: optical interposer, pre-scale",
+     "binary": false
+    },
+    {
+     "symbol": "LWLG",
+     "role": "Lightwave Logic: polymer modulators, pre-revenue",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "CPO switch launches (AVGO, NVDA)",
+    "Foundry capacity deals"
+   ],
+   "risks": [
+    "CPO adoption slower than hoped",
+    "Pre-revenue names (POET, LWLG)"
+   ],
+   "read": "The future of AI optics, priced like it. TSEM is -44% in 3 months.",
+   "next": "Mid-Feb: TSEM earnings (est.)"
+  },
+  {
+   "slug": "optical-systems",
+   "name": "Optical Systems",
+   "tagline": "Linking data centers",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Coherent optics linking data centers across campuses and cities.",
+   "what": "Systems that move data between data centers over long distances. AI training now spans multiple buildings and cities.",
+   "how": [
+    "Coherent optics send data 100s of km",
+    "Data center interconnect (DCI) links campuses",
+    "Hyperscalers contract direct, carriers resell"
+   ],
+   "solid": [
+    {
+     "symbol": "CIEN",
+     "role": "Ciena: DCI leader, reports Dec 10",
+     "binary": false
+    },
+    {
+     "symbol": "NOK",
+     "role": "Nokia: owns Infinera, optical + IP",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ADTN",
+     "role": "Adtran: fiber access, small cap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "CIEN earnings Dec 10",
+    "Multi-site AI training"
+   ],
+   "risks": [
+    "Lumpy carrier spending",
+    "CIEN -58% from its high"
+   ],
+   "read": "CIEN on Dec 10 is the test for the whole optics group.",
+   "next": "Dec 10: CIEN earnings (confirmed)  |  Jan 28: NOK (tentative)"
+  },
+  {
+   "slug": "fiber-connectors",
+   "name": "Fiber + Connectors",
+   "tagline": "The physical cabling",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Glass fiber, cables and connectors. Every link needs them.",
+   "what": "The glass fiber, cables and connectors that physically wire every rack and every data center. AI racks use far more fiber than cloud.",
+   "how": [
+    "Fiber runs between racks and buildings",
+    "High-density connectors at every port",
+    "Volume grows with every new cluster"
+   ],
+   "solid": [
+    {
+     "symbol": "GLW",
+     "role": "Corning: optical fiber, hyperscaler deals",
+     "binary": false
+    },
+    {
+     "symbol": "APH",
+     "role": "Amphenol: connectors and cable",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CLFD",
+     "role": "Clearfield: fiber management, small cap",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Hyperscaler fiber contracts",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Telecom slowdown",
+    "GLW -61% from its high"
+   ],
+   "read": "APH is 5% under its 50-day. The steadiest place in connectivity.",
+   "next": "Late Jan: GLW, APH (est.)"
+  },
+  {
+   "slug": "network-test",
+   "name": "Network Test",
+   "tagline": "Testing every link",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Test gear for every new speed. Paid before volume ships.",
+   "what": "Equipment that tests every new chip, module and link before it ships. Each speed jump (800G to 1.6T) needs new test gear first.",
+   "how": [
+    "Test new designs in the lab",
+    "Test modules on the production line",
+    "Paid early in every upgrade cycle"
+   ],
+   "solid": [
+    {
+     "symbol": "KEYS",
+     "role": "Keysight: test leader, +41% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "VIAV",
+     "role": "Viavi: optical and network test",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "1.6T and 3.2T design cycles",
+    "New interconnect standards"
+   ],
+   "risks": [
+    "R&D budget cuts",
+    "Cyclical orders"
+   ],
+   "read": "Early in every cycle. KEYS is 9% under its 50-day.",
+   "next": "Late Feb: KEYS (est.)  |  Late Jan: VIAV (est.)"
+  },
+  {
+   "slug": "fiber-networks",
+   "name": "Fiber Networks",
+   "tagline": "Leasing the long-haul",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Carriers leasing fiber routes to AI data centers.",
+   "what": "Carriers that own long-haul fiber and lease routes and dark fiber to hyperscalers building AI campuses.",
+   "how": [
+    "Own fiber routes between cities",
+    "Sign multi-year leases with hyperscalers",
+    "High debt funds the build-out"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "LUMN",
+     "role": "Lumen: AI fiber deals, heavy debt",
+     "binary": false
+    },
+    {
+     "symbol": "UNIT",
+     "role": "Uniti: fiber + Windstream, heavy debt",
+     "binary": false
+    }
+   ],
+   "none_note": "Carriers are levered turnarounds.",
+   "catalysts": [
+    "New hyperscaler fiber leases",
+    "Debt refinancing"
+   ],
+   "risks": [
+    "Heavy debt",
+    "Legacy copper decline"
+   ],
+   "read": "Down 45-61% in 3 months. Debt stories, not AI stories.",
+   "next": null
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "LYTE",
+   "issuer": "Roundhill",
+   "holds": "Photonics and optics names. The most traded of the photonics ETFs.",
+   "best_for": "Pure optics exposure"
+  },
+  {
+   "symbol": "LAZR",
+   "issuer": "Tema",
+   "holds": "Photonics and optical, actively managed, global names included.",
+   "best_for": "An active optics approach"
+  },
+  {
+   "symbol": "FOTO",
+   "issuer": "Tuttle",
+   "holds": "Pure-play photonics, concentrated.",
+   "best_for": "Concentrated optics exposure"
+  },
+  {
+   "symbol": "DTCR",
+   "issuer": "Global X",
+   "holds": "Data center and digital infrastructure: REITs, towers, networking.",
+   "best_for": "Broad infrastructure exposure"
+  },
+  {
+   "symbol": "SMH",
+   "issuer": "VanEck",
+   "holds": "Semiconductors, including AVGO and MRVL. Chips, not optics.",
+   "best_for": "Network chips through semiconductors"
+  }
+ ],
+ "shelf": "PHOX (photonics, very thin volume)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "AVGO",
+   "binary": false,
+   "title": "Broadcom Q4",
+   "detail": "Switch chips, co-packaged optics, custom AI chips",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "CIEN",
+   "binary": false,
+   "title": "Ciena Q4",
+   "detail": "Data center interconnect: the test for the optics group",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "GLW",
+   "binary": false,
+   "title": "Corning",
+   "detail": "Optical fiber",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "APH",
+   "binary": false,
+   "title": "Amphenol",
+   "detail": "Connectors and cable",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "VIAV",
+   "binary": false,
+   "title": "Viavi",
+   "detail": "Network and optical test",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": "2027-01-28",
+   "when": null,
+   "symbol": "NOK",
+   "binary": false,
+   "title": "Nokia Q4",
+   "detail": "Optical networks (Infinera)",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "COHR",
+   "binary": false,
+   "title": "Coherent",
+   "detail": "Transceivers and lasers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "FN",
+   "binary": false,
+   "title": "Fabrinet",
+   "detail": "Optics manufacturing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "LITE",
+   "binary": false,
+   "title": "Lumentum",
+   "detail": "Lasers; Marvell deal pending",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "MTSI",
+   "binary": false,
+   "title": "MACOM",
+   "detail": "Optical drivers and amplifiers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "ALAB",
+   "binary": false,
+   "title": "Astera Labs",
+   "detail": "Retimers, UALink",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "ANET",
+   "binary": false,
+   "title": "Arista",
+   "detail": "AI Ethernet switches",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CSCO",
+   "binary": false,
+   "title": "Cisco",
+   "detail": "Switches and routers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "TSEM",
+   "binary": false,
+   "title": "Tower Semiconductor",
+   "detail": "Silicon photonics foundry",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "KEYS",
+   "binary": false,
+   "title": "Keysight",
+   "detail": "Network test",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "AAOI",
+   "binary": false,
+   "title": "Applied Optoelectronics",
+   "detail": "US-made transceivers",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Mar",
+   "symbol": "MRVL",
+   "binary": false,
+   "title": "Marvell",
+   "detail": "Optical DSPs, custom chips",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Mar",
+   "symbol": "CRDO",
+   "binary": false,
+   "title": "Credo",
+   "detail": "Active electrical cables",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Mar",
+   "symbol": "HPE",
+   "binary": false,
+   "title": "HPE",
+   "detail": "Juniper networking, AI servers",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Confirmed dates were announced by the company. The rest are estimated from past timing; Nokia's Jan 28 is tentative."
+}

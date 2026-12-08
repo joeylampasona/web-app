@@ -100,7 +100,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
               <ul>
                 {calendar.filter((e) => !e.date).map((e, i) => (
                   <li key={`${e.symbol}-${i}`}>
-                    <span className="mono sx-sym">{e.symbol}</span> {e.title}
+                    <span className="mono sx-sym">{e.symbol || "Sector-wide"}</span> {e.title}
                     <span className="caption muted"> · {e.when}</span>
                   </li>
                 ))}
@@ -132,7 +132,9 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <aside className="sx-note">
-        <div className="label-caps caption muted">From the research, {longDate(sector.written)}</div>
+        <div className="label-caps caption muted">
+          From the research{/^Written /.test(sector.note) ? "" : `, ${longDate(sector.written)}`}
+        </div>
         <p style={{ margin: "var(--gap-xs) 0 0" }}>{sector.note}</p>
       </aside>
 
