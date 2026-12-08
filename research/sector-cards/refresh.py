@@ -8,7 +8,6 @@
 Columns to fetch: close Perf.YTD Perf.1M Perf.3M SMA50 RSI price_52_week_high.
 A ticker with no entry in symbols.json is tried as NYSE:, then NASDAQ:, then
 AMEX:; whatever resolves is saved to symbols.json so later runs skip the search.
-Cyber cards were drawn before these scripts existed and are not covered.
 """
 from __future__ import annotations
 import glob, json, os, re, subprocess, sys, zipfile, datetime as dt
