@@ -34,6 +34,8 @@ const TABS: {
   {
     key: "screens", label: "Screens", glyph: "screens", match: "/screens",
     destinations: [
+      { href: "/screens/screener", title: "Screener", blurb: "Every stock, filtered your way, with Market Desk's presets." },
+      { href: "/screens/early-leaders", title: "Early leaders", blurb: "Stocks and themes showing the signs that came before big runs." },
       { href: "/screens/forming", title: "Forming (all)", blurb: "Every base forming, across every screen, in one list." },
       { group: "Bases", href: "/screens/vcp", title: "VCP", blurb: "A leader pauses and the swings tighten." },
       { href: "/screens/blue_sky", title: "Blue sky", blurb: "Resting at the highest price it has ever traded." },

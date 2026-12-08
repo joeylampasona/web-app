@@ -1,0 +1,142 @@
+"""The screener: every stock in the universe as one compact row.
+
+Market Desk's EQS screen, carried to The Tape with the same arithmetic so a
+preset finds the same names on both: the last close; returns over 1, 5, 21
+and 63 sessions; distance from the 52-week high and low; volume against the
+prior 30 sessions; median dollar volume over 20; which of the 20, 50 and
+200-day averages the close is above; the 8-day EMA against the 21-day; a
+breakout or retest flag; market cap. The Tape adds its own RS rating and its
+three-month change, the industry, S&P 500 membership, the night's desk
+signals, days to the next report and the Early leaders signs.
+
+Nothing here comes from the paid screens. A stock's place in a screen's
+Forming list is the subscriber half of those screens, so this table carries
+no screen membership at all; its breakout flag is the desk's own price test
+(a new 20-session high with the 8-day over the 21-day), not The Tape's bases.
+
+Written as arrays with a header, because two and a half thousand rows of
+named keys is most of a megabyte of key names.
+"""
+from __future__ import annotations
+
+import datetime as dt
+from typing import Any
+
+COLS = ["symbol", "name", "industry", "close", "r1", "r5", "r21", "r63", "hi52", "lo52",
+        "rvol", "dvol", "ma", "ema", "avgvol", "vol", "setup", "mcap", "rs", "rs3",
+        "sp500", "sigs", "earn", "early"]
+
+PRESETS = {
+    "fvup": "Finviz upside: above 20d & 50d, rel vol ≥ 1.5, avg & today vol > 500K, > $3, cap ≥ $300M",
+    "down": "Finviz downside: below 20d & 50d, rel vol ≥ 1.5, avg & today vol > 500K, > $3, cap ≥ $300M",
+    "up": "Upside with trend: above 20d & 50d, 8 > 21, rel vol ≥ 1.5, avg vol > 500K, $ vol ≥ $1M",
+    "lead": "Leaders: above 50d & 200d, within 5% of the 52-week high, 8 > 21, $ vol ≥ $5M",
+    "early": "Early leaders: RS waking up and a new uptrend starting",
+}
+
+
+def _ret(c: list[float], n: int) -> float | None:
+    if len(c) <= n or not c[-1 - n]:
+        return None
+    return round((c[-1] / c[-1 - n] - 1) * 100, 2)
+
+
+def _ema(c: list[float], span: int) -> float:
+    k = 2 / (span + 1)
+    e = c[0]
+    for x in c[1:]:
+        e = x * k + e * (1 - k)
+    return e
+
+
+def ema_state(c: list[float]) -> int | None:
+    """1 when the 8-day EMA is above the 21-day, -1 below, None without 25 bars."""
+    if len(c) < 25:
+        return None
+    return 1 if _ema(c[-60:], 8) > _ema(c[-60:], 21) else -1
+
+
+def setup_flag(c: list[float], ma: int, ema: int | None, look: int = 20, within: float = 3.0) -> str | None:
+    """The desk's pattern flag: 'breakout' on a new `look`-session closing high
+    with the trend up, 'retest' when a recent break above the prior high has
+    pulled back to within `within`% above it, and the mirrors downward."""
+    if len(c) < look + 12:
+        return None
+    last = c[-1]
+    prior_hi, prior_lo = max(c[-look - 1:-1]), min(c[-look - 1:-1])
+    if last > prior_hi and ema == 1:
+        return "breakout"
+    if last < prior_lo and ema == -1:
+        return "breakdown"
+    for k in range(2, 11):
+        win = c[:-k]
+        if len(win) < look + 1:
+            break
+        hi_k, lo_k = max(win[-look - 1:-1]), min(win[-look - 1:-1])
+        if win[-1] > hi_k and hi_k < last <= hi_k * (1 + within / 100) and (ma & 1):
+            return "retest"
+        if win[-1] < lo_k and lo_k * (1 - within / 100) <= last < lo_k and not (ma & 1):
+            return "retest-down"
+    return None
+
+
+def row(symbol: str, bars, *, name: str, industry: str, cap: float | None,
+        rs: Any, rs3: int | None, sp500: bool, sigs: list[str], earn: int | None,
+        early: dict | None) -> list | None:
+    c = [b.close for b in bars if b.close and b.close > 0]
+    v = [b.volume or 0 for b in bars if b.close and b.close > 0]
+    if len(c) < 30:
+        return None
+    last = c[-1]
+    year = c[-252:]
+    hi, lo = max(year), min(year)
+    prior = v[-31:-1]
+    avg = sum(prior) / len(prior) if prior else 0
+    ma = 0
+    for bit, n in ((1, 20), (2, 50), (4, 200)):
+        if len(c) >= n and last > sum(c[-n:]) / n:
+            ma |= bit
+    dv = sorted(c[i] * v[i] for i in range(-20, 0)) if len(c) >= 20 else []
+    ema = ema_state(c)
+    return [
+        symbol, name, industry, round(last, 2), _ret(c, 1), _ret(c, 5), _ret(c, 21), _ret(c, 63),
+        round((last / hi - 1) * 100, 1) if hi else None,
+        round((last / lo - 1) * 100, 1) if lo else None,
+        round(v[-1] / avg, 2) if avg > 0 else None,
+        round(dv[len(dv) // 2]) if dv else None,
+        ma, ema, round(avg) if avg else None, round(v[-1]),
+        setup_flag(c, ma, ema), round(cap) if cap else None,
+        rs if isinstance(rs, int) else None, rs3, 1 if sp500 else 0,
+        sigs, earn,
+        # [met, core]: how many of the five early signs, and whether both price
+        # signs are there. Null for a name that shows none worth listing.
+        [early["met"], 1 if early["core"] else 0] if early else None,
+    ]
+
+
+def build(market, bundle, *, pretty_industry, sp500: set, desk: dict | None,
+          calendar, early: dict | None) -> dict:
+    as_of = market.as_of
+    early_by = {r["symbol"]: r for r in (early or {}).get("leaders", []) + (early or {}).get("watch", [])}
+    # The desk's latest run, whatever night it is dated: it sweeps after the
+    # close and can stamp its rows with the next morning.
+    runs = [str(s.get("as_of")) for rows_ in (desk or {}).values() for s in rows_ if s.get("as_of")]
+    latest = max(runs) if runs else None
+    rows = []
+    for symbol in market.universe:
+        ref = market.refs.get(symbol)
+        sigs = sorted({str(s.get("reason")) for s in (desk or {}).get(symbol) or []
+                       if latest and str(s.get("as_of")) == latest and s.get("reason")})
+        nxt = calendar.next_earnings(symbol) if calendar is not None else None
+        earn = (nxt.date - as_of).days if nxt and nxt.date >= as_of else None
+        r = row(symbol, market.series.get(symbol) or [],
+                name=ref.name if ref else symbol,
+                industry=pretty_industry(market.industries.get(symbol, "")),
+                cap=market.caps.get(symbol), rs=bundle.now.get(symbol),
+                rs3=bundle.change(symbol, "m3"), sp500=symbol in sp500,
+                sigs=sigs, earn=earn, early=early_by.get(symbol))
+        if r:
+            rows.append(r)
+    rows.sort(key=lambda r: -(r[COLS.index("dvol")] or 0))
+    return {"as_of": as_of.isoformat(), "cols": COLS, "presets": PRESETS,
+            "rows": rows, "n": len(rows)}

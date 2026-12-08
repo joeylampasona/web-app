@@ -1385,3 +1385,32 @@ a.ix-card:hover { border-color: var(--text-primary); }
 .ex-range-track { position: relative; flex: 1; height: 6px; background: var(--surface-2); min-width: 60px; }
 .ex-range-track > span { position: absolute; top: -4px; width: 4px; height: 14px; background: var(--text-primary); transform: translateX(-2px); }
 .sx-yield { color: var(--text-secondary); white-space: nowrap; }
+
+/* ---- screener (2026-12) -------------------------------------------------- */
+.scr-dials { display: flex; flex-wrap: wrap; gap: var(--gap-sm) var(--gap-md); align-items: center; }
+.scr-dials label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.scr-dials select, .scr-dials input[type="search"] {
+  font: inherit; font-size: 13px; padding: 4px 6px; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border-strong); border-radius: 0; max-width: 100%;
+}
+.scr-dials input[type="search"] { width: 200px; }
+.scr-check { cursor: pointer; }
+.scr-table td { white-space: nowrap; }
+.scr-table td.text .sx-role { max-width: 26ch; overflow: hidden; text-overflow: ellipsis; }
+.scr-flags { display: flex; gap: 4px; flex-wrap: wrap; }
+.scr-flag { font-size: 11px; padding: 0 5px; border: 1px solid var(--border-strong); color: var(--text-secondary); white-space: nowrap; }
+.scr-flag--early { background: var(--brand); color: var(--on-brand); border-color: var(--brand); font-weight: 600; }
+.scr-flag--breakout, .scr-flag--retest { border-color: var(--gain); color: var(--gain); }
+.scr-flag--breakdown, .scr-flag--retest-down { border-color: var(--loss); color: var(--loss); }
+.scr-flag--desk { border-style: dashed; }
+@media (max-width: 640px) { .scr-dials input[type="search"] { width: 100%; } .scr-dials label { width: 100%; justify-content: space-between; } }
+
+/* ---- early leaders (2026-12) -------------------------------------------- */
+.el-signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-sm); }
+.el-sign { border: 1px solid var(--border-strong); padding: var(--pad-sm) var(--pad-md); display: flex; flex-direction: column; gap: 4px; }
+.el-sign--core { border: 2px solid var(--text-primary); }
+.el-sign-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.el-mark { font-family: var(--font-mono); font-weight: 700; }
+.el-mark--yes { color: var(--gain); }
+.el-mark--no { color: var(--text-muted); }
+.el-mark--na { color: var(--text-disabled, var(--text-muted)); }

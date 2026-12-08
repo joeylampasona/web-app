@@ -294,6 +294,26 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
+  "/screens/screener": {
+    label: "A table being filtered",
+    // A funnel over rows: everything in, a few out.
+    art: (
+      <>
+        <path d="M3.5 4.5 H20.5 L14 12 V19.5 L10 17.5 V12 Z" />
+      </>
+    ),
+  },
+  "/screens/early-leaders": {
+    label: "A line turning up early",
+    // A long flat line, then a turn, with the point marked where it began.
+    art: (
+      <>
+        <path d="M3 17 C7 17 9 18 12 16 C15 14 17 9 21 5" />
+        <circle cx="12" cy="16" r="1.8" fill="currentColor" stroke="none" />
+        <path d="M3 20.5 H21" opacity={0.4} />
+      </>
+    ),
+  },
   // ---- Sectors tab ------------------------------------------------------
   "/sectors/etfs": {
     label: "Funds on a heat map",

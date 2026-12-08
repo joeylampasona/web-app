@@ -20,7 +20,8 @@ from publish import schema
 from rankings import breadth, groups, indexes as index_rows
 from rankings import spark
 from backtest.settings import OPTIONS, BacktestSettings
-from rankings import etfs as etfs_mod, leadership as leadership_mod, radar as radar_mod
+from rankings import early as early_mod, etfs as etfs_mod, leadership as leadership_mod, radar as radar_mod
+from publish import screener as screener_mod
 from rankings import rotation, rs, seasonals, treemap
 
 VERSION = 1
@@ -667,6 +668,17 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              earnings_read=reads_by_symbol.get(symbol),
                                              eps_record=(eps_records or {}).get(symbol),
                                              reported=(reported_dates or {}).get(symbol))))
+
+    # ---- early leaders and the screener ----------------------------------
+    # The early signs (rankings/early.py) and the whole-universe table the
+    # Screener page filters in the browser. Neither carries screen membership:
+    # the Forming lists are the paid half of the screens.
+    early_payload = early_mod.compute(market, bundle, industries, fundamentals,
+                                      holder_rows, theme_names)
+    written.append(_write(out / "market" / "early-leaders.json", early_payload))
+    written.append(_write(out / "screener.json", screener_mod.build(
+        market, bundle, pretty_industry=classify.pretty_industry, sp500=sp500_members,
+        desk=desk, calendar=calendar, early=early_payload)))
 
     # One search index, so the web layer never opens two thousand files to
     # answer a keystroke.

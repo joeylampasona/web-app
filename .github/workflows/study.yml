@@ -1,0 +1,53 @@
+name: Research study
+
+# A study run on the nightly's database, started by hand. It restores the
+# database the nightly saved, reads it, prints the result and keeps it as an
+# artefact. It never writes the database back, never publishes anything and
+# never posts anywhere: a result goes into research/ledger.yaml by a person
+# (or a session) reading it, with the run named as its source.
+
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: "Which study to run"
+        type: choice
+        options: [early_leaders]
+        default: early_leaders
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATA_PROVIDER: polygon
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      # Restore only. The nightly owns the database; a study reading it must
+      # not save a copy that a later nightly could restore instead.
+      - name: Restore the nightly's database
+        uses: actions/cache/restore@v5
+        with:
+          path: var
+          key: market-db-polygon-${{ github.run_id }}
+          restore-keys: market-db-polygon-
+      - name: Check there is a database to read
+        run: |
+          test -f var/market.db || { echo "No database restored from the nightly's cache."; exit 1; }
+          ls -la var/market.db
+      - name: Run the study
+        run: python -m research.early_study --out study.json
+      - name: Keep the result
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-${{ inputs.study }}
+          path: study.json

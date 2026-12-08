@@ -294,6 +294,20 @@ def check(out: pathlib.Path) -> list[str]:
             f"{len(preset_leaked)} backtest preset(s) still publish "
             f"{' and '.join(BACKTEST_GATED_KEYS)}: {', '.join(preset_leaked)}.")
 
+    # The screener covers the whole universe, so any screen column in it would
+    # hand back every Forming list at once. It carries none by design.
+    screener_path = out / "screener.json"
+    if screener_path.exists():
+        screener = _load(screener_path)
+        cols = [str(c).lower() for c in screener.get("cols", [])]
+        bad = [c for c in cols if "screen" in c or "stage" in c or "forming" in c]
+        print(f"  screener.json       {screener.get('n')} row(s), {len(cols)} column(s)")
+        if bad:
+            failures.append(
+                f"screener.json carries screen columns ({', '.join(bad)}). It covers "
+                f"the whole universe, so screen membership there gives away the "
+                f"Forming lists the screens withhold.")
+
     # The staging directory is not part of the tree, and a tree that contains
     # it has had the gated content copied into the thing that gets pushed.
     strays = [p for p in out.rglob("*") if p.is_dir() and p.name == "gated"]

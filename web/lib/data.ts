@@ -182,6 +182,20 @@ export function getStock(symbol: string): StockFile | null {
   return { ...file, bars: expandBars(file.bars as unknown) };
 }
 
+/** The screener table: every universe stock as one row of COLS. */
+export interface ScreenerFile {
+  as_of: string; cols: string[]; presets: Record<string, string>;
+  rows: (string | number | null | string[] | number[])[][]; n: number;
+}
+export function getScreener(): ScreenerFile | null {
+  return read<ScreenerFile>("screener.json");
+}
+
+/** Early leaders and emerging themes (rankings/early.py). */
+export function getEarlyLeaders(): import("./types").EarlyLeadersFile | null {
+  return read<import("./types").EarlyLeadersFile>("market/early-leaders.json");
+}
+
 /** The Indexes & ETFs board: the hand-picked funds and the index levels. */
 export function getEtfBoard(): import("./types").EtfBoard | null {
   return read<import("./types").EtfBoard>("market/etfs.json");

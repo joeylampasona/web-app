@@ -1490,3 +1490,25 @@ export interface EtfFile extends EtfRow {
            m1: number | null; m3: number | null; rs: number | null }[];
   funds_ranked: number;
 }
+
+/** Early leaders (market/early-leaders.json, rankings/early.py). A sign is
+ *  true, false, or null when it could not be measured for that stock. */
+export type EarlySign = "rs_waking" | "new_uptrend" | "sales_accelerating" | "group_turning" | "funds_buying";
+export interface EarlyRow {
+  symbol: string; name: string; industry: string; close: number | null;
+  rs: number | string | null; rs_before: number | string | null;
+  vs200: number | null; m3: number | null;
+  signs: Record<EarlySign, boolean | null>; met: number; measured: number; core: boolean;
+  themes: string[];
+}
+export interface EmergingTheme {
+  slug: string; name: string; members: number;
+  rs_now: number; rs_before: number; rs_rise: number;
+  above_now: number; above_before: number;
+  turning: string[]; waking: string[]; emerging: boolean;
+}
+export interface EarlyLeadersFile {
+  as_of: string; labels: Record<EarlySign, string>;
+  rules: { rs_now: number; rs_before: number; lookback: number };
+  leaders: EarlyRow[]; watch: EarlyRow[]; themes: EmergingTheme[];
+}

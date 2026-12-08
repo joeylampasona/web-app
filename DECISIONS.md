@@ -1049,3 +1049,37 @@ Each fund page now carries what a stock page does where a fund has it:
 Moved the same day to the Sectors tab, first in its menu, at `/sectors/etfs`;
 fund pages light the Sectors tab. `/market/etfs` redirects, so links already
 shared still work.
+
+## The Screener, Early leaders and emerging themes (2026-12-08)
+
+- **Screener** (`/screens/screener`, `publish/screener.py`). Market Desk's EQS
+  screen carried over with the same arithmetic, so a preset finds the same
+  names on both: returns over 1, 5, 21 and 63 sessions, distance from the
+  52-week high and low, volume against the prior 30 sessions, median dollar
+  volume, which of the 20/50/200-day averages the close is above, the 8-day
+  EMA against the 21-day, and the desk's breakout and retest flags. The
+  desk's four presets (Finviz upside, Finviz downside, Upside with trend,
+  Leaders) keep their thresholds. The Tape adds its RS and three-month RS
+  change, industry, S&P 500 membership, desk signals, days to the next report
+  and the Early leaders signs. One compact file for the whole universe,
+  fetched by the page and filtered in the browser.
+- **No screen membership in it.** The table covers every stock, so a screen
+  column would hand back every Forming list at once. It carries none, and
+  `tools/check_public_data.py` now fails a tree whose screener has one.
+- **Early leaders** (`/screens/early-leaders`, `rankings/early.py`). Five
+  yes-or-no signs, never a score: RS waking up (80+ from 60 or below three
+  months ago), a new uptrend starting (above a rising 200-day after months
+  mostly under a flat or falling one), sales growth higher in each of the
+  last three filed quarters, the industry's RS up over one and three months,
+  and more tracked funds adding than selling. A stock is an early leader
+  when it has both price signs; the other three are evidence beside it, and
+  a sign that cannot be measured shows as unknown, not failed.
+- **Emerging themes.** A theme is flagged when its members' median RS is up
+  10 or more over three months, its share above the 200-day is up 20 points
+  or more, and at least half of it is above now.
+- **The test.** `research/early_study.py` asks the two price signs at past
+  dates, a month apart, using only the bars up to each, and compares the
+  flagged stocks' next three months with the whole universe's. It runs on
+  the nightly's database through `.github/workflows/study.yml`, which
+  restores that database read-only and publishes nothing. The page says the
+  result is pending until it is in the ledger.
