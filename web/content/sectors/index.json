@@ -75,5 +75,12 @@
   "part": null,
   "layers": 8,
   "dek": "8 layers: copper, the diversified miners and aluminum, gold and silver miners, royalties, rare earths, lithium and the strategic long shots."
+ },
+ {
+  "slug": "medtech",
+  "title": "Medtech",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of medical devices: surgical robotics, heart and vascular, diabetes tech, orthopedics, imaging, specialty devices and hospital supplies."
  }
 ]
