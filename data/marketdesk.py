@@ -554,10 +554,30 @@ def holders(conn: sqlite3.Connection) -> dict | None:
     return _newest_block(conn, "holders", 10)
 
 
+#: A desk earnings row older than this, against the desk's newest run, is dropped.
+DESK_EARNINGS_FRESH_DAYS = 4
+
+
 def earnings_dates(conn: sqlite3.Connection) -> dict[str, tuple[dt.date, str]]:
-    """Symbol to (date, hour). Authoritative where present, absent otherwise."""
+    """Symbol to (date, hour). Authoritative where present, absent otherwise.
+
+    Only rows the desk sent in its recent runs. The table is keyed on symbol and
+    written with INSERT OR REPLACE, so a date the desk stopped sending -- a
+    company that moved its report, or one the desk had wrong -- used to sit in
+    it for good and keep overriding every other source as "confirmed".
+    """
     out: dict[str, tuple[dt.date, str]] = {}
-    for row in conn.execute("SELECT symbol, report_date, hour FROM desk_earnings"):
+    newest = conn.execute("SELECT MAX(as_of) FROM desk_earnings").fetchone()[0]
+    if not newest:
+        return out
+    try:
+        floor = (dt.date.fromisoformat(str(newest)[:10])
+                 - dt.timedelta(days=DESK_EARNINGS_FRESH_DAYS)).isoformat()
+    except ValueError:
+        return out
+    for row in conn.execute(
+            "SELECT symbol, report_date, hour FROM desk_earnings WHERE as_of >= ?",
+            (floor,)):
         try:
             out[row["symbol"]] = (dt.date.fromisoformat(row["report_date"]),
                                   row["hour"] or "")

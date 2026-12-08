@@ -231,7 +231,7 @@ def build(market: Market, symbols: Sequence[str],
     # reporting in any three-week window, though, so this is precedence and not
     # replacement — and a symbol absent from it is not a symbol with no earnings
     # coming, which is what its own schema says too.
-    desk = desk_earnings or {}
+    desk = _credible_desk(desk_earnings or {}, earnings, conn, symbols, as_of, notice)
     for symbol, (date, hour) in desk.items():
         if symbol in set(symbols) and as_of <= date <= horizon:
             # "confirmed", not True: this field is a three-way string and a bool
@@ -260,6 +260,53 @@ def build(market: Market, symbols: Sequence[str],
 
     _add_readthrough(market, calendar, symbols)
     return calendar
+
+
+#: A report this close before a desk date means that quarter is already out.
+_SAME_QUARTER_DAYS = 50
+
+
+def _credible_desk(desk, earnings, conn, symbols, as_of, notice=None):
+    """The desk's dates, less the ones our own record says are stale.
+
+    The desk outranks the scrape, but it has been wrong in one specific way: a
+    date for a quarter the company already reported (C3.ai shown for Dec 9 after
+    it reported Dec 2). Two checks catch that without second-guessing the desk
+    on an ordinary night. A reported EPS inside the fifty days before the desk
+    date means the quarter is out. A scraped next date a month or more past the
+    desk's means the scrape has already rolled to the following quarter.
+    """
+    if not desk:
+        return {}
+    wanted = set(symbols)
+    reported: dict = {}
+    if conn is not None:
+        try:
+            from catalysts import yf as yfmod
+            reported = yfmod.reported_dates(conn, wanted, as_of + dt.timedelta(days=1))
+        except Exception as exc:                  # noqa: BLE001
+            log.warning("reported dates unreadable, desk taken as is: %s", exc)
+    kept: dict = {}
+    dropped: list[str] = []
+    for symbol, (date, hour) in desk.items():
+        if symbol not in wanted:
+            continue
+        past = reported.get(symbol) or []
+        if any(0 <= (date - d).days <= _SAME_QUARTER_DAYS for d in past):
+            dropped.append(symbol)
+            continue
+        ahead = sorted(r.date for r in (earnings.get(symbol) or []) if r.date >= as_of)
+        if ahead and (ahead[0] - date).days >= 30:
+            dropped.append(symbol)
+            continue
+        kept[symbol] = (date, hour)
+    if dropped:
+        msg = (f"earnings: dropped {len(dropped)} stale desk date(s): "
+               + ", ".join(sorted(dropped)[:12]))
+        log.info(msg)
+        if notice:
+            notice(msg)
+    return kept
 
 
 def _add_readthrough(market: Market, calendar: Calendar, symbols: Sequence[str]) -> None:
