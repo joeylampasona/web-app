@@ -22,11 +22,24 @@ function HeatStrip({ rows }: { rows: NameRead[] }) {
 
 /** One card per series: the basket's line and returns, the day's texture, and
  *  the next dated event. Used on /sectors and, compact, on the home page. */
-export function SectorSeries({ compact = false, latest }: { compact?: boolean; latest?: number }) {
-  // The index is in publishing order, so the newest series are at its end.
-  // The home page shows only those, newest first; /sectors keeps the full run.
+export function SectorSeries({ compact = false, top }: { compact?: boolean; top?: number }) {
+  // The home page shows only the leaders: the series whose equal-weight basket
+  // is up most over the past month, best first. A month rather than the day,
+  // so the line-up does not reshuffle on every session's noise. /sectors keeps
+  // the full run in publishing order.
   const all = listSectors();
-  const series = latest ? all.slice(-latest).reverse() : all;
+  const series = top
+    ? all
+        .map((row) => {
+          const sector = getSector(row.slug);
+          const m1 = sector ? lineReturns(sectorLine(readSector(sector))).m1 : null;
+          return { row, m1 };
+        })
+        .filter((x) => x.m1 != null)
+        .sort((a, b) => (b.m1 ?? 0) - (a.m1 ?? 0))
+        .slice(0, top)
+        .map((x) => x.row)
+    : all;
   return (
     <div className={`sx-series${compact ? " sx-series--compact" : ""}`}>
       {series.map((row) => {

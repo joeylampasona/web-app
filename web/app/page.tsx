@@ -193,10 +193,10 @@ export default function Home() {
 
       <section className="home-section stack" style={{ gap: "var(--gap-md)" }}>
         <div className="ruled-head">
-          <h2>Sector research</h2>
+          <h2>Leading sectors <span className="caption muted" style={{ fontWeight: 400 }}>past month</span></h2>
           <Link href="/sectors" className="kicker" style={{ textDecoration: "underline" }}>All {listSectors().length} sectors</Link>
         </div>
-        <SectorSeries compact latest={4} />
+        <SectorSeries compact top={4} />
       </section>
 
       <StopPress candidates={[...resting.values()]} />
