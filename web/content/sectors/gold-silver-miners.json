@@ -1,0 +1,432 @@
+{
+ "slug": "gold-silver-miners",
+ "title": "Gold + Silver Miners",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "6 layers of precious metals stocks: senior gold miners, mid-tier gold, South African miners, royalties and streaming, silver miners, and developers.",
+ "note": "Gold ran to about $5,600 in late January, then crashed in early February. On Dec 8 it was near $3,760: -13% YTD, -8% in a month and 33% off the high. Silver fell harder: -38% YTD and 63% off its high. The royalty companies held up best: FNV, WPM, RGLD and OR all sit over their 50-day, FNV 7% from its high. Silver miners were the weakest corner. Gold also appears in Critical Minerals.",
+ "highlight_label": "Over the 50-day",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "senior-gold",
+   "name": "Senior Gold",
+   "tagline": "The biggest producers",
+   "style": "Producer",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "The largest gold miners.",
+   "what": "The largest gold producers. Costs are mostly fixed, so profit swings much more than the gold price.",
+   "how": [
+    "Mine gold and get the spot price",
+    "Costs per ounce mostly fixed",
+    "Dividends and share repurchases"
+   ],
+   "solid": [
+    {
+     "symbol": "NEM",
+     "role": "Newmont: largest",
+     "binary": false
+    },
+    {
+     "symbol": "AEM",
+     "role": "Agnico Eagle: lowest risk",
+     "binary": false
+    },
+    {
+     "symbol": "B",
+     "role": "Barrick",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AU",
+     "role": "AngloGold",
+     "binary": false
+    },
+    {
+     "symbol": "KGC",
+     "role": "Kinross: -31% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Gold price",
+    "Mid-Feb earnings and 2027 guidance"
+   ],
+   "risks": [
+    "Gold keeps falling",
+    "Cost inflation"
+   ],
+   "read": "AEM and NEM sit on the 50-day. B is 6% under, KGC 9%.",
+   "next": "Mid-Feb: NEM, AEM, B earnings (est.)"
+  },
+  {
+   "slug": "mid-tier-gold",
+   "name": "Mid-tier Gold",
+   "tagline": "Growth producers",
+   "style": "High beta",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Mid-size gold miners.",
+   "what": "Mid-size producers with new mines ramping up. More upside on growth, more risk on any mine problem.",
+   "how": [
+    "New mines add ounces",
+    "Higher costs than seniors",
+    "Takeover targets for seniors"
+   ],
+   "solid": [
+    {
+     "symbol": "AGI",
+     "role": "Alamos",
+     "binary": false
+    },
+    {
+     "symbol": "IAG",
+     "role": "IAMGOLD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "EQX",
+     "role": "Equinox: -31% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "OGC",
+     "role": "OceanaGold",
+     "binary": false
+    },
+    {
+     "symbol": "CGAU",
+     "role": "Centerra: +39% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Mine ramp-ups",
+    "Takeovers"
+   ],
+   "risks": [
+    "Mine delays",
+    "Gold price"
+   ],
+   "read": "IAG is 5% over the 50-day. EQX is 4% under and 48% off its high.",
+   "next": "Mid-Feb: AGI, IAG earnings (est.)"
+  },
+  {
+   "slug": "south-africa",
+   "name": "South Africa",
+   "tagline": "Deep mines, big swings",
+   "style": "High beta",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "South African gold and PGM miners.",
+   "what": "South African gold and platinum-group miners. Deep, costly mines and a rand exposure make them swing hardest.",
+   "how": [
+    "Deep underground mines",
+    "Costs in rand, sales in dollars",
+    "Platinum and palladium (SBSW)"
+   ],
+   "solid": [
+    {
+     "symbol": "GFI",
+     "role": "Gold Fields",
+     "binary": false
+    },
+    {
+     "symbol": "HMY",
+     "role": "Harmony",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "DRD",
+     "role": "DRDGOLD: tailings",
+     "binary": false
+    },
+    {
+     "symbol": "SBSW",
+     "role": "Sibanye: -42% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Gold price",
+    "Rand weakness"
+   ],
+   "risks": [
+    "Power and labor issues",
+    "Rand strength"
+   ],
+   "read": "GFI is 7% over the 50-day, the strongest miner here. HMY is 6% under.",
+   "next": "Late Feb: GFI, HMY results (est.)"
+  },
+  {
+   "slug": "royalties-streaming",
+   "name": "Royalties + Streaming",
+   "tagline": "Own the ounces",
+   "style": "Royalty",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Royalty and streaming companies.",
+   "what": "Companies that pay miners up front for a cut of future gold and silver. No mining costs, so they hold up best when metal falls.",
+   "how": [
+    "Pay upfront for a share of output",
+    "No operating costs",
+    "Diversified across many mines"
+   ],
+   "solid": [
+    {
+     "symbol": "FNV",
+     "role": "Franco-Nevada: 7% from high",
+     "binary": false
+    },
+    {
+     "symbol": "WPM",
+     "role": "Wheaton: silver + gold",
+     "binary": false
+    },
+    {
+     "symbol": "RGLD",
+     "role": "Royal Gold",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "OR",
+     "role": "OR Royalties",
+     "binary": false
+    },
+    {
+     "symbol": "TFPM",
+     "role": "Triple Flag",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New stream deals",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Gold price",
+    "Mine operator problems"
+   ],
+   "read": "All five sit 6-9% over the 50-day. FNV is +28% YTD while gold is -13%.",
+   "next": "Mid-Feb: RGLD (est.)  |  Early Mar: FNV, WPM (est.)"
+  },
+  {
+   "slug": "silver-miners",
+   "name": "Silver Miners",
+   "tagline": "The high-beta metal",
+   "style": "High beta",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Silver producers.",
+   "what": "Silver producers. Silver swings harder than gold, and the miners swing harder than silver.",
+   "how": [
+    "Silver at the spot price",
+    "Gold and base metals as by-products",
+    "Fixed costs magnify moves"
+   ],
+   "solid": [
+    {
+     "symbol": "PAAS",
+     "role": "Pan American",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AG",
+     "role": "First Majestic",
+     "binary": false
+    },
+    {
+     "symbol": "HL",
+     "role": "Hecla",
+     "binary": false
+    },
+    {
+     "symbol": "CDE",
+     "role": "Coeur",
+     "binary": false
+    },
+    {
+     "symbol": "EXK",
+     "role": "Endeavour Silver",
+     "binary": false
+    },
+    {
+     "symbol": "FSM",
+     "role": "Fortuna",
+     "binary": false
+    },
+    {
+     "symbol": "SSRM",
+     "role": "SSR Mining",
+     "binary": false
+    },
+    {
+     "symbol": "SVM",
+     "role": "Silvercorp",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Silver price",
+    "Industrial (solar) demand"
+   ],
+   "risks": [
+    "Silver 63% off its high",
+    "High costs"
+   ],
+   "read": "Weakest layer: AG is 13% under the 50-day, PAAS 10%. HL and AG are 60-62% off highs.",
+   "next": "Mid-Feb: PAAS, HL, CDE earnings (est.)"
+  },
+  {
+   "slug": "developers",
+   "name": "Developers",
+   "tagline": "Mines not built yet",
+   "style": "Developer",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Companies building their first mine.",
+   "what": "Companies with large deposits but no mine yet. Valued on the gold in the ground and the cost to dig it out.",
+   "how": [
+    "Permits, then financing, then build",
+    "Value tied to the metal price",
+    "Often taken over by producers"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "SA",
+     "role": "Seabridge: KSM project",
+     "binary": false
+    },
+    {
+     "symbol": "PPTA",
+     "role": "Perpetua: gold + antimony",
+     "binary": false
+    }
+   ],
+   "none_note": "Developers are all speculative until a mine runs.",
+   "catalysts": [
+    "Permits and financing",
+    "Takeovers"
+   ],
+   "risks": [
+    "Funding in a falling market",
+    "Build-cost overruns"
+   ],
+   "read": "PPTA sits 2% under the 50-day. SA is 8% under.",
+   "next": "Project milestones (dates vary)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "GLD",
+   "issuer": "SPDR",
+   "holds": "Physical gold.",
+   "best_for": "The metal"
+  },
+  {
+   "symbol": "SLV",
+   "issuer": "iShares",
+   "holds": "Physical silver.",
+   "best_for": "The metal"
+  },
+  {
+   "symbol": "GDX",
+   "issuer": "VanEck",
+   "holds": "Large gold miners: NEM, AEM, WPM.",
+   "best_for": "Gold miners"
+  },
+  {
+   "symbol": "GDXJ",
+   "issuer": "VanEck",
+   "holds": "Junior and mid-tier gold miners.",
+   "best_for": "Higher beta"
+  },
+  {
+   "symbol": "SIL",
+   "issuer": "Global X",
+   "holds": "Silver miners.",
+   "best_for": "Silver miners"
+  }
+ ],
+ "shelf": "NUGT, AGQ (leveraged, resets daily)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "Gold moves with real rates",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Dec",
+   "symbol": "",
+   "binary": false,
+   "title": "US CPI",
+   "detail": "Inflation read",
+   "kind": "data",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "NEM",
+   "binary": false,
+   "title": "Newmont",
+   "detail": "2027 guidance",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "AEM",
+   "binary": false,
+   "title": "Agnico Eagle",
+   "detail": "2027 guidance",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "PAAS",
+   "binary": false,
+   "title": "Pan American Silver",
+   "detail": "Silver costs",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Mar",
+   "symbol": "FNV",
+   "binary": false,
+   "title": "Franco-Nevada",
+   "detail": "Royalty income",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Dates estimated from past timing, except the Fed."
+}

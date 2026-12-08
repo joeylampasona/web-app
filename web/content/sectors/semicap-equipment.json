@@ -1,0 +1,433 @@
+{
+ "slug": "semicap-equipment",
+ "title": "Semiconductor Equipment",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "7 layers of the machines and parts that make chips: lithography, deposition and etch, process control, test, subsystems, materials, and packaging.",
+ "note": "The AI chip rout of November took the equipment makers down hardest: LRCX -41% and AMAT -32% in three months, and most of the group sits 45-75% under its 52-week high. Every name here is under its 50-day; ENTG and NVMI sit just under it. SMH is 18% under its 50-day. AI Silicon covers the chips themselves; this series is the tools.",
+ "highlight_label": "Holding up best",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "lithography",
+   "name": "Lithography",
+   "tagline": "Printing the circuits",
+   "style": "Monopoly",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "The machines that print chip patterns.",
+   "what": "Lithography machines print each chip's pattern onto the wafer. ASML alone makes the EUV machines every leading-edge chip needs.",
+   "how": [
+    "EUV machines at $200M+ each",
+    "Service revenue on the installed base",
+    "Photomasks hold the patterns (PLAB)"
+   ],
+   "solid": [
+    {
+     "symbol": "ASML",
+     "role": "ASML: EUV monopoly",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "PLAB",
+     "role": "Photronics: photomasks",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings and 2027 orders",
+    "High-NA EUV shipments"
+   ],
+   "risks": [
+    "China export limits",
+    "AI capex cuts"
+   ],
+   "read": "ASML is 14% under the 50-day, 34% off its high.",
+   "next": "Late Jan: ASML earnings and orders (est.)"
+  },
+  {
+   "slug": "deposition-etch",
+   "name": "Deposition + Etch",
+   "tagline": "Building the layers",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Tools that lay down and carve the layers.",
+   "what": "Tools that deposit thin films and etch them away, layer by layer. The biggest slice of every fab budget.",
+   "how": [
+    "Tools shipped per fab build-out",
+    "Memory and logic both need them",
+    "Service contracts on installed tools"
+   ],
+   "solid": [
+    {
+     "symbol": "AMAT",
+     "role": "Applied Materials",
+     "binary": false
+    },
+    {
+     "symbol": "LRCX",
+     "role": "Lam Research: etch leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ACMR",
+     "role": "ACM Research: China",
+     "binary": false
+    },
+    {
+     "symbol": "VECO",
+     "role": "Veeco",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Memory spending (HBM)",
+    "Mid-Feb earnings (AMAT)"
+   ],
+   "risks": [
+    "China is a large share of sales",
+    "Capex pullback"
+   ],
+   "read": "LRCX is 23% under the 50-day, AMAT 21%. Both are 57% off their highs.",
+   "next": "Late Jan: LRCX (est.)  |  Mid-Feb: AMAT (est.)"
+  },
+  {
+   "slug": "process-control",
+   "name": "Process Control",
+   "tagline": "Inspection and metrology",
+   "style": "Monopoly",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Tools that find defects on the wafer.",
+   "what": "Inspection and measurement tools that catch defects before they cost a wafer. KLA dominates; the smaller names niche down.",
+   "how": [
+    "Higher share of spend at each new node",
+    "Software and service attached",
+    "Advanced packaging needs inspection too"
+   ],
+   "solid": [
+    {
+     "symbol": "KLAC",
+     "role": "KLA: inspection leader",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "NVMI",
+     "role": "Nova: metrology",
+     "binary": false
+    },
+    {
+     "symbol": "ONTO",
+     "role": "Onto Innovation",
+     "binary": false
+    },
+    {
+     "symbol": "CAMT",
+     "role": "Camtek: packaging inspection",
+     "binary": false
+    },
+    {
+     "symbol": "PDFS",
+     "role": "PDF Solutions: yield software",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Late-Jan earnings (KLAC)",
+    "Advanced packaging demand"
+   ],
+   "risks": [
+    "Capex pullback",
+    "China limits"
+   ],
+   "read": "NVMI sits 2% under the 50-day, the best here. KLAC is 13% under, ONTO 19%.",
+   "next": "Late Jan: KLAC (est.)  |  Mid-Feb: NVMI, ONTO, CAMT (est.)"
+  },
+  {
+   "slug": "test",
+   "name": "Test",
+   "tagline": "Checking every chip",
+   "style": "High beta",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Testers and probe cards.",
+   "what": "Testers and probe cards check every chip before it ships. AI chips need far more test time, which drove the run-up.",
+   "how": [
+    "Testers per chip line",
+    "Probe cards are consumables",
+    "AI chips need longer test"
+   ],
+   "solid": [
+    {
+     "symbol": "TER",
+     "role": "Teradyne",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "FORM",
+     "role": "FormFactor: probe cards",
+     "binary": false
+    },
+    {
+     "symbol": "AEHR",
+     "role": "Aehr: burn-in",
+     "binary": false
+    },
+    {
+     "symbol": "COHU",
+     "role": "Cohu",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI chip volumes",
+    "Late-Jan earnings"
+   ],
+   "risks": [
+    "AI order pauses",
+    "AEHR 71% off its high"
+   ],
+   "read": "TER is 26% under the 50-day. AEHR is 32% under after a 52% drop in 3 months.",
+   "next": "Late Jan: TER (est.)  |  Early Feb: FORM, COHU (est.)"
+  },
+  {
+   "slug": "subsystems-components",
+   "name": "Subsystems + Components",
+   "tagline": "Parts inside the tools",
+   "style": "High beta",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Parts suppliers to the toolmakers.",
+   "what": "Power supplies, gas and fluid systems, and lasers that go inside every tool. They swing harder than the toolmakers.",
+   "how": [
+    "Parts for AMAT, LRCX and others",
+    "Paid on tool shipments",
+    "Swing hardest in the cycle"
+   ],
+   "solid": [
+    {
+     "symbol": "MKSI",
+     "role": "MKS: lasers + vacuum",
+     "binary": false
+    },
+    {
+     "symbol": "AEIS",
+     "role": "Advanced Energy: power",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "UCTT",
+     "role": "Ultra Clean",
+     "binary": false
+    },
+    {
+     "symbol": "ICHR",
+     "role": "Ichor",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Tool orders recover",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "UCTT and ICHR 76-77% off highs",
+    "Customer concentration"
+   ],
+   "read": "MKSI is 10% under the 50-day, AEIS 12%. UCTT and ICHR are 33-36% under.",
+   "next": "Early Feb: MKSI, AEIS, UCTT, ICHR (est.)"
+  },
+  {
+   "slug": "materials-wafers",
+   "name": "Materials + Wafers",
+   "tagline": "What goes into the fab",
+   "style": "Materials",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Chemicals, filters and wafers.",
+   "what": "Specialty chemicals, filters and compound wafers used up in every fab run. Paid per wafer made, not per tool shipped.",
+   "how": [
+    "Consumed with every wafer",
+    "Steadier than tools",
+    "Compound wafers for lasers (AXTI)"
+   ],
+   "solid": [
+    {
+     "symbol": "ENTG",
+     "role": "Entegris: +13% in a month",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AXTI",
+     "role": "AXT: compound wafers",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Fab utilization",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Fab output cuts",
+    "AXTI 77% off its high"
+   ],
+   "read": "ENTG sits on its 50-day after a 13% month, the strongest here. AXTI is 36% under.",
+   "next": "Mid-Feb: ENTG (est.)"
+  },
+  {
+   "slug": "packaging-assembly",
+   "name": "Packaging + Assembly",
+   "tagline": "Putting chips together",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Packaging tools and assembly houses.",
+   "what": "Bonding tools and the assembly houses that package chips, including the advanced packaging AI chips need.",
+   "how": [
+    "Bonding tools per line (KLIC)",
+    "Assembly and test services (AMKR, ASX)",
+    "Advanced packaging for AI"
+   ],
+   "solid": [
+    {
+     "symbol": "AMKR",
+     "role": "Amkor: US assembly",
+     "binary": false
+    },
+    {
+     "symbol": "ASX",
+     "role": "ASE: largest OSAT",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KLIC",
+     "role": "Kulicke & Soffa",
+     "binary": false
+    },
+    {
+     "symbol": "ASYS",
+     "role": "Amtech",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Advanced packaging capacity",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "AI order pauses",
+    "AMKR -38% in 3 months"
+   ],
+   "read": "AMKR and KLIC are 21% under the 50-day. ASX is 16% under, +92% YTD.",
+   "next": "Early Feb: AMKR, KLIC (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "SMH",
+   "issuer": "VanEck",
+   "holds": "Top chipmakers: NVDA, TSM, AVGO, ASML.",
+   "best_for": "Core semis"
+  },
+  {
+   "symbol": "SOXX",
+   "issuer": "iShares",
+   "holds": "30 US-listed chip companies.",
+   "best_for": "Broad semis"
+  },
+  {
+   "symbol": "PSI",
+   "issuer": "Invesco",
+   "holds": "Chip and equipment momentum.",
+   "best_for": "Equipment tilt"
+  },
+  {
+   "symbol": "XSD",
+   "issuer": "SPDR",
+   "holds": "Equal-weight semis.",
+   "best_for": "Breadth"
+  },
+  {
+   "symbol": "FTXL",
+   "issuer": "First Trust",
+   "holds": "Semis, smart beta.",
+   "best_for": "Factor tilt"
+  }
+ ],
+ "shelf": "SOXL (3x semis, resets daily)",
+ "calendar": [
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "TSM",
+   "binary": false,
+   "title": "TSMC 2027 capex",
+   "detail": "Sets equipment budgets",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "ASML",
+   "binary": false,
+   "title": "ASML",
+   "detail": "Orders",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "LRCX",
+   "binary": false,
+   "title": "Lam Research",
+   "detail": "Etch demand",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "KLAC",
+   "binary": false,
+   "title": "KLA",
+   "detail": "Process control",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "AMAT",
+   "binary": false,
+   "title": "Applied Materials",
+   "detail": "Deposition demand",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "All dates estimated from past timing."
+}

@@ -637,6 +637,34 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
+  "/sectors/reits": {
+    label: "A building",
+    art: (
+      <>
+        <path d="M5 20.5 V5.5 H14 V20.5 M14 10 H19 V20.5" />
+        <path d="M8 9 H11 M8 12.5 H11 M8 16 H11 M16 13.5 H17 M16 17 H17" opacity={0.6} />
+      </>
+    ),
+  },
+  "/sectors/semicap-equipment": {
+    label: "A wafer",
+    art: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M7.5 9 H16.5 M6.5 12 H17.5 M7.5 15 H16.5 M9 6.5 V17.5 M12 4 V20 M15 6.5 V17.5" opacity={0.5} />
+      </>
+    ),
+  },
+  "/sectors/gold-silver-miners": {
+    label: "Gold bars",
+    art: (
+      <>
+        <path d="M3.5 19.5 L5.5 14 H11 L13 19.5 Z" />
+        <path d="M11 19.5 L13 14 H18.5 L20.5 19.5 Z" opacity={0.75} />
+        <path d="M7.5 13.5 L9.5 8 H15 L17 13.5" opacity={0.6} />
+      </>
+    ),
+  },
   "/market/radar": {
     label: "Ratios against the market",
     art: (

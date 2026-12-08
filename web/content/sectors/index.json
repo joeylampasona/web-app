@@ -201,5 +201,26 @@
   "part": null,
   "layers": 5,
   "dek": "5 layers of the strongest Russell 2000 names over three months: software and cyber, biotech, medtech and care, consumer comebacks, and industrials and fintech."
+ },
+ {
+  "slug": "reits",
+  "title": "REITs + Real Estate",
+  "part": null,
+  "layers": 9,
+  "dek": "9 layers of real estate investment trusts: data centers, towers, industrial, apartments and homes, retail, healthcare, self-storage, office and life science, and gaming and hotels."
+ },
+ {
+  "slug": "semicap-equipment",
+  "title": "Semiconductor Equipment",
+  "part": null,
+  "layers": 7,
+  "dek": "7 layers of the machines and parts that make chips: lithography, deposition and etch, process control, test, subsystems, materials, and packaging."
+ },
+ {
+  "slug": "gold-silver-miners",
+  "title": "Gold + Silver Miners",
+  "part": null,
+  "layers": 6,
+  "dek": "6 layers of precious metals stocks: senior gold miners, mid-tier gold, South African miners, royalties and streaming, silver miners, and developers."
  }
 ]

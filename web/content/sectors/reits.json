@@ -1,0 +1,588 @@
+{
+ "slug": "reits",
+ "title": "REITs + Real Estate",
+ "part": null,
+ "written": "2026-12-08",
+ "dek": "9 layers of real estate investment trusts: data centers, towers, industrial, apartments and homes, retail, healthcare, self-storage, office and life science, and gaming and hotels.",
+ "note": "REITs as a group sat about 3% over their 50-day (VNQ +9% YTD). The leaders were the plainest properties: self-storage (PSA, EXR within 3% of highs), senior housing (WELL +37% YTD, 2% from its high) and hotels (HST +47%). Data centers lagged with the November AI chip rout (DLR, IRM 5% under the 50-day), and life-science offices kept falling (ARE -35% from its high). The Dividend Stocks series has the income view of the same names.",
+ "highlight_label": "Within 3% of highs",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "data-centers",
+   "name": "Data Centers",
+   "tagline": "Space and power for servers",
+   "style": "Growth",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Owners of the buildings AI runs in.",
+   "what": "Owners of data center buildings, leased to cloud and AI tenants. Power is the scarce part; leases run 10+ years.",
+   "how": [
+    "Long leases to cloud and AI tenants",
+    "Charge for space, power and connections",
+    "Build new campuses with partners"
+   ],
+   "solid": [
+    {
+     "symbol": "EQIX",
+     "role": "Equinix: interconnection",
+     "binary": false
+    },
+    {
+     "symbol": "DLR",
+     "role": "Digital Realty: hyperscale",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "IRM",
+     "role": "Iron Mountain: storage + data centers",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI leasing announcements",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "AI spending pullback",
+    "Power and build costs"
+   ],
+   "read": "DLR and IRM are 5% under the 50-day after the AI chip rout. EQIX is 2% under.",
+   "next": "Mid-Feb: EQIX, DLR earnings (est.)"
+  },
+  {
+   "slug": "towers",
+   "name": "Towers",
+   "tagline": "Rent from every carrier",
+   "style": "Steady",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Cell tower owners.",
+   "what": "Owners of cell towers. Wireless carriers rent space on each tower under long contracts with built-in raises.",
+   "how": [
+    "Multi-tenant towers, long leases",
+    "Rent escalators every year",
+    "5G upgrades add equipment"
+   ],
+   "solid": [
+    {
+     "symbol": "AMT",
+     "role": "American Tower",
+     "binary": false
+    },
+    {
+     "symbol": "CCI",
+     "role": "Crown Castle",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SBAC",
+     "role": "SBA Communications",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Carrier network spending",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "Carrier mergers cut tenants",
+    "Higher rates"
+   ],
+   "read": "AMT and CCI are 3-4% over the 50-day. SBAC sits on it, 20% off its high.",
+   "next": "Late Feb: AMT, CCI, SBAC earnings (est.)"
+  },
+  {
+   "slug": "industrial",
+   "name": "Industrial",
+   "tagline": "Warehouses",
+   "style": "Rate-sensitive",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Warehouse and logistics landlords.",
+   "what": "Warehouses near ports and cities. Rents rose for years; new supply and slower trade cooled them.",
+   "how": [
+    "Leases to retailers and shippers",
+    "Rents reset higher on renewal",
+    "Develop new buildings"
+   ],
+   "solid": [
+    {
+     "symbol": "PLD",
+     "role": "Prologis: largest",
+     "binary": false
+    },
+    {
+     "symbol": "EGP",
+     "role": "EastGroup: Sunbelt",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "REXR",
+     "role": "Rexford: LA",
+     "binary": false
+    },
+    {
+     "symbol": "STAG",
+     "role": "STAG",
+     "binary": false
+    },
+    {
+     "symbol": "FR",
+     "role": "First Industrial",
+     "binary": false
+    },
+    {
+     "symbol": "COLD",
+     "role": "Americold: cold storage",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rents stabilizing",
+    "Mid-Jan earnings (PLD)"
+   ],
+   "risks": [
+    "Tariffs slow trade",
+    "New supply"
+   ],
+   "read": "PLD, EGP and STAG sit on the 50-day. FR is 21% off its high.",
+   "next": "Mid-Jan: PLD earnings (est.)  |  Early Feb: EGP, REXR (est.)"
+  },
+  {
+   "slug": "apartments-homes",
+   "name": "Apartments + Homes",
+   "tagline": "Rent checks from renters",
+   "style": "Steady",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Apartment and single-family rental owners.",
+   "what": "Owners of apartments and single-family rental homes. Sunbelt supply pushed rents down; coastal markets held up.",
+   "how": [
+    "Monthly rents, leases renew yearly",
+    "Sunbelt vs coastal markets",
+    "Single-family rentals (INVH, AMH)"
+   ],
+   "solid": [
+    {
+     "symbol": "ESS",
+     "role": "Essex: West Coast",
+     "binary": false
+    },
+    {
+     "symbol": "UDR",
+     "role": "UDR",
+     "binary": false
+    },
+    {
+     "symbol": "MAA",
+     "role": "Mid-America: Sunbelt",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "INVH",
+     "role": "Invitation Homes",
+     "binary": false
+    },
+    {
+     "symbol": "AMH",
+     "role": "American Homes 4 Rent",
+     "binary": false
+    },
+    {
+     "symbol": "CPT",
+     "role": "Camden: Sunbelt",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Sunbelt supply fading",
+    "Early-Feb earnings"
+   ],
+   "risks": [
+    "Rent growth stays flat",
+    "MAA -16% YTD"
+   ],
+   "read": "AMH is 5% over the 50-day, UDR 4%. MAA and CPT sit just under it.",
+   "next": "Early Feb: ESS, UDR, MAA, INVH (est.)"
+  },
+  {
+   "slug": "retail",
+   "name": "Retail",
+   "tagline": "Malls and shopping centers",
+   "style": "Steady",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Malls, shopping centers and net-lease stores.",
+   "what": "Malls, grocery-anchored centers and single-tenant stores on long net leases. Store closings slowed and the best malls are full.",
+   "how": [
+    "Rents plus a share of tenant sales (SPG)",
+    "Net leases: tenant pays costs (O, ADC)",
+    "Grocery anchors bring traffic"
+   ],
+   "solid": [
+    {
+     "symbol": "SPG",
+     "role": "Simon: top malls",
+     "binary": false
+    },
+    {
+     "symbol": "O",
+     "role": "Realty Income: monthly",
+     "binary": false
+    },
+    {
+     "symbol": "KIM",
+     "role": "Kimco: +25% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "REG",
+     "role": "Regency",
+     "binary": false
+    },
+    {
+     "symbol": "FRT",
+     "role": "Federal Realty",
+     "binary": false
+    },
+    {
+     "symbol": "ADC",
+     "role": "Agree: monthly",
+     "binary": false
+    },
+    {
+     "symbol": "NNN",
+     "role": "NNN REIT: net lease",
+     "binary": false
+    },
+    {
+     "symbol": "WPC",
+     "role": "W. P. Carey: net lease",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Holiday traffic",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Retailer bankruptcies",
+    "Higher rates (net lease)"
+   ],
+   "read": "SPG is 3% from its high, 6% over the 50-day. ADC is 6% over, KIM 4%.",
+   "next": "Early Feb: SPG (est.)  |  Mid-Feb: O, KIM (est.)"
+  },
+  {
+   "slug": "healthcare",
+   "name": "Healthcare",
+   "tagline": "Senior housing and clinics",
+   "style": "Growth",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Senior housing, medical offices, nursing homes.",
+   "what": "Senior housing, medical offices and nursing homes. An aging population is filling senior housing faster than it is built.",
+   "how": [
+    "Senior housing run for a share of income",
+    "Medical office leases",
+    "Nursing-home leases (OHI)"
+   ],
+   "solid": [
+    {
+     "symbol": "WELL",
+     "role": "Welltower: 2% from high",
+     "binary": false
+    },
+    {
+     "symbol": "VTR",
+     "role": "Ventas",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "OHI",
+     "role": "Omega: nursing homes",
+     "binary": false
+    },
+    {
+     "symbol": "DOC",
+     "role": "Healthpeak",
+     "binary": false
+    },
+    {
+     "symbol": "CTRE",
+     "role": "CareTrust",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Senior housing occupancy",
+    "Mid-Feb earnings"
+   ],
+   "risks": [
+    "Medicaid cuts (OHI)",
+    "Labor costs"
+   ],
+   "read": "WELL is 2% from its high, +37% YTD. All five sit over the 50-day.",
+   "next": "Mid-Feb: WELL, VTR earnings (est.)"
+  },
+  {
+   "slug": "self-storage",
+   "name": "Self-storage",
+   "tagline": "Boxes for your stuff",
+   "style": "Steady",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Self-storage owners.",
+   "what": "Self-storage facilities. Month-to-month rents, low costs and little new supply.",
+   "how": [
+    "Monthly rents, raised often",
+    "Low upkeep costs",
+    "Roll up small operators"
+   ],
+   "solid": [
+    {
+     "symbol": "PSA",
+     "role": "Public Storage",
+     "binary": false
+    },
+    {
+     "symbol": "EXR",
+     "role": "Extra Space",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CUBE",
+     "role": "CubeSmart",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Housing turnover lifts demand",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "New supply",
+    "Weak home sales"
+   ],
+   "read": "PSA and EXR are within 3% of highs, 7-8% over the 50-day. CUBE is 6% over.",
+   "next": "Late Feb: PSA, EXR, CUBE (est.)"
+  },
+  {
+   "slug": "office-life-science",
+   "name": "Office + Life Science",
+   "tagline": "Towers and labs",
+   "style": "Broken",
+   "tone": "loss",
+   "highlight": false,
+   "summary": "Office towers and lab buildings.",
+   "what": "Office towers and life-science labs. Trophy towers in New York are filling up; labs face a glut after a building boom.",
+   "how": [
+    "Long office leases",
+    "Trophy buildings win tenants",
+    "Labs leased to biotechs"
+   ],
+   "solid": [
+    {
+     "symbol": "BXP",
+     "role": "BXP: trophy offices",
+     "binary": false
+    },
+    {
+     "symbol": "VNO",
+     "role": "Vornado: Manhattan",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "SLG",
+     "role": "SL Green: Manhattan",
+     "binary": false
+    },
+    {
+     "symbol": "ARE",
+     "role": "Alexandria: labs",
+     "binary": false
+    },
+    {
+     "symbol": "KRC",
+     "role": "Kilroy: West Coast",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Return-to-office leasing",
+    "Late-Jan earnings"
+   ],
+   "risks": [
+    "Lab glut (ARE)",
+    "Debt maturities"
+   ],
+   "read": "VNO is 2% over the 50-day. ARE is 9% under and 35% off its high.",
+   "next": "Late Jan: BXP, ARE (est.)  |  Mid-Feb: VNO, SLG (est.)"
+  },
+  {
+   "slug": "gaming-hotels",
+   "name": "Gaming + Hotels",
+   "tagline": "Casinos and resorts",
+   "style": "Rate-sensitive",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Casino landlords and hotel owners.",
+   "what": "Landlords of casinos on long triple-net leases, plus hotel owners whose income moves with room rates.",
+   "how": [
+    "Casino leases with yearly escalators",
+    "Hotels earn nightly room rates",
+    "Tenants pay the building costs"
+   ],
+   "solid": [
+    {
+     "symbol": "VICI",
+     "role": "VICI: Caesars Palace landlord",
+     "binary": false
+    },
+    {
+     "symbol": "GLPI",
+     "role": "Gaming and Leisure",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "HST",
+     "role": "Host Hotels: +47% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "New casino deals",
+    "Late-Feb earnings"
+   ],
+   "risks": [
+    "Tenant credit (casinos)",
+    "GLPI 5% under the 50-day"
+   ],
+   "read": "HST is 1% from its high. GLPI is 5% under the 50-day, VICI 20% off its high.",
+   "next": "Late Feb: VICI, GLPI, HST earnings (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "VNQ",
+   "issuer": "Vanguard",
+   "holds": "Broad US REITs.",
+   "best_for": "Core REITs"
+  },
+  {
+   "symbol": "XLRE",
+   "issuer": "SPDR",
+   "holds": "S&P 500 real estate: PLD, AMT, WELL, EQIX.",
+   "best_for": "Large REITs"
+  },
+  {
+   "symbol": "SCHH",
+   "issuer": "Schwab",
+   "holds": "Broad REITs, low cost.",
+   "best_for": "Low cost"
+  },
+  {
+   "symbol": "REZ",
+   "issuer": "iShares",
+   "holds": "Residential, healthcare and storage REITs.",
+   "best_for": "Homes + health"
+  },
+  {
+   "symbol": "SRVR",
+   "issuer": "Pacer",
+   "holds": "Data center and tower REITs.",
+   "best_for": "Digital"
+  }
+ ],
+ "shelf": "Leveraged REIT ETFs, resets daily",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "REITs move with rates",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "PLD",
+   "binary": false,
+   "title": "Prologis",
+   "detail": "Opens REIT earnings",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "SPG",
+   "binary": false,
+   "title": "Simon Property",
+   "detail": "Mall traffic",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "EQIX",
+   "binary": false,
+   "title": "Equinix",
+   "detail": "Data center leasing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "WELL",
+   "binary": false,
+   "title": "Welltower",
+   "detail": "Senior housing",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "AMT",
+   "binary": false,
+   "title": "American Tower",
+   "detail": "Carrier leasing",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates estimated from past timing."
+}
