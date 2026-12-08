@@ -32,7 +32,9 @@ export interface CalendarEntry {
   /** The window in words, for entries with no firm date ("Late Jan"). */
   when: string | null;
   symbol: string; binary: boolean; title: string; detail: string;
-  kind: "fda" | "data" | "earnings";
+  /** "event" is a dated non-earnings item: a deadline, a lockup expiry. An
+   *  empty symbol marks a sector-wide entry. */
+  kind: "fda" | "data" | "earnings" | "event";
   /** Announced by the company, as opposed to estimated from past timing. */
   date_firm: boolean;
 }
@@ -143,8 +145,8 @@ function nearestEvent(symbol: string, sector: SectorFile, today: string | null) 
     if (entry.symbol !== symbol || !entry.date) continue;
     const days = daysBetween(today, entry.date);
     if (days >= 0 && days <= EVENT_WINDOW_DAYS) {
-      const kind = entry.kind === "fda" ? "FDA decision" : entry.kind === "data" ? "Trial data" : "Report";
-      found.push({ date: entry.date, days, label: `${kind}: ${entry.title}`, firm: entry.date_firm });
+      const kind = entry.kind === "fda" ? "FDA decision" : entry.kind === "data" ? "Trial data" : entry.kind === "event" ? null : "Report";
+      found.push({ date: entry.date, days, label: kind ? `${kind}: ${entry.title}` : entry.title, firm: entry.date_firm });
     }
   }
   for (const item of stockFacts(symbol)?.roadmap ?? []) {

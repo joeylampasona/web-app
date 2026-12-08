@@ -47,5 +47,12 @@
   "part": "Part 4 of 4",
   "layers": 7,
   "dek": "7 layers where AI meets customers and the real world: hyperscalers, AI ads and consumer, AI software, data infrastructure, robotics, autonomous vehicles and defense drones."
+ },
+ {
+  "slug": "defense-space",
+  "title": "Defense + Space",
+  "part": null,
+  "layers": 11,
+  "dek": "11 layers from the defense primes and missile defense to launch, satellites and space infrastructure."
  }
 ]

@@ -1,0 +1,805 @@
+{
+ "slug": "defense-space",
+ "title": "Defense + Space",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "11 layers from the defense primes and missile defense to launch, satellites and space infrastructure.",
+ "note": "15 of 20 solid names held their 50-day, the opposite of the AI groups. Democrats won both chambers on Nov 3 and defense fell the next day before recovering; the FY2027 budget fight runs from about $1 trillion to the $1.5 trillion request, and stopgap funding expires Dec 11. Defense IT rallied on raised guidance. SpaceX has traded as SPCX since its June IPO and is in merger talks with Tesla; space small caps were 7-32% under their 50-day.",
+ "highlight_label": "Report or deadline within 60 days",
+ "highlight_mode": "events",
+ "layers": [
+  {
+   "slug": "defense-primes",
+   "name": "Defense Primes",
+   "tagline": "The big contractors",
+   "style": "Prime",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "The largest contractors: jets, subs, tanks, missiles.",
+   "what": "The largest contractors that build fighter jets, submarines, tanks and missiles. Paid on multi-year programs, so revenue is steady.",
+   "how": [
+    "Win decades-long programs (F-35, B-21, subs)",
+    "Paid as they build, cost-plus or fixed price",
+    "Budget sets the pace, not the economy"
+   ],
+   "solid": [
+    {
+     "symbol": "LMT",
+     "role": "Lockheed: F-35, missiles, +28% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "NOC",
+     "role": "Northrop: B-21, Sentinel, space",
+     "binary": false
+    },
+    {
+     "symbol": "GD",
+     "role": "General Dynamics: subs, Gulfstream",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BA",
+     "role": "Boeing: defense + jets, turnaround",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "FY27 budget and NDAA final text",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Democratic Congress may cut toward $1T",
+    "Dec 11 funding deadline"
+   ],
+   "read": "All three primes are 6-8% over the 50-day. The Nov 4 drop has been recovered.",
+   "next": "Dec 11: stopgap funding deadline  |  Late Jan: LMT, NOC, GD, BA (est.)"
+  },
+  {
+   "slug": "missiles-missile-defense",
+   "name": "Missiles + Missile Defense",
+   "tagline": "Golden Dome",
+   "style": "Prime",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Interceptors, radars and the Golden Dome shield.",
+   "what": "Missiles, interceptors and radars, plus Golden Dome, the planned US missile-defense shield. Stockpiles are being rebuilt after Ukraine and the Middle East.",
+   "how": [
+    "Radars and satellites detect the launch",
+    "Interceptors (Patriot, SM-6) take it down",
+    "Multi-year orders to refill stockpiles"
+   ],
+   "solid": [
+    {
+     "symbol": "RTX",
+     "role": "RTX: Patriot, SM-6, radars",
+     "binary": false
+    },
+    {
+     "symbol": "LHX",
+     "role": "L3Harris: rocket motors, space sensors",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "KTOS",
+     "role": "Kratos: hypersonics, drone jets",
+     "binary": false
+    },
+    {
+     "symbol": "KRMN",
+     "role": "Karman: missile subsystems, -60% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Golden Dome funding",
+    "Stockpile rebuild orders"
+   ],
+   "risks": [
+    "Senate bill gives Golden Dome $9.4B, under the ask",
+    "Solid rocket motor supply"
+   ],
+   "read": "RTX and LHX hold the 50-day. KTOS and KRMN don't.",
+   "next": "Late Jan: RTX, LHX (est.)  |  Late Feb: KTOS (est.)"
+  },
+  {
+   "slug": "shipbuilding-naval",
+   "name": "Shipbuilding + Naval",
+   "tagline": "Building the fleet",
+   "style": "Prime",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Navy ships, submarines and the reactors that power them.",
+   "what": "Navy ships and submarines, and the nuclear reactors that power them. Shipyard capacity is the Navy's biggest bottleneck.",
+   "how": [
+    "Build carriers, subs and destroyers",
+    "Reactors built under Navy contract",
+    "Programs run 10+ years"
+   ],
+   "solid": [
+    {
+     "symbol": "HII",
+     "role": "Huntington Ingalls: carriers, subs",
+     "binary": false
+    },
+    {
+     "symbol": "BWXT",
+     "role": "BWX: naval reactors",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "No small-cap shipbuilders listed in the US.",
+   "catalysts": [
+    "Shipbuilding push in Washington",
+    "Submarine production increases"
+   ],
+   "risks": [
+    "Labor shortages at shipyards",
+    "Program delays"
+   ],
+   "read": "HII is 7% over its 50-day. BWXT sits right on it.",
+   "next": "Early Feb: HII (est.)  |  Late Feb: BWXT (est.)"
+  },
+  {
+   "slug": "defense-electronics",
+   "name": "Defense Electronics",
+   "tagline": "Sensors and systems",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Sensors, electronics and computing inside every platform.",
+   "what": "The sensors, cameras, radios and computing inside every jet, ship and drone. Grows as weapons get smarter.",
+   "how": [
+    "Sensors and imaging for targeting",
+    "Ruggedized computing and radios",
+    "Supplied to primes and directly to the Pentagon"
+   ],
+   "solid": [
+    {
+     "symbol": "TDY",
+     "role": "Teledyne: sensors, imaging, drones",
+     "binary": false
+    },
+    {
+     "symbol": "DRS",
+     "role": "Leonardo DRS: sensors, naval power",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "MRCY",
+     "role": "Mercury: defense computing, turnaround",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Electronics content rising per platform",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Budget delays",
+    "Program timing"
+   ],
+   "read": "TDY and MRCY are over the 50-day. DRS is 3% under.",
+   "next": "Late Jan: TDY (est.)  |  Early Feb: MRCY, DRS (est.)"
+  },
+  {
+   "slug": "defense-it-services",
+   "name": "Defense IT + Services",
+   "tagline": "The Pentagon's tech staff",
+   "style": "Services",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "IT, cyber, intelligence and engineering for the government.",
+   "what": "Contractors that run government IT, cyber, intelligence and engineering work. Cut hard by DOGE in 2025, now rebounding on raised guidance.",
+   "how": [
+    "Staff and run government IT systems",
+    "Cyber, intelligence and AI work",
+    "Multi-year task orders"
+   ],
+   "solid": [
+    {
+     "symbol": "CACI",
+     "role": "CACI: intelligence, 2.0x book-to-bill",
+     "binary": false
+    },
+    {
+     "symbol": "LDOS",
+     "role": "Leidos: raised guidance 3 times",
+     "binary": false
+    },
+    {
+     "symbol": "SAIC",
+     "role": "SAIC: raised guidance Dec 3",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BAH",
+     "role": "Booz Allen: +46% in 3 months",
+     "binary": false
+    },
+    {
+     "symbol": "PSN",
+     "role": "Parsons: infrastructure + defense",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "NSA post-quantum encryption push",
+    "Raised guidance across the group"
+   ],
+   "risks": [
+    "Shutdown after Dec 11",
+    "Extended after a fast run"
+   ],
+   "read": "The hottest layer: BAH is 30% over its 50-day. Late to chase.",
+   "next": "Late Jan: BAH, CACI (est.)  |  Mid-Feb: LDOS, PSN (est.)"
+  },
+  {
+   "slug": "drones-autonomy",
+   "name": "Drones + Autonomy",
+   "tagline": "Unmanned systems",
+   "style": "Moonshot",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Military drones and drone jets. Also in AI Part 4.",
+   "what": "Military drones and autonomous aircraft, from small strike drones to jet-powered wingmen. Also covered in AI Part 4.",
+   "how": [
+    "Small drones scout and strike",
+    "Drone jets fly beside piloted aircraft",
+    "Paid through Army, Marine and Air Force programs"
+   ],
+   "solid": [
+    {
+     "symbol": "AVAV",
+     "role": "AeroVironment: Switchblade, reports Dec 8",
+     "binary": false
+    },
+    {
+     "symbol": "KTOS",
+     "role": "Kratos: Valkyrie drone jet",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RCAT",
+     "role": "Red Cat: Army drone program",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AVAV earnings Dec 8",
+    "Drone spending in the budget"
+   ],
+   "risks": [
+    "Contract timing",
+    "Down 60-74% YTD"
+   ],
+   "read": "The weakest part of defense. AVAV tomorrow is the test.",
+   "next": "Dec 8: AVAV earnings (confirmed)"
+  },
+  {
+   "slug": "aerospace-engines-parts",
+   "name": "Aerospace Engines + Parts",
+   "tagline": "The aftermarket",
+   "style": "Growth",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Jet engines and parts. Paid for decades after the sale.",
+   "what": "Jet engines and the parts that keep military and commercial fleets flying. The money is in decades of spare parts and service.",
+   "how": [
+    "Deliver the engine or part at a thin margin",
+    "Earn on spare parts and repairs for decades",
+    "Pricing power on proprietary parts"
+   ],
+   "solid": [
+    {
+     "symbol": "GE",
+     "role": "GE Aerospace: jet engines",
+     "binary": false
+    },
+    {
+     "symbol": "TDG",
+     "role": "TransDigm: proprietary parts",
+     "binary": false
+    },
+    {
+     "symbol": "HEI",
+     "role": "HEICO: replacement parts, reports Dec 15",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ATRO",
+     "role": "Astronics: aircraft electrical",
+     "binary": false
+    },
+    {
+     "symbol": "LOAR",
+     "role": "Loar: niche aircraft parts",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "HEI earnings Dec 15",
+    "Air traffic and fleet aging"
+   ],
+   "risks": [
+    "Boeing and Airbus delivery delays",
+    "Valuation"
+   ],
+   "read": "Every name in this layer holds its 50-day. The steadiest layer.",
+   "next": "Dec 15: HEI earnings (confirmed)  |  Late Jan: GE (est.)  |  Early Feb: TDG (est.)"
+  },
+  {
+   "slug": "launch",
+   "name": "Launch",
+   "tagline": "Getting to orbit",
+   "style": "Space",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Rockets that carry satellites and people to orbit.",
+   "what": "Rockets that put satellites and people in orbit. SpaceX launches most of the world's mass to orbit; everyone else is chasing it.",
+   "how": [
+    "Charge per launch to orbit",
+    "Reusable boosters cut the cost",
+    "Government launches pay a premium"
+   ],
+   "solid": [
+    {
+     "symbol": "SPCX",
+     "role": "SpaceX: launch + Starlink, Tesla talks",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "RKLB",
+     "role": "Rocket Lab: Neutron slipped to 2027",
+     "binary": false
+    },
+    {
+     "symbol": "FLY",
+     "role": "Firefly: small launch + lunar",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "SpaceX-Tesla merger talks",
+    "Starlink and Starship progress"
+   ],
+   "risks": [
+    "Final SPCX lockup ends Dec 8",
+    "Launch failures and delays"
+   ],
+   "read": "SPCX is 5% under its $135 IPO price. FLY holds the 50-day.",
+   "next": "Dec 8: SPCX lockup ends  |  Before Christmas: SpaceX-Tesla terms targeted  |  Late Feb: RKLB (est.)"
+  },
+  {
+   "slug": "satellite-comms",
+   "name": "Satellite Comms",
+   "tagline": "Connectivity from space",
+   "style": "Space",
+   "tone": "teal",
+   "highlight": false,
+   "summary": "Satellite phone, broadband and direct-to-cell service.",
+   "what": "Satellites that carry phone, broadband and data links, including direct-to-cell service that reaches ordinary phones.",
+   "how": [
+    "Launch a constellation of satellites",
+    "Provide service to carriers, militaries and ships",
+    "Direct-to-cell connects regular phones"
+   ],
+   "solid": [
+    {
+     "symbol": "IRDM",
+     "role": "Iridium: satellite phones, +159% YTD",
+     "binary": false
+    },
+    {
+     "symbol": "VSAT",
+     "role": "Viasat: broadband + defense, +104% YTD",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ASTS",
+     "role": "AST SpaceMobile: direct-to-cell",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Defense satellite contracts",
+    "Spectrum deals"
+   ],
+   "risks": [
+    "SpaceX competing in direct-to-cell",
+    "Capital needs (ASTS)"
+   ],
+   "read": "IRDM sits on its 50-day. ASTS is -57% in 3 months.",
+   "next": "Early Feb: VSAT (est.)  |  Mid-Feb: IRDM (est.)  |  Early Mar: ASTS (est.)"
+  },
+  {
+   "slug": "earth-observation",
+   "name": "Earth Observation",
+   "tagline": "Watching from orbit",
+   "style": "Moonshot",
+   "tone": "violet",
+   "highlight": true,
+   "summary": "Satellites that image the Earth and license the data.",
+   "what": "Satellites that photograph and sense the Earth every day, licensing the images and data to governments and businesses.",
+   "how": [
+    "Fleets of imaging satellites",
+    "Offer data and analytics subscriptions",
+    "Defense and intelligence are the anchor customers"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "PL",
+     "role": "Planet: daily Earth imaging, reports Dec 10",
+     "binary": false
+    },
+    {
+     "symbol": "BKSY",
+     "role": "BlackSky: rapid-revisit imaging",
+     "binary": false
+    },
+    {
+     "symbol": "SPIR",
+     "role": "Spire: space data, weather",
+     "binary": false
+    }
+   ],
+   "none_note": "All small and unprofitable. No steady name.",
+   "catalysts": [
+    "PL earnings Dec 10",
+    "Defense imaging contracts"
+   ],
+   "risks": [
+    "Budget-dependent",
+    "Cash burn"
+   ],
+   "read": "All three are 21-23% under the 50-day.",
+   "next": "Dec 10: PL earnings (confirmed)"
+  },
+  {
+   "slug": "space-infrastructure",
+   "name": "Space Infrastructure",
+   "tagline": "Building in orbit",
+   "style": "Moonshot",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Lunar landers, space stations and in-space hardware.",
+   "what": "Lunar landers, commercial space stations and the hardware built for operating in orbit. Mostly NASA- and defense-funded.",
+   "how": [
+    "Win NASA and defense contracts",
+    "Build landers, stations and parts",
+    "Milestone payments fund the work"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "LUNR",
+     "role": "Intuitive Machines: lunar landers",
+     "binary": false
+    },
+    {
+     "symbol": "RDW",
+     "role": "Redwire: space hardware",
+     "binary": false
+    },
+    {
+     "symbol": "VOYG",
+     "role": "Voyager: Starlab station",
+     "binary": false
+    }
+   ],
+   "none_note": "Contract-driven small caps. No steady name.",
+   "catalysts": [
+    "NASA lunar and station awards",
+    "Defense space contracts"
+   ],
+   "risks": [
+    "NASA budget",
+    "Mission failures"
+   ],
+   "read": "Down 34-38% in 3 months. Trades with SPCX sentiment.",
+   "next": null
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "ITA",
+   "issuer": "iShares",
+   "holds": "US aerospace and defense, cap-weighted: GE, RTX, BA, LMT.",
+   "best_for": "Core US defense"
+  },
+  {
+   "symbol": "XAR",
+   "issuer": "SPDR",
+   "holds": "Equal-weight aerospace and defense, more mid caps.",
+   "best_for": "Mid-cap defense"
+  },
+  {
+   "symbol": "SHLD",
+   "issuer": "Global X",
+   "holds": "Defense tech worldwide: primes, electronics, cyber.",
+   "best_for": "Global defense tech"
+  },
+  {
+   "symbol": "EUAD",
+   "issuer": "Select STOXX",
+   "holds": "European aerospace and defense: Rheinmetall, BAE, Safran.",
+   "best_for": "European rearmament"
+  },
+  {
+   "symbol": "UFO",
+   "issuer": "Procure",
+   "holds": "Space companies: satellites, launch, ground systems.",
+   "best_for": "Space exposure"
+  }
+ ],
+ "shelf": "PPA (aerospace and defense), ARKX (ARK space), ROKT (SPDR space)",
+ "calendar": [
+  {
+   "date": "2026-12-08",
+   "when": null,
+   "symbol": "AVAV",
+   "binary": false,
+   "title": "AeroVironment Q2",
+   "detail": "Drones: the defense AI test",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-08",
+   "when": null,
+   "symbol": "SPCX",
+   "binary": false,
+   "title": "Final IPO lockup tranche ends",
+   "detail": "More insider shares can trade",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "PL",
+   "binary": false,
+   "title": "Planet Labs Q3",
+   "detail": "Earth imaging",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-11",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Stopgap funding expires",
+   "detail": "Shutdown risk; contract awards slow during a lapse",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-15",
+   "when": null,
+   "symbol": "HEI",
+   "binary": false,
+   "title": "HEICO Q4",
+   "detail": "Aerospace aftermarket",
+   "kind": "earnings",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Before Christmas",
+   "symbol": "SPCX",
+   "binary": false,
+   "title": "SpaceX-Tesla merger terms",
+   "detail": "Targeted before Christmas, per CNBC; not guaranteed",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "December",
+   "symbol": "",
+   "binary": false,
+   "title": "FY27 NDAA final text",
+   "detail": "Topline around $1.14-1.15 trillion",
+   "kind": "event",
+   "date_firm": false
+  },
+  {
+   "date": "2027-01-03",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "New Congress sits",
+   "detail": "Democratic majorities in both chambers",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "LMT",
+   "binary": false,
+   "title": "Lockheed Martin",
+   "detail": "Backlog and 2027 guide",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "NOC",
+   "binary": false,
+   "title": "Northrop Grumman",
+   "detail": "B-21, Sentinel",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "GD",
+   "binary": false,
+   "title": "General Dynamics",
+   "detail": "Subs, Gulfstream",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "RTX",
+   "binary": false,
+   "title": "RTX",
+   "detail": "Missiles and missile defense",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "LHX",
+   "binary": false,
+   "title": "L3Harris",
+   "detail": "Rocket motors, space",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "BA",
+   "binary": false,
+   "title": "Boeing",
+   "detail": "Defense and jets",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "GE",
+   "binary": false,
+   "title": "GE Aerospace",
+   "detail": "Jet engines",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "BAH",
+   "binary": false,
+   "title": "Booz Allen",
+   "detail": "Defense IT",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "CACI",
+   "binary": false,
+   "title": "CACI",
+   "detail": "Defense IT",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "HII",
+   "binary": false,
+   "title": "Huntington Ingalls",
+   "detail": "Shipbuilding",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "TDG",
+   "binary": false,
+   "title": "TransDigm",
+   "detail": "Aerospace parts",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "VSAT",
+   "binary": false,
+   "title": "Viasat",
+   "detail": "Satellite comms",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "IRDM",
+   "binary": false,
+   "title": "Iridium",
+   "detail": "Satellite phones",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "LDOS",
+   "binary": false,
+   "title": "Leidos",
+   "detail": "Defense IT",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "RKLB",
+   "binary": false,
+   "title": "Rocket Lab",
+   "detail": "Launch; Neutron now 2027",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "KTOS",
+   "binary": false,
+   "title": "Kratos",
+   "detail": "Drone jets, hypersonics",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates marked set were announced by the company; the rest are estimated from past timing. The SpaceX-Tesla timing is a reported target, not a commitment."
+}

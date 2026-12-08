@@ -106,12 +106,14 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
                       {e.days != null && <span className="dim caption"> · {e.days === 0 ? "today" : `${e.days}d`}</span>}
                     </td>
                     <td className="text">
-                      <TickerLink symbol={e.symbol} className="badge badge--ticker">{e.symbol}</TickerLink>
+                      {e.symbol
+                        ? <TickerLink symbol={e.symbol} className="badge badge--ticker">{e.symbol}</TickerLink>
+                        : <span className="caption muted">Sector-wide</span>}
                       {e.binary && <span className="badge badge--loss" style={{ marginLeft: 4 }}>Binary</span>}
                     </td>
                     <td className="text">{e.title}<div className="caption muted">{e.detail}</div></td>
                     <td className="text caption">
-                      {e.kind === "fda" ? "FDA decision" : e.kind === "data" ? "Trial data" : "Report"}
+                      {e.kind === "fda" ? "FDA decision" : e.kind === "data" ? "Trial data" : e.kind === "event" ? "Event" : "Report"}
                       <span className="dim">{e.date_firm ? " · set" : " · estimated"}</span>
                     </td>
                   </tr>
