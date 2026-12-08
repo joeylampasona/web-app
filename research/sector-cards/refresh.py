@@ -5,6 +5,7 @@
     python refresh.py yields           # current dividend yields from the data branch
     python refresh.py reads            # every layer card's read line beside fresh numbers
     python refresh.py layers NAME...   # redraw map + layer cards for those series, zipped
+    python refresh.py sync-reads NAME... # copy those series' card reads onto the site, dated today
     python refresh.py stats            # per-series numbers to check each card's footer lines against
     python refresh.py build LABEL      # redraw every watchlist + ETF card, zip them into out/
 
@@ -21,6 +22,12 @@ SCRIPTS = sorted(glob.glob(os.path.join(HERE, "*_cards.py"))) + [os.path.join(HE
 # The older series keep their layers in <name>.py, drawn by running the file.
 LAYER_SCRIPTS = ["ai1", "ai2", "ai3", "ai4", "biotech", "crypto", "defense", "dividends", "energy", "fintech",
                  "housing", "industrials", "medtech", "minerals", "oilgas", "quantum"]
+#: Where each older series lives on the site. Series files carry their own SLUG.
+SITE_SLUGS = {"ai1": "ai-silicon", "ai2": "ai-connectivity", "ai3": "ai-data-centers", "ai4": "ai-platforms",
+              "biotech": "biotech", "crypto": "crypto", "defense": "defense-space", "dividends": "dividend-stocks",
+              "energy": "nuclear-energy", "fintech": "fintech-banks", "housing": "housing", "industrials": "industrials",
+              "medtech": "medtech", "minerals": "critical-minerals", "oilgas": "oil-gas", "quantum": "quantum"}
+SITE_DIR = os.path.join(HERE, "../../web/content/sectors")
 # Series built with series_runner.py keep everything in one series_<name>.py file.
 SERIES = sorted(p for p in glob.glob(os.path.join(HERE, "series_*.py")) if not p.endswith("series_runner.py"))
 
@@ -139,6 +146,57 @@ def layers(names):
     print(f"{len(set(made))} map and layer cards -> {zpath}")
 
 
+def _committed_reads(name):
+    """The layer reads as the file stood at the last commit, or None."""
+    import importlib.util, tempfile
+    r = subprocess.run(["git", "show", f"HEAD:./{name}.py"], cwd=HERE, capture_output=True, text=True)
+    if r.returncode:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, f"{name}.py")
+        open(path, "w").write(r.stdout)
+        spec = importlib.util.spec_from_file_location(f"_committed_{name}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return [d["read"] for d in mod.L]
+
+
+def sync_reads(names):
+    """Copy each edited card read onto the site, dated today.
+
+    Layers line up by position: the cards and the site list them in the same
+    order. A read that would put the words buy or sell on the site is skipped
+    with a warning, since the site never uses them (DECISIONS.md).
+    """
+    import importlib
+    sys.path.insert(0, HERE)
+    today = dt.date.today().isoformat()
+    bad = re.compile(r"\b(buy\w*|sell\w*|bought|sold)\b", re.I)
+    for name in names:
+        mod = importlib.import_module(name)
+        slug = getattr(mod, "SLUG", None) or SITE_SLUGS.get(name)
+        path = os.path.join(SITE_DIR, f"{slug}.json")
+        if not slug or not os.path.exists(path):
+            print(f"  {name}: no site page found"); continue
+        doc = json.load(open(path))
+        before = _committed_reads(name)
+        changed = 0
+        for i, (card, layer) in enumerate(zip(mod.L, doc["layers"])):
+            text = card["read"].replace("\\$", "$")
+            # Only reads edited since the last commit: the site's own wording
+            # differs from the cards' on purpose and is otherwise left alone.
+            if before is not None and i < len(before) and before[i] == card["read"]:
+                continue
+            if text == layer.get("read"):
+                continue
+            if bad.search(text):
+                print(f"  {name} [{layer['name']}]: skipped, uses buy/sell wording: {text}"); continue
+            layer["read"], layer["read_date"] = text, today
+            changed += 1
+        json.dump(doc, open(path, "w"), indent=1, ensure_ascii=False)
+        print(f"  {name} -> {slug}.json: {changed} read(s) updated")
+
+
 def yields():
     """Current dividend yields from the published data branch, into yields.json.
 
@@ -205,6 +263,7 @@ if __name__ == "__main__":
     elif cmd == "stats": stats()
     elif cmd == "yields": yields()
     elif cmd == "reads": reads()
+    elif cmd == "sync-reads": sync_reads(sys.argv[2:])
     elif cmd == "layers": layers(sys.argv[2:] or LAYER_SCRIPTS + [os.path.basename(p)[:-3] for p in SERIES])
     elif cmd == "build": build(" ".join(sys.argv[2:]) or "latest close")
     else: print(__doc__)

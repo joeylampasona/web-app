@@ -76,7 +76,11 @@ export default async function LayerPage({ params }: { params: Promise<{ slug: st
           <div className="label-caps caption">The read</div>
           <p>{layer.read}</p>
           {layer.next && <div className="caption">Next dated: {layer.next}</div>}
-          <div className="caption sx-read-date">Written {longDate(sector.written)}</div>
+          <div className="caption sx-read-date">
+            {layer.read_date && layer.read_date !== sector.written
+              ? <>Updated {longDate(layer.read_date)} · first written {longDate(sector.written)}</>
+              : <>Written {longDate(sector.written)}</>}
+          </div>
         </blockquote>
       </section>
 

@@ -27,6 +27,8 @@ export interface SectorLayer {
   highlight: boolean; summary: string; what: string; how: string[];
   solid: SectorName[]; speculative: SectorName[]; none_note: string | null;
   catalysts: string[]; risks: string[]; read: string; next: string | null;
+  /** Set when the read was rewritten after the series was published. */
+  read_date?: string;
 }
 
 export interface SectorEtf { symbol: string; issuer: string; holds: string; best_for: string }

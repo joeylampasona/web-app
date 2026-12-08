@@ -93,6 +93,14 @@ def site(M):
                        "solid": nm(d["solid"]), "speculative": nm(d["spec"]), "none_note": d.get("none_note"),
                        "catalysts": [clean(x) for x in d["cat"]], "risks": [clean(x) for x in d["risk"]],
                        "read": clean(d["read"]), "next": clean(d.get("next") or "") or None})
+    # Keep the date on a read that sync-reads updated, while it still says the same thing.
+    existing = os.path.join(SITE, f"{M.SLUG}.json")
+    if os.path.exists(existing):
+        prior = {x["slug"]: x for x in json.load(open(existing))["layers"]}
+        for x in layers:
+            old = prior.get(x["slug"])
+            if old and old.get("read_date") and old.get("read") == x["read"]:
+                x["read_date"] = old["read_date"]
     slugs = {x["slug"] for x in layers}
     bad = [k for k in M.EXTRA if k not in slugs]
     assert not bad, f"EXTRA keys not layer slugs: {bad} (have {sorted(slugs)})"
