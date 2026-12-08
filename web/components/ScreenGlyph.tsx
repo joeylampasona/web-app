@@ -294,6 +294,202 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
+  // ---- Sectors tab ------------------------------------------------------
+  "/sectors/etfs": {
+    label: "Funds on a heat map",
+    art: (
+      <>
+        <rect x="3.5" y="3.5" width="7" height="7" />
+        <rect x="13.5" y="3.5" width="7" height="7" opacity={0.5} />
+        <rect x="3.5" y="13.5" width="7" height="7" opacity={0.5} />
+        <rect x="13.5" y="13.5" width="7" height="7" fill="currentColor" stroke="none" opacity={0.85} />
+      </>
+    ),
+  },
+  "/sectors": {
+    label: "A theme in layers",
+    art: (
+      <>
+        <path d="M12 3.5 L20.5 8 L12 12.5 L3.5 8 Z" />
+        <path d="M3.5 12 L12 16.5 L20.5 12" opacity={0.7} />
+        <path d="M3.5 16 L12 20.5 L20.5 16" opacity={0.45} />
+      </>
+    ),
+  },
+  "/sectors/cybersecurity": {
+    label: "A shield",
+    art: (
+      <>
+        <path d="M12 3 L19.5 6 V11.5 C19.5 16 16.2 19.3 12 21 C7.8 19.3 4.5 16 4.5 11.5 V6 Z" />
+        <circle cx="12" cy="11" r="1.8" />
+        <path d="M12 12.8 V15.5" />
+      </>
+    ),
+  },
+  "/sectors/nuclear-energy": {
+    label: "An atom",
+    art: (
+      <>
+        <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" opacity={0.7} />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)" opacity={0.7} />
+      </>
+    ),
+  },
+  "/sectors/biotech": {
+    label: "A double helix",
+    art: (
+      <>
+        <path d="M7 3 C7 8 17 8 17 12 C17 16 7 16 7 21" />
+        <path d="M17 3 C17 8 7 8 7 12 C7 16 17 16 17 21" opacity={0.6} />
+        <path d="M8.5 5.5 H15.5 M8.5 18.5 H15.5" opacity={0.6} />
+      </>
+    ),
+  },
+  "/sectors/ai-silicon": {
+    label: "A chip",
+    art: (
+      <>
+        <rect x="6.5" y="6.5" width="11" height="11" />
+        <rect x="9.5" y="9.5" width="5" height="5" opacity={0.6} />
+        <path d="M9.5 3 V6.5 M14.5 3 V6.5 M9.5 17.5 V21 M14.5 17.5 V21 M3 9.5 H6.5 M3 14.5 H6.5 M17.5 9.5 H21 M17.5 14.5 H21" />
+      </>
+    ),
+  },
+  "/sectors/ai-connectivity": {
+    label: "Light through a fibre",
+    art: (
+      <>
+        <circle cx="4.5" cy="12" r="2" />
+        <circle cx="19.5" cy="12" r="2" />
+        <path d="M6.5 12 C9 7 10.5 17 12 12 C13.5 7 15 17 17.5 12" />
+      </>
+    ),
+  },
+  "/sectors/ai-data-centers": {
+    label: "A server rack",
+    art: (
+      <>
+        <rect x="5" y="3.5" width="14" height="5" />
+        <rect x="5" y="9.5" width="14" height="5" />
+        <rect x="5" y="15.5" width="14" height="5" />
+        <path d="M8 6 H8.01 M8 12 H8.01 M8 18 H8.01" strokeWidth={2.4} />
+        <path d="M12 6 H16 M12 12 H16 M12 18 H16" opacity={0.6} />
+      </>
+    ),
+  },
+  "/sectors/ai-platforms": {
+    label: "A robot",
+    art: (
+      <>
+        <rect x="5" y="8" width="14" height="10" rx="2" />
+        <circle cx="9.5" cy="13" r="1.3" />
+        <circle cx="14.5" cy="13" r="1.3" />
+        <path d="M12 8 V4.5 M3 12 V14.5 M21 12 V14.5" />
+        <circle cx="12" cy="4" r="0.9" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
+  "/sectors/defense-space": {
+    label: "A rocket",
+    art: (
+      <>
+        <path d="M12 2.5 C15.5 5.5 16.5 10 15.5 15 H8.5 C7.5 10 8.5 5.5 12 2.5 Z" />
+        <circle cx="12" cy="9" r="1.6" />
+        <path d="M8.5 15 L5.5 18.5 L8.5 18 M15.5 15 L18.5 18.5 L15.5 18" />
+        <path d="M10.5 18 L12 21.5 L13.5 18" opacity={0.6} />
+      </>
+    ),
+  },
+  "/sectors/quantum": {
+    label: "A qubit's sphere",
+    art: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <ellipse cx="12" cy="12" rx="8.5" ry="3" opacity={0.55} />
+        <path d="M12 12 L16.5 5.5" />
+        <circle cx="16.5" cy="5.5" r="1.2" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
+  "/sectors/crypto": {
+    label: "A coin",
+    art: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M10 7.5 V16.5 M10 7.5 H13.2 C15.5 7.5 15.5 11.6 13.2 11.6 H10 M10 11.6 H13.8 C16.3 11.6 16.3 16.5 13.8 16.5 H10" />
+        <path d="M11.2 6 V7.5 M11.2 16.5 V18" opacity={0.7} />
+      </>
+    ),
+  },
+  "/sectors/critical-minerals": {
+    label: "A crystal",
+    art: (
+      <>
+        <path d="M7 4 H17 L21 9.5 L12 20.5 L3 9.5 Z" />
+        <path d="M3 9.5 H21 M9 4 L7.5 9.5 L12 20.5 L16.5 9.5 L15 4" opacity={0.55} />
+      </>
+    ),
+  },
+  "/sectors/medtech": {
+    label: "A heartbeat",
+    art: (
+      <>
+        <path d="M3 12.5 H7.5 L9.5 8 L12.5 17 L14.5 12.5 H21" />
+        <rect x="3.5" y="4" width="17" height="16" rx="2" opacity={0.45} />
+      </>
+    ),
+  },
+  "/sectors/industrials": {
+    label: "A factory",
+    art: (
+      <>
+        <path d="M3 20.5 V11 L8 14 V11 L13 14 V11 L18 14 V5 H21 V20.5 Z" />
+        <path d="M6 17.5 H8 M10.5 17.5 H12.5 M15 17.5 H17" opacity={0.6} />
+      </>
+    ),
+  },
+  "/sectors/housing": {
+    label: "A house",
+    art: (
+      <>
+        <path d="M3.5 11 L12 4 L20.5 11" />
+        <path d="M5.5 9.5 V20 H18.5 V9.5" />
+        <path d="M10 20 V14.5 H14 V20" opacity={0.7} />
+      </>
+    ),
+  },
+  "/sectors/fintech-banks": {
+    label: "A bank",
+    art: (
+      <>
+        <path d="M3 9 L12 4 L21 9 Z" />
+        <path d="M5.5 11 V17 M10 11 V17 M14 11 V17 M18.5 11 V17" />
+        <path d="M3.5 20 H20.5" />
+      </>
+    ),
+  },
+  "/sectors/oil-gas": {
+    label: "A drop of oil",
+    art: (
+      <>
+        <path d="M12 3 C12 3 5.5 10.5 5.5 14.5 A6.5 6.5 0 0 0 18.5 14.5 C18.5 10.5 12 3 12 3 Z" />
+        <path d="M9 15 A3 3 0 0 0 12 18" opacity={0.6} />
+      </>
+    ),
+  },
+  "/sectors/dividend-stocks": {
+    label: "A stack of coins",
+    art: (
+      <>
+        <ellipse cx="12" cy="6" rx="7" ry="2.5" />
+        <path d="M5 6 V10 C5 11.4 8.1 12.5 12 12.5 C15.9 12.5 19 11.4 19 10 V6" opacity={0.75} />
+        <path d="M5 10 V14 C5 15.4 8.1 16.5 12 16.5 C15.9 16.5 19 15.4 19 14 V10" opacity={0.6} />
+        <path d="M5 14 V18 C5 19.4 8.1 20.5 12 20.5 C15.9 20.5 19 19.4 19 18 V14" opacity={0.45} />
+      </>
+    ),
+  },
   "/market/radar": {
     label: "Ratios against the market",
     art: (
@@ -456,8 +652,14 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
   },
 };
 
+/** A sector series added after these were drawn still gets an icon: the
+ *  layers glyph of the Sectors tab itself. */
+function glyphFor(href: string) {
+  return GLYPHS[href] ?? (href.startsWith("/sectors/") ? GLYPHS["/sectors"] : undefined);
+}
+
 export function ScreenGlyph({ href, size }: { href: string; size?: number }) {
-  const glyph = GLYPHS[href];
+  const glyph = glyphFor(href);
   if (!glyph) return null;
   return <Frame label={glyph.label} size={size}>{glyph.art}</Frame>;
 }
@@ -466,17 +668,17 @@ export function ScreenGlyph({ href, size }: { href: string; size?: number }) {
  *  the share card draws on a server, where there is no text colour to
  *  inherit and no stylesheet to resolve a variable against. */
 export function glyphArt(href: string): React.ReactNode | null {
-  return GLYPHS[href]?.art ?? null;
+  return glyphFor(href)?.art ?? null;
 }
 
 /** What a destination's glyph depicts, in words, for a caption under it. */
 export function glyphLabel(href: string): string | null {
-  return GLYPHS[href]?.label ?? null;
+  return glyphFor(href)?.label ?? null;
 }
 
 /** Whether a destination has a glyph, so callers can keep alignment consistent. */
 export function hasGlyph(href: string): boolean {
-  return href in GLYPHS;
+  return glyphFor(href) !== undefined;
 }
 
 /** Which way a shape screen reads its own level.
