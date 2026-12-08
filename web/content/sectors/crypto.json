@@ -1,0 +1,477 @@
+{
+ "slug": "crypto",
+ "title": "Crypto Equities",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "6 layers of the public crypto trade: exchanges, brokers, stablecoins and payments, treasury companies, miners and market infrastructure.",
+ "note": "Bitcoin was near $47,500, about 62% under its October 2025 record, after a roughly 30% slide that followed a Dec 2 US notice urging a faster move to post-quantum encryption; it touched about $40,800 on Dec 5 amid some $4 billion of forced liquidations. The Fear and Greed index read 6. Treasury companies and miners fell harder than bitcoin; CME, Cboe and Visa held up. A Fed rate hike was widely expected Dec 9.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "crypto-exchanges",
+   "name": "Crypto Exchanges",
+   "tagline": "Where crypto trades",
+   "style": "Exchange",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Crypto-native exchanges. Revenue rises and falls with trading.",
+   "what": "Exchanges built for crypto. They earn trading fees, custody fees and a share of stablecoin interest, so revenue swings with prices and volume.",
+   "how": [
+    "Charge fees on every trade",
+    "Hold assets for funds and ETFs (custody)",
+    "Share interest earned on stablecoins"
+   ],
+   "solid": [
+    {
+     "symbol": "COIN",
+     "role": "Coinbase: largest US exchange, ETF custodian",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "BLSH",
+     "role": "Bullish: institutional exchange",
+     "binary": false
+    },
+    {
+     "symbol": "GEMI",
+     "role": "Gemini: -85% YTD",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Volatility brings volume",
+    "Crypto market-structure rules"
+   ],
+   "risks": [
+    "Bitcoin -62% from its record",
+    "Fee pressure from brokers"
+   ],
+   "read": "COIN is 33% under its 50-day, -57% YTD. It trades as bitcoin with fees.",
+   "next": "Mid-Feb: COIN (est.)"
+  },
+  {
+   "slug": "brokers-trading-apps",
+   "name": "Brokers + Trading Apps",
+   "tagline": "Crypto inside the app",
+   "style": "Exchange",
+   "tone": "brand",
+   "highlight": true,
+   "summary": "Stock brokers that added crypto trading.",
+   "what": "Brokers that added crypto beside stocks and options. Crypto is one revenue line among many, so they hold up better than pure exchanges.",
+   "how": [
+    "Crypto trading inside a stock app",
+    "Earn on spreads and fees",
+    "Offer options, margin and cash alongside"
+   ],
+   "solid": [
+    {
+     "symbol": "HOOD",
+     "role": "Robinhood: crypto is a big revenue line",
+     "binary": false
+    },
+    {
+     "symbol": "IBKR",
+     "role": "Interactive Brokers: low-cost crypto",
+     "binary": false
+    },
+    {
+     "symbol": "SCHW",
+     "role": "Schwab: adding spot crypto",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "ETOR",
+     "role": "eToro: social trading, IPO'd 2025",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Mid-Jan earnings (SCHW, IBKR)",
+    "Retail volume"
+   ],
+   "risks": [
+    "Rate hike this week",
+    "HOOD -22% under the 50-day"
+   ],
+   "read": "SCHW sits 2% under its 50-day. HOOD fell 45% in 3 months.",
+   "next": "Mid-Jan: SCHW, IBKR (est.)  |  Early Feb: HOOD (est.)"
+  },
+  {
+   "slug": "stablecoins-payments",
+   "name": "Stablecoins + Payments",
+   "tagline": "Digital dollars",
+   "style": "Payments",
+   "tone": "gain",
+   "highlight": true,
+   "summary": "Stablecoins and the payment networks that settle them.",
+   "what": "Stablecoins (digital dollars backed by Treasuries) and the payment networks starting to settle in them. Earnings follow interest rates, not bitcoin.",
+   "how": [
+    "Issue a digital dollar, hold Treasuries behind it",
+    "Earn the interest on the reserves",
+    "Card networks settle in stablecoins"
+   ],
+   "solid": [
+    {
+     "symbol": "V",
+     "role": "Visa: stablecoin settlement",
+     "binary": false
+    },
+    {
+     "symbol": "PYPL",
+     "role": "PayPal: PYUSD stablecoin",
+     "binary": false
+    },
+    {
+     "symbol": "XYZ",
+     "role": "Block: bitcoin payments, Cash App",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CRCL",
+     "role": "Circle: USDC issuer",
+     "binary": false
+    },
+    {
+     "symbol": "FIGR",
+     "role": "Figure: tokenized lending",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Rate hike helps reserve income",
+    "Stablecoin adoption by banks"
+   ],
+   "risks": [
+    "USDC supply flat year over year",
+    "Lower rates later cut income"
+   ],
+   "read": "The steady corner: V, PYPL and FIGR hold the 50-day. CRCL is 35% under.",
+   "next": "Late Jan: V (est.)  |  Early Feb: PYPL (est.)  |  Mid-Feb: CRCL (est.)"
+  },
+  {
+   "slug": "treasury-companies",
+   "name": "Treasury Companies",
+   "tagline": "Stocks that hold crypto",
+   "style": "Levered",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Companies that borrow or issue shares to hold crypto.",
+   "what": "Companies whose main asset is crypto, funded with new shares and debt. They trade at a premium or discount to what they hold.",
+   "how": [
+    "Raise money with shares and convertibles",
+    "Use it to hold bitcoin or ether",
+    "Premium to holdings shrinks in drawdowns"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "MSTR",
+     "role": "Strategy: 852,500 bitcoin",
+     "binary": false
+    },
+    {
+     "symbol": "BMNR",
+     "role": "BitMine: ether treasury",
+     "binary": false
+    },
+    {
+     "symbol": "SBET",
+     "role": "SharpLink: ether treasury",
+     "binary": false
+    }
+   ],
+   "none_note": "Levered bets on one asset. No steady name.",
+   "catalysts": [
+    "A bitcoin rebound",
+    "Treasury accumulation resumes"
+   ],
+   "risks": [
+    "Debt and preferred dividends in a downturn",
+    "Forced liquidation if premiums vanish"
+   ],
+   "read": "MSTR is -49% in a month, worse than bitcoin's -37%. Leverage cuts both ways.",
+   "next": "Early Feb: MSTR (est.)"
+  },
+  {
+   "slug": "bitcoin-miners",
+   "name": "Bitcoin Miners",
+   "tagline": "Securing the network",
+   "style": "Miner",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Miners earning new bitcoin. Many are pivoting to AI.",
+   "what": "Companies that run machines to secure bitcoin and earn new coins. With bitcoin down, many are turning their power sites into AI data centers.",
+   "how": [
+    "Run mining machines on cheap power",
+    "Earn new bitcoin plus fees",
+    "Margins collapse when bitcoin falls"
+   ],
+   "solid": [
+    {
+     "symbol": "MARA",
+     "role": "MARA: largest US miner",
+     "binary": false
+    },
+    {
+     "symbol": "RIOT",
+     "role": "Riot: power sites, AI pivot",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CLSK",
+     "role": "CleanSpark: mining, AI pivot",
+     "binary": false
+    },
+    {
+     "symbol": "BTDR",
+     "role": "Bitdeer: mining + rig maker",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "AI hosting deals",
+    "Bitcoin rebound"
+   ],
+   "risks": [
+    "Bitcoin -62% from its record",
+    "Mining margins near breakeven"
+   ],
+   "read": "RIOT holds its 50-day on its AI pivot. The pure miners don't.",
+   "next": "Late Feb: MARA, RIOT, CLSK (est.)"
+  },
+  {
+   "slug": "market-infrastructure",
+   "name": "Market Infrastructure",
+   "tagline": "Futures, options, liquidity",
+   "style": "Infrastructure",
+   "tone": "teal",
+   "highlight": true,
+   "summary": "Futures exchanges and trading firms. Paid on volatility.",
+   "what": "Exchanges that list crypto futures and options, and firms that trade and lend. Volatility is their product, in either direction.",
+   "how": [
+    "List bitcoin and ether futures and options",
+    "Earn on every contract traded",
+    "Sharp drops often lift volume"
+   ],
+   "solid": [
+    {
+     "symbol": "CME",
+     "role": "CME: crypto futures leader",
+     "binary": false
+    },
+    {
+     "symbol": "CBOE",
+     "role": "Cboe: options + crypto, at highs",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "GLXY",
+     "role": "Galaxy: trading, lending, AI sites",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Record volatility",
+    "Rate-hike hedging volume"
+   ],
+   "risks": [
+    "Volume fades when calm returns",
+    "GLXY -62% in 3 months"
+   ],
+   "read": "CME and CBOE are the winners of the crash. CBOE is 16% over its 50-day.",
+   "next": "Early Feb: CME, CBOE (est.)  |  Early Feb: GLXY (est.)"
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "IBIT",
+   "issuer": "iShares",
+   "holds": "Spot bitcoin. The largest bitcoin ETF.",
+   "best_for": "Bitcoin itself"
+  },
+  {
+   "symbol": "ETHA",
+   "issuer": "iShares",
+   "holds": "Spot ether.",
+   "best_for": "Ether itself"
+  },
+  {
+   "symbol": "BKCH",
+   "issuer": "Global X",
+   "holds": "Crypto stocks: miners, exchanges, treasuries.",
+   "best_for": "A crypto equity basket"
+  },
+  {
+   "symbol": "BLOK",
+   "issuer": "Amplify",
+   "holds": "Blockchain companies, actively managed, broader mix.",
+   "best_for": "Diversified blockchain exposure"
+  },
+  {
+   "symbol": "WGMI",
+   "issuer": "CoinShares",
+   "holds": "Bitcoin miners and AI hosts.",
+   "best_for": "Miners"
+  }
+ ],
+ "shelf": "FBTC and BITB (spot bitcoin), BITO (futures-based), leveraged crypto funds (reset daily)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "A quarter-point hike was about 95% priced",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "November CPI",
+   "detail": "Inflation report",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "SCHW",
+   "binary": false,
+   "title": "Schwab",
+   "detail": "Retail volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Jan",
+   "symbol": "IBKR",
+   "binary": false,
+   "title": "Interactive Brokers",
+   "detail": "Retail volumes",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "V",
+   "binary": false,
+   "title": "Visa",
+   "detail": "Stablecoin settlement",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "HOOD",
+   "binary": false,
+   "title": "Robinhood",
+   "detail": "Crypto revenue",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "PYPL",
+   "binary": false,
+   "title": "PayPal",
+   "detail": "PYUSD",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "CME",
+   "binary": false,
+   "title": "CME Group",
+   "detail": "Crypto futures volume",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "CBOE",
+   "binary": false,
+   "title": "Cboe",
+   "detail": "Options and crypto volume",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Early Feb",
+   "symbol": "MSTR",
+   "binary": false,
+   "title": "Strategy",
+   "detail": "Bitcoin holdings and debt",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "COIN",
+   "binary": false,
+   "title": "Coinbase",
+   "detail": "Exchange volume",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "CRCL",
+   "binary": false,
+   "title": "Circle",
+   "detail": "USDC reserves and income",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "MARA",
+   "binary": false,
+   "title": "MARA",
+   "detail": "Mining margins",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "RIOT",
+   "binary": false,
+   "title": "Riot",
+   "detail": "Mining and AI deals",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates are estimated from past timing. Crypto trades around the clock, so weekend moves show up at Monday's open."
+}

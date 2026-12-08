@@ -61,5 +61,12 @@
   "part": null,
   "layers": 7,
   "dek": "7 layers: the qubit approaches (superconducting, trapped ion, neutral atom and photonic, the long shots), the software and enablers around them, and post-quantum security."
+ },
+ {
+  "slug": "crypto",
+  "title": "Crypto Equities",
+  "part": null,
+  "layers": 6,
+  "dek": "6 layers of the public crypto trade: exchanges, brokers, stablecoins and payments, treasury companies, miners and market infrastructure."
  }
 ]
