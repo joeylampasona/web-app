@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataBanner, NoData } from "@/components/DataBanner";
-import { EtfChart } from "@/components/EtfChart";
+import { EtfDetail } from "@/components/EtfChart";
 import { FiftyMeter } from "@/components/SectorBoard";
 import { getEtf, getEtfBoard, getMeta, hasData, listEtfs } from "@/lib/data";
 import { shortDate } from "@/lib/format";
@@ -119,7 +119,36 @@ export default async function EtfPage({ params }: { params: Promise<{ symbol: st
         </section>
       )}
 
-      {fund.bars.length > 1 && <EtfChart symbol={fund.symbol} bars={fund.bars} sma200={fund.sma200} />}
+      {(fund.setups?.length ?? 0) > 0 && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="ruled-head">
+            <h2>On the fund screens</h2>
+            <span className="kicker">{fund.setups!.length} of {board?.screen_count ?? "the"} screens</span>
+          </div>
+          <div className="ex-setups">
+            {fund.setups!.map((s, i) => (
+              <div key={s.screen} className={`ex-setup${i === 0 ? " ex-setup--lead" : ""}`}>
+                <div className="between" style={{ alignItems: "baseline", gap: "var(--gap-sm)" }}>
+                  <span className="ex-setup-name">{fund.screen_names?.[s.screen] ?? s.screen}</span>
+                  <span className={`badge ex-stage ex-stage--${s.stage}`}>{fund.stage_labels?.[s.screen] ?? s.stage}</span>
+                </div>
+                <div className="caption muted">
+                  Pivot <span className="mono">{s.pivot.toFixed(2)}</span>
+                  {s.now_vs_pivot_pct != null && <> · <span className="mono">{pct(s.now_vs_pivot_pct)}</span> from it</>}
+                  {s.criteria && <> · <span className="mono">{s.criteria.met}/{s.criteria.total}</span> checks</>}
+                  {s.direction === "short" && " · reads downward"}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="caption muted" style={{ margin: 0 }}>
+            The stock screens&apos; own rules, run on the fund&apos;s prices and kept apart from the stock
+            lists. The chart below draws the first one.
+          </p>
+        </section>
+      )}
+
+      {fund.bars.length > 1 && <EtfDetail fund={fund} />}
 
       {fund.peers.length > 1 && (
         <section className="stack" style={{ gap: "var(--gap-md)" }}>

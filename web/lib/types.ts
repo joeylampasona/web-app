@@ -1460,10 +1460,29 @@ export interface EtfBoard {
    *  pages, unranked. Absent on files from before they were read. */
   others?: EtfRow[];
   indexes: { as_of: string; rows: IndexLevel[]; available: number };
+  /** Fund setups that are building or just broke out. Absent on older files. */
+  screens?: FundScreenRow[];
+  screen_count?: number;
+}
+
+/** A fund on a screen, for the board's list (stages forming and fresh only). */
+export interface FundScreenRow {
+  symbol: string; name: string; group: string | null;
+  screen: string; screen_name: string; stage: string; stage_label: string;
+  direction: string; pivot: number; close: number; now_vs_pivot_pct: number | null;
+  breakout_date: string | null; rs: number | null; met: number | null; total: number | null;
 }
 
 /** One fund's page (etfs/<SYMBOL>.json). */
 export interface EtfFile extends EtfRow {
+  /** Support, resistance, last week's range: the stock page's levels. */
+  levels?: LevelsSummary | null;
+  avwap?: AnchoredVwap[];
+  /** The stock screens' detectors run on this fund, best stage first. */
+  setups?: Setup[];
+  primary_setup?: Setup | null;
+  screen_names?: Record<string, string>;
+  stage_labels?: Record<string, string>;
   group_name: string | null;
   bars: Bar[];
   sma200: (number | null)[];

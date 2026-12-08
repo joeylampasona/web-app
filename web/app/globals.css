@@ -1364,6 +1364,13 @@ a.ix-card:hover { border-color: var(--text-primary); }
   .sx-hero .ex-price { align-items: flex-start; }
 }
 .ex-price { align-items: flex-end; }
+.ex-setups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--gap-sm); }
+.ex-setup { border: 1px solid var(--border-strong); padding: var(--pad-sm) var(--pad-md); display: flex; flex-direction: column; gap: 4px; }
+.ex-setup--lead { border-color: var(--text-primary); border-width: 2px; }
+.ex-setup-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.ex-stage { white-space: nowrap; }
+.ex-stage--fresh_breakout { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.ex-stage--forming { border-color: var(--stage-forming, var(--text-primary)); }
 .ex-range { display: flex; align-items: center; gap: 8px; }
 .ex-range-track { position: relative; flex: 1; height: 6px; background: var(--surface-2); min-width: 60px; }
 .ex-range-track > span { position: absolute; top: -4px; width: 4px; height: 14px; background: var(--text-primary); transform: translateX(-2px); }

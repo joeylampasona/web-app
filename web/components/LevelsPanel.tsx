@@ -62,7 +62,9 @@ export function levelLines(summary: LevelsSummary | null | undefined): ChartLeve
   }));
 }
 
-export function LevelsPanel({ summary, bars, symbol, onShow }: {
+export function LevelsPanel({ summary, bars, symbol, onShow, noun = "stock" }: {
+  /** "stock" or "fund", for the sentence that says what the levels are. */
+  noun?: string;
   summary: LevelsSummary | null | undefined;
   /** Left out on the stock page, where the levels are a layer on the one
    *  chart at the top rather than a second chart of the same prices. */
@@ -98,7 +100,7 @@ export function LevelsPanel({ summary, bars, symbol, onShow }: {
         </div>
       )}
       <p className="caption dim" style={{ margin: 0 }}>
-        Prices this stock has turned at three or more times in the last
+        Prices this {noun} has turned at three or more times in the last
         120 sessions, with how many times. Where buyers and sellers showed up
         before, not a forecast, an entry or a stop.
         {onShow && (

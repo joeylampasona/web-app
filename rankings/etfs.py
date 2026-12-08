@@ -26,7 +26,9 @@ from typing import Any
 
 from data import settings
 from data.market import Market
-from patterns import indicators
+from patterns import avwap as avwap_mod, indicators, levels as levels_mod, stages
+from patterns.detectors import DETECTORS, Series, Setup
+from patterns.params import SCREEN_KEYS, SCREENS, Params
 from rankings import radar
 
 # Close-to-close windows, in sessions. YTD is computed from the calendar.
@@ -34,6 +36,23 @@ WINDOWS = {"d1": 1, "w1": 5, "m1": 21, "m3": 63, "y1": 252}
 SPARK_BARS = 63
 FILE_BARS = 380            # a year and a half: enough for the 200-day to show a year
 RS_MIN_HISTORY = 200       # as for stocks: under this, "not ranked yet"
+
+# The stock screens, run on the funds and published apart from them. Not the
+# IPO base: a fund's launch date is not a listing anyone bought into, and a
+# young fund is a new wrapper, not a new company.
+FUND_SCREENS = [k for k in SCREEN_KEYS if k != "ipo"]
+# Which setup a fund page leads with when it is on several screens: the one
+# that just happened, then the one still building, then the rest.
+STAGE_RANK = {stages.FRESH: 0, stages.FORMING: 1, stages.CLIMBING: 2, stages.PLAYED_OUT: 3}
+# One fund's stage, in the singular: the screens' labels name their lists.
+STAGE_ONE = {"long": {stages.FORMING: "Forming", stages.FRESH: "Fresh breakout",
+                      stages.CLIMBING: "Climbing", stages.PLAYED_OUT: "Played out"},
+             "short": {stages.FORMING: "Forming", stages.FRESH: "Fresh breakdown",
+                       stages.CLIMBING: "Falling", stages.PLAYED_OUT: "Played out"}}
+
+
+def stage_label(direction: str, stage: str) -> str:
+    return STAGE_ONE.get(direction, STAGE_ONE["long"]).get(stage, stage)
 
 
 def groups() -> list[dict[str, Any]]:
@@ -122,6 +141,44 @@ def _rank(rows: list[dict]) -> None:
         r.pop("_rs_raw", None)
 
 
+def screens(market: Market, rows: list[dict]) -> dict[str, list[Setup]]:
+    """Every fund screen's setups, by fund. The stocks' detectors and their
+    default dials, read against each fund's own bars. The RS a screen filters
+    on is the fund's RS among funds, so a screen's RS floor here means "among
+    the stronger funds", which the page says."""
+    found: dict[str, list[Setup]] = {}
+    for key in FUND_SCREENS:
+        params = Params(key)
+        detector = DETECTORS[key]
+        for row in rows:
+            if row.get("suspect"):
+                continue
+            symbol = row["symbol"]
+            series = Series(symbol=symbol, bars=market.series.get(symbol) or [],
+                            rs_rating=row["rs"] if row.get("rs") is not None else "not ranked yet",
+                            list_date=None, name=row["name"])
+            try:
+                setup = detector(series, params)
+            except Exception:                      # noqa: BLE001 - one fund, not the page
+                setup = None
+            if setup is None:
+                continue
+            setup.industry = row.get("group_name") or ""
+            found.setdefault(symbol, []).append(setup)
+    for symbol, setups in found.items():
+        setups.sort(key=lambda s: (STAGE_RANK.get(s.stage, 9), FUND_SCREENS.index(s.screen)))
+    return found
+
+
+def _anchors(bars, primary: Setup | None) -> list[tuple[str, int | None]]:
+    """The fund's anchored VWAPs: from the breakout, if it has one, and from
+    the first session of the year. No earnings anchor: a fund does not report."""
+    cleared = None
+    if primary is not None and primary.breakout_date:
+        cleared = avwap_mod.index_on_or_after(bars, dt.date.fromisoformat(primary.breakout_date))
+    return [("breakout", cleared), ("year", avwap_mod.year_session(bars))]
+
+
 def compute(market: Market) -> tuple[dict[str, Any], dict[str, dict]] | None:
     """(board, {symbol: file payload}), or None when no fund has bars."""
     board_groups = []
@@ -171,6 +228,25 @@ def compute(market: Market) -> tuple[dict[str, Any], dict[str, dict]] | None:
     files: dict[str, dict] = {}
     names = {g["slug"]: g["name"] for g in board_groups}
     names["sector-research"] = "Named in the sector research"
+    for row in every:
+        row["group_name"] = names.get(row["group"])
+    by_fund = screens(market, every)
+    # The board's screen list: every fund setup that is building or just broke
+    # out, the two stages a reader can still do something about.
+    board["screens"] = sorted(
+        ({"symbol": s.symbol, "name": s.name, "group": names.get(seen[s.symbol]["group"]),
+          "screen": s.screen, "screen_name": SCREENS[s.screen].name,
+          "stage": s.stage, "stage_label": stage_label(s.direction, s.stage),
+          "direction": s.direction,
+          "pivot": s.pivot, "close": s.close, "now_vs_pivot_pct": s.now_vs_pivot_pct,
+          "breakout_date": s.breakout_date, "rs": seen[s.symbol].get("rs"),
+          "met": (s.criteria or {}).get("met"), "total": (s.criteria or {}).get("total")}
+         for setups in by_fund.values() for s in setups
+         if s.stage in (stages.FRESH, stages.FORMING)),
+        key=lambda r: (STAGE_RANK.get(r["stage"], 9), -(r["rs"] or 0)))
+    board["screen_count"] = len(FUND_SCREENS)
+    for row in every:
+        row.pop("group_name", None)
     for row in every + others:
         symbol = row["symbol"]
         bars = (market.series.get(symbol) or [])[-FILE_BARS:]
@@ -181,8 +257,19 @@ def compute(market: Market) -> tuple[dict[str, Any], dict[str, dict]] | None:
                  for g in board_groups if g["slug"] == row["group"] for r in g["rows"]]
         if row["group"] == "sector-research":
             peers = []
+        setups = by_fund.get(symbol, [])
+        primary = setups[0] if setups else None
+        full_bars = market.series.get(symbol) or []
         files[symbol] = {
             **row,
+            "screen_names": {s.screen: SCREENS[s.screen].name for s in setups},
+            "stage_labels": {s.screen: stage_label(s.direction, s.stage) for s in setups},
+            # Support and resistance, last week's high and low, and the
+            # average daily range: the stock page's levels, from the fund's bars.
+            "levels": levels_mod.summary(full_bars),
+            "avwap": avwap_mod.summary(full_bars, _anchors(full_bars, primary), FILE_BARS),
+            "setups": [s.to_json() for s in setups],
+            "primary_setup": primary.to_json() if primary else None,
             "group_name": names.get(row["group"]),
             "bars": [[b.date.isoformat(), b.open, b.high, b.low, b.close, b.volume] for b in bars],
             "sma200": [round(v, 2) if v is not None else None for v in sma200],

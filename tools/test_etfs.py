@@ -105,6 +105,15 @@ check("a Sectors-page fund is read, off the map",
        sector in [r["symbol"] for g in board["groups"] for r in g["rows"]]), (True, False))
 check("and gets a page, unranked", (sector in files, files[sector]["rs"]), (True, None))
 
+print("\nLevels and screens:")
+spy_file = files[symbols[0]]
+check("levels ride on every fund file", "levels" in spy_file and "avwap" in spy_file, True)
+check("a year's VWAP anchor", [a["anchor"] for a in spy_file["avwap"]].count("year"), 1)
+check("no IPO screen for funds", "ipo" in etfs.FUND_SCREENS, False)
+check("the board lists only building or fresh setups",
+      all(r["stage"] in ("forming", "fresh_breakout") for r in board["screens"]), True)
+check("screens never run on a stock", all(r["symbol"] != "AAPL" for r in board["screens"]), True)
+
 print("\nIndex levels:")
 closes = [(d, 5000 + i) for i, d in enumerate(DATES)]
 ok = index_levels.fetch(AS_OF, download=lambda syms: {s: closes for s in syms})

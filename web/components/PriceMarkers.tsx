@@ -61,9 +61,11 @@ function crossing(row: AnchoredVwap): string | null {
     ? `Closed back above ${name} today.` : `Closed back below ${name} today.`;
 }
 
-export function PriceMarkers({ summary, avwap }: {
+export function PriceMarkers({ summary, avwap, noun = "stock" }: {
   summary: LevelsSummary | null | undefined;
   avwap: AnchoredVwap[] | null | undefined;
+  /** "stock" or "fund", for the sentences that name what is being read. */
+  noun?: string;
 }) {
   const week = summary?.prior_week ?? null;
   const normal = summary?.atr_pct ?? null;
@@ -82,7 +84,7 @@ export function PriceMarkers({ summary, avwap }: {
       )}
       {normal !== null && (
         <p className="footnote" style={{ margin: 0 }}>
-          A normal day for this stock is about{" "}
+          A normal day for this {noun} is about{" "}
           <span className="num">{normal.toFixed(1)}%</span>, top to bottom.
           <span className="dim">
             {" "}The average true range of the last 14 sessions against the
@@ -127,7 +129,14 @@ export function PriceMarkers({ summary, avwap }: {
 }
 
 /** The dashed line's entry in the chart's key. */
+const VWAP_KEY: Record<string, [string, string]> = {
+  earnings: ["Earnings VWAP", "since the report on"],
+  breakout: ["Breakout VWAP", "since the breakout on"],
+  year: ["Year VWAP", "since the first session of the year,"],
+};
+
 export function VwapKey({ row }: { row: AnchoredVwap }) {
+  const [name, since] = VWAP_KEY[row.anchor] ?? VWAP_KEY.earnings;
   return (
     <div className="row caption" style={{ gap: 6, color: "var(--text-secondary)",
                                          alignItems: "baseline", flexWrap: "wrap" }}>
@@ -137,10 +146,10 @@ export function VwapKey({ row }: { row: AnchoredVwap }) {
       }} />
       <span>
         <span className="num" style={{ color: "var(--text-primary)" }}>
-          Earnings VWAP {price(row.value)}
+          {name} {price(row.value)}
         </span>
         <span className="dim">
-          {" "}· the average price paid since the report on {shortDate(row.from)},
+          {" "}· the average price paid {since} {shortDate(row.from)},
           from daily bars
         </span>
       </span>

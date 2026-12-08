@@ -30,8 +30,10 @@ const NO_FLAGS: string[] = [];
  */
 export function StockCard({
   setup, bars, variant = "setup", chartHeight = 210, showHeader = true,
-  overlays, chartHead, chartFoot, strip = false,
+  overlays, chartHead, chartFoot, strip = false, sharePath,
 }: {
+  /** The page a shared card links to. A stock's page unless told otherwise. */
+  sharePath?: string;
   setup: Setup;
   /** Passed only for the handful of cards above the fold. The rest fetch their
    *  own chart when they come into view — see lib/useBars. */
@@ -212,6 +214,7 @@ export function StockCard({
 
       <footer className="between">
         <ShareButton
+          pathBase={sharePath}
           symbol={setup.symbol}
           name={setup.name}
           close={setup.close}
