@@ -71,7 +71,8 @@ C = screener.COLS
 def stock(symbol, **over):
     base = dict(symbol=symbol, name=symbol, industry="x", close=50, r1=0, r5=0, r21=0, r63=0, hi52=-20,
                 lo52=10, rvol=1.0, dvol=2e6, ma=0, ema=-1, avgvol=600_000, vol=600_000, setup=None,
-                mcap=1e9, rs=50, rs3=0, sp500=0, sigs=[], earn=None, early=None)
+                mcap=1e9, rs=50, rs3=0, sp500=0, sigs=[], earn=None, early=None,
+                pe=None, ps=None, growth=None, opm=None, fcfy=None, div=None)
     base.update(over)
     return [base[c] for c in C]
 
@@ -80,13 +81,26 @@ rows = ([stock(f"UP{i}", ma=3, rvol=1.5 + i, ema=1) for i in range(7)]
         + [stock(f"DN{i}", ma=0, rvol=2.0 + i) for i in range(2)]
         + [stock(f"LD{i}", ma=7, hi52=-2, ema=1, dvol=6e6, r21=i) for i in range(6)]
         + [stock("EARLY", early=[4, 1], rs=91), stock("WATCH", early=[2, 0], rs=95)]
-        + [stock("THIN", ma=3, rvol=9, avgvol=100_000)])
+        + [stock("THIN", ma=3, rvol=9, avgvol=100_000)]
+        + [stock("CHEAP", pe=9.0, fcfy=8.0, mcap=5e9), stock("LOSS", pe=None, fcfy=9.0, mcap=5e9),
+           stock("FAST", growth=40.0, opm=12.0, rs=85, mcap=3e9), stock("FASTLOSS", growth=60.0, opm=-5.0, rs=90, mcap=3e9),
+           stock("FORT", opm=31.0, fcfy=4.0, growth=9.0, ma=7, mcap=50e9),
+           stock("PAYER", div=4.2, pe=22.0, fcfy=6.0, mcap=9e9), stock("STRETCH", div=7.0, pe=22.0, fcfy=2.0, mcap=9e9)])
 public, whole = gated.split_screener({"as_of": "2026-12-08", "cols": C, "presets": screener.PRESETS,
                                       "rows": rows, "n": len(rows)})
 check("the public file has no table", "rows" in public, False)
 check("the subscriber's has all of it", len(whole["rows"]), len(rows))
-check("every preset is sampled, and the unfiltered table",
-      sorted(public["samples"]), ["", "down", "early", "fvup", "lead", "up"])
+check("every preset has an entry, and the unfiltered table",
+      sorted(public["samples"]), sorted(["", *screener.PRESETS]))
+check("the long-term presets are counted", [public["counts"][k] for k in screener.LONG_TERM], [1, 1, 1, 1])
+check("and sampled not at all", [public["samples"][k] for k in screener.LONG_TERM], [[], [], [], []])
+found = {k: [r[C.index("symbol")] for r in whole["rows"] if gated._screener_presets(C)[k][0](r)]
+         for k in screener.LONG_TERM}
+check("value wants positive earnings, not just cash flow", found["value"], ["CHEAP"])
+check("growth wants the growth at a profit", found["growth"], ["FAST"])
+check("quality", found["quality"], ["FORT"])
+check("a dividend its free cash flow does not cover is left out", found["div"], ["PAYER"])
+check("the two lists of long-term presets agree", gated.LONG_TERM_PRESETS, screener.LONG_TERM)
 check("no sample runs past five", max(len(v) for v in public["samples"].values()), 5)
 sym = C.index("symbol")
 check("Finviz upside: highest relative volume first, thin names out",
@@ -99,6 +113,9 @@ check("Leaders: near the high, by the month's return",
 check("Early leaders wants the core signs, not just some",
       [r[sym] for r in public["samples"]["early"]], ["EARLY"])
 check("the same presets the page offers", sorted(k for k in public["samples"] if k), sorted(screener.PRESETS))
+check("the business columns: a multiple on a loss is null",
+      screener.business({"revenue_ttm": 100.0, "net_income_ttm": -5.0, "fcf_ttm": 10.0, "revenue_growth": 12.0,
+                         "op_margin": 8.0}, 1000.0, {"annual": 2.0}, 50.0), [None, 10.0, 12.0, 8.0, 1.0, 4.0])
 
 print("\nearly leaders")
 early = {"as_of": "2026-12-08", "labels": {}, "rules": {},

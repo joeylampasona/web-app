@@ -703,7 +703,8 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     gated_documents.append(gatedmod.Document(gatedmod.EARLY_DOC, early_whole, as_of))
     screener_public, screener_whole = gatedmod.split_screener(screener_mod.build(
         market, bundle, pretty_industry=classify.pretty_industry, sp500=sp500_members,
-        desk=desk, calendar=calendar, early=early_payload))
+        desk=desk, calendar=calendar, early=early_payload,
+        fundamentals=fundamentals, dividends=dividends))
     written.append(_write(out / "screener.json", screener_public))
     gated_documents.append(gatedmod.Document(gatedmod.SCREENER_DOC, screener_whole, as_of))
 

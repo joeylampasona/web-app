@@ -87,6 +87,8 @@ export const TABS: NavTab[] = [
           { href: "/stocks/flows/volume", label: "Relative volume", blurb: "Who traded unusually heavily today." },
           { href: "/stocks/flows/gap-fade", label: "Gap fade watch", blurb: "Liquid names that gapped with no news behind the move." },
         ] },
+      { href: "/stocks/compare", label: "Compare", isNew: true,
+        blurb: "Two to five stocks or funds on one chart, numbers side by side." },
     ],
   },
   {
@@ -99,6 +101,8 @@ export const TABS: NavTab[] = [
           { href: "/sectors/earnings", label: "Earnings ahead", blurb: "Series names reporting in the next six weeks." },
           { href: "/sectors/new-listings", label: "New listings", blurb: "IPOs and spin-offs from the last nine months." },
         ] },
+      { href: "/research/themes", label: "Emerging themes",
+        blurb: "Themes whose stocks are turning up together." },
       { href: "/research/record", label: "Track record",
         blurb: "Each screen's breakouts counted, and which screens are on watch.",
         views: [
@@ -115,9 +119,10 @@ export const TABS: NavTab[] = [
     ],
   },
   {
-    key: "you", label: "You", glyph: "watchlist", href: "/watchlist", match: ["/watchlist", "/settings", "/signin"],
+    key: "you", label: "You", glyph: "watchlist", href: "/watchlist", match: ["/watchlist", "/alerts", "/settings", "/signin"],
     pages: [
       { href: "/watchlist", label: "Watchlist", blurb: "Up to 50 tickers, bucketed by stage." },
+      { href: "/alerts", label: "Alerts", blurb: "An email when a starred stock closes above its pivot." },
       { href: "/settings", label: "Settings", also: ["/signin"], blurb: "Your account, emails and the edition you read in." },
     ],
   },

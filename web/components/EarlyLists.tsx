@@ -91,6 +91,39 @@ export function EarlyLists({ file: published, asOf }: { file: EarlyLeadersFile; 
             </section>
           )}
 
+          <p className="footnote" style={{ margin: 0 }}>
+            The themes these names belong to are ranked on their own page:{" "}
+            <Link href="/research/themes" className="more-link">Emerging themes →</Link>
+          </p>
+
+      {locked && (full.state === "loading" ? (
+        <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+      ) : (
+        <Locked what="Every early leader, the names close behind them and every emerging theme"
+                shown={published.leaders.length} total={counts?.leaders}>
+          {counts && (
+            <p className="caption dim" style={{ margin: 0 }}>
+              Tonight: {counts.leaders} early leaders, {counts.watch} close behind, {counts.themes} themes ranked.
+            </p>
+          )}
+        </Locked>
+      ))}
+    </>
+  );
+}
+
+/**
+ * The themes turning together, on Research › Emerging themes. The same
+ * published file and the same gate as the lists above: the first few themes
+ * are free, the ranking is the subscriber's.
+ */
+export function EmergingThemes({ file: published }: { file: EarlyLeadersFile }) {
+  const full = useGated<EarlyLeadersFile>(published.gated ? "market/early-leaders.json" : null);
+  const file = full.state === "ready" && full.data ? full.data : published;
+  const locked = Boolean(published.gated) && full.state !== "ready";
+  const total = published.counts?.themes;
+  return (
+    <>
           <section className="stack" style={{ gap: "var(--gap-md)" }}>
             <div className="ruled-head">
               <h2>Emerging themes</h2>
@@ -107,10 +140,10 @@ export function EarlyLists({ file: published, asOf }: { file: EarlyLeadersFile; 
                   </tr>
                 </thead>
                 <tbody>
-                  {file.themes.slice(0, 20).map((t) => (
+                  {file.themes.slice(0, 40).map((t) => (
                     <tr key={t.slug}>
                       <td className="text">
-                        <span style={{ fontWeight: 600 }}>{t.name}</span>
+                        <Link href={`/themes/${t.slug}`} style={{ fontWeight: 600 }}>{t.name}</Link>
                         {t.emerging && <span className="scr-flag scr-flag--early" style={{ marginLeft: 6 }}>emerging</span>}
                         <div className="caption muted">{t.members} names</div>
                       </td>
@@ -141,14 +174,7 @@ export function EarlyLists({ file: published, asOf }: { file: EarlyLeadersFile; 
       {locked && (full.state === "loading" ? (
         <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
       ) : (
-        <Locked what="Every early leader, the names close behind them and every emerging theme"
-                shown={published.leaders.length} total={counts?.leaders}>
-          {counts && (
-            <p className="caption dim" style={{ margin: 0 }}>
-              Tonight: {counts.leaders} early leaders, {counts.watch} close behind, {counts.themes} themes ranked.
-            </p>
-          )}
-        </Locked>
+        <Locked what="Every theme, ranked by how far it has turned" shown={published.themes.length} total={total} />
       ))}
     </>
   );

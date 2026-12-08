@@ -30,18 +30,23 @@ interface File {
 
 interface Filters {
   q: string; price: number; avgvol: number; vol: number; dvol: number; mcap: number;
-  trend: "" | "up" | "up2050" | "down2050"; ema: "" | "1" | "-1";
+  trend: "" | "up" | "up2050" | "down2050" | "up200"; ema: "" | "1" | "-1";
+  /** The business: a ceiling on P/E (and earnings must be positive), floors
+   *  on the rest, and whether free cash flow covers the dividend. */
+  pe: number; fcfy: number; growth: number; opm: number; div: number; covered: boolean; profit: boolean;
   rvol: boolean; near: boolean; setup: string; sp500: boolean; rs: number;
   earn: number; early: boolean; sigs: boolean;
 }
 const NONE: Filters = {
   q: "", price: 0, avgvol: 0, vol: 0, dvol: 0, mcap: 0, trend: "", ema: "", rvol: false, near: false,
   setup: "", sp500: false, rs: 0, earn: 0, early: false, sigs: false,
+  pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false,
 };
-type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn";
+type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn"
+  | "pe" | "growth" | "opm" | "fcfy" | "div";
 
 /** Market Desk's four presets, with the same thresholds, and Early leaders. */
-const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey }[] = [
+const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean }[] = [
   { key: "fvup", label: "Finviz upside", sort: "rvol",
     set: { trend: "up2050", rvol: true, avgvol: 500_000, vol: 500_000, price: 3, mcap: 300e6 } },
   { key: "down", label: "Finviz downside", sort: "rvol",
@@ -51,6 +56,13 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
   { key: "lead", label: "Leaders", sort: "r21",
     set: { trend: "up", near: true, ema: "1", dvol: 5e6 } },
   { key: "early", label: "Early leaders", sort: "rs", set: { early: true } },
+  // The long-term four read the business, not the tape. The same thresholds
+  // as publish/gated.py, which counts what each finds for the public file.
+  { key: "value", label: "Value", sort: "fcfy", long: true, set: { pe: 15, fcfy: 5, mcap: 2e9 } },
+  { key: "growth", label: "Growth", sort: "growth", long: true, set: { growth: 25, profit: true, rs: 70, mcap: 1e9 } },
+  { key: "quality", label: "Quality", sort: "opm", long: true,
+    set: { opm: 20, fcfy: 3, growth: 5, trend: "up200", mcap: 10e9 } },
+  { key: "div", label: "Dividend", sort: "div", long: true, set: { div: 3, pe: 1e9, covered: true, mcap: 2e9 } },
 ];
 
 const PAGE = 100;
@@ -110,6 +122,16 @@ export function Screener() {
       if (f.trend === "up" && (ma & 6) !== 6) return false;
       if (f.trend === "up2050" && (ma & 3) !== 3) return false;
       if (f.trend === "down2050" && (ma & 3) !== 0) return false;
+      if (f.trend === "up200" && (ma & 4) !== 4) return false;
+      // A stock that has not filed the figure is left out of a screen on it,
+      // not read as zero.
+      if (f.pe) { const v = n(r, "pe"); if (v == null || v > f.pe) return false; }
+      if (f.fcfy) { const v = n(r, "fcfy"); if (v == null || v < f.fcfy) return false; }
+      if (f.growth) { const v = n(r, "growth"); if (v == null || v < f.growth) return false; }
+      if (f.opm) { const v = n(r, "opm"); if (v == null || v < f.opm) return false; }
+      if (f.profit) { const v = n(r, "opm"); if (v == null || v <= 0) return false; }
+      if (f.div) { const v = n(r, "div"); if (v == null || v < f.div) return false; }
+      if (f.covered) { const d = n(r, "div"), c = n(r, "fcfy"); if (d == null || c == null || c < d) return false; }
       if (f.ema && String(n(r, "ema")) !== f.ema) return false;
       if (f.rvol && (n(r, "rvol") ?? 0) < 1.5) return false;
       if (f.near && (n(r, "hi52") ?? -100) < -5) return false;
@@ -133,6 +155,11 @@ export function Screener() {
     return kept;
   }, [file, table, locked, f, sort, desc, C]);
 
+  // The business columns join the table when a filter on the business is on,
+  // so the tape presets keep the table they always had.
+  const longTerm = C.pe !== undefined
+    && Boolean(f.pe || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
+               || ["pe", "growth", "opm", "fcfy", "div"].includes(sort));
   const apply = (key: string) => {
     if (preset === key) { setPreset(""); setF(NONE); setSort("dvol"); setDesc(true); return; }
     const p = PRESETS.find((x) => x.key === key)!;
@@ -154,10 +181,11 @@ export function Screener() {
   return (
     <div className="stack" style={{ gap: "var(--gap-md)" }}>
       <div className="sx-filters" role="group" aria-label="Presets">
-        {PRESETS.map((p) => (
+        {PRESETS.filter((p) => !p.long || C.pe !== undefined).map((p) => (
           <button key={p.key} type="button" aria-pressed={preset === p.key} onClick={() => apply(p.key)}
                   title={file.presets[p.key] ?? p.label}>
             {p.label}
+            {p.long && locked && whole.state !== "loading" && <span className="tab-lock">paid</span>}
           </button>
         ))}
         <button type="button" onClick={() => { setPreset(""); setF(NONE); setSort("dvol"); setDesc(true); }}>Clear</button>
@@ -177,6 +205,7 @@ export function Screener() {
         <label>Trend <select value={f.trend} onChange={(e) => set("trend", e.target.value as Filters["trend"])}>
           <option value="">any</option><option value="up">above 50d &amp; 200d</option>
           <option value="up2050">above 20d &amp; 50d</option><option value="down2050">below 20d &amp; 50d</option>
+          <option value="up200">above 200d</option>
         </select></label>
         <label>8 / 21 <select value={f.ema} onChange={(e) => set("ema", e.target.value as Filters["ema"])}>
           <option value="">any</option><option value="1">8 above 21</option><option value="-1">8 below 21</option>
@@ -206,6 +235,25 @@ export function Screener() {
         <label>Reports within <select value={f.earn} onChange={(e) => set("earn", Number(e.target.value))}>
           {[0, 7, 14, 30].map((v) => <option key={v} value={v}>{v ? `${v} days` : "any"}</option>)}
         </select></label>
+        {C.pe !== undefined && (
+          <>
+            <label>Max P/E <select value={f.pe} onChange={(e) => set("pe", Number(e.target.value))}>
+              {[0, 10, 15, 25, 40].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
+            </select></label>
+            <label>Sales growth <select value={f.growth} onChange={(e) => set("growth", Number(e.target.value))}>
+              {[0, 5, 15, 25, 50].map((v) => <option key={v} value={v}>{v ? `≥ ${v}%` : "any"}</option>)}
+            </select></label>
+            <label>Op margin <select value={f.opm} onChange={(e) => set("opm", Number(e.target.value))}>
+              {[0, 10, 20, 30].map((v) => <option key={v} value={v}>{v ? `≥ ${v}%` : "any"}</option>)}
+            </select></label>
+            <label>FCF yield <select value={f.fcfy} onChange={(e) => set("fcfy", Number(e.target.value))}>
+              {[0, 3, 5, 8].map((v) => <option key={v} value={v}>{v ? `≥ ${v}%` : "any"}</option>)}
+            </select></label>
+            <label>Dividend <select value={f.div} onChange={(e) => set("div", Number(e.target.value))}>
+              {[0, 1, 2, 3, 5].map((v) => <option key={v} value={v}>{v ? `≥ ${v}%` : "any"}</option>)}
+            </select></label>
+          </>
+        )}
         <label className="scr-check"><input type="checkbox" checked={f.rvol} onChange={(e) => set("rvol", e.target.checked)} /> Rel vol ≥ 1.5</label>
         <label className="scr-check"><input type="checkbox" checked={f.near} onChange={(e) => set("near", e.target.checked)} /> Within 5% of 52w high</label>
         <label className="scr-check"><input type="checkbox" checked={f.sp500} onChange={(e) => set("sp500", e.target.checked)} /> S&amp;P 500</label>
@@ -241,6 +289,11 @@ export function Screener() {
               {head("dvol", "$ vol", "sx-hide-sm")}
               {head("rs", "RS")}
               {head("mcap", "Cap", "sx-hide-sm")}
+              {longTerm && head("pe", "P/E")}
+              {longTerm && head("growth", "Sales")}
+              {longTerm && head("opm", "Margin", "sx-hide-sm")}
+              {longTerm && head("fcfy", "FCF yld", "sx-hide-sm")}
+              {longTerm && head("div", "Div")}
               <th className="text sx-hide-sm">Flags</th>
               {head("earn", "Reports", "sx-hide-sm")}
             </tr>
@@ -271,6 +324,11 @@ export function Screener() {
                     {rs3 != null && rs3 !== 0 && <span className={`caption ${rs3 > 0 ? "gain" : "loss"}`}> {rs3 > 0 ? "+" : ""}{rs3}</span>}
                   </td>
                   <td className="mono sx-hide-sm">{money(n(r, "mcap"))}</td>
+                  {longTerm && <td className="mono">{n(r, "pe") != null ? `${n(r, "pe")}×` : "—"}</td>}
+                  {longTerm && <td className="mono">{pct(n(r, "growth"))}</td>}
+                  {longTerm && <td className="mono sx-hide-sm">{n(r, "opm") != null ? `${n(r, "opm")}%` : "—"}</td>}
+                  {longTerm && <td className="mono sx-hide-sm">{n(r, "fcfy") != null ? `${n(r, "fcfy")}%` : "—"}</td>}
+                  {longTerm && <td className="mono">{n(r, "div") != null ? `${n(r, "div")}%` : "—"}</td>}
                   <td className="text sx-hide-sm">
                     <div className="scr-flags">
                       {early?.[1] ? <span className="scr-flag scr-flag--early" title={`${early[0]} of 5 early signs`}>early {early[0]}/5</span> : null}
@@ -289,7 +347,9 @@ export function Screener() {
       {locked && (whole.state === "loading" ? (
         <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
       ) : (
-        <Locked what="The whole screener: every stock, every filter, in any order"
+        <Locked what={PRESETS.find((p) => p.key === preset)?.long
+                        ? `The ${PRESETS.find((p) => p.key === preset)!.label} screen: ${file.counts?.[preset] ?? "the"} stocks tonight, and the whole screener with it`
+                        : "The whole screener: every stock, every filter, in any order"}
                 shown={results.length} total={file.counts?.[preset] ?? file.n} />
       ))}
       {results.length > shown && (

@@ -1616,3 +1616,22 @@ a.ix-card:hover { background: var(--surface-2); }
 .sx-held { display: flex; align-items: center; gap: 6px; padding: 10px; min-height: 46px;
            border: 1px dashed var(--border-strong); color: var(--text-muted); font-size: var(--size-footnote); }
 .sx-held:hover { border-color: var(--rule); color: var(--text-primary); }
+
+/* ---- compare ------------------------------------------------------------ */
+.cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cmp-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 4px 0 10px;
+            border: 1px solid var(--rule); }
+.cmp-chip i, .cmp-read i, .cmp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.cmp-dot { margin-right: 7px; }
+.cmp-chip button { background: none; border: 0; cursor: pointer; min-width: 28px; min-height: 28px;
+                   font-size: 18px; line-height: 1; color: var(--text-muted); }
+.cmp-chip button:hover { color: var(--loss); }
+.cmp-add { display: inline-flex; gap: 6px; }
+.cmp-add input { width: 132px; min-height: 36px; padding: 0 10px; font: inherit; font-family: var(--font-mono);
+                 text-transform: uppercase; color: var(--text-primary); background: var(--surface-3);
+                 border: 1px solid var(--rule); border-radius: 0; }
+.cmp-add input::placeholder { text-transform: none; font-family: var(--font-prose); font-style: italic; }
+.cmp-chart { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; }
+.cmp-read { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: var(--size-footnote); }
+.cmp-read > span { display: inline-flex; align-items: center; gap: 6px; }
+.view-switch a[role="button"] { cursor: pointer; }

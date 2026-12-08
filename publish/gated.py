@@ -547,6 +547,9 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
     def liquid(row):
         return n(row, "rvol") >= 1.5 and n(row, "avgvol") >= 500_000
 
+    def has(row, *keys):
+        return all(key in c and isinstance(row[c[key]], (int, float)) for key in keys)
+
     return {
         "": (lambda r: True, "dvol"),
         "fvup": (lambda r: (int(n(r, "ma")) & 3) == 3 and liquid(r) and n(r, "vol") >= 500_000
@@ -558,6 +561,17 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
         "lead": (lambda r: (int(n(r, "ma")) & 6) == 6 and r[c["hi52"]] is not None
                  and r[c["hi52"]] >= -5 and r[c["ema"]] == 1 and n(r, "dvol") >= 5e6, "r21"),
         "early": (lambda r: bool(r[c["early"]]) and bool(r[c["early"]][1]), "rs"),
+        # The long-term presets. `has` keeps a stock with no filings out of a
+        # screen about its business, where n() would read its nulls as zero.
+        "value": (lambda r: has(r, "pe", "fcfy") and r[c["pe"]] <= 15 and r[c["fcfy"]] >= 5
+                  and n(r, "mcap") >= 2e9, "fcfy"),
+        "growth": (lambda r: has(r, "growth", "opm") and r[c["growth"]] >= 25 and r[c["opm"]] > 0
+                   and n(r, "rs") >= 70 and n(r, "mcap") >= 1e9, "growth"),
+        "quality": (lambda r: has(r, "opm", "fcfy", "growth") and r[c["opm"]] >= 20
+                    and r[c["fcfy"]] >= 3 and r[c["growth"]] >= 5
+                    and (int(n(r, "ma")) & 4) == 4 and n(r, "mcap") >= 10e9, "opm"),
+        "div": (lambda r: has(r, "div", "pe", "fcfy") and r[c["div"]] >= 3
+                and r[c["fcfy"]] >= r[c["div"]] and n(r, "mcap") >= 2e9, "div"),
     }
 
 
@@ -576,13 +590,15 @@ def split_screener(payload: dict) -> tuple[dict, dict]:
         kept = [r for r in rows if keep(r)]
         kept.sort(key=lambda r: (r[c[sort]] is None, -(r[c[sort]] or 0)))
         counts[key] = len(kept)
-        samples[key] = kept[:FREE_SCREENER_ROWS]
+        # A long-term preset is the subscriber's whole: counted, not sampled.
+        samples[key] = [] if key in LONG_TERM_PRESETS else kept[:FREE_SCREENER_ROWS]
     public = {k: v for k, v in payload.items() if k != "rows"}
     public.update({"samples": samples, "counts": counts, "gated": True,
                    "free_rows": FREE_SCREENER_ROWS})
     return public, payload
 
 
+LONG_TERM_PRESETS = ("value", "growth", "quality", "div")
 SCREENER_DOC = "screener/all.json"
 EARLY_DOC = "market/early-leaders.json"
 FUND_SCREENS_DOC = "market/etf-screens.json"

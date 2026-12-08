@@ -24,7 +24,12 @@ from typing import Any
 
 COLS = ["symbol", "name", "industry", "close", "r1", "r5", "r21", "r63", "hi52", "lo52",
         "rvol", "dvol", "ma", "ema", "avgvol", "vol", "setup", "mcap", "rs", "rs3",
-        "sp500", "sigs", "earn", "early"]
+        "sp500", "sigs", "earn", "early",
+        # The business, for the long-term presets (2026-12): price to earnings
+        # and to sales, sales growth, operating margin, free cash flow as a
+        # share of market value, and the dividend yield. From the filings the
+        # stock page already reads; null where a company has not filed them.
+        "pe", "ps", "growth", "opm", "fcfy", "div"]
 
 PRESETS = {
     "fvup": "Finviz upside: above 20d & 50d, rel vol ≥ 1.5, avg & today vol > 500K, > $3, cap ≥ $300M",
@@ -32,7 +37,31 @@ PRESETS = {
     "up": "Upside with trend: above 20d & 50d, 8 > 21, rel vol ≥ 1.5, avg vol > 500K, $ vol ≥ $1M",
     "lead": "Leaders: above 50d & 200d, within 5% of the 52-week high, 8 > 21, $ vol ≥ $5M",
     "early": "Early leaders: RS waking up and a new uptrend starting",
+    "value": "Value: P/E of 15 or less on positive earnings, free cash flow yield ≥ 5%, cap ≥ $2B",
+    "growth": "Growth: sales up 25% or more on the year, operating at a profit, RS ≥ 70, cap ≥ $1B",
+    "quality": "Quality: operating margin ≥ 20%, free cash flow yield ≥ 3%, sales growing, above the 200-day, cap ≥ $10B",
+    "div": "Dividend: yield ≥ 3%, profitable, and the payout covered by free cash flow, cap ≥ $2B",
 }
+
+# The presets that read the business rather than the tape. They are the
+# subscriber's whole: the public file counts what each finds and samples none.
+LONG_TERM = ("value", "growth", "quality", "div")
+
+
+def business(fund: dict | None, cap: float | None, dividend: dict | None,
+             close: float | None) -> list:
+    """[pe, ps, growth, opm, fcfy, div] for one stock, the same arithmetic the
+    stock page's fundamentals block uses. A multiple on a loss is null."""
+    fund = fund or {}
+    revenue, income, fcf = fund.get("revenue_ttm"), fund.get("net_income_ttm"), fund.get("fcf_ttm")
+    annual = (dividend or {}).get("annual")
+    return [
+        round(cap / income, 1) if cap and income and income > 0 else None,
+        round(cap / revenue, 1) if cap and revenue and revenue > 0 else None,
+        fund.get("revenue_growth"), fund.get("op_margin"),
+        round(100.0 * fcf / cap, 1) if cap and fcf is not None else None,
+        round(annual / close * 100, 2) if annual and close else None,
+    ]
 
 
 def _ret(c: list[float], n: int) -> float | None:
@@ -82,7 +111,7 @@ def setup_flag(c: list[float], ma: int, ema: int | None, look: int = 20, within:
 
 def row(symbol: str, bars, *, name: str, industry: str, cap: float | None,
         rs: Any, rs3: int | None, sp500: bool, sigs: list[str], earn: int | None,
-        early: dict | None) -> list | None:
+        early: dict | None, fund: dict | None = None, dividend: dict | None = None) -> list | None:
     c = [b.close for b in bars if b.close and b.close > 0]
     v = [b.volume or 0 for b in bars if b.close and b.close > 0]
     if len(c) < 30:
@@ -111,11 +140,13 @@ def row(symbol: str, bars, *, name: str, industry: str, cap: float | None,
         # [met, core]: how many of the five early signs, and whether both price
         # signs are there. Null for a name that shows none worth listing.
         [early["met"], 1 if early["core"] else 0] if early else None,
+        *business(fund, cap, dividend, last),
     ]
 
 
 def build(market, bundle, *, pretty_industry, sp500: set, desk: dict | None,
-          calendar, early: dict | None) -> dict:
+          calendar, early: dict | None, fundamentals: dict | None = None,
+          dividends: dict | None = None) -> dict:
     as_of = market.as_of
     early_by = {r["symbol"]: r for r in (early or {}).get("leaders", []) + (early or {}).get("watch", [])}
     # The desk's latest run, whatever night it is dated: it sweeps after the
@@ -134,7 +165,8 @@ def build(market, bundle, *, pretty_industry, sp500: set, desk: dict | None,
                 industry=pretty_industry(market.industries.get(symbol, "")),
                 cap=market.caps.get(symbol), rs=bundle.now.get(symbol),
                 rs3=bundle.change(symbol, "m3"), sp500=symbol in sp500,
-                sigs=sigs, earn=earn, early=early_by.get(symbol))
+                sigs=sigs, earn=earn, early=early_by.get(symbol),
+                fund=(fundamentals or {}).get(symbol), dividend=(dividends or {}).get(symbol))
         if r:
             rows.append(r)
     rows.sort(key=lambda r: -(r[COLS.index("dvol")] or 0))
