@@ -220,11 +220,20 @@ to fail every one.
 
 **What is actually behind the wall.**
 
-One rule everywhere: show some of it, then say how much more there is.
+One rule everywhere: show some of it, then say how much more there is. And one
+rule for what "some" is, since 2026-12: free shows what the market did; paid
+shows which stocks to act on, and the tools.
 
 | | Free | Gated |
 |---|---|---|
-| Screens | ten names per stage; **nothing** of the forming stage | every forming base, and the rest of each list |
+| Screens | five names per stage; **nothing** of the forming stage | every forming base, and the rest of each list |
+| Breakouts by session | the strongest five by RS, and the true count | every breakout on the session |
+| Screener | each preset's first five rows | the whole table, every filter, and the four long-term presets |
+| Early leaders | the signs, the test result, the first three names and themes | every leader, the names close behind, every theme |
+| Stock and fund pages | everything but the two tabs opposite; five stocks and two funds keep them, as the sample | the Levels tab (support, resistance, anchored VWAPs, last week's range) and the Options tab (the options read, the priced move) |
+| Fund setups | the first three | every fund on a screen |
+| Sector series | each series' first layer, and the outline of the rest | the names in every layer, the reads, what could lift or sink each |
+| Compare | two names | five |
 | Gamma | the five deepest option books, in full | the rest of the board, and every other name's strikes |
 | Seasonals | the benchmark's grid | the eleven sector grids |
 | Analyst estimates | the buy/hold/sell split | the targets, the spread and the estimates |
@@ -242,15 +251,21 @@ to be paid on trust.
 The forming stage is withheld entirely rather than sampled. It is the list of
 bases before they break, which is the only stage where seeing it early is
 worth anything — the other three describe something that has already happened,
-so ten of those is a fair sample of what the site does while ten of these
+so five of those is a fair sample of what the site does while five of these
 would be the thing itself. Its tab still shows the real count and explains
 itself; an empty list under a count of 144 would read as a fault.
 
-Every other tab is capped at ten so no screen page runs past ten charts at a
-time. The day's breakouts feed in `breakouts/` is still published whole — it
-is the front door, and it draws the same cards — so names on it count as free
-when the aggregates are checked. Withholding in one file what the home page
-shows in another is a contradiction rather than a secret.
+Every other tab is capped at five. The day's breakouts feed in `breakouts/`
+was published whole until 2026-12 and is sampled the same way now: the
+strongest five by RS. It draws the same cards, so the names on its public half
+count as free when the aggregates are checked. Withholding in one file what
+the home page shows in another is a contradiction rather than a secret.
+
+The sector series are the one place the gate is on the site and not on the
+text. A series is JSON in this repository, so a held layer is absent from the
+published page and served by `/api/series` to a subscriber, but it is readable
+here by anyone who looks. Closing that would mean moving the series out of the
+repository, or making the repository private.
 
 The index symbols do not go through the sweep at all. `/api/quotes` reads
 them from Cboe server-side on request, cached for 45 seconds, and lays them

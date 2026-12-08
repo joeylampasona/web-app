@@ -11,17 +11,19 @@ import path from "node:path";
  * the first time the palette moved. So the stylesheet is parsed instead, and
  * tokens.css stays the only file where a colour is written down.
  *
- * The dark palette is used deliberately: a link preview has no viewer theme to
- * follow, and the site ships dark.
+ * The day palette is used: a link preview has no viewer theme to follow, and
+ * the salmon paper is what makes a card recognisably this site's. It is the
+ * stylesheet's first block; night is an override further down.
  */
 const TOKENS = path.join(process.cwd(), "styles", "tokens.css");
 
 function read(): Record<string, string> {
   const css = fs.readFileSync(TOKENS, "utf8");
-  // Only the first :root block — the later ones are the light theme.
-  const root = css.slice(0, css.indexOf("[data-theme") > 0
-    ? css.indexOf("[data-theme")
-    : css.length);
+  // Only the first block. The night edition's opens a line of its own; the
+  // newline matters, because the file's header comment names the selector in
+  // a sentence and cutting there left this with no tokens at all.
+  const night = css.indexOf("\n[data-theme");
+  const root = css.slice(0, night > 0 ? night : css.length);
   const out: Record<string, string> = {};
   for (const [, name, value] of root.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
     if (!(name in out)) out[name] = value.trim();
@@ -29,39 +31,15 @@ function read(): Record<string, string> {
   return out;
 }
 
-/** The light theme's block, laid over the first one: a token the light theme
- *  does not restate (the brand fill, the faces) keeps its root value. */
-function readPaper(): Record<string, string> {
-  const css = fs.readFileSync(TOKENS, "utf8");
-  const start = css.indexOf('[data-theme="light"]');
-  const out = { ...read() };
-  if (start < 0) return out;
-  const end = css.indexOf("\n}", start);
-  const block = css.slice(start, end > start ? end : css.length);
-  const seen = new Set<string>();
-  for (const [, name, value] of block.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
-    if (!seen.has(name)) { out[name] = value.trim(); seen.add(name); }
-  }
-  return out;
-}
-
 let cached: Record<string, string> | null = null;
-let cachedPaper: Record<string, string> | null = null;
 
 /**
- * The same lookup against the light palette, for the share cards.
- *
- * Those are set as the printed page, paper and ink, whoever is looking: a
- * card is posted into somebody else's feed, where there is no reader's theme
- * to follow, and the paper is what makes it recognisably this site's.
+ * The share cards' lookup. It was a second palette when the site shipped
+ * dark and the cards were set on paper; day is the first block now, so the
+ * two are one, and this name is kept for the cards that already use it.
  */
 export function paperToken(name: string): string {
-  if (!cachedPaper) cachedPaper = readPaper();
-  const value = cachedPaper[name];
-  if (!value) {
-    throw new Error(`tokens.css has no --${name} for the share cards to read.`);
-  }
-  return value;
+  return token(name);
 }
 
 export function token(name: string): string {

@@ -50,7 +50,7 @@ export function generateMetadata() {
     title: `${SITE_NAME} — today`,
     description:
       "Whether the tape is paying for breakouts, what cleared a pivot, and what is dated in the week ahead.",
-    card: "/share-banner.png",
+    card: "/banner-pink-sheet.png",
   });
 }
 

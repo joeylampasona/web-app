@@ -1,12 +1,12 @@
 {
   "name": "The Tape",
   "short_name": "The Tape",
-  "description": "Bases, breakouts and relative strength, after every close.",
-  "start_url": "/screens",
+  "description": "The US market, read after every close: screens, sectors, earnings and options for active traders.",
+  "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#010806",
-  "theme_color": "#0C0D12",
+  "background_color": "#FFF1E5",
+  "theme_color": "#FFF1E5",
   "icons": [
     {
       "src": "/icon.png",

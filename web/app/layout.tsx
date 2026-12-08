@@ -22,27 +22,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
   description: TAGLINE,
-  // A pasted link used to render as a grey rectangle with a domain in it. The
-  // banner is a fixed image rather than a generated one, so it is named here
-  // instead of by app/opengraph-image. Drawn in the site's own faces and
-  // colours (2026-12-08); the one before was a generated picture with garbled
-  // lettering and a watermark in its corner. A new banner takes a new file
-  // name: sites that show previews keep a picture by its address.
+  // The banner is a fixed image rather than a generated one, so it is named
+  // here instead of by app/opengraph-image. Drawn as the pink sheet's front
+  // page (2026-12). A new banner takes a new file name: sites that show
+  // previews keep a picture by its address.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: TAGLINE,
-    images: [{ url: "/share-banner.png", width: 1200, height: 630,
+    images: [{ url: "/banner-pink-sheet.png", width: 1200, height: 630,
                alt: "The Tape: the market, read after every close" }],
   },
   twitter: { card: "summary_large_image", title: SITE_NAME,
-             description: TAGLINE, images: ["/share-banner.png"] },
+             description: TAGLINE, images: ["/banner-pink-sheet.png"] },
   manifest: "/manifest.webmanifest",
   // Without this the browser guesses at /favicon.ico, which does not exist,
   // and every page load carries a 404 that hides real ones in the console.
   icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: SITE_NAME },
+  appleWebApp: { capable: true, statusBarStyle: "default", title: SITE_NAME },
   other: { "apple-mobile-web-app-capable": "yes" },
 };
 

@@ -21,9 +21,11 @@ import { paperToken as ink } from "@/lib/ogTokens";
  */
 export const CARD = { width: 1200, height: 630 } as const;
 
-const DISPLAY = "Plex Condensed";
-const SANS = "Plex Sans";
-const MONO = "Plex Mono";
+// The pink sheet's faces (2026-12). Playfair's extra-bold is registered as
+// the display face's 700, the weight every headline here already asks for.
+const DISPLAY = "Playfair Display";
+const SANS = "Hanken Grotesk";
+const MONO = "JetBrains Mono";
 
 type Face = { name: string; data: Buffer; weight: 400 | 600 | 700; style: "normal" };
 let faces: Face[] | null = null;
@@ -34,15 +36,15 @@ function fonts(): Face[] {
   const file = (name: string) => fs.readFileSync(name);
   faces = [
     { name: DISPLAY, weight: 700, style: "normal",
-      data: file(path.join(process.cwd(), "assets", "fonts", "PlexSansCondensed-Bold.ttf")) },
+      data: file(path.join(process.cwd(), "assets", "fonts", "PlayfairDisplay-ExtraBold.ttf")) },
     { name: SANS, weight: 400, style: "normal",
-      data: file(path.join(process.cwd(), "assets", "fonts", "PlexSans-Regular.ttf")) },
+      data: file(path.join(process.cwd(), "assets", "fonts", "HankenGrotesk-Regular.ttf")) },
     { name: SANS, weight: 600, style: "normal",
-      data: file(path.join(process.cwd(), "assets", "fonts", "PlexSans-SemiBold.ttf")) },
+      data: file(path.join(process.cwd(), "assets", "fonts", "HankenGrotesk-SemiBold.ttf")) },
     { name: MONO, weight: 400, style: "normal",
-      data: file(path.join(process.cwd(), "assets", "fonts", "PlexMono-Regular.ttf")) },
+      data: file(path.join(process.cwd(), "assets", "fonts", "JetBrainsMono-Regular.ttf")) },
     { name: MONO, weight: 600, style: "normal",
-      data: file(path.join(process.cwd(), "assets", "fonts", "PlexMono-SemiBold.ttf")) },
+      data: file(path.join(process.cwd(), "assets", "fonts", "JetBrainsMono-SemiBold.ttf")) },
   ];
   return faces;
 }
@@ -246,7 +248,7 @@ export function figureCard(card: FigureCard): ImageResponse {
             <div style={{ width: 22, height: 22, background: ink("brand"),
                           border: `3px solid ${ink("rule")}` }} />
             <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 32, letterSpacing: 1 }}>
-              {SITE_NAME.toUpperCase()}
+              {SITE_NAME}
             </div>
           </div>
           <div style={{ fontFamily: MONO, fontSize: 16, letterSpacing: 1.2,

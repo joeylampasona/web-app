@@ -21,27 +21,27 @@ from html import escape as esc
 
 from digest.compose import Digest
 
-# The site's light theme: the printed market page. Paper, ink, one lime
-# highlighter, square corners, an ink rule over each department.
-BG      = "#F2F4F3"   # --surface-0, the paper
-CARD    = "#F8F9F8"   # --surface-1
-RAISED  = "#FFFFFF"   # --surface-2
-INK     = "#101412"   # --text-primary, and --rule
-MUTED   = "#3A433F"   # --text-secondary
-DIM     = "#5A645F"   # --text-muted
-BORDER  = "#C5CCC8"   # --border
-BRAND   = "#D8F23A"   # --brand, the highlighter
-ONBRAND = "#101412"   # --on-brand
-GAIN    = "#0B6B3A"   # --gain
-LOSS    = "#B3261E"   # --loss
-WARN    = "#A16207"   # --warn
-TAPE_MUTED = "#AEB8B2"  # --tape-muted
+# The site's day edition: the pink sheet. Salmon paper, ink, claret as the
+# one accent, square corners, an ink rule over each department.
+BG      = "#FFF1E5"   # --surface-0, the paper
+CARD    = "#FFF1E5"   # --surface-1
+RAISED  = "#FFF9F3"   # --surface-3
+INK     = "#1B1614"   # --text-primary, and --rule
+MUTED   = "#4A3E36"   # --text-secondary
+DIM     = "#6B5C51"   # --text-muted
+BORDER  = "#DCC8B5"   # --border
+BRAND   = "#990F3D"   # --brand, claret
+ONBRAND = "#FFF1E5"   # --on-brand
+GAIN    = "#0A7B3E"   # --gain
+LOSS    = "#C4122F"   # --loss
+WARN    = "#8F5A00"   # --warn
+TAPE_MUTED = "#CDBBAA"  # --tape-muted
 
 # The site's faces first, for the clients that have them; each stack falls
 # back to something of the same build, so the letter keeps its shape without.
-FONT = ("'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif")
-DISPLAY = ("'IBM Plex Sans Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif")
-MONO = "'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace"
+FONT = ("'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif")
+DISPLAY = ("'Playfair Display',Georgia,'Times New Roman',serif")
+MONO = "'JetBrains Mono','SF Mono',Menlo,Consolas,monospace"
 PAD = "28px"
 
 
@@ -239,7 +239,7 @@ def _ratio(p: dict) -> str:
            f'border="0" align="{"left" if v >= 0 else "right"}"><tr>'
            f'<td height="10" style="background-color:{tone};font-size:0;line-height:0;">&nbsp;</td>'
            f'</tr></table>')
-    half = f'width="50%" height="10" style="background-color:#E4E8E5;font-size:0;line-height:0;'
+    half = f'width="50%" height="10" style="background-color:#EDDACA;font-size:0;line-height:0;'
     return (
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
         f'style="margin:12px 0 0 0;"><tr>'
@@ -257,10 +257,10 @@ def _tenths(values: list[int]) -> str:
     def cell(v: int) -> str:
         if v >= 50:
             alpha = 0.25 + 0.75 * (v - 50) / 50
-            bg, ink = f"rgba(11,107,58,{alpha:.2f})", ("#FFFFFF" if v >= 75 else INK)
+            bg, ink = f"rgba(10,123,62,{alpha:.2f})", ("#FFFFFF" if v >= 75 else INK)
         else:
             alpha = 0.25 + 0.75 * (50 - v) / 50
-            bg, ink = f"rgba(179,38,30,{alpha:.2f})", ("#FFFFFF" if v <= 25 else INK)
+            bg, ink = f"rgba(196,18,47,{alpha:.2f})", ("#FFFFFF" if v <= 25 else INK)
         # A solid colour first, for the clients that drop rgba.
         solid = GAIN if v >= 75 else "#9CC9B0" if v >= 50 else "#E3B1AC" if v > 25 else LOSS
         return (f'<td width="10%" align="center" height="34" bgcolor="{solid}" '

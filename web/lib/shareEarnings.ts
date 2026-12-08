@@ -59,9 +59,9 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): strin
 
 export async function renderEarningsImage(card: EarningsCard): Promise<Blob | null> {
   if (typeof document === "undefined") return null;
-  const display = "'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif";
-  const sans = "'IBM Plex Sans', system-ui, sans-serif";
-  const mono = "'IBM Plex Mono', ui-monospace, monospace";
+  const display = "'Playfair Display', Georgia, serif";
+  const sans = "'Hanken Grotesk', system-ui, sans-serif";
+  const mono = "'JetBrains Mono', ui-monospace, monospace";
   try {
     await Promise.all([
       document.fonts.load(`700 48px ${display}`), document.fonts.load(`400 22px ${sans}`),
@@ -78,18 +78,18 @@ export async function renderEarningsImage(card: EarningsCard): Promise<Blob | nu
   if (!ctx) return null;
   ctx.scale(scale, scale);
 
-  const paper = token("--surface-0", "#F2F4F3");
-  const raised = token("--surface-2", "#FFFFFF");
-  const ink = token("--text-primary", "#101412");
-  const secondary = token("--text-secondary", "#3A433F");
-  const muted = token("--text-muted", "#5A645F");
-  const border = token("--border", "#C5CCC8");
-  const rule = token("--rule", "#101412");
-  const brand = token("--brand", "#D8F23A");
-  const onBrand = token("--on-brand", "#101412");
-  const gain = token("--gain", "#0B6B3A");
-  const loss = token("--loss", "#B3261E");
-  const warn = token("--warn", "#A16207");
+  const paper = token("--surface-0", "#FFF1E5");
+  const raised = token("--surface-2", "#F6E1CE");
+  const ink = token("--text-primary", "#1B1614");
+  const secondary = token("--text-secondary", "#4A3E36");
+  const muted = token("--text-muted", "#6B5C51");
+  const border = token("--border", "#DCC8B5");
+  const rule = token("--rule", "#1B1614");
+  const brand = token("--brand", "#990F3D");
+  const onBrand = token("--on-brand", "#FFF1E5");
+  const gain = token("--gain", "#0A7B3E");
+  const loss = token("--loss", "#C4122F");
+  const warn = token("--warn", "#8F5A00");
   const toneColour = (tone: 1 | 0 | -1 | undefined) => (tone === 1 ? gain : tone === -1 ? loss : muted);
   const inner = W - PAD * 2;
 

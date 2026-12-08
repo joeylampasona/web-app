@@ -1113,3 +1113,84 @@ stocks are flagged on neighbouring dates and the windows overlap, so 241 flags
 are far fewer than 241 independent tests. Six dates in one year is one market,
 not a verdict, and the universe is tonight's, so anything delisted since is
 missing. Recorded as open, with the page saying so.
+
+## The pink sheet: a new look, five tabs, and the site as one front page (2026-12-08)
+
+The site started as screens and charts and grew a market tab, sectors, funds,
+options, earnings and research around them. Six tabs and a sidebar carried
+eighty-three links, twenty-four pages answered seven questions between them,
+and the look — cool paper, lime highlighter, a condensed grotesque — read to
+its owner as generic. This is the redesign that followed, approved from a
+clickable mockup before any of it was built.
+
+**The look.** A financial paper: salmon newsprint by day, the same paper under
+a lamp by night, claret as the one accent, Playfair Display for headlines,
+Newsreader for sentences, Hanken Grotesk for labels and JetBrains Mono for
+every figure. `web/styles/tokens.css` is day-first now and night is the
+override; the tape strip is ink by day and stays paper at night. Three looks
+were mocked (a colour-blocked floor, a terminal, this); this one was chosen.
+The share cards, the weekly email, the app icon and the link banner take the
+same palette and faces. Claret sits nearer to loss red than the lime did, so
+the rule that gain and loss always carry a glyph and a sign matters more.
+
+**The map.** Five tabs: Today, Markets, Stocks, Research, You. Each opens on a
+page with a short row of pages under it, and that row stays at the top of the
+window. A page that answered one question from several angles — which groups
+lead, what options say, whether any of it works — is one entry, and its angles
+are a view switch on the page (`web/lib/nav.ts`, `ViewSwitch`). The views keep
+their own addresses, so they can be linked to and prerendered. Every address
+the six-tab site used redirects permanently (`web/next.config.mjs`); stock,
+fund, industry, theme and sector-series addresses did not move.
+
+**Today** leads with the market read as a claret splash and the count of
+checks in gear, then the week ahead, the index box, the session's movers, what
+cleared a pivot, the leading groups and the news. The leadership layers, the
+strength matrix and the strongest three left it for their own pages.
+
+**The stock page** keeps price, strength and the chart on top and puts the
+twenty sections that ran under them into six tabs: Overview, Chart & levels,
+Earnings, Options, Ownership, News. The open tab follows the address.
+
+**New.** Compare (two to five stocks or funds from the same start). Macro,
+with Treasury yields as a new nightly source (`data/treasury.py`): the curve
+against a month ago, the 2-year and 10-year over a year, beside the VIX term
+structure and put/call the site already had. Four long-term screener presets
+on the business — Value, Growth, Quality, Dividend — from the filings the
+stock pages read. Emerging themes and Alerts as pages of their own.
+
+Not done, and said so: a sentiment survey for Macro (no clean source yet), and
+letting a reader pin and hide the blocks of Today (after launch, once it is
+clear which blocks people use).
+
+## A tighter free tier (2026-12-08)
+
+The owner's judgement was that the free site gave too much away: the three
+most recent additions (the screener, early leaders, the fund pages' levels)
+had shipped entirely free. The rule adopted: **free shows what the market did;
+paid shows which stocks to act on, and the tools.**
+
+What moved behind the wall, each as a sample with its true count beside it:
+screens from ten names a stage to five; the day's breakouts to the strongest
+five by RS; the screener to each preset's first five rows, with the table, its
+filters and the long-term presets paid; early leaders to the signs, the test
+result and three names; a stock page's Levels and Options tabs, and a fund
+page's levels, on all but a handful of sample pages; fund setups to three;
+each sector series to its first layer and the outline of the rest; Compare to
+two names.
+
+What stays free: the daily read, the indexes, the heat maps, sector rankings,
+breadth, the calendar, movers, news, the track record and the research ledger,
+Congress trades, and a watchlist with a free account.
+
+As everywhere else on the site, locked means absent, not hidden: the public
+data branch does not carry what is withheld (`publish/gated.py` splits each
+file; `tools/check_public_data.py` fails the nightly if one is published
+whole). The sector series are the exception in kind, written down in the
+README: gated on the site, readable in the repository.
+
+Two things this costs. The stock pages are what search and shared links land
+on, so only two tabs are locked and the chart with its base, pivot and
+averages stays free on every stock. And the data changes at the first nightly
+after the switch, not at the deploy: until then the new pages read the old,
+whole files and show them whole.
+
