@@ -1,0 +1,551 @@
+{
+ "slug": "critical-minerals",
+ "title": "Critical Minerals + Metals",
+ "part": null,
+ "written": "2026-12-07",
+ "dek": "8 layers: copper, the diversified miners and aluminum, gold and silver miners, royalties, rare earths, lithium and the strategic long shots.",
+ "note": "Metals peaked in early 2026 and crashed. Silver hit a record $121.67 on Jan 29 and was near $45; gold was about 32% under its roughly $5,600 peak; copper set a record above $14,800 a tonne in September and fell 17% in November. Only the large gold miners and the royalty companies held their 50-day. Barrick now trades as B. US limits on Chinese minerals in defense procurement start Jan 1, with waivers reported.",
+ "highlight_label": "Catalyst within 60 days",
+ "highlight_mode": "editorial",
+ "layers": [
+  {
+   "slug": "copper",
+   "name": "Copper",
+   "tagline": "The wiring metal",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": true,
+   "summary": "Copper miners. Grids, EVs and data centers all need it.",
+   "what": "Copper miners. Grids, electrification, EVs and data centers all run on copper, and new mines take 10+ years to build.",
+   "how": [
+    "Mine and concentrate copper ore",
+    "Price set on the LME and COMEX",
+    "Falling ore grades keep supply tight"
+   ],
+   "solid": [
+    {
+     "symbol": "FCX",
+     "role": "Freeport: largest US-listed copper miner",
+     "binary": false
+    },
+    {
+     "symbol": "SCCO",
+     "role": "Southern Copper: biggest reserves",
+     "binary": false
+    },
+    {
+     "symbol": "TECK",
+     "role": "Teck: copper + zinc",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "TMQ",
+     "role": "Trilogy Metals: Alaska copper, US stake",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Tight physical supply, high premiums",
+    "Late Jan earnings"
+   ],
+   "risks": [
+    "Copper -17% in November, worst month in a decade",
+    "US stockpile flowing back out"
+   ],
+   "read": "Record in September, then -17% in November. FCX and SCCO are 16% under the 50-day.",
+   "next": "Late Jan: FCX, SCCO (est.)  |  Mid-Feb: TECK (est.)"
+  },
+  {
+   "slug": "diversified-aluminum",
+   "name": "Diversified + Aluminum",
+   "tagline": "The mega-miners",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Giant miners of iron ore and copper, plus aluminum.",
+   "what": "The largest diversified miners (iron ore, copper, coal) and the aluminum producers. China's demand sets the tone.",
+   "how": [
+    "Iron ore to China pays the bills",
+    "Copper is the growth engine",
+    "Aluminum smelters live on power prices and tariffs"
+   ],
+   "solid": [
+    {
+     "symbol": "BHP",
+     "role": "BHP: iron ore + copper",
+     "binary": false
+    },
+    {
+     "symbol": "RIO",
+     "role": "Rio Tinto: iron ore, copper, aluminum",
+     "binary": false
+    },
+    {
+     "symbol": "VALE",
+     "role": "Vale: iron ore + nickel",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AA",
+     "role": "Alcoa: aluminum",
+     "binary": false
+    },
+    {
+     "symbol": "CENX",
+     "role": "Century: US aluminum, tariffs",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "China stimulus",
+    "US aluminum tariffs"
+   ],
+   "risks": [
+    "China property slump",
+    "Strong dollar"
+   ],
+   "read": "BHP and RIO sit 4-6% under the 50-day. The steadiest way to own the cycle.",
+   "next": "Mid-Feb: BHP half-year (est.)  |  Late Feb: RIO (est.)"
+  },
+  {
+   "slug": "gold-miners",
+   "name": "Gold Miners",
+   "tagline": "Leverage to gold",
+   "style": "Precious",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Gold producers. Profits swing 2-3x the gold price.",
+   "what": "Gold producers. Costs are mostly fixed, so profits swing two to three times as much as the gold price itself.",
+   "how": [
+    "Mine gold and realize the spot price",
+    "Costs (AISC) are mostly fixed",
+    "Higher gold price drops straight to profit"
+   ],
+   "solid": [
+    {
+     "symbol": "NEM",
+     "role": "Newmont: largest gold miner",
+     "binary": false
+    },
+    {
+     "symbol": "AEM",
+     "role": "Agnico Eagle: low-cost Canada",
+     "binary": false
+    },
+    {
+     "symbol": "B",
+     "role": "Barrick: gold + copper (was GOLD)",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "CDE",
+     "role": "Coeur: gold + silver",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Gold stabilizing near $3,800",
+    "Margins still wide, even after the drop"
+   ],
+   "risks": [
+    "Fed hike Wednesday",
+    "Gold 32% off its peak"
+   ],
+   "read": "NEM and AEM sit right on the 50-day. Miners held up better than gold itself.",
+   "next": "Mid-Feb: AEM, B (est.)  |  Late Feb: NEM (est.)"
+  },
+  {
+   "slug": "silver-miners",
+   "name": "Silver Miners",
+   "tagline": "The high-beta metal",
+   "style": "Precious",
+   "tone": "brand",
+   "highlight": false,
+   "summary": "Silver producers. The most volatile corner of metals.",
+   "what": "Silver producers. Silver is part precious metal, part industrial (solar, electronics), and swings far more than gold.",
+   "how": [
+    "Mine silver, often with gold and zinc",
+    "Profits swing hard with the price",
+    "Solar and electronics drive industrial demand"
+   ],
+   "solid": [
+    {
+     "symbol": "PAAS",
+     "role": "Pan American: largest silver miner",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "AG",
+     "role": "First Majestic: pure silver",
+     "binary": false
+    },
+    {
+     "symbol": "HL",
+     "role": "Hecla: largest US silver miner",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Industrial demand from solar",
+    "Short covering after the crash"
+   ],
+   "risks": [
+    "Silver ~60% off its January record",
+    "Leveraged products amplify drops"
+   ],
+   "read": "Silver went $121 to $45 in ten months. Miners 8-13% under the 50-day.",
+   "next": "Mid-Feb: PAAS, HL (est.)  |  Late Feb: AG (est.)"
+  },
+  {
+   "slug": "royalties-streaming",
+   "name": "Royalties + Streaming",
+   "tagline": "No mine, no costs",
+   "style": "Steady",
+   "tone": "gain",
+   "highlight": false,
+   "summary": "Companies that finance mines in return for a cut of output.",
+   "what": "Companies that fund mines up front in return for a share of future output. No mining costs, so margins stay high in any market.",
+   "how": [
+    "Pay upfront to fund a new mine",
+    "Receive a cut of the gold or silver for life",
+    "No operating costs or cost overruns"
+   ],
+   "solid": [
+    {
+     "symbol": "FNV",
+     "role": "Franco-Nevada: gold + energy royalties",
+     "binary": false
+    },
+    {
+     "symbol": "WPM",
+     "role": "Wheaton: gold + silver streams",
+     "binary": false
+    }
+   ],
+   "speculative": [],
+   "none_note": "Royalties are the low-risk corner. Nothing speculative needed.",
+   "catalysts": [
+    "New streaming deals",
+    "Steady cash flow in a downturn"
+   ],
+   "risks": [
+    "Gold and silver prices",
+    "Premium valuation"
+   ],
+   "read": "The strongest layer: FNV +10% and WPM +7% over the 50-day.",
+   "next": "Early Mar: FNV (est.)  |  Mid-Mar: WPM (est.)"
+  },
+  {
+   "slug": "rare-earths",
+   "name": "Rare Earths",
+   "tagline": "Magnets for motors and missiles",
+   "style": "Strategic",
+   "tone": "loss",
+   "highlight": true,
+   "summary": "Rare earth mining and magnets. China controls most supply.",
+   "what": "Rare earth mining, processing and magnets for EVs, wind turbines and missiles. China controls most supply, so the US is funding alternatives.",
+   "how": [
+    "Mine and separate rare earth oxides",
+    "Turn them into permanent magnets",
+    "Government contracts and price floors back US supply"
+   ],
+   "solid": [
+    {
+     "symbol": "MP",
+     "role": "MP Materials: US mine + magnets, DoD deal",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "USAR",
+     "role": "USA Rare Earth: magnet plant",
+     "binary": false
+    },
+    {
+     "symbol": "CRML",
+     "role": "Critical Metals: Greenland deposit",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Jan 1: US limits on Chinese minerals in defense",
+    "China export controls"
+   ],
+   "risks": [
+    "Pentagon waivers soften the Jan 1 rule",
+    "Pre-revenue names (USAR, CRML)"
+   ],
+   "read": "MP is 6% under its 50-day. CRML is -55% in a month.",
+   "next": "Jan 1: Pentagon procurement limits start  |  Late Feb: MP (est.)"
+  },
+  {
+   "slug": "lithium",
+   "name": "Lithium",
+   "tagline": "Battery metal",
+   "style": "Cyclical",
+   "tone": "warn",
+   "highlight": false,
+   "summary": "Lithium producers. EV demand sets the price.",
+   "what": "Lithium producers and developers. EV and grid-battery demand set the price, and an oversupply has crushed it.",
+   "how": [
+    "Mine hard rock or pump brine",
+    "Refine into battery-grade chemicals",
+    "Supply on contracts tied to spot prices"
+   ],
+   "solid": [
+    {
+     "symbol": "ALB",
+     "role": "Albemarle: largest producer",
+     "binary": false
+    },
+    {
+     "symbol": "SQM",
+     "role": "SQM: Chilean brine",
+     "binary": false
+    }
+   ],
+   "speculative": [
+    {
+     "symbol": "LAC",
+     "role": "Lithium Americas: Thacker Pass, US stake",
+     "binary": false
+    },
+    {
+     "symbol": "SGML",
+     "role": "Sigma: Brazil hard rock",
+     "binary": false
+    }
+   ],
+   "none_note": null,
+   "catalysts": [
+    "Grid-battery demand",
+    "Supply cuts"
+   ],
+   "risks": [
+    "Oversupply",
+    "EV slowdown"
+   ],
+   "read": "ALB is -41% YTD and 10% under its 50-day. No bottom confirmed.",
+   "next": "Mid-Feb: ALB, SQM (est.)"
+  },
+  {
+   "slug": "strategic-deep-sea",
+   "name": "Strategic + Deep Sea",
+   "tagline": "Antimony, nodules, the rest",
+   "style": "Moonshot",
+   "tone": "violet",
+   "highlight": false,
+   "summary": "Antimony, deep-sea nodules and other strategic bets.",
+   "what": "Smaller strategic metals the US wants out of China's hands (antimony for munitions) and deep-sea nodules rich in nickel and cobalt.",
+   "how": [
+    "Permit and build a new US mine",
+    "Or harvest nodules from the seafloor",
+    "Government loans and stakes fund the build"
+   ],
+   "solid": [],
+   "speculative": [
+    {
+     "symbol": "PPTA",
+     "role": "Perpetua: antimony + gold, Idaho",
+     "binary": false
+    },
+    {
+     "symbol": "TMC",
+     "role": "The Metals Co: deep-sea nodules",
+     "binary": false
+    }
+   ],
+   "none_note": "Pre-production, permit-driven. No steady name.",
+   "catalysts": [
+    "Permits and government funding",
+    "Defense demand for antimony"
+   ],
+   "risks": [
+    "Permitting delays",
+    "Environmental pushback (TMC)"
+   ],
+   "read": "PPTA sits 2% under its 50-day. TMC is -66% YTD.",
+   "next": null
+  }
+ ],
+ "etfs": [
+  {
+   "symbol": "GDX",
+   "issuer": "VanEck",
+   "holds": "Large gold miners: NEM, AEM, B.",
+   "best_for": "Gold miners"
+  },
+  {
+   "symbol": "SIL",
+   "issuer": "Global X",
+   "holds": "Silver miners: PAAS, WPM, AG, HL.",
+   "best_for": "Silver miners"
+  },
+  {
+   "symbol": "COPX",
+   "issuer": "Global X",
+   "holds": "Copper miners worldwide.",
+   "best_for": "Copper miners"
+  },
+  {
+   "symbol": "REMX",
+   "issuer": "VanEck",
+   "holds": "Rare earth and strategic metals.",
+   "best_for": "Rare earths"
+  },
+  {
+   "symbol": "LIT",
+   "issuer": "Global X",
+   "holds": "Lithium miners and battery makers.",
+   "best_for": "Lithium and batteries"
+  }
+ ],
+ "shelf": "GLD and SLV (physical gold and silver), CPER (copper futures), GDXJ (junior gold miners)",
+ "calendar": [
+  {
+   "date": "2026-12-09",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "Fed rate decision",
+   "detail": "A hike pressures every metal",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2026-12-10",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "November CPI",
+   "detail": "Inflation report",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": "2027-01-01",
+   "when": null,
+   "symbol": "",
+   "binary": false,
+   "title": "US limits on Chinese minerals in defense begin",
+   "detail": "Pentagon waivers reported for urgent cases",
+   "kind": "event",
+   "date_firm": true
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "FCX",
+   "binary": false,
+   "title": "Freeport-McMoRan",
+   "detail": "Copper output and costs",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Jan",
+   "symbol": "SCCO",
+   "binary": false,
+   "title": "Southern Copper",
+   "detail": "Copper",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "AEM",
+   "binary": false,
+   "title": "Agnico Eagle",
+   "detail": "Gold",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "B",
+   "binary": false,
+   "title": "Barrick",
+   "detail": "Gold and copper",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "BHP",
+   "binary": false,
+   "title": "BHP",
+   "detail": "Half-year results",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "ALB",
+   "binary": false,
+   "title": "Albemarle",
+   "detail": "Lithium",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Mid-Feb",
+   "symbol": "SQM",
+   "binary": false,
+   "title": "SQM",
+   "detail": "Lithium",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "NEM",
+   "binary": false,
+   "title": "Newmont",
+   "detail": "Gold",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "MP",
+   "binary": false,
+   "title": "MP Materials",
+   "detail": "Rare earths",
+   "kind": "earnings",
+   "date_firm": false
+  },
+  {
+   "date": null,
+   "when": "Late Feb",
+   "symbol": "RIO",
+   "binary": false,
+   "title": "Rio Tinto",
+   "detail": "Full-year results",
+   "kind": "earnings",
+   "date_firm": false
+  }
+ ],
+ "calendar_note": "Earnings dates are estimated from past timing. Metals move with rates and the dollar between reports."
+}
