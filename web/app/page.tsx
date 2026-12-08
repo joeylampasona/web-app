@@ -42,14 +42,16 @@ import { cardMetadata } from "@/lib/cards/metadata";
  * on this page asked the pipeline for anything new.
  */
 
-// A pasted link to the front page shows tonight's read, not the banner.
+// A pasted link to the front page shows the site's banner. It showed
+// tonight's read card until 2026-12-08; the owner wants the front page to
+// look the same wherever it is shared. The nightly card is still drawn at
+// /share/read.png and still goes out with the Discord edition.
 export function generateMetadata() {
   return cardMetadata({
     title: `${SITE_NAME} — today`,
     description:
       "Whether the tape is paying for breakouts, what cleared a pivot, and what is dated in the week ahead.",
-    card: "/share/read.png",
-    version: getMeta()?.as_of,
+    card: "/share-banner.png",
   });
 }
 
