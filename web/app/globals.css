@@ -599,6 +599,11 @@ table.data thead th {
   font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.02em;
 }
 .tape::-webkit-scrollbar { display: none; }
+/* The strip holds its content twice so it can come round without a seam. The
+   second copy is only shown while the strip is running. */
+.tape { gap: 0; scroll-behavior: auto; overscroll-behavior-x: contain; }
+.tape-run { display: flex; gap: 28px; padding-right: 28px; flex: none; }
+.tape:not([data-running]) .tape-run[aria-hidden] { display: none; }
 .tape a { color: inherit; }
 .tape .k { color: var(--tape-muted); }
 .tape .v { font-weight: 600; }
