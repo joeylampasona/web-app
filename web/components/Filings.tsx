@@ -23,7 +23,7 @@ import type { FilingEvent, FilingRecord, FilingRow, FilingsFile, StockFile } fro
  * coincidence in time set out plainly, not a call.
  */
 const ORDER = ["lined_up", "setups", "flags", "executives", "offerings", "stakes", "deals", "planned",
-               "dividends", "ipos", "lockups", "index", "restructuring"] as const;
+               "dividends", "contracts", "ipos", "lockups", "index", "restructuring"] as const;
 type ListKey = (typeof ORDER)[number];
 
 /** A short name for the kind, for the badge beside the sentence. */
@@ -38,7 +38,7 @@ const KIND: Record<string, string> = {
   planned_sale: "Notice of sale", lockup: "Lock-up", index_add: "Index", index_remove: "Index",
   lined_up: "Lined up", setup: "On a screen",
   dividend_cut: "Dividend cut", dividend_raise: "Dividend raised", dividend_start: "First dividend",
-  ipo_upcoming: "Expected", ipo_priced: "Priced", ipo_filed: "Filed",
+  ipo_upcoming: "Expected", ipo_priced: "Priced", ipo_filed: "Filed", contract: "Contract",
 };
 const TONE: Record<string, [string, string]> = {
   tailwind: ["Tailwind", "badge badge--gain"], warning: ["Warning", "badge badge--warn"],
@@ -69,6 +69,7 @@ function when(event: FilingEvent): string {
   if (event.kind === "lined_up" || event.kind === "setup") return `Latest ${longDate(event.filed)}`;
   if (event.kind === "index_add" || event.kind === "index_remove") return `Seen in the list ${longDate(event.filed)}`;
   if (event.kind.startsWith("dividend_")) return `Seen ${longDate(event.filed)}`;
+  if (event.kind === "contract") return `Signed ${longDate(event.filed)}`;
   if (event.kind === "ipo_upcoming") return `Expected ${longDate(event.filed)}`;
   if (event.kind === "ipo_priced") return `Priced ${longDate(event.filed)}`;
   return `Filed ${longDate(event.filed)}`;
@@ -196,6 +197,7 @@ function extraHead(list: ListKey) {
   if (list === "setups") return <th className="text fl-filed">Screens</th>;
   if (list === "dividends") return <th className="text fl-filed">Declared</th>;
   if (list === "ipos") return <th>Size</th>;
+  if (list === "contracts") return <th>Obligated</th>;
   return null;
 }
 
@@ -243,7 +245,9 @@ function extraCells(list: ListKey, r: FilingRow) {
   if (list === "dividends") {
     return <td className="text fl-filed" style={{ whiteSpace: "nowrap" }}>{day(r.effective)}</td>;
   }
-  if (list === "ipos") return <td style={{ fontWeight: 700 }}>{r.amount ? dollars(r.amount) : "—"}</td>;
+  if (list === "ipos" || list === "contracts") {
+    return <td style={{ fontWeight: 700 }}>{r.amount ? dollars(r.amount) : "—"}</td>;
+  }
   if (list === "setups") {
     return (
       <td className="text fl-filed">
@@ -259,6 +263,7 @@ function extraCells(list: ListKey, r: FilingRow) {
 /** "Filed" for most lists; the first day of trading for a lock-up. */
 const DATE_HEAD: Partial<Record<ListKey, string>> = {
   lockups: "Listed", lined_up: "Latest", setups: "Latest", index: "Seen", dividends: "Seen",
+  contracts: "Signed",
   ipos: "Date",
 };
 
@@ -344,6 +349,7 @@ const NOTE: Record<ListKey, string> = {
   deals: "Tender offers, merger votes, proxy fights, a change of control and deals completed, by the form or item filed.",
   planned: "Insiders giving notice on Form 144 that they mean to sell $1M or more. A notice, not a sale: the shares may be sold over the next ninety days or not at all, and many are under plans set months ago.",
   dividends: "Regular dividends raised, cut or declared for the first time, each against the payment before it at the same frequency. Found within a fortnight of being declared, when the company's dividend is next looked up, and dated the night it was seen.",
+  contracts: "New federal contract awards of $20M or more to followed companies and their subsidiaries, from USAspending, dated the day each was signed. A civilian agency's award is here within days. The Defense Department holds its data back about ninety days, so a Pentagon award appears here a season after it was announced. The figure is what has been obligated so far, not what the contract could come to.",
   ipos: "Companies expected to price an IPO, those that priced in the last thirty days, and those that have newly filed, from Nasdaq's calendar for every US exchange. Blank-check companies are left out. A date here is the exchange's expectation and can move. Most are not companies this site follows yet.",
   lockups: "Recent IPOs near the end of a standard 180-day lock-up, when insiders and early investors are usually first free to sell. The 180 days run from the day the IPO priced, or from the first day of trading where the pricing is not on file. An estimate: the company's own terms are not read.",
   index: "Companies added to or removed from the S&P 500, dated the night the change was seen in the list, which is on or after the day it took effect.",

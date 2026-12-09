@@ -640,7 +640,7 @@ const topStocksTool: Tool = {
 // ---------------------------------------------------- filings and buybacks
 
 const FILING_LISTS = ["lined_up", "setups", "flags", "executives", "offerings", "stakes", "deals", "planned",
-                      "dividends", "ipos", "lockups", "index", "restructuring"];
+                      "dividends", "contracts", "ipos", "lockups", "index", "restructuring"];
 const FILING_ROWS = 30;
 
 /** One row of a filings list, cut to what a model needs. */
@@ -669,7 +669,8 @@ const getFilingsTool: Tool = {
     + "5%), deals (tender offers, merger votes, proxy fights), planned (Form 144 notices of "
     + "insider sales of $1M or more), lockups (estimated lock-up expiries for recent listings), "
     + "index (S&P 500 additions and removals), dividends (raised, cut or first declared), ipos "
-    + "(expected, just priced and newly filed IPOs), setups (stocks forming or breaking out on a "
+    + "(expected, just priced and newly filed IPOs), contracts (new federal contract awards; "
+    + "Defense Department awards appear about 90 days late), setups (stocks forming or breaking out on a "
     + "screen that have a tailwind or a warning beside them), restructuring. Give a list for its rows, or a "
     + "symbol for everything about one company. With neither, returns the counts and what "
     + "lines up. A row says a filing exists, not what to make of it.",

@@ -382,6 +382,57 @@ check("the page has the IPO list, and its lock-ups are the calendar's",
       ([r["symbol"] for r in whole_i["lists"]["ipos"]["rows"]], [r["symbol"] for r in whole_i["lists"]["lockups"]["rows"]]),
       (["SOON", "NEWB", ""], ["IPO"]))
 
+# ------------------------------------------------- government contracts
+from data import contracts  # noqa: E402
+
+check("a name with its suffixes and share class taken off",
+      [contracts.normal(n) for n in ("Palantir Technologies Inc. Class A Common Stock", "THE BOEING COMPANY",
+                                     "McKesson Corporation", "L3Harris Technologies, Inc.")],
+      ["PALANTIR TECHNOLOGIES", "BOEING", "MCKESSON", "L3HARRIS TECHNOLOGIES"])
+listed_names = {"PLTR": "Palantir Technologies Inc. Class A Common Stock", "GD": "General Dynamics Corporation",
+                "GE": "GE Aerospace", "DUP1": "Twin Holdings Inc", "DUP2": "Twin Corp"}
+by_name = contracts.index(listed_names)
+check("a name two companies share places nothing", "TWIN" in by_name, False)
+check("placed by its own name, by its parent's, or by a known alias; a stranger is left out",
+      [contracts.place(r, p, by_name, set(listed_names)) for r, p in (
+          ("PALANTIR TECHNOLOGIES INC.", []),
+          ("NATIONAL STEEL AND SHIPBUILDING COMPANY", ["GENERAL DYNAMICS CORP", "NATIONAL STEEL AND SHIPBUILDING COMPANY"]),
+          ("GENERAL ELECTRIC COMPANY", []), ("HENSEL PHELPS CONSTRUCTION CO", ["HENSEL PHELPS CONSTRUCTION CO"]),
+          ("LOCKHEED MARTIN CORPORATION", []))],
+      ["PLTR", "GD", "GE", None, None])
+check("a description the source shouts, in sentence case",
+      contracts.tidy("IGF::CL,CT::IGF PROCUREMENT OF T700-401D ENGINES"), "Procurement of t700-401d engines")
+check("a contract in words",
+      page.describe({"kind": "contract", "detail": {"amount": 1.609e9, "agency": "Department of Defense",
+                                                    "what": "Multiyear tactical tomahawk production"}}),
+      "Awarded a contract by Defense, $1.6B obligated: Multiyear tactical tomahawk production")
+check("the room hears a large one only",
+      (page.worth_posting({"kind": "contract", "detail": {"amount": 6e8}}),
+       page.worth_posting({"kind": "contract", "detail": {"amount": 6e7}})), (True, False))
+
+# ------------------------------------------- a stock's own calendar
+from types import SimpleNamespace  # noqa: E402
+
+from publish import history  # noqa: E402
+
+
+def bar(day, close):
+    return SimpleNamespace(date=dt.date.fromisoformat(day), close=close)
+
+
+series = [bar("2026-08-31", 100.0), bar("2026-09-15", 104.0), bar("2026-09-30", 110.0),
+          bar("2026-10-30", 99.0), bar("2026-12-01", 99.0), bar("2026-12-08", 101.0)]
+check("each month against the last close of the month before; a gap is not a move; this month is partial",
+      history.months(series, TODAY),
+      [{"year": 2026, "month": 9, "pct": 10.0, "partial": False},
+       {"year": 2026, "month": 10, "pct": -10.0, "partial": False}])
+daily = [bar((dt.date(2026, 1, 1) + dt.timedelta(days=i)).isoformat(), 100.0 + i) for i in range(60)]
+got = history.runs(daily, [dt.date(2026, 2, 10), "2026-02-20", dt.date(2026, 1, 5)])
+check("the ten sessions before a report, ending the close before it; a report too early to measure is left out",
+      ([r["date"] for r in got["rows"]], got["rows"][0]["pct"], got["up"], got["of"], got["median"]),
+      (["2026-02-10", "2026-02-20"], round(100 * (139 / 129 - 1), 1), 2, 2, None))
+check("under a year of bars is too little to show", history.block(daily, [], TODAY), None)
+
 # -------------------------------------------------------- what happened next
 from data import outcomes  # noqa: E402
 

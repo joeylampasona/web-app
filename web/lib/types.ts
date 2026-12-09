@@ -489,6 +489,12 @@ export interface StockFile {
    *  its buyback window. Behind the paywall when `buyback_gated` is set. */
   buyback?: BuybackBlock | null;
   buyback_gated?: boolean;
+  /** The days it has reported earnings, oldest first, for the chart. */
+  reported?: string[];
+  /** Each month's change by year, and its runs into past reports. Behind the
+   *  paywall when `history_gated` is set. */
+  history?: StockHistoryBlock | null;
+  history_gated?: boolean;
   /** Red flags, senior changes and restructurings it has filed lately, newest
    *  first. Behind the paywall when `filings_gated` is set. */
   filings?: FilingEvent[] | null;
@@ -1598,6 +1604,15 @@ export interface BuybackAnnouncement {
   expires: string | null; pct_cap: number | null;
   quote: string; url: string;
 }
+/** A stock's own calendar (publish/history.py). */
+export interface StockHistoryBlock {
+  /** Each calendar month's change, close to close, oldest first. */
+  months: { year: number; month: number; pct: number; partial: boolean }[];
+  /** The change over the sessions before each past report. */
+  runs: { sessions: number; rows: { date: string; pct: number }[];
+          median: number | null; up: number; of: number } | null;
+  from: string;
+}
 /** Whether the share count is actually falling: the weighted-average diluted
  *  count for the latest quarter or year filed, against the same period a
  *  year before (restated for splits). */
@@ -1683,7 +1698,7 @@ export interface FilingSignal {
   tone?: "tailwind" | "warning" | "neutral";
 }
 export type FilingList = "lined_up" | "setups" | "flags" | "executives" | "restructuring" | "offerings"
-  | "stakes" | "deals" | "planned" | "dividends" | "ipos" | "lockups" | "index";
+  | "stakes" | "deals" | "planned" | "dividends" | "contracts" | "ipos" | "lockups" | "index";
 /** `also`: what else is going on at the same company, beside this row.
  *  `followed` is false on an IPO row for a company the site has no page for. */
 export type FilingRow = FilingEvent & { symbol: string; name: string; also?: string[]; followed?: boolean };

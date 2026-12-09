@@ -1,5 +1,6 @@
 "use client";
 
+import type { ChartEvent } from "@/lib/chartEvents";
 import type { ConePoint } from "@/lib/cone";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Contraction, Bar } from "@/lib/types";
@@ -172,7 +173,7 @@ function token(name: string, fallback = "transparent"): string {
 
 export function SetupChart({
   bars, pivot, contractions, breakoutDate, flags, symbol, height = 210, onReady,
-  movingAverages, shape, levels, anchored, readout = false, range, fallback = false, cone,
+  movingAverages, shape, levels, anchored, readout = false, range, fallback = false, cone, events,
 }: {
   bars: Bar[];
   /** Null when the stock is not on a screen: there is no pivot to draw. */
@@ -217,6 +218,10 @@ export function SetupChart({
    *  last close, a point a weekday ahead (lib/cone.ts). Drawn as two thin
    *  dotted lines past the last bar. */
   cone?: ConePoint[] | null;
+  /** What happened at the company, a letter at the bar it happened on
+   *  (lib/chartEvents.ts): earnings, insider and Congress trades, filings,
+   *  buybacks. Only the stock's own page passes these. */
+  events?: ChartEvent[] | null;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const chartHandle = useRef<RangeTarget | null>(null);
@@ -460,6 +465,13 @@ export function SetupChart({
           });
         }
       }
+      const tones = { gain: "--gain", warn: "--warn", loss: "--loss", plain: "--text-secondary" };
+      for (const event of events ?? []) {
+        markers.push({
+          time: event.time, position: event.above ? "aboveBar" : "belowBar",
+          color: token(tones[event.tone]), shape: "circle", text: event.letter,
+        });
+      }
       // lightweight-charts requires markers in ascending time order and
       // silently drops the whole set otherwise, which is how an overlay
       // disappears without any error to explain it.
@@ -560,7 +572,7 @@ export function SetupChart({
       cleanup();
     };
   }, [bars, pivot, boxes, breakoutDate, flags, drawnHeight, onReady,
-      movingAverages, shape, levels, anchored, readout, cone]);
+      movingAverages, shape, levels, anchored, readout, cone, events]);
 
   const shown = pointed !== null && pointed < bars.length ? pointed : bars.length - 1;
 

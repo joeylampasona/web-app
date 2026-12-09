@@ -13,6 +13,7 @@ from catalysts import news as newsmod
 from data import classify, earnings_read, settings
 from data.market import Market
 from patterns import detectors, flags as flagsmod, params as param_module
+from publish import history as history_mod
 from patterns import avwap as avwap_mod
 from patterns import levels as levels_mod, scan, stages
 from publish import gated as gatedmod
@@ -116,6 +117,39 @@ TRADE_STEPS_PREFACE = ("Risk is decided before entry — about 1.5% of capital o
 # that reads "rich" (its inverse reads "cheap"), as Market Desk's dashboard.
 READS_SHOWN = 60
 EARNINGS_RICH = 1.5
+
+
+def _watch_rows(market: Market, calendar, screen_files: dict, signals: dict[str, list[dict]],
+                buybacks: dict[str, dict], lockups: list[dict], as_of: dt.date) -> dict:
+    """What a watchlist row says about each stock beyond its price: where it
+    is on the screens, when it next reports, what has been filed about it,
+    and a lock-up or a buyback window coming up. Only the stocks with any of
+    these are in it."""
+    stocks: dict[str, dict] = {}
+
+    def entry(symbol: str) -> dict:
+        return stocks.setdefault(symbol, {})
+    for key, payload in screen_files.items():
+        for stage, rows in (payload.get("setups") or {}).items():
+            for row in rows:
+                entry(row["symbol"]).setdefault("setups", []).append({
+                    "screen": key, "name": payload.get("name") or key, "stage": stage,
+                    "direction": payload.get("direction") or "long",
+                    "pivot": row.get("pivot"), "gap_pct": row.get("now_vs_pivot_pct")})
+    for symbol in market.universe:
+        nxt = calendar.next_earnings(symbol)
+        if nxt:
+            entry(symbol)["earnings"] = nxt.date.isoformat()
+    for symbol, found in signals.items():
+        if found:
+            entry(symbol)["signals"] = found
+    for row in lockups:
+        entry(row["symbol"])["lockup"] = {"ends": row["effective"], "days_left": row["days_left"]}
+    for symbol, block in buybacks.items():
+        window = block.get("window")
+        if window and (block.get("spent_ttm") or 0) > 0:
+            entry(symbol)["window"] = window
+    return {"as_of": as_of.isoformat(), "stocks": stocks}
 
 
 def _setups_by_symbol(screens: dict, params) -> dict[str, list[dict]]:
@@ -739,6 +773,12 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             written.append(_write(out / "market" / "filings.json", filings_public))
             gated_documents.append(
                 gatedmod.Document(gatedmod.FILINGS_DOC, filings_whole, as_of))
+
+    # ---- the watchlist's reading -----------------------------------------
+    gated_documents.append(gatedmod.Document(gatedmod.WATCH_DOC, _watch_rows(
+        market, calendar, screen_files, filing_signals, buyback_blocks,
+        (filings_whole or {}).get("lists", {}).get("lockups", {}).get("rows", [])
+        if filings is not None else [], as_of), as_of))
 
     # ---- stocks -------------------------------------------------------
     bar_limit = int(settings.get("publish.stocks_bars", 180))
@@ -1725,6 +1765,12 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         "earnings_moves_gated": symbol in (moves_locked or set()),
         # The last four reported quarters against the estimate.
         "eps_record": eps_record,
+        # Each month's change for every year on file, and how it has run
+        # into its past reports (publish/history.py). The subscriber's.
+        "history": history_mod.block(market.series.get(symbol) or [], reported, market.as_of),
+        # The days it has reported, oldest first, for the marks on its chart.
+        "reported": sorted(d.isoformat() if hasattr(d, "isoformat") else str(d)
+                           for d in (reported or []))[-16:],
         # The move the options price into the next report, from the Market
         # Desk's chain read, and whether the last priced move held.
         "earnings_priced": priced[0],

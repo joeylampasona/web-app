@@ -356,6 +356,10 @@ def cmd_catalysts(args) -> int:
     # Companies about to list, just listed and newly filed: Nasdaq's calendar.
     from data import ipos as ipos_mod
     ipos_mod.refresh(conn, dt.date.today(), notice=lambda m: print(f"  → {m}", flush=True))
+    # New federal contract awards to followed companies: USAspending.
+    from data import contracts as contracts_mod
+    contracts_mod.refresh(conn, {s: r.name for s, r in market.refs.items() if s in set(market.universe)},
+                          dt.date.today(), notice=lambda m: print(f"  → {m}", flush=True))
 
     # The VIX against its three-month version, read once a night.
     from catalysts import volatility as volatility_mod

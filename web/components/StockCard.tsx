@@ -1,5 +1,6 @@
 "use client";
 
+import type { ChartEvent } from "@/lib/chartEvents";
 import type { ConePoint } from "@/lib/cone";
 import { useCallback, useRef } from "react";
 import type { Bar, Setup } from "@/lib/types";
@@ -51,6 +52,8 @@ export function StockCard({
   overlays?: { base: boolean; movingAverages?: MaPlan | null; levels?: ChartLevel[] | null;
                /** The options' one-standard-deviation cone past the last bar. */
                cone?: ConePoint[] | null;
+               /** What happened at the company, as letters at their bars. */
+               events?: ChartEvent[] | null;
                /** The session under the crosshair, spelled out above the chart.
                 *  It takes the place of the card's own one-line bar. */
                readout?: boolean;
@@ -166,6 +169,7 @@ export function StockCard({
           movingAverages={overlays?.movingAverages}
           levels={overlays?.levels}
           cone={overlays?.cone}
+          events={overlays?.events}
           anchored={overlays?.anchored}
           readout={overlays?.readout}
           range={overlays?.range}

@@ -1854,6 +1854,23 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
 .bb-news { padding: 8px 0; border-top: 1px solid var(--border); font-size: var(--size-footnote); }
 .bb-quote { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--border-strong);
             font-family: var(--font-prose); font-size: 15px; line-height: 1.4; color: var(--text-secondary); }
+/* ---- the watchlist, read ------------------------------------------------- */
+.watch-row { padding: var(--pad-md) var(--pad-lg); margin-bottom: var(--gap-sm); }
+.watch-reading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px;
+                 padding-top: 8px; border-top: 1px solid var(--border); }
+/* ---- a stock's own calendar ---------------------------------------------- */
+table.month-grid td, table.month-grid th { text-align: center; padding: 7px 6px; font-size: 12.5px; white-space: nowrap; }
+table.month-grid td.text, table.month-grid th.text { text-align: left; }
+.month-grid-tally td { border-top: 1px solid var(--border-strong); }
+.run-bars { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.run-bar { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 44px; flex: 1 1 0; }
+.run-bar-track { display: flex; align-items: flex-end; height: 64px; width: 100%; }
+.run-bar-fill { display: block; width: 100%; border-radius: 1px; }
+.run-bar-fill--up { background: var(--gain); }
+.run-bar-fill--down { background: var(--loss); }
+.chart-events ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.chart-events li { white-space: nowrap; }
+.swatch--dot { width: 9px !important; height: 9px; border-radius: 50%; background: var(--text-secondary); border: 0 !important; }
 /* ---- filings ------------------------------------------------------------- */
 .fl-what { min-width: 260px; max-width: 520px; white-space: normal; }
 .fl-what .badge { margin-right: 4px; }

@@ -39,7 +39,8 @@ LISTS = {"lined_up": "Lined up", "setups": "On a screen", "flags": "Red flags",
          "executives": "Executive changes",
          "restructuring": "Restructuring", "offerings": "Offerings", "stakes": "Large holders",
          "deals": "Deals", "planned": "Planned sales", "dividends": "Dividends",
-         "ipos": "IPOs", "lockups": "Lock-ups", "index": "Index changes"}
+         "contracts": "Gov contracts", "ipos": "IPOs", "lockups": "Lock-ups",
+         "index": "Index changes"}
 #: How long a priced or newly filed IPO stays on its list.
 IPO_DAYS = 30
 
@@ -218,6 +219,12 @@ def describe(event: dict) -> str:
     kind, detail = event["kind"], event.get("detail") or {}
     if kind.startswith("dividend_"):
         return _dividend(kind, detail)
+    if kind == "contract":
+        agency = str(detail.get("agency") or "the government").replace("Department of ", "")
+        agency = {"National Aeronautics and Space Administration": "NASA",
+                  "General Services Administration": "the GSA"}.get(agency, agency)
+        line = f"Awarded a contract by {agency}, {dollars(detail.get('amount'))} obligated"
+        return line + (f": {detail['what']}" if detail.get("what") else "")
     if kind == "offering":
         return _offering(detail)
     if kind == "stake":
@@ -263,6 +270,9 @@ def _row(event: dict, names: dict[str, str], caps: dict[str, float | None]) -> d
                     "effective": detail.get("sale_date"), "planned": bool(detail.get("plan_date"))})
     elif event["kind"].startswith("dividend_"):
         row["effective"] = detail.get("declared")
+    elif event["kind"] == "contract":
+        row.update({"amount": detail.get("amount"), "form": "Award",
+                    "agency": detail.get("agency")})
     elif detail.get("form"):
         row["form"] = detail["form"]
     return row
@@ -569,6 +579,9 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
 
 #: A notice of sale this large is worth a line in the room.
 ROOM_PLANNED_VALUE = 25_000_000.0
+#: And a contract this large. Only one signed in the last few days reaches the
+#: room at all: an award seen late is dated when it was signed.
+ROOM_CONTRACT_VALUE = 250_000_000.0
 
 
 def worth_alerting(event: dict) -> bool:
@@ -603,6 +616,8 @@ def worth_posting(event: dict) -> bool:
         return True
     if event["kind"] == "planned_sale":
         return (detail.get("value") or 0) >= ROOM_PLANNED_VALUE
+    if event["kind"] == "contract":
+        return (detail.get("amount") or 0) >= ROOM_CONTRACT_VALUE
     return (event["kind"] in ("departure", "appointment")
             and (event.get("detail") or {}).get("role") in ("CEO", "CFO"))
 

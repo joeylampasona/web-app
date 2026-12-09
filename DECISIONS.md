@@ -1475,3 +1475,31 @@ whole files and show them whole.
   full year, its three filed quarters are all zero and the fourth is missing,
   the fourth is zero. A year with any spend and a missing quarter stays a
   gap: that is a missing filing, not a quiet quarter.
+
+## The chart, the watchlist, a stock's calendar, and contracts (2026-12-09)
+
+- **Events are drawn on the price.** A letter at the bar it happened on:
+  earnings, insider and Congress trades for everyone; filings and buybacks
+  for a subscriber, because those are theirs elsewhere too. An event is put
+  on the first session on or after its day, things of one kind on one day
+  are one mark, and buying sits below the bar with selling and warnings
+  above it. The latest few are spelled out under the chart, since a letter
+  is not a sentence.
+- **A watchlist row says what the site knows.** One subscriber document,
+  `market/watch.json`, carries each stock's setups and distance to pivot,
+  next report, thirty-day signals, lock-up and buyback window, so a list of
+  forty stocks is one request. Rows with something dated inside a week or a
+  warning beside them come first. Subscribers only and whole: it names who
+  is on a screen.
+- **Three years of months is a grid, not a season.** The bars go back to
+  mid 2023. Each month's change is shown for each year, with how many of
+  them were up, and no average is called a pattern. The run into earnings
+  has a dozen reports and gets a count and a median. Both are the
+  subscriber's, with the dated earnings moves they sit beside.
+- **Government contracts come from USAspending**, matched by the
+  recipient's name or its parent's, strictly: a recipient that cannot be
+  placed with certainty is left out. The Defense Department holds its
+  procurement data back about ninety days, so every award is dated the day
+  it was signed and never the day it was seen; a Pentagon award sorts a
+  season back and is not sent to anyone as news. The figure is what has
+  been obligated, which the page says, not the contract's ceiling.

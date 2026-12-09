@@ -293,6 +293,8 @@ GROUPS = {
     "index_add": "index", "index_remove": "index",
     # Written by data/dividends.py.
     "dividend_cut": "dividends", "dividend_raise": "dividends", "dividend_start": "dividends",
+    # Written by data/contracts.py.
+    "contract": "contracts",
 }
 LABELS = {kind: label for kind, label in ITEM_EVENTS.values()}
 #: The flags a room should hear about the night they are filed.

@@ -139,7 +139,8 @@ FREE_FUND_SETUPS = 3
 # so the sample is the same from night to night and is the pages most readers
 # already know.
 FREE_PAGE_SYMBOLS = 5
-STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone", "buyback", "filings")
+STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone", "buyback", "filings",
+                   "history")
 FUND_PAID_KEYS = ("levels", "avwap")
 FREE_FUND_PAGES = ("SPY", "QQQ")
 
@@ -154,6 +155,12 @@ FUNDS_DOC = "market/funds.json"
 # in full, and each stock's own block (STOCK_PAID_KEYS), are the subscriber's.
 FREE_BUYBACK_ROWS = 5
 BUYBACKS_DOC = "market/buybacks.json"
+
+# What a watchlist row reads: each stock's setup, next report, signals,
+# lock-up and buyback window in one document, so a list of forty stocks is
+# one request and not forty. Subscribers only, whole: it names who is on a
+# screen.
+WATCH_DOC = "market/watch.json"
 
 # The Filings page, on the same terms.
 FREE_FILING_ROWS = 5
@@ -654,6 +661,8 @@ def _split_page(payload: dict, keys: tuple, path: str,
         public["buyback_gated"] = "buyback" in held
     if "filings" in keys:
         public["filings_gated"] = "filings" in held
+    if "history" in keys:
+        public["history_gated"] = "history" in held
     if not held:
         return public, None
     return public, Document(path, held, as_of)
@@ -664,7 +673,7 @@ def split_stock(payload: dict, free: set[str], as_of: dt.date) -> tuple[dict, Do
     symbol = payload["symbol"]
     if symbol in free:
         return dict(payload, levels_gated=False, options_gated=False, buyback_gated=False,
-                    filings_gated=False), None
+                    filings_gated=False, history_gated=False), None
     return _split_page(payload, STOCK_PAID_KEYS, f"stocks/paid/{symbol.lower()}.json", as_of)
 
 

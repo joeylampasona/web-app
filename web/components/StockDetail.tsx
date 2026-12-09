@@ -28,14 +28,16 @@ import { InsiderPanel } from "./InsiderPanel";
 import { CongressCard } from "./CongressTrades";
 import { StockBuybacks } from "./Buybacks";
 import { StockFilings } from "./Filings";
+import { EarningsRuns, HistorySection, MonthGrid } from "./StockHistory";
 import { MovingAverageKey } from "./MovingAverageKey";
 import { NewsPanel } from "./NewsPanel";
 import { PeerBars } from "./PeerBars";
 import { type ChartRange, SetupChart } from "./SetupChart";
+import { type ChartEvent, EVENT_KEY, stockEvents } from "@/lib/chartEvents";
 import { ShapeReadout } from "./ShapeReadout";
 import { StructureCheck } from "./StructureCheck";
 import { StockCard } from "./StockCard";
-import { rsText } from "@/lib/format";
+import { rsText, shortDate } from "@/lib/format";
 import { anchoredLine, anchorOf } from "@/lib/avwap";
 import { planMovingAverages } from "@/lib/movingAverages";
 import type { DeskRun, StockFile } from "@/lib/types";
@@ -113,7 +115,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   // them over the published file, so everything below reads one `stock`.
   const paid = useGated<Partial<StockFile>>(
     published.levels_gated || published.options_gated || published.buyback_gated
-      || published.filings_gated
+      || published.filings_gated || published.history_gated
       ? `stocks/paid/${published.symbol.toLowerCase()}.json` : null);
   const stock = useMemo(
     () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
@@ -121,6 +123,8 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   const levelsLocked = Boolean(published.levels_gated) && paid.state !== "ready";
   const optionsLocked = Boolean(published.options_gated) && paid.state !== "ready";
   const checking = paid.state === "loading";
+  const filingsLocked = Boolean(published.filings_gated || published.buyback_gated) && paid.state !== "ready";
+  const historyLocked = Boolean(published.history_gated) && paid.state !== "ready";
   const setup = stock.primary_setup;
   const [tab, setTab] = useState<HubTab>("overview");
   useEffect(() => {
@@ -182,7 +186,10 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
       ? { short: "VWAP", values: anchoredLine(chartBars, earningsVwap) } : null),
     [chartBars, earningsVwap]);
   const [layers, setLayers] = useState({ base: true, averages: true, levels: false,
-                                         vwap: true, cone: true });
+                                         vwap: true, cone: true, events: true });
+  // What happened at the company, set on its price: earnings, insider and
+  // Congress trades, and for a subscriber its filings and buybacks.
+  const events = useMemo(() => stockEvents(stock, chartBars), [stock, chartBars]);
   // The move the options price, a standard deviation either way, past the
   // last bar. Only for a company whose own chain was read and believed.
   const cone = useMemo(() => conePoints(stock.implied_cone, chartBars),
@@ -230,6 +237,12 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
           Options cone
         </button>
       )}
+      {events.length > 0 && (
+        <button type="button" aria-pressed={layers.events} onClick={() => flip("events")}>
+          <span aria-hidden className="swatch swatch--dot" />
+          Events <span className="num dim">{events.length}</span>
+        </button>
+      )}
       {levelsLocked && !checking && (
         <button type="button" aria-pressed={false} onClick={() => choose("levels")}
                 title="Support, resistance and the anchored VWAPs come with a subscription">
@@ -267,15 +280,18 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                                  levels: layers.levels ? lines : null,
                                  anchored: layers.vwap ? vwapLine : null,
                                  cone: layers.cone ? cone : null,
+                                 events: layers.events ? events : null,
                                  readout: true, range }}
                      chartHead={toggles}
                      chartFoot={(layers.averages || (layers.vwap && earningsVwap)
-                                 || (layers.cone && cone.length > 0)) ? (
+                                 || (layers.cone && cone.length > 0)
+                                 || (layers.events && events.length > 0)) ? (
                        <div className="stack" style={{ gap: "var(--gap-xs)" }}>
                          {layers.averages
                            && <MovingAverageKey plan={maPlan} stacked={setup.trend?.stacked} />}
                          {layers.vwap && earningsVwap && <VwapKey row={earningsVwap} />}
                          {layers.cone && furthest && cone.length > 0 && <ConeKey move={furthest.move_pct} />}
+                         {layers.events && <EventsKey events={events} locked={filingsLocked} />}
                        </div>
                      ) : null} />
         ) : (
@@ -297,6 +313,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                   levels={layers.levels ? lines : null}
                   anchored={layers.vwap ? vwapLine : null}
                   cone={layers.cone ? cone : null}
+                  events={layers.events ? events : null}
                   readout
                   range={range}
                   fallback
@@ -304,6 +321,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                 {layers.averages && <MovingAverageKey plan={maPlan} />}
                 {layers.vwap && earningsVwap && <VwapKey row={earningsVwap} />}
                 {layers.cone && furthest && cone.length > 0 && <ConeKey move={furthest.move_pct} />}
+                {layers.events && <EventsKey events={events} locked={filingsLocked} />}
               </div>
             )}
           </div>
@@ -467,6 +485,12 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                    total={stock.base_history_total ?? stock.base_history.length}
                    locked={Boolean(stock.xray_gated)} />
       </section>
+
+      <HistorySection title="Month by month" history={stock.history}
+                      locked={historyLocked} checking={checking}
+                      what={`What ${stock.symbol} did in each month of every year on file`}>
+        {(history) => <MonthGrid history={history} symbol={stock.symbol} />}
+      </HistorySection>
       </div>
       )}
 
@@ -506,6 +530,13 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
         <GatedForecastPanel symbol={stock.symbol} forecast={stock.forecast}
                             locked={Boolean(stock.forecast_gated)} />
       </section>
+
+      <HistorySection title="The run into earnings" history={stock.history}
+                      locked={historyLocked} checking={checking}
+                      what={`How ${stock.symbol} has moved in the ten sessions before each of its reports`}>
+        {(history) => (history.runs?.rows.length
+          ? <EarningsRuns history={history} symbol={stock.symbol} /> : null)}
+      </HistorySection>
 
       </div>
       )}
@@ -595,6 +626,33 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
       </section>
       </div>
       )}
+    </div>
+  );
+}
+
+/** What the letters on the chart are, and the latest few in words. */
+function EventsKey({ events, locked }: { events: ChartEvent[]; locked: boolean }) {
+  if (!events.length) return null;
+  const letters = new Set(events.map((e) => e.letter));
+  const latest = [...events].reverse().slice(0, 5);
+  return (
+    <div className="caption dim chart-events">
+      <p style={{ margin: 0 }}>
+        {EVENT_KEY.filter(([letter]) => letters.has(letter)).map(([letter, name], i) => (
+          <span key={letter}>{i > 0 ? " · " : ""}<b className="mono">{letter}</b> {name}</span>
+        ))}
+        <span>. Below the bar is buying, above it selling and warnings.</span>
+        {locked && <span> Filings and buybacks are marked for subscribers.</span>}
+      </p>
+      <ul>
+        {latest.map((e) => (
+          <li key={`${e.time}-${e.key}`}>
+            <span className="num">{shortDate(e.date)}</span>{" "}
+            <b className={`mono ${e.tone === "gain" ? "gain" : e.tone === "loss" ? "loss" : ""}`}>{e.letter}</b>{" "}
+            <span className="muted">{e.label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
