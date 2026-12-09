@@ -39,7 +39,9 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   // Without this the browser guesses at /favicon.ico, which does not exist,
   // and every page load carries a 404 that hides real ones in the console.
-  icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
+  // The version on the end is there for the phones: a home screen keeps the
+  // picture it was given, by address, so a new icon needs a new address.
+  icons: { icon: "/icon.png?v=2", apple: "/apple-touch-icon.png?v=2" },
   appleWebApp: { capable: true, statusBarStyle: "default", title: SITE_NAME },
   other: { "apple-mobile-web-app-capable": "yes" },
 };
