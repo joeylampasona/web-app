@@ -1731,3 +1731,24 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
   .tk-who-sum { justify-content: flex-end; }
 }
 @media (min-width: 900px) { .tk-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- forming: the card for a base that has not broken ------------------- */
+.form-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+@media (max-width: 420px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+.form-card { min-width: 0; }
+.form-card-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.form-card-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.form-meter { display: flex; flex-direction: column; gap: 5px; }
+.form-meter-read { font-family: var(--font-label); font-weight: 700; font-size: var(--size-footnote); }
+.form-meter-track { position: relative; height: 8px; background: var(--surface-2);
+                    border-right: 3px solid var(--text-primary); }
+.form-meter-fill { display: block; height: 100%; background: var(--text-muted); }
+.form-meter-fill[data-near] { background: var(--brand); }
+.form-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0;
+              border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.form-stats > div { padding: 6px 8px 6px 0; }
+.form-stats > div + div { border-left: 1px solid var(--border); padding-left: 8px; }
+.form-stats dt { font-family: var(--font-label); font-weight: 600; font-size: 11px; letter-spacing: 0.06em;
+                 text-transform: uppercase; color: var(--text-muted); }
+.form-stats dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+                 font-size: var(--size-footnote); white-space: nowrap; }

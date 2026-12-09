@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Locked } from "@/components/Locked";
 import { SetupChart } from "@/components/SetupChart";
 import { compactMoney, isRanked, price, rsText } from "@/lib/format";
 import { useLazyBars } from "@/lib/useBars";
 import { useGated } from "@/lib/useGated";
 import { useQuotesMap, useQuotesMeta } from "@/lib/useQuotes";
-import type { FormingFile, FormingRow, FormingSummary } from "@/lib/types";
+import type { Bar, FormingFile, FormingRow, FormingSummary } from "@/lib/types";
+import { WatchStar } from "./WatchStar";
 
 /**
  * Every base forming on any screen, in one list.
@@ -23,6 +24,13 @@ import type { FormingFile, FormingRow, FormingSummary } from "@/lib/types";
  *
  * The distance to the pivot uses the intraday price when the sweep has one,
  * and says so, so the list reorders as names close in on their lines.
+ *
+ * It opens as charts, like the other setup views, but the card is its own.
+ * A breakout card is about what happened on the day; nothing has happened
+ * here yet. So the card leads with how far the price is from the line it has
+ * to clear, and under the chart says the three things a base is judged on
+ * while it forms: how long it has run, how tight the last two weeks were and
+ * whether volume has dried up. The table is one tap away for scanning.
  */
 type SortKey = "near" | "screens" | "rs" | "cap" | "base" | "symbol";
 const SORTS: { key: SortKey; label: string }[] = [
@@ -36,7 +44,12 @@ const SORTS: { key: SortKey; label: string }[] = [
 const WITHIN = [0, 2, 5, 10];
 const MIN_RS = [0, 70, 80, 90];
 const EARNINGS_WARN_DAYS = 14;
-const CHARTS_UP_FRONT = 20;
+/** Cards on the page at once. Each draws its chart only when it is near the
+ *  screen, so this is about the length of the scroll, not the load. */
+const CARDS_PER_PAGE = 24;
+/** How far from the pivot the meter's empty end stands for. */
+const METER_SPAN = 10;
+const VIEW_KEY = "tape-forming-view";
 
 type Live = FormingRow & { gap: number | null; live: boolean };
 
@@ -70,6 +83,113 @@ function RowChart({ row }: { row: FormingRow }) {
   );
 }
 
+/** What the last sessions say about a base still forming: how wide the last
+ *  ten days ran, and the last week's volume against the fifty days before. */
+function quiet(bars: Bar[] | undefined): { range: number | null; volume: number | null } {
+  if (!bars || bars.length < 15) return { range: null, volume: null };
+  const last = bars.slice(-10);
+  const close = bars[bars.length - 1].close;
+  const range = close > 0
+    ? 100 * (Math.max(...last.map((b) => b.high)) - Math.min(...last.map((b) => b.low))) / close
+    : null;
+  const week = bars.slice(-5);
+  const before = bars.slice(-55, -5);
+  const mean = (rows: Bar[]) => rows.reduce((sum, b) => sum + (b.volume || 0), 0) / Math.max(rows.length, 1);
+  const base = mean(before);
+  return { range, volume: before.length >= 20 && base > 0 ? mean(week) / base : null };
+}
+
+/** Where the price stands against its line, in words. */
+function standing(row: Live): string {
+  if (row.gap == null) return "No reading against its pivot";
+  const size = `${Math.abs(row.gap).toFixed(1)}%`;
+  if (row.direction === "short") {
+    return row.gap >= 0 ? `${size} above its line` : `${size} through its line`;
+  }
+  return row.gap <= 0 ? `${size} below its pivot` : `${size} past its pivot`;
+}
+
+function PivotMeter({ row }: { row: Live }) {
+  const away = row.gap == null ? METER_SPAN : Math.min(Math.abs(row.gap), METER_SPAN);
+  const reached = row.gap != null && (row.direction === "short" ? row.gap <= 0 : row.gap >= 0);
+  const fill = reached ? 100 : 100 * (1 - away / METER_SPAN);
+  return (
+    <div className="form-meter">
+      <div className="between" style={{ gap: "var(--gap-sm)", alignItems: "baseline" }}>
+        <span className="form-meter-read">
+          {standing(row)}
+          {row.live && <span className="caption dim"> · live</span>}
+        </span>
+        <span className="caption num dim">{row.direction === "short" ? "line" : "pivot"} {price(row.pivot)}</span>
+      </div>
+      <div className="form-meter-track" role="img"
+           aria-label={`${standing(row)}, ${price(row.pivot)}`}>
+        <span className="form-meter-fill" data-near={away <= 2 || reached ? "" : undefined}
+              style={{ width: `${Math.max(fill, 2)}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function FormingCard({ row }: { row: Live }) {
+  const lazy = useLazyBars(row.symbol, true);
+  const read = useMemo(() => quiet(lazy.bars), [lazy.bars]);
+  return (
+    <article className="card stack form-card" style={{ gap: "var(--gap-sm)" }}>
+      <header className="between" style={{ alignItems: "flex-start", gap: "var(--gap-sm)" }}>
+        <div className="grow" style={{ minWidth: 0 }}>
+          <div className="row" style={{ gap: 6 }}>
+            <Link href={`/stocks/${row.symbol}`} className="card-name form-card-name">{row.name || row.symbol}</Link>
+            <WatchStar symbol={row.symbol} />
+          </div>
+          <div className="caption dim form-card-sub">
+            <span className="num">{row.symbol}</span>{row.industry ? ` · ${row.industry}` : ""}
+          </div>
+        </div>
+        <div style={{ textAlign: "right", flexShrink: 0 }}>
+          <div className="num" style={{ fontSize: 18, fontWeight: 600, lineHeight: 1.1 }}>{price(row.close)}</div>
+          <div className="caption dim">RS <span className="num">{rsText(row.rs_rating)}</span></div>
+        </div>
+      </header>
+
+      <PivotMeter row={row} />
+
+      <div ref={lazy.ref} style={{ minHeight: 180 }}>
+        {lazy.visible && lazy.bars ? (
+          <SetupChart bars={lazy.bars} pivot={row.pivot} contractions={[]}
+                      breakoutDate={null} flags={[]} symbol={`forming-${row.symbol}`}
+                      height={180} />
+        ) : null}
+      </div>
+
+      <dl className="form-stats">
+        <div>
+          <dt>Base</dt>
+          <dd>{row.base_weeks != null ? `${row.base_weeks.toFixed(1)} wk` : "—"}</dd>
+        </div>
+        <div title="The highest high less the lowest low of the last ten sessions, against the last close">
+          <dt>Range, 10d</dt>
+          <dd>{read.range != null ? `${read.range.toFixed(1)}%` : "—"}</dd>
+        </div>
+        <div title="The last five sessions' average volume against the fifty sessions before them">
+          <dt>Volume, 5d</dt>
+          <dd>{read.volume != null ? `${read.volume.toFixed(1)}× usual` : "—"}</dd>
+        </div>
+      </dl>
+
+      <div className="row wrap" style={{ gap: "var(--gap-xs)" }}>
+        {row.screens.map((reading) => (
+          <Link key={reading.screen} href={`/stocks/setups/${reading.screen}`} className="badge">{reading.name}</Link>
+        ))}
+        {row.screens.length > 1 && (
+          <span className="badge badge--brand">{row.screens.length} screens agree</span>
+        )}
+        <EarningsFlag row={row} />
+      </div>
+    </article>
+  );
+}
+
 function Counts({ summary, direction }: { summary: FormingSummary; direction: string }) {
   const rows = Object.entries(summary.screens)
     .filter(([, s]) => s.direction === direction && s.count > 0)
@@ -95,8 +215,17 @@ export function FormingList({ file }: { file: FormingFile }) {
   const [minRs, setMinRs] = useState(0);
   const [screens, setScreens] = useState<string[]>([]);
   const [industry, setIndustry] = useState("");
-  const [view, setView] = useState<"table" | "charts">("table");
+  const [view, setViewState] = useState<"table" | "charts">("charts");
   const [open, setOpen] = useState<string | null>(null);
+  const [shown, setShown] = useState(CARDS_PER_PAGE);
+  // A reader who prefers the table keeps it.
+  useEffect(() => {
+    try { if (window.localStorage.getItem(VIEW_KEY) === "table") setViewState("table"); } catch { /* charts */ }
+  }, []);
+  const setView = (next: "table" | "charts") => {
+    setViewState(next);
+    try { window.localStorage.setItem(VIEW_KEY, next); } catch { /* not kept */ }
+  };
 
   const inDirection = useMemo(
     () => file.rows.filter((r) => r.direction === direction), [file.rows, direction]);
@@ -188,7 +317,7 @@ export function FormingList({ file }: { file: FormingFile }) {
           {industries.map(([name, n]) => <option key={name} value={name}>{name} · {n}</option>)}
         </select>
         <div className="row" style={{ gap: 0 }}>
-          {(["table", "charts"] as const).map((v, i) => (
+          {(["charts", "table"] as const).map((v, i) => (
             <button key={v} type="button" className="control" aria-pressed={view === v}
                     onClick={() => setView(v)}
                     style={{ borderRadius: i === 0 ? "var(--radius) 0 0 var(--radius)"
@@ -232,32 +361,24 @@ export function FormingList({ file }: { file: FormingFile }) {
       {rows.length === 0 ? (
         <div className="card muted footnote">Nothing forming matches these filters.</div>
       ) : view === "charts" ? (
-        <div className="grid-auto">
-          {rows.slice(0, CHARTS_UP_FRONT).map((r) => (
-            <div key={`${r.symbol}-${r.direction}`} className="card stack" style={{ gap: "var(--gap-xs)" }}>
-              <div className="between">
-                <Link href={`/stocks/${r.symbol}`} className="mono" style={{ color: "var(--link)" }}>
-                  {r.symbol}
-                </Link>
-                <span className="caption">{pct(r.gap)}{r.live ? " · live" : ""}</span>
-              </div>
-              <div className="caption dim">{r.screens.map((s) => s.name).join(" · ")}</div>
-              <RowChart row={r} />
-            </div>
-          ))}
-          {rows.length > CHARTS_UP_FRONT && (
-            <p className="caption dim">
-              The first {CHARTS_UP_FRONT} as charts. The rest are in the table view.
-            </p>
+        <>
+          <div className="grid-auto form-grid">
+            {rows.slice(0, shown).map((r) => <FormingCard key={`${r.symbol}-${r.direction}`} row={r} />)}
+          </div>
+          {rows.length > shown && (
+            <button type="button" className="control footnote" style={{ alignSelf: "flex-start" }}
+                    onClick={() => setShown(shown + CARDS_PER_PAGE)}>
+              Show {Math.min(CARDS_PER_PAGE, rows.length - shown)} more of {(rows.length - shown).toLocaleString("en-US")}
+            </button>
           )}
-        </div>
+        </>
       ) : (
         <div className="scroll-x scroll-tall card" style={{ padding: 0 }}>
           <table className="data">
             <thead>
               <tr>
-                <th>Ticker</th><th>Screens</th><th>vs pivot</th><th>Pivot</th>
-                <th>RS</th><th>Mkt cap</th><th>Base</th><th></th>
+                <th className="text">Ticker</th><th className="text">Screens</th><th>vs pivot</th><th>Pivot</th>
+                <th>RS</th><th>Mkt cap</th><th>Base</th><th className="text"><span className="visually-hidden">Earnings</span></th>
               </tr>
             </thead>
             <tbody>
@@ -298,8 +419,11 @@ export function FormingList({ file }: { file: FormingFile }) {
           </table>
         </div>
       )}
-      <p className="caption dim" style={{ margin: 0 }}>
-        Tap a row for its chart. Earnings flagged when the report is within {EARNINGS_WARN_DAYS} days:
+      <p className="caption dim" style={{ margin: 0, maxWidth: "88ch" }}>
+        {view === "charts"
+          ? "The bar fills as the price closes on its pivot, and is empty at 10% away. A base is tight and quiet before it resolves: a narrow range over the last ten sessions and five days of volume under 1× its usual are what that looks like. "
+          : "Tap a row for its chart. "}
+        Earnings flagged when the report is within {EARNINGS_WARN_DAYS} days:
         a base that breaks out into a report can gap either way before the move is confirmed.
       </p>
     </div>
