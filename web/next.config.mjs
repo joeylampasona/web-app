@@ -31,7 +31,7 @@ const nextConfig = {
       ["/screens/forming", "/stocks/setups/forming"], ["/screens/combine", "/stocks/setups/combine"],
       ["/screens/custom", "/stocks/setups/custom"], ["/screens/:screen", "/stocks/setups/:screen"],
       ["/screens", "/stocks/setups"], ["/market", "/markets/etfs"],
-      ["/principles", "/research/made"], ["/colophon", "/research/made/edition"], ["/mcp", "/research/made/ai"],
+      ["/principles", "/research/made"], ["/colophon", "/research/made/edition"], ["/mcp", "/ask"], ["/research/made/ai", "/ask"],
       // A tab's own address opens its first page.
       ["/markets", "/markets/etfs"], ["/stocks", "/stocks/screener"], ["/research", "/sectors"],
       ["/you", "/watchlist"],

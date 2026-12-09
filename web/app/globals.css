@@ -1757,3 +1757,42 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
                  text-transform: uppercase; color: var(--text-muted); }
 .form-stats dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
                  font-size: var(--size-footnote); white-space: nowrap; }
+
+/* ---- ask ----------------------------------------------------------------- */
+/* A phone's masthead has room for the mark, search and the account button and
+   no more; there the way in is the You tab, Today and the search box. */
+.masthead-ask { display: none; align-items: center; min-height: 40px; padding: 0 14px; flex: none;
+                font-family: var(--font-label); font-weight: 700; font-size: 13px; letter-spacing: 0.08em;
+                text-transform: uppercase; color: var(--brand-ink); border: 1px solid var(--brand-ink); }
+.masthead-ask:hover { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+@media (min-width: 760px) { .masthead-ask { display: inline-flex; } }
+.ask { max-width: 760px; }
+.ask-example { cursor: pointer; font: inherit; font-family: var(--font-label); font-size: 13px; min-height: 32px; }
+.ask-example:hover { border-color: var(--link); }
+.ask-thread { display: flex; flex-direction: column; gap: var(--pad-lg); }
+.ask-turn { border-top: 1px solid var(--rule); padding-top: var(--pad-md); display: flex; flex-direction: column; gap: 10px; }
+.ask-question { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.2; margin: 0; }
+.ask-answer { font-family: var(--font-prose); font-size: 18px; line-height: 1.5; }
+.ask-answer p { margin: 0 0 10px; }
+.ask-answer ul { margin: 0 0 10px; padding-left: 20px; }
+.ask-answer li { margin: 3px 0; }
+.ask-answer a { color: var(--link); text-decoration: underline; text-decoration-color: var(--border-strong);
+                text-underline-offset: 3px; }
+.ask-answer > :last-child { margin-bottom: 0; }
+.ask-pending::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%;
+                      background: var(--brand); animation: ask-wait 1s ease-in-out infinite alternate; }
+@keyframes ask-wait { from { opacity: 0.2; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ask-pending::after { animation: none; } }
+.ask-form { display: flex; flex-direction: column; gap: 8px; }
+.ask-form-row { display: flex; gap: 8px; align-items: stretch; }
+.ask-form textarea { flex: 1 1 auto; min-width: 0; resize: vertical; min-height: 56px; padding: 10px 12px; font: inherit;
+                     font-family: var(--font-prose); font-size: 18px; line-height: 1.35; color: var(--text-primary);
+                     background: var(--surface-3); border: 1px solid var(--rule); border-radius: 0; }
+.ask-form textarea:focus-visible, .ask-strip input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.ask-form .control { min-width: 84px; }
+.ask-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0;
+             border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.ask-strip input { flex: 1 1 220px; min-width: 0; min-height: 40px; padding: 0 12px; font: inherit;
+                   font-family: var(--font-prose); font-size: 16px; color: var(--text-primary);
+                   background: var(--surface-3); border: 1px solid var(--rule); border-radius: 0; }
+.ask-strip input::placeholder, .ask-form textarea::placeholder { font-style: italic; }

@@ -8,8 +8,8 @@ import { QuotesProvider } from "@/lib/useQuotes";
 import { WatchlistProvider } from "@/lib/useWatchlist";
 import type { TapeData } from "@/lib/tape";
 
-export function Providers({ children, tape }: {
-  children: React.ReactNode; tape: TapeData | null;
+export function Providers({ children, tape, ask }: {
+  children: React.ReactNode; tape: TapeData | null; ask: boolean;
 }) {
   return (
     <AuthProvider>
@@ -17,7 +17,7 @@ export function Providers({ children, tape }: {
         <BarsProvider>
           <QuotesProvider>
             <StockDrawerProvider>
-              <Shell tape={tape}>{children}</Shell>
+              <Shell tape={tape} ask={ask}>{children}</Shell>
             </StockDrawerProvider>
           </QuotesProvider>
         </BarsProvider>

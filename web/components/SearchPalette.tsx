@@ -31,8 +31,10 @@ export interface PaletteDestination { href: string; title: string; blurb: string
 /** Lets the masthead's button open the same palette the key does. */
 export const OPEN_SEARCH = "tape:open-search";
 
-export function SearchPalette({ destinations, disabled }: {
+export function SearchPalette({ destinations, disabled, ask = false }: {
   destinations: PaletteDestination[];
+  /** Whether a question can be handed to the Ask page. */
+  ask?: boolean;
   /** The search page has its own box and its own "/" handler. */
   disabled?: boolean;
 }) {
@@ -93,11 +95,16 @@ export function SearchPalette({ destinations, disabled }: {
   const pages = needle.length >= 2
     ? destinations.filter((d) => d.title.toLowerCase().includes(needle.toLowerCase())).slice(0, 4)
     : [];
-  const count = hits.length + pages.length;
+  // More than one word is a question as often as it is a search, so the last
+  // row offers to ask it. The Ask page decides who may.
+  const askable = ask && needle.length >= 6 && /\s/.test(needle);
+  const found = hits.length + pages.length;
+  const count = found + (askable ? 1 : 0);
 
   const go = (index: number) => {
     const href = index < hits.length ? (hits[index].href ?? `/stocks/${hits[index].symbol}`)
-      : pages[index - hits.length]?.href;
+      : index < found ? pages[index - hits.length]?.href
+      : askable ? `/ask?q=${encodeURIComponent(needle.slice(0, 400))}` : undefined;
     if (!href) return;
     close();
     router.push(href);
@@ -119,7 +126,7 @@ export function SearchPalette({ destinations, disabled }: {
               else if (event.key === "ArrowUp") { event.preventDefault(); setAt((v) => Math.max(0, v - 1)); }
               else if (event.key === "Enter") { event.preventDefault(); go(at); }
             }}
-            placeholder="Ticker, company, industry or page"
+            placeholder={ask ? "Ticker, company, industry or page, or a question" : "Ticker, company, industry or page"}
             aria-label="Search"
             autoComplete="off"
             spellCheck={false}
@@ -128,7 +135,7 @@ export function SearchPalette({ destinations, disabled }: {
                   style={{ background: "none", border: 0, cursor: "pointer" }}>esc</button>
         </div>
 
-        {needle && count === 0 && (
+        {needle && found === 0 && !askable && (
           <p className="footnote muted" style={{ margin: 0, padding: "var(--pad-md) var(--pad-lg)" }}>
             Nothing matches. The universe is liquid US common stocks, plus the funds on
             Indexes &amp; ETFs: under $5, under $300M or thinly traded, and a stock is not in it.
@@ -176,6 +183,16 @@ export function SearchPalette({ destinations, disabled }: {
                 </button>
               );
             })}
+            {askable && (
+              <button type="button" role="option" aria-selected={at === found}
+                      className="palette-row" onMouseEnter={() => setAt(found)} onClick={() => go(found)}>
+                <span className="label-caps palette-symbol" style={{ color: "var(--brand-ink)" }}>Ask</span>
+                <span className="palette-name">
+                  <span>{needle}</span>
+                  <span className="caption dim"> · Ask The Tape, answered from tonight&rsquo;s pages</span>
+                </span>
+              </button>
+            )}
           </div>
         )}
 

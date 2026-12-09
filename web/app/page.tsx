@@ -3,6 +3,7 @@ import { CarriedOver, sourcesShort } from "@/components/CarriedOver";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { HomeNews } from "@/components/HomeNews";
 import { IndexStrip } from "@/components/IndexStrip";
+import { AskStrip } from "@/components/AskBox";
 import { LeadRead } from "@/components/LeadRead";
 import { Movers, type Mover } from "@/components/Movers";
 import { ShareRead } from "@/components/ShareRead";
@@ -169,6 +170,7 @@ export default function Home() {
   return (
     <div className="page stack" style={{ gap: "var(--pad-xl)" }}>
       <DataBanner meta={meta} />
+      {process.env.ANTHROPIC_API_KEY ? <AskStrip /> : null}
 
       <div className="today-top">
         <LeadRead read={read} session={`${shortDate(meta?.as_of)} close`} series={series}

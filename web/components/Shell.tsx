@@ -78,7 +78,11 @@ function useStartOnToday() {
   }, [router]);
 }
 
-export function Shell({ children, tape }: { children: React.ReactNode; tape: TapeData | null }) {
+export function Shell({ children, tape, ask }: {
+  children: React.ReactNode; tape: TapeData | null;
+  /** Whether Ask is switched on. Off, and no part of the frame offers it. */
+  ask: boolean;
+}) {
   const pathname = usePathname();
   useStartOnToday();
   const { tab: active, page: current } = locate(pathname);
@@ -123,6 +127,7 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
               <kbd className="hide-on-touch">/</kbd>
             </button>
           )}
+          {ask && <Link href="/ask" className="masthead-ask" title="Ask a question, answered from tonight's pages">Ask</Link>}
           <AccountButton />
         </div>
       </header>
@@ -139,7 +144,7 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
         {active.pages.length > 0 && (
           <nav className="section-pages" aria-label={active.label} ref={pagesRow}>
             <div className="shell-width">
-              {active.pages.map((page) => (
+              {active.pages.filter((page) => ask || page.href !== "/ask").map((page) => (
                 <Link key={page.href} href={page.href} title={page.blurb}
                       aria-current={page === current ? "page" : undefined}>
                   {page.label}
@@ -152,7 +157,8 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
       </div>
 
       {tape && <Tape data={tape} />}
-      <SearchPalette destinations={PAGES} disabled={pathname === "/search"} />
+      <SearchPalette destinations={ask ? PAGES : PAGES.filter((page) => page.href !== "/ask")} ask={ask}
+                     disabled={pathname === "/search"} />
 
       <main>{children}</main>
 
@@ -163,7 +169,7 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
             <span>Published after every close</span>
             <Link href="/research/made">How it&rsquo;s made</Link>
             <Link href="/research/made/edition">This edition</Link>
-            <Link href="/research/made/ai">Ask with your own AI</Link>
+            {ask && <Link href="/ask">Ask The Tape</Link>}
             <Link href="/legal">Terms, in full</Link>
           </div>
           {/* The home page carries the disclaimer in full at the foot of its own

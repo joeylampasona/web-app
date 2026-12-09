@@ -18,6 +18,10 @@ const SITE_URL =
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000");
 
+/** Whether the Ask box has been given a key to ask with. Until it has, the
+ *  site does not show a way in to something that would only say "not yet". */
+const ASK_ON = Boolean(process.env.ANTHROPIC_API_KEY);
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
@@ -96,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Providers tape={hasData() ? buildTape() : null}>{children}</Providers>
+        <Providers tape={hasData() ? buildTape() : null} ask={ASK_ON}>{children}</Providers>
       </body>
     </html>
   );

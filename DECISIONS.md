@@ -686,6 +686,8 @@ paying. Now both.
 
 ## An MCP endpoint, public pages only (2026-11-26)
 
+*Closed on 2026-12-09: see "Ask on the site; the public door closed" at the end.*
+
 - **`/api/mcp` lets a reader's own AI ask the site.** It speaks the Model
   Context Protocol over HTTP: a client POSTs JSON-RPC and gets JSON back.
   Seven read-only tools: the edition, the list of screens, one screen, one
@@ -1194,3 +1196,39 @@ averages stays free on every stock. And the data changes at the first nightly
 after the switch, not at the deploy: until then the new pages read the old,
 whole files and show them whole.
 
+## Ask on the site; the public door closed (2026-12-09)
+
+- **`/api/mcp` is gone, and so is its page.** It let anybody's AI query the
+  site with no sign-in. It only served what a signed-out visitor could read,
+  but it served it structured and in bulk, which made it the easiest way to
+  take the site's data wholesale. The owner's priority is that the site is not
+  copied; a door built for machines works against that. `/mcp` and
+  `/research/made/ai` redirect to `/ask`.
+- **`/ask` replaces it, for subscribers.** The same lookups (now eight, in
+  `web/lib/ask/tools.ts`), asked on the site in the reader's own words. The
+  answer is short, says which close it is for, and links the pages it came
+  from: it is a way into the site, not a substitute for it.
+- **Who may ask is decided in the database.** `ask_spend` in
+  `supabase/ask.sql` checks `is_subscriber()` and counts the day's questions
+  in one step, called with the asker's own token. The route cannot overrule
+  it, and if the count cannot be taken the question is not asked. This is the
+  one route that spends money per request, so the cap fails closed.
+- **25 questions a New York day**, changed with `ASK_DAILY_LIMIT` on the host.
+  What is stored is who asked and when. Not the question, not the answer.
+- **The small model.** The work is choosing a lookup and reading a screenful
+  of JSON back in plain words. It answers from the lookups only: no web, no
+  figures from memory, no advice, nothing off the subject of markets and this
+  site.
+- **A subscriber's lookups read the subscriber's copy.** A screen's lookup
+  asks for the whole list through the asker's token and falls back to the
+  public sample when the database says no. Nothing in the lookups decides
+  entitlement.
+- **The answer is not trusted as markup.** It is rendered as paragraphs,
+  bullets, bold and links, and a link is only a link when it is a path on this
+  site.
+- **Hidden until it is on.** With no `ANTHROPIC_API_KEY` on the host, the
+  masthead button, the row on Today, the entry under You and the row in search
+  are all absent, and `/ask` says it is not switched on yet.
+- **Not verified against the real model.** The route was tested end to end
+  against stand-ins for the database and the model. The first real question,
+  with a real key, is the test of the model's own behaviour.

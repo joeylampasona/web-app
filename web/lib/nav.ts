@@ -116,15 +116,16 @@ export const TABS: NavTab[] = [
         blurb: "The rules the site holds itself to, and where each one shows.",
         views: [
           { href: "/research/made/edition", label: "This edition", blurb: "What each source gave tonight, and what is carried over." },
-          { href: "/research/made/ai", label: "Ask with your own AI", blurb: "Connect Claude, Cursor or any MCP client to these pages with one line." },
         ] },
     ],
   },
   {
-    key: "you", label: "You", glyph: "watchlist", href: "/watchlist", match: ["/watchlist", "/alerts", "/settings", "/signin"],
+    key: "you", label: "You", glyph: "watchlist", href: "/watchlist", match: ["/watchlist", "/alerts", "/settings", "/signin", "/ask"],
     pages: [
       { href: "/watchlist", label: "Watchlist", blurb: "Up to 50 tickers, bucketed by stage." },
       { href: "/alerts", label: "Alerts", blurb: "An email when a starred stock closes above its pivot." },
+      { href: "/ask", label: "Ask", isNew: true,
+        blurb: "Ask a question in your own words and have it answered from tonight's pages." },
       { href: "/settings", label: "Settings", also: ["/signin"], blurb: "Your account, emails and the edition you read in." },
     ],
   },
@@ -249,6 +250,5 @@ export const VIEWS: Record<string, { href: string; label: string; match?: string
   made: [
     { href: "/research/made", label: "Principles" },
     { href: "/research/made/edition", label: "This edition" },
-    { href: "/research/made/ai", label: "Your own AI" },
   ],
 };

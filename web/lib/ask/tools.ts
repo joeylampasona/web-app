@@ -5,18 +5,16 @@ import {
 } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
 import { readReporters } from "./note";
-import { failed, type Server, type Tool, type ToolResult } from "./protocol";
+import { failed, type Tool, type ToolResult } from "./toolkit";
 
 /**
- * What a reader's own AI may ask The Tape.
+ * What the Ask box can look up.
  *
- * Every tool here reads the published tree through the same loaders the
- * public pages use, and returns what a signed-out visitor to the site would
- * see on the page of the same name. That is the whole security model, so it
- * is worth saying what it rests on: the published tree never held the paid
- * half. A screen's file carries its free sample and the true counts; the
- * full lists live in a database this code does not open. Nothing here widens
- * what is public, and nothing here could.
+ * Every lookup reads the published tree through the same loaders the pages
+ * use. Where a page keeps part of itself for subscribers, the lookup asks for
+ * the subscriber's copy through the asker's own token, the way the page does,
+ * and falls back to the public sample when the database says no. So nothing
+ * here decides who is entitled to what, and nothing here could widen it.
  *
  * The answers are written for a model to read, which means small. A stock's
  * page is two megabytes of bars and averages; its answer here is a
@@ -24,7 +22,9 @@ import { failed, type Server, type Tool, type ToolResult } from "./protocol";
  * measured in, and the caveats the page itself carries.
  */
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://thetape.cc").replace(/\/$/, "");
+/** Pages are named by their path on this site: the answer is read on the
+ *  site, and a link in it should stay there. */
+const SITE = "";
 
 /** The most text one answer may carry. A model's context is the reader. */
 const MAX_CHARS = 14_000;
@@ -82,7 +82,7 @@ function say(payload: Loose, askForLess = "Ask a narrower question."): ToolResul
     content: [{ type: "text", text: render({
       as_of: payload.as_of, notes: payload.notes,
       too_long: `This answer came to ${text.length.toLocaleString()} characters, over the `
-                + `${MAX_CHARS.toLocaleString()} this connection sends at once. ${askForLess}`,
+                + `${MAX_CHARS.toLocaleString()} one lookup returns. ${askForLess}`,
       page: payload.page,
     }) }],
   };
@@ -182,7 +182,7 @@ const listScreensTool: Tool = {
   description:
     "Every screen The Tape runs, with its key, what shape it looks for, which way it reads "
     + "(long or short), and how many names are on it at each stage tonight. Use the key with "
-    + "get_screen. Counts are the true totals; get_screen returns only the public sample.",
+    + "get_screen, which returns the names.",
   inputSchema: { type: "object", properties: {}, additionalProperties: false },
   run() {
     const meta = getMeta();
@@ -202,16 +202,18 @@ const listScreensTool: Tool = {
   },
 };
 
+/** The most names one stage of a screen returns. The page has the rest. */
+const STAGE_ROWS = 40;
+
 const getScreenTool: Tool = {
   name: "get_screen",
   title: "One screen",
   description:
-    "One screen's public sample: the names a signed-out visitor sees on its page, each with "
-    + "its stage, pivot (the price it would have to clear), last close, distance from the "
-    + "pivot in percent, relative-strength rating (1-99), base length and depth, and breakout "
-    + "date where it has broken out. Also the true count at every stage, so you can say how "
-    + "much is withheld. The full lists are for subscribers on the site and are not available "
-    + "here. Get the key from list_screens.",
+"One screen: the names on it, each with its stage, pivot (the price it would have to "
+    + "clear), last close, distance from the pivot in percent, relative-strength rating "
+    + "(1-99), base length and depth, and breakout date where it has broken out. Also the "
+    + "true count at every stage. A screen can hold hundreds of names, so ask for one stage "
+    + "at a time. Get the key from list_screens.",
   inputSchema: {
     type: "object",
     properties: {
@@ -223,7 +225,7 @@ const getScreenTool: Tool = {
     required: ["screen"],
     additionalProperties: false,
   },
-  run(args) {
+  async run(args, context) {
     const meta = getMeta();
     if (!meta) return noTree();
     const keys = meta.screens.map((s) => s.key);
@@ -231,25 +233,30 @@ const getScreenTool: Tool = {
     // Checked against the list, not just the pattern: the key becomes part
     // of a file name.
     if (!keys.includes(key)) return failed(`No screen "${key}". The screens are: ${keys.join(", ")}.`);
-    const file = getScreen(key);
-    if (!file) return failed(`The screen "${key}" has no published file tonight.`);
+    const published = getScreen(key);
+    if (!published) return failed(`The screen "${key}" has no published file tonight.`);
+    // The published file is the sample. The whole screen is the subscriber's.
+    const whole = published.gated ? obj(await context.gated(`screens/${key}.json`)) : {};
+    const full = Boolean(whole.setups);
+    const file = full ? { ...published, setups: whole.setups as typeof published.setups } : published;
     const stages = Object.keys(file.stage_counts);
     const only = typeof args.stage === "string" ? args.stage : null;
     if (only && !stages.includes(only)) {
       return failed(`"${key}" has no stage "${only}". Its stages are: ${stages.join(", ")}.`);
     }
-    const locked = new Set(file.locked_stages ?? []);
+    const locked = new Set(full ? [] : file.locked_stages ?? []);
     let shown = 0;
     const byStage = stages.filter((s) => !only || s === only).map((stage) => {
-      const rows = arr(file.setups[stage]).map(setupRow);
+      const rows = arr(file.setups[stage]).slice(0, STAGE_ROWS).map(setupRow);
       shown += rows.length;
       return {
         stage, label: file.stage_labels[stage], meaning: file.stage_help[stage],
         names_at_this_stage: file.stage_counts[stage],
         shown_here: rows.length,
-        withheld: locked.has(stage)
-          ? "This stage is for subscribers; none of it is shown publicly."
-          : (file.stage_counts[stage] > rows.length ? "The rest are for subscribers." : undefined),
+        not_shown: locked.has(stage)
+          ? "This stage could not be read just now."
+          : (file.stage_counts[stage] > rows.length
+            ? `The first ${rows.length} of ${file.stage_counts[stage]}. The page has them all.` : undefined),
         rows,
       };
     });
@@ -258,9 +265,6 @@ const getScreenTool: Tool = {
       screen: file.screen, name: file.name, direction: file.direction ?? "long",
       looks_for: file.description,
       names_on_it: file.total, shown_here: shown,
-      public_sample: file.gated
-        ? `A public sample. ${SITE_NAME} shows subscribers the full lists on the site; they are not available through this connection.`
-        : undefined,
       units: "pivot and close in dollars; now_vs_pivot_pct, base_depth_pct in percent; base_weeks in weeks; rvol is volume against its own average; rs_rating is a 1-99 rank.",
       stages: byStage,
       page: `${SITE}/stocks/setups/${file.screen}`,
@@ -279,8 +283,9 @@ const getStockTool: Tool = {
     + "screen, support and resistance, its coming dated events, the move options price into "
     + "its next report with the night that was read, the read of its last filed quarter, "
     + "short interest and short volume, the options read, trades by members of the House, "
-    + "and signals from the overnight market sweep. Figures behind the paywall are named as "
-    + "withheld, not shown. Daily bars are left out unless you ask for them.",
+    + "and signals from the overnight market sweep. Sections this lookup leaves out are named "
+    + "under more_on_its_page: send the reader to the stock's page for those. Daily bars are "
+    + "left out unless you ask for them.",
   inputSchema: {
     type: "object",
     properties: {
@@ -406,7 +411,7 @@ const getStockTool: Tool = {
       headlines: arr(loose.news).slice(0, 4).map((h) => ({
         when: String(h.published_at ?? "").slice(0, 10), title: clip(h.title, 140), publisher: h.publisher,
       })),
-      for_subscribers_on_the_site: withheld.length ? withheld : undefined,
+      more_on_its_page: withheld.length ? withheld : undefined,
       bars: wantBars > 0
         ? { format: ["date", "open", "high", "low", "close", "volume"],
             rows: stock.bars.slice(-wantBars).map((b) => [b.time, b.open, b.high, b.low, b.close, b.volume]) }
@@ -569,19 +574,69 @@ const searchStocksTool: Tool = {
   },
 };
 
-export const SERVER: Server = {
-  name: "the-tape",
-  title: SITE_NAME,
-  version: "1.0.0",
-  instructions:
-    `${SITE_NAME} is an end-of-day screening and market-analytics site for US stocks: it finds `
-    + "companies whose price is forming or leaving a base, and publishes what the market did "
-    + "around them. These tools read its public pages. Start with get_edition to learn what "
-    + "session the data is for. Everything is from the last completed session unless a tool "
-    + "says otherwise; nothing is a live price. Screens return a public sample and the true "
-    + "counts; the full lists are for subscribers on the site. A stock on a screen matches a "
-    + "shape, which is a description and not a prediction. Nothing here is investment advice, "
-    + "and you should say so when a reader asks what to buy.",
-  tools: [getEditionTool, listScreensTool, getScreenTool, getStockTool, getEarningsTool,
-          getMarketContextTool, searchStocksTool],
+// ------------------------------------------------------------------ groups
+
+const topStocksTool: Tool = {
+  name: "top_stocks",
+  title: "The strongest names in a group",
+  description:
+    "The stocks in one industry or theme, strongest first by relative-strength rating "
+    + "(1-99, the stock's performance ranked against every other stock). Use it for "
+    + "questions like \"top semiconductor stocks\" or \"which software names are leading\". "
+    + "Give a word from the industry or theme name, for example semiconductor, software, "
+    + "bank, gold. Returns each name with its rating, last close, the session's change, "
+    + "the screens it is on and where it sits against its own industry, plus the "
+    + "industries that matched so you can narrow it.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      group: { type: "string", maxLength: 40,
+               description: "A word or two from an industry or theme name." },
+      min_rs: { type: "integer", minimum: 1, maximum: 99,
+                description: "Only names rated at least this. Omit for all." },
+      limit: { type: "integer", minimum: 1, maximum: 30, description: "How many to return. Default 15." },
+    },
+    required: ["group"],
+    additionalProperties: false,
+  },
+  run(args) {
+    if (!getMeta()) return noTree();
+    const words = String(args.group).toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return failed("Give a word from an industry or theme name.");
+    const floor = typeof args.min_rs === "number" ? args.min_rs : 0;
+    const limit = typeof args.limit === "number" ? args.limit : 15;
+    const rs = (v: number | string) => (typeof v === "number" ? v : -1);
+    // A plural asks for the same group: "semiconductors" finds "Semiconductor".
+    const stems = words.map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w));
+    const rows = getSearchIndex().filter((row) => {
+      const hay = `${row.industry} ${(row.themes ?? []).join(" ")}`.toLowerCase();
+      return stems.every((w) => hay.includes(w)) && rs(row.rs_rating) >= floor;
+    });
+    if (!rows.length) {
+      return failed(`No industry or theme matches "${args.group}". Try one word, such as semiconductor or bank, `
+        + "or use search_stocks to find a company and read its industry.");
+    }
+    const industries = new Map<string, number>();
+    for (const row of rows) industries.set(row.industry, (industries.get(row.industry) ?? 0) + 1);
+    rows.sort((a, b) => rs(b.rs_rating) - rs(a.rs_rating));
+    return say({
+      ...standing(),
+      group: args.group, names_in_it: rows.length,
+      industries_matched: [...industries.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12)
+        .map(([industry, count]) => ({ industry, names: count })),
+      units: "rs_rating is a 1-99 rank; close in dollars; change_pct is the last session's change in percent.",
+      rows: rows.slice(0, limit).map((row) => ({
+        symbol: row.symbol, name: row.name, industry: row.industry, rs_rating: row.rs_rating,
+        close: n(row.close), change_pct: n(row.change_pct),
+        on_screens: (row.on_screen ?? []).length ? row.on_screen : undefined,
+        against_its_industry: row.layer ?? undefined,
+        page: `/stocks/${row.symbol}`,
+      })),
+      pages: { screener: "/stocks/screener", sectors: "/markets/sectors", layers: "/markets/sectors/layers" },
+    });
+  },
 };
+
+/** Every lookup the Ask box has. */
+export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, getStockTool,
+                              getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool];

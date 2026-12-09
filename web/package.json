@@ -11,6 +11,7 @@
     "vercel-build": "bash scripts/fetch-data.sh && next build"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@supabase/supabase-js": "^2.116.0",
     "lightweight-charts": "4.2.3",
     "next": "^15.5.25",
