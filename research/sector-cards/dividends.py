@@ -86,7 +86,7 @@ dict(n="BDCs + MORTGAGE REITs",s="10%+ yields, real risk",st="High yield",short=
 ]
 cfg=dict(layers=L,styles=S,series="DIVIDEND MAP",map_title="DIVIDEND STOCKS",flag=("Leading: near highs",GOLD),
  map_foot1="Defensives lead: utilities, staples and insurers sit near highs. Dividend tech and banks are under the 50-day.",
- map_foot2="Defensive = steady  |  High yield = income  |  Div growth = raises  |  Rate-sensitive = bonds")
+ map_foot2="Defensive = steady  |  High yield = income  |  Div growth = raises")
 if __name__=="__main__":
     import os; os.makedirs("dividends",exist_ok=True)
     build_map(cfg,"dividends/Dividends_Map.png")

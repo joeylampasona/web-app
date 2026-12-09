@@ -64,8 +64,8 @@ WL_SOL = [("TSLA", "EV"), ("GM", "Automaker"), ("TM", "Automaker"), ("HMC", "Aut
 WL_SPC = [("F", "Automaker"), ("STLA", "Automaker"), ("RIVN", "EV"), ("LCID", "EV"), ("QS", "Batteries"), ("THO", "RVs"),
           ("BWA", "Supplier"), ("LEA", "Supplier"), ("VC", "Supplier"), ("AAP", "Aftermarket"), ("LKQ", "Salvage parts"),
           ("CVNA", "Used cars"), ("LAD", "Dealer"), ("PONY", "Robotaxi"), ("WRD", "Robotaxi"), ("AUR", "Trucks")]
-WL_FOOT_SOL = ("Old guard holds: GM, TM, HMC, PAG and ORLY sit at or over the 50-day.", "MBLY is 30% under, APTV 11%. TSLA is 5% under.")
-WL_FOOT_SPC = ("CVNA is the strong one: 16% over the 50-day.", "PONY, QS, LCID and WRD are 23-37% under. Do not catch these.")
+WL_FOOT_SOL = ("Old guard holds: GM, TM, HMC, PAG and ORLY sit at or over the 50-day.", "MBLY is 30% under, APTV 12%. TSLA is 5% under.")
+WL_FOOT_SPC = ("CVNA is the strong one: 16% over the 50-day.", "PONY, QS, LCID and WRD are 22-36% under. Do not catch these.")
 ETFS = [("CARZ", "First Trust", "Global automakers: TSLA, TM, GM.", "Automakers", "NAVY"),
         ("DRIV", "Global X", "EVs, batteries and self-driving.", "EV + autonomy", "PURP"),
         ("KARS", "KraneShares", "EV makers and battery supply chain.", "EV pure play", "RED"),
@@ -95,3 +95,5 @@ R = {"Regulatory credits sold to others": "Regulatory credits", "EV sales and so
      "Units sold": "Units delivered", "Lucid: -78% YTD": "Lucid: -78% YTD", "Parts stores for repairs.": "Parts stores for repairs.",
      "car sales slow": "car demand slows", "new-car sales go": "new-car demand goes", "after the tax credit ended": "after the tax credit ended",
      "Dealer groups and used-car retailers.": "Dealer groups and used-car retailers.", "retailers": "retailers"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

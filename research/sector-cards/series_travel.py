@@ -4,12 +4,12 @@ SLUG, TITLE, AFTER, PREFIX = "travel-leisure", "Travel + Leisure", "consumer-int
 MAP_TITLE, SERIES = "TRAVEL + LEISURE", "TRAVEL + LEISURE MAP"
 DEK = "7 layers of spending on experiences: airlines, cruises, hotels, online travel, casinos, online betting and live events."
 NOTE = ("Hotels, cruises and live events led 2026: MAR and LYV sit at their highs, HLT is 2% off, VIK is +41% YTD. Airlines lagged on "
-        "fuel costs, and online betting collapsed (FLUT -68%, DKNG -49% YTD) as prediction markets took sports wagers. "
+        "fuel costs, and online betting collapsed (FLUT -67%, DKNG -49% YTD) as prediction markets took sports wagers. "
         "PEJ, the leisure ETF, is 1% from its high.")
 STYLES = {"Asset-light": "GREEN", "Capacity": "GOLD", "Fuel-sensitive": "RED", "Regulated": "PURP"}
 TONE = {"Asset-light": "gain", "Capacity": "warn", "Fuel-sensitive": "loss", "Regulated": "violet"}
 FLAG = ("At or near highs", "GOLD")
-FOOT1 = "Hotels, cruises and live events lead: MAR and LYV at highs. Betting crashed: FLUT -68%, DKNG -49%."
+FOOT1 = "Hotels, cruises and live events lead: MAR and LYV at highs. Betting crashed: FLUT -67%, DKNG -49%."
 FOOT2 = "Spending on experiences beats spending on things."
 L = [
 dict(n="AIRLINES", s="Seats in the sky", st="Fuel-sensitive", short="US carriers. Fuel and fares decide the year.",
@@ -61,8 +61,8 @@ WL_SOL = [("DAL", "Airline"), ("UAL", "Airline"), ("RCL", "Cruise"), ("CCL", "Cr
 WL_SPC = [("LUV", "Airline"), ("AAL", "Airline"), ("ALK", "Airline"), ("JBLU", "Airline"), ("VIK", "Cruise"), ("NCLH", "Cruise"),
           ("H", "Hotels"), ("WH", "Hotels"), ("EXPE", "Online travel"), ("TCOM", "Online travel"), ("WYNN", "Casino"), ("MGM", "Casino"),
           ("DKNG", "Betting"), ("PENN", "Regional casinos"), ("RSI", "Betting"), ("TKO", "Live events")]
-WL_FOOT_SOL = ("MAR, HLT and LYV are at or near highs. RCL is 8% over the 50-day.", "Airlines and betting are under it: DAL 4%, UAL 6%, FLUT 9%.")
-WL_FOOT_SPC = ("TKO, VIK and PENN are 13-15% over the 50-day. Extended.", "RSI is 16% under. DKNG is -49% YTD.")
+WL_FOOT_SOL = ("MAR, HLT and LYV are at or near highs. RCL is 9% over the 50-day.", "Airlines and betting are under it: DAL 4%, UAL 6%, FLUT 7%.")
+WL_FOOT_SPC = ("TKO, VIK and PENN are 13-14% over the 50-day. Extended.", "RSI is 15% under. DKNG is -49% YTD.")
 ETFS = [("PEJ", "Invesco", "Leisure: hotels, cruises, events.", "Core leisure", "NAVY"),
         ("JETS", "US Global", "Airlines plus airports and makers.", "Airlines", "GOLD"),
         ("BETZ", "Roundhill", "Sports betting and online casinos.", "Betting", "RED"),
@@ -91,3 +91,5 @@ SITE_CAL = [(None, "CCL", "Carnival", "2027 bookings", "earnings", False, "Late 
             (None, "LYV", "Live Nation", "2027 tour pipeline", "earnings", False, "Late Feb")]
 CAL_NOTE = "All dates estimated from past timing."
 R = {"Cruise lines sell trips": "Cruise lines book trips"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

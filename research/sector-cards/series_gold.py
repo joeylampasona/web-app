@@ -9,7 +9,7 @@ NOTE = ("Gold ran to about $5,600 in late January, then crashed in early Februar
 STYLES = {"Producer": "GOLD", "Royalty": "GREEN", "High beta": "RED", "Developer": "PURP"}
 TONE = {"Producer": "warn", "Royalty": "gain", "High beta": "loss", "Developer": "violet"}
 FLAG = ("Over the 50-day", "GOLD")
-FOOT1 = "Gold \\$3,760: 33% off its January peak. Silver 63% off. Royalties hold the 50-day; silver miners are the weakest."
+FOOT1 = "Gold \\$3,780: 32% off its January peak. Silver 63% off. Royalties hold the 50-day; silver miners are the weakest."
 FOOT2 = "Miners move 2-3x the metal, both ways."
 L = [
 dict(n="SENIOR GOLD", s="The biggest producers", st="Producer", short="The largest gold miners.",
@@ -79,3 +79,5 @@ SITE_CAL = [("2026-12-09", "", "Fed rate decision", "Gold moves with real rates"
             (None, "FNV", "Franco-Nevada", "Royalty income", "earnings", False, "Early Mar")]
 CAL_NOTE = "Dates estimated from past timing, except the Fed."
 R = {"Mine and sell gold at the spot price": "Mine gold and get the spot price", "Often bought by producers": "Often taken over by producers"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

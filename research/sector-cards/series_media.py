@@ -3,13 +3,13 @@ def p(t, r, b=False): return (t, r, b)
 SLUG, TITLE, AFTER, PREFIX = "media-gaming", "Media, Streaming + Gaming", "travel-leisure", "Media"
 MAP_TITLE, SERIES = "MEDIA + GAMING", "MEDIA + GAMING MAP"
 DEK = "5 layers of media: streaming, music and audio, TV and news, video games, and movie theaters."
-NOTE = ("A sharp turn in the past month: DIS is +16% and at its high, SPOT 1% from its high, RBLX +46%, CHTR +53%, CMCSA +12%. NFLX is "
+NOTE = ("A sharp turn in the past month: DIS is +16% and at its high, SPOT 1% from its high, RBLX +44%, CHTR +53%, CMCSA +12%. NFLX is "
         "the outlier at -37% YTD and 7% under its 50-day. EA was taken private and Roku is no longer listed, so neither is here. "
         "Live events (LYV, TKO) sit in Travel + Leisure.")
 STYLES = {"Subscription": "GREEN", "Hit-driven": "PURP", "Legacy": "RED"}
 TONE = {"Subscription": "gain", "Ad-driven": "warn", "Hit-driven": "violet", "Legacy": "loss"}
 FLAG = ("Over the 50-day", "GOLD")
-FOOT1 = "A strong month: DIS at its high, SPOT 1% off, RBLX +46%. NFLX is the laggard at -37% YTD."
+FOOT1 = "A strong month: DIS at its high, SPOT 1% off, RBLX +44%. NFLX is the laggard at -37% YTD."
 FOOT2 = "Subscription = paid monthly  |  Hit-driven = lives on big releases"
 L = [
 dict(n="STREAMING", s="Who wins the TV screen", st="Subscription", short="Streaming video services.",
@@ -49,8 +49,8 @@ WL_SOL = [("NFLX", "Streaming"), ("DIS", "Streaming + parks"), ("SPOT", "Music")
           ("TTWO", "Games"), ("SONY", "Games"), ("IMAX", "Theaters"), ("CNK", "Theaters")]
 WL_SPC = [("SKYD", "Streaming"), ("FUBO", "Streaming"), ("WMG", "Music"), ("SIRI", "Audio"), ("CHTR", "Cable"), ("NWSA", "News"),
           ("RBLX", "Games"), ("AMC", "Theaters"), ("GENI", "Sports data")]
-WL_FOOT_SOL = ("DIS and CMCSA are 15-16% over the 50-day. SPOT is 13% over.", "NFLX is the one under: 7% below and -37% YTD.")
-WL_FOOT_SPC = ("CHTR and RBLX are 37-43% over the 50-day after huge months.", "SKYD is 15% under, FUBO 20% under.")
+WL_FOOT_SOL = ("DIS and CMCSA are 15-16% over the 50-day. SPOT is 13% over.", "NFLX is the laggard: 8% under and -37% YTD.")
+WL_FOOT_SPC = ("CHTR and RBLX are 35-44% over the 50-day after huge months.", "SKYD is 15% under, FUBO 22% under.")
 ETFS = [("XLC", "SPDR", "Communication services: META, GOOGL, NFLX, DIS.", "Core media", "NAVY"),
         ("ESPO", "VanEck", "Video game and esports companies.", "Games", "PURP"),
         ("HERO", "Global X", "Video games and esports.", "Games", "GOLD"),
@@ -73,3 +73,5 @@ SITE_CAL = [(None, "", "Holiday box office", "Theater attendance read", "event",
             (None, "RBLX", "Roblox", "Bookings", "earnings", False, "Early Feb")]
 CAL_NOTE = "All dates estimated from past timing."
 R = {"Ticket sales split with studios": "Ticket revenue split with studios", "a cut of creators' sales": "a cut of creators' earnings"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

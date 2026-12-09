@@ -9,7 +9,7 @@ NOTE = ("A split year for the farm economy. DE is +40% YTD and CF +51%, but the 
 STYLES = {"Equipment": "GOLD", "Inputs": "GREEN", "Commodity": "RED", "Food": "NAVY"}
 TONE = {"Equipment": "warn", "Inputs": "gain", "Commodity": "loss", "Food": "brand"}
 FLAG = ("Over the 50-day", "GOLD")
-FOOT1 = "DE +40% and CF +51% YTD, but the last 3 months turned: ADM, BG, AGCO down 23-29%. TSN is the uptrend."
+FOOT1 = "DE +40% and CF +50% YTD, but the last 3 months turned: ADM, BG, AGCO down 23-29%. TSN is the uptrend."
 FOOT2 = "Crop prices drive farm income, and farm income drives every layer."
 L = [
 dict(n="FARM EQUIPMENT", s="Tractors and combines", st="Equipment", short="Tractors, combines and irrigation.",
@@ -23,7 +23,7 @@ dict(n="CROP INPUTS", s="Fertilizer and crop chemicals", st="Inputs", short="Fer
  how=["Nitrogen made from natural gas (CF)", "Potash and phosphate mines (NTR, MOS)", "Crop chemicals by the acre (FMC)"],
  solid=[p("CF", "CF Industries: nitrogen, +51% YTD"), p("NTR", "Nutrien: potash + retail"), p("MOS", "Mosaic: phosphate")], spec=[p("FMC", "FMC: -73% YTD"), p("IPI", "Intrepid Potash")],
  cat=["Spring planting orders", "Corn acres outlook"], risk=["Cheap gas abroad", "FMC debt and dividend cut"],
- read="CF and MOS sit near the 50-day. FMC is 35% under.", next="Mid-Feb: CF, NTR, MOS earnings (est.)"),
+ read="CF and MOS sit near the 50-day. FMC is 37% under.", next="Mid-Feb: CF, NTR, MOS earnings (est.)"),
 dict(n="GRAIN TRADERS", s="Buy, store, ship, crush", st="Commodity", short="Companies that move and process grain.",
  what="Global grain merchants that store, ship and crush crops into oil and feed. Margins depend on crop flows and biofuel rules.",
  how=["Margin on moving and processing grain", "Soybean crushing for oil and meal", "Biofuel rules drive demand"],
@@ -41,8 +41,8 @@ EXTRA = {"crop-inputs": {"solid": [("CTVA", "Corteva: seeds + chemicals (split t
 WL_SOL = [("DE", "Equipment"), ("CNH", "Equipment"), ("CF", "Fertilizer"), ("NTR", "Fertilizer"), ("MOS", "Fertilizer"), ("ADM", "Grain"),
           ("BG", "Grain"), ("TSN", "Protein")]
 WL_SPC = [("AGCO", "Equipment"), ("LNN", "Irrigation"), ("FMC", "Crop chemicals"), ("IPI", "Potash"), ("ANDE", "Grain"), ("CALM", "Eggs"), ("SMG", "Lawn + garden")]
-WL_FOOT_SOL = ("Only TSN is clearly over the 50-day. DE, CF and MOS sit near it.", "ADM is 13% under, BG 10%. Wait for grain names to base.")
-WL_FOOT_SPC = ("FMC is 35% under the 50-day and ANDE 26%.", "CALM and SMG sit 2-3% over it.")
+WL_FOOT_SOL = ("Only TSN is clearly over the 50-day. DE, CF and MOS sit near it.", "ADM is 13% under, BG 11%. Wait for grain names to base.")
+WL_FOOT_SPC = ("FMC is 37% under the 50-day and ANDE 26%.", "CALM and SMG sit 1-2% over it.")
 ETFS = [("MOO", "VanEck", "Agribusiness: DE, ZTS, NTR, ADM.", "Core ag", "NAVY"),
         ("DBA", "Invesco", "Ag futures: corn, soybeans, sugar, cattle.", "Crop prices", "GOLD"),
         ("VEGI", "iShares", "Ag producers and equipment.", "Ag stocks", "GREEN"),
@@ -65,3 +65,5 @@ SITE_CAL = [(None, "", "USDA WASDE crop report", "Monthly supply and demand", "d
             (None, "", "USDA Ag Outlook Forum", "2027 planted acres", "event", False, "Late Feb")]
 CAL_NOTE = "Dates estimated from past timing."
 R = {"Buy, store, ship, crush": "Store, ship, crush", "Farmers replace equipment": "Farmers replace equipment", "Margin on moving and processing grain": "Margin on moving and processing grain"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

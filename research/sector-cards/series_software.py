@@ -84,15 +84,15 @@ WL_SOL = [("CRM", "Front office"), ("HUBS", "Front office"), ("NOW", "IT workflo
 WL_SPC = [("FRSH", "Front office"), ("MNDY", "IT workflow"), ("ASAN", "IT workflow"), ("PATH", "Automation"), ("BILL", "Spend"),
           ("FIG", "Design"), ("U", "Game engine"), ("ESTC", "Search"), ("DT", "Observability"), ("FROG", "DevOps"), ("PCOR", "Vertical"),
           ("GWRE", "Vertical"), ("IOT", "Vertical"), ("BOX", "Docs"), ("RNG", "Comms"), ("TWLO", "Comms"), ("ZM", "Comms"), ("CDNS", "Chip design")]
-WL_FOOT_SOL = ("Two markets: PAYC, PCTY, TYL and MANH are 6-12% over the 50-day.", "NOW is 27% under, ORCL 22%, MDB 21%. Wait for a base before touching them.")
-WL_FOOT_SPC = ("FROG, BOX and BILL are 16-19% over the 50-day. Extended.", "MNDY and PATH are 18-19% under. Falling knives until they base.")
+WL_FOOT_SOL = ("Two markets: PAYC, PCTY, TYL and MANH are 6-11% over the 50-day.", "NOW is 26% under, ORCL 22%, MDB 20%. Wait for a base before touching them.")
+WL_FOOT_SPC = ("FROG, BOX and BILL are 18-19% over the 50-day. Extended.", "MNDY and PATH are 19% under. Falling knives until they base.")
 ETFS = [("IGV", "iShares", "Large software: MSFT, ORCL, CRM, NOW, PLTR.", "Core software", "NAVY"),
         ("XSW", "SPDR", "Equal-weight software, more mid caps.", "Breadth", "GOLD"),
         ("WCLD", "WisdomTree", "Equal-weight cloud SaaS.", "Pure SaaS", "GREEN"),
         ("SKYY", "First Trust", "Cloud infrastructure and software.", "Cloud", "BLUE"),
         ("CLOU", "Global X", "Cloud software and services.", "Cloud SaaS", "PURP")]
 SHELF = "Leveraged software ETFs: trade only, never hold"
-ETF_FOOT = ("XSW (equal weight) is 3% over its 50-day. IGV is 1.5% under.", "Equal weight beat the big names this year: the giants dragged.")
+ETF_FOOT = ("XSW (equal weight) is 3% over its 50-day. IGV is 1% under.", "Equal weight beat the big names this year: the giants dragged.")
 CAL_SUB = "Software earnings that set the tone, Dec 2026 to Mar 2027"
 CAL_SECTIONS = [("THIS MONTH", [("Mid-Dec", "ORCL", "AI cloud backlog and debt", False), ("Mid-Dec", "ADBE", "AI credits vs AI rivals", False)]),
                 ("JANUARY 2027", [("Late Jan", "NOW", "AI agent pricing; sets the tone", False), ("Late Jan", "SAP  MANH", "ERP and supply chain", False),
@@ -117,3 +117,5 @@ SITE_CAL = [(None, "ORCL", "Oracle", "AI cloud backlog and debt", "earnings", Fa
             (None, "DOCU", "DocuSign", "AI agreements", "earnings", False, "Early Mar")]
 CAL_NOTE = "All software earnings dates here are estimated from past timing."
 R = {"Sell more modules": "Add more modules", "Sell IP blocks": "License IP blocks"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

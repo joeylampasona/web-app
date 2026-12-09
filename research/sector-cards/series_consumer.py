@@ -3,13 +3,13 @@ def p(t, r, b=False): return (t, r, b)
 SLUG, TITLE, AFTER, PREFIX = "consumer-internet", "Consumer Internet + E-commerce", "software", "ConsumerNet"
 MAP_TITLE, SERIES = "CONSUMER INTERNET", "CONSUMER INTERNET MAP"
 DEK = "7 layers of the online consumer: marketplaces, commerce software, delivery, social ads, ad tech, subscriptions, and online autos and homes."
-NOTE = ("A flat year for the group: FDN is about unchanged YTD. The spread inside it is wide. CART, MTCH and ETSY are up 26-45% YTD, while "
+NOTE = ("A flat year for the group: FDN is about unchanged YTD. The spread inside it is wide. CART, MTCH and ETSY are up 25-44% YTD, while "
         "RDDT (-59%), TTD (-60%) and Z (-56%) collapsed. APP and TTD bounced 20% in the past month. Online travel sits in Travel + Leisure, "
         "China's platforms in China + EM ADRs.")
 STYLES = {"Platform": "NAVY", "Ad-driven": "GOLD", "Transaction": "GREEN", "Turnaround": "RED"}
 TONE = {"Platform": "brand", "Ad-driven": "warn", "Transaction": "gain", "Turnaround": "loss"}
 FLAG = ("Over the 50-day", "GOLD")
-FOOT1 = "FDN is flat YTD, but the spread is wide: CART, MTCH, ETSY up 26-45%; RDDT, TTD, Z down 56-60%."
+FOOT1 = "FDN is flat YTD, but the spread is wide: CART, MTCH, ETSY up 25-44%; RDDT, TTD, Z down 56-60%."
 FOOT2 = "Ad-driven names swing hardest. Transaction names track spending."
 L = [
 dict(n="MARKETPLACES", s="Where people shop online", st="Platform", short="Online stores and marketplaces.",
@@ -36,7 +36,7 @@ dict(n="SOCIAL + SEARCH ADS", s="Attention, sold by the click", st="Ad-driven", 
  how=["Sell ads against time spent", "AI targeting lifts ad prices", "Search ads on every query"],
  solid=[p("META", "Meta: Facebook, Instagram"), p("GOOGL", "Alphabet: Google Search, YouTube")], spec=[p("PINS", "Pinterest"), p("SNAP", "Snap"), p("RDDT", "Reddit: -59% YTD")],
  cat=["Late-Jan earnings", "AI ad tools lift prices"], risk=["AI chat replaces search", "RDDT 20% under the 50-day"],
- read="META sits on the 50-day. GOOGL is 7% under. RDDT is 20% under.", next="Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)"),
+ read="META sits on the 50-day. GOOGL is 7% under. RDDT is 19% under.", next="Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)"),
 dict(n="AD TECH", s="The pipes ads run through", st="Ad-driven", hot=True, short="Software that buys and places ads.",
  what="Software that buys ads for brands and places them across apps, sites and TV. Paid as a cut of the ad spend.",
  how=["Take a cut of every ad dollar", "AI picks which ad wins", "Grow with connected TV"],
@@ -64,8 +64,8 @@ WL_SOL = [("AMZN", "Marketplace"), ("MELI", "Marketplace"), ("EBAY", "Marketplac
 WL_SPC = [("ETSY", "Marketplace"), ("CPNG", "Marketplace"), ("W", "Marketplace"), ("CHWY", "Pets"), ("GLBE", "Cross-border"),
           ("CART", "Groceries"), ("LYFT", "Rides"), ("PINS", "Social ads"), ("SNAP", "Social ads"), ("RDDT", "Social ads"),
           ("BMBL", "Dating"), ("CSGP", "Real estate data")]
-WL_FOOT_SOL = ("APP is 31% over the 50-day after a 20% month. Too stretched to chase.", "AMZN and META sit near the 50-day. UBER and MELI are 8-11% under.")
-WL_FOOT_SPC = ("CPNG and BMBL are 13-14% over the 50-day.", "RDDT is 20% under and -59% YTD. W is 13% under.")
+WL_FOOT_SOL = ("APP is 33% over the 50-day after a 22% month. Too stretched to chase.", "AMZN and META sit near the 50-day. UBER and MELI are 8-10% under.")
+WL_FOOT_SPC = ("CPNG and BMBL are 13-15% over the 50-day.", "RDDT is 19% under and -58% YTD. W is 13% under.")
 ETFS = [("FDN", "First Trust", "US internet leaders: AMZN, META, GOOGL.", "Core internet", "NAVY"),
         ("ONLN", "ProShares", "Online retail: AMZN, BABA, CPNG, EBAY.", "E-commerce", "GOLD"),
         ("IBUY", "Amplify", "Equal-weight online retail.", "Breadth", "GREEN"),
@@ -95,3 +95,5 @@ R = {"Take a cut of every sale": "Take a cut of every order", "Sell ads to selle
      "The pipes ads run through": "The pipes ads run through", "Paid as a cut of the ad spend": "Paid as a cut of the ad spend",
      "Tariffs hit small sellers": "Tariffs hit small merchants", "seller fees": "merchant fees", "Big-ticket buys, online": "Big-ticket purchases, online",
      "Shoppers trading down": "Shoppers trading down", "Take a cut of every ad dollar": "Take a cut of every ad dollar", "AI picks which ad wins": "AI picks which ad wins"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

@@ -10,7 +10,7 @@ NOTE = ("Picked on Dec 8 from the Russell 2000's best three-month moves among co
 STYLES = {"Momentum": "GREEN", "Binary": "PURP", "Comeback": "GOLD", "Cyclical": "NAVY"}
 TONE = {"Momentum": "gain", "Binary": "violet", "Comeback": "warn", "Cyclical": "brand"}
 FLAG = ("Within 3% of highs", "GOLD")
-FOOT1 = "IWM -8% in 3 months, under its 50-day. Its leaders are 10-40% over theirs. Narrow leadership."
+FOOT1 = "IWM -8% in 3 months, under its 50-day. Its leaders are mostly 10-40% over theirs. Narrow leadership."
 FOOT2 = "Extended names pull back: wait for a base."
 L = [
 dict(n="SOFTWARE + CYBER", s="Small-cap tech leaders", st="Momentum", hot=True, short="Security and app software on the move.",
@@ -53,8 +53,8 @@ WL_SOL = [("TENB", "Cyber"), ("QLYS", "Cyber"), ("BOX", "Software"), ("XERS", "B
 WL_SPC = [("ATEN", "Networking"), ("BRZE", "Software"), ("AMPL", "Software"), ("KOD", "Biotech"), ("REPL", "Biotech"), ("VRDN", "Biotech"),
           ("VCEL", "Medtech"), ("AXGN", "Medtech"), ("PGNY", "Benefits"), ("BMBL", "Dating"), ("FOSL", "Watches"), ("BRBR", "Supplements"),
           ("VIA", "Transit tech"), ("UPBD", "Lease-to-own"), ("OPRT", "Lending")]
-WL_FOOT_SOL = ("Every one is over the 50-day; TENB is 31% over, TGLS 31%.", "RXO (5%) and FIGS (11%) are the least stretched.")
-WL_FOOT_SPC = ("BRBR is 59% over the 50-day, VRDN 44%, REPL 40%. Stretched.", "VIA (10%) and OPRT (8%) are closest to the 50-day.")
+WL_FOOT_SOL = ("Every one is over the 50-day; TENB is 31% over, TGLS 32%.", "RXO (5%) and FIGS (11%) are the least stretched.")
+WL_FOOT_SPC = ("BRBR is 60% over the 50-day, VRDN 43%, REPL 41%. Stretched.", "VIA (10%) and OPRT (9%) are closest to the 50-day.")
 ETFS = [("IWM", "iShares", "The Russell 2000: 2,000 small caps.", "Core small caps", "NAVY"),
         ("IJR", "iShares", "S&P 600: small caps with profits.", "Quality small", "GREEN"),
         ("IWO", "iShares", "Russell 2000 growth.", "Small growth", "PURP"),
@@ -73,3 +73,5 @@ SITE_CAL = [("2026-12-09", "", "Fed rate decision", "Small caps feel rates most"
             (None, "GKOS", "Glaukos", "Eye devices", "earnings", False, "Late Feb")]
 CAL_NOTE = "Earnings dates estimated from past timing. The list was picked on Dec 8; the numbers update nightly."
 R = {"Short covering": "Short covering", "Xeris: selling drugs, +135% YTD": "Xeris: drugs on market, +135% YTD"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

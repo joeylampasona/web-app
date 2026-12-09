@@ -61,8 +61,8 @@ WL_SOL = [("ASML", "Lithography"), ("AMAT", "Deposition"), ("LRCX", "Etch"), ("K
 WL_SPC = [("PLAB", "Photomasks"), ("ACMR", "Cleaning"), ("VECO", "Deposition"), ("NVMI", "Metrology"), ("ONTO", "Inspection"), ("CAMT", "Inspection"),
           ("FORM", "Probe cards"), ("AEHR", "Burn-in"), ("COHU", "Test"), ("UCTT", "Subsystems"), ("ICHR", "Subsystems"), ("AXTI", "Wafers"),
           ("KLIC", "Bonding"), ("ASYS", "Packaging tools")]
-WL_FOOT_SOL = ("All ten are under the 50-day. ENTG (1%) is the only one near it.", "LRCX is 23% under, TER 26%. No base yet: wait for one.")
-WL_FOOT_SPC = ("NVMI (2% under) holds up best. VECO and PLAB are 10% under.", "ICHR, AXTI, UCTT and AEHR are 32-36% under.")
+WL_FOOT_SOL = ("All ten are under the 50-day. ENTG (1%) is the only one near it.", "LRCX is 23% under, TER 25%. No base yet: wait for one.")
+WL_FOOT_SPC = ("NVMI (2% under) holds up best. VECO and PLAB are 9-10% under.", "ICHR, AXTI, UCTT and AEHR are 32-36% under.")
 ETFS = [("SMH", "VanEck", "Top chipmakers: NVDA, TSM, AVGO, ASML.", "Core semis", "NAVY"),
         ("SOXX", "iShares", "30 US-listed chip companies.", "Broad semis", "GOLD"),
         ("PSI", "Invesco", "Chip and equipment momentum.", "Equipment tilt", "RED"),
@@ -83,3 +83,5 @@ SITE_CAL = [(None, "TSM", "TSMC 2027 capex", "Sets equipment budgets", "earnings
             (None, "AMAT", "Applied Materials", "Deposition demand", "earnings", False, "Mid-Feb")]
 CAL_NOTE = "All dates estimated from past timing."
 R = {"Tools sold per fab build-out": "Tools shipped per fab build-out", "Sell parts to AMAT, LRCX and others": "Parts for AMAT, LRCX and others"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

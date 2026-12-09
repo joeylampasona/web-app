@@ -4,7 +4,7 @@ from engine import _fig,_box,_w
 from matplotlib.patches import FancyBboxPatch
 from oilgas_data import OG
 D.update({k:v for k,v in OG.items() if v[0] is not None})
-N="Prices: Mon Dec 7 close."
+N="Prices: Tue Dec 8 close."
 sol=[("XOM","Integrated major"),("CVX","Integrated major"),("SHEL","Integrated major"),("COP","Shale E&P"),("EOG","Shale E&P"),("FANG","Permian E&P"),
      ("SLB","Oilfield services"),("HAL","Fracking services"),("BKR","Equipment + LNG"),("FTI","Subsea"),("MPC","Refiner"),("VLO","Refiner"),
      ("PSX","Refiner + midstream"),("EPD","Midstream"),("TRGP","Permian NGLs"),("OKE","NGLs + pipelines"),("SU","Oil sands"),("CNQ","Oil sands"),
@@ -14,9 +14,9 @@ spc=[("BP","Major turnaround"),("TTE","Integrated major"),("OXY","Permian + debt
      ("PBF","Refiner"),("PARR","Refiner"),("KNTK","Permian gas"),("MPLX","Midstream yield"),("CVE","Oil sands"),("PBR","Brazil, state-run"),
      ("VIST","Argentina shale"),("TPL","Royalties + land")]
 watchlist("OIL + GAS WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Only midstream holds the 50-day. Majors and COP/EOG are 1-4% under.","Crude -11% in a month. Wait for oil to stop falling before adding E&Ps."),"oilgas/OilGas_Watchlist_Solid.png",note=N)
+  ("Only midstream holds the 50-day. Majors and COP/EOG sit 0-4% under.","Crude -9% in a month. Wait for oil to stop falling before adding E&Ps."),"oilgas/OilGas_Watchlist_Solid.png",note=N)
 watchlist("OIL + GAS WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("KNTK is the only spec name over the 50-day. TTE and PTEN sit on it.","Refiners and LatAm names are 11-20% under. Let them base first."),"oilgas/OilGas_Watchlist_Spec.png",note=N)
+  ("Only KNTK (9%), MPLX (3%) and TDW (1%) are over the 50-day.","Refiners and LatAm names are 14-20% under. Let them base first."),"oilgas/OilGas_Watchlist_Spec.png",note=N)
 etf_card("OIL + GAS ETFs","Ways to own oil and gas",
  [("XLE","SPDR","S&P 500 energy: XOM, CVX, COP, heavy on majors.","Core energy",NAVY),
   ("XOP","SPDR","Equal-weight oil and gas producers.","Oil price beta",GOLD),
@@ -24,7 +24,7 @@ etf_card("OIL + GAS ETFs","Ways to own oil and gas",
   ("AMLP","Alerian","Midstream MLPs: EPD, MPLX, WES.","Income",GREEN),
   ("USO","US Commodity","WTI crude futures, no stocks.","Crude itself",BLUE)],
  "ERX / GUSH (2x energy: trade only, never hold)",
- ("XLE is 3% under its 50-day. XOP is 8% under with an RSI of 40.","USO is +98% YTD but -9% in a month. Midstream (AMLP) pays you to wait."),"oilgas/OilGas_ETFs.png",note=N)
+ ("XLE is 3% under its 50-day. XOP is 8% under with an RSI of 39.","USO is +100% YTD but -8% in a month. Midstream (AMLP) pays you to wait."),"oilgas/OilGas_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"OIL + GAS CATALYST CALENDAR",fontsize=13.5,weight="bold",color=INK)
 T(0.05,0.931,"Supply reports and the earnings that move energy, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

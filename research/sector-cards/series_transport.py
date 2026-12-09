@@ -56,8 +56,8 @@ WL_SOL = [("UNP", "Railroad"), ("CSX", "Railroad"), ("CP", "Railroad"), ("ODFL",
 WL_SPC = [("NSC", "Railroad"), ("CNI", "Railroad"), ("SAIA", "LTL"), ("KNX", "Truckload"), ("WERN", "Truckload"), ("HUBG", "Intermodal"),
           ("CHRW", "Broker"), ("RXO", "Broker"), ("GXO", "Warehouses"), ("ZIM", "Container"), ("KEX", "Barges"), ("STNG", "Tanker"),
           ("TNK", "Tanker"), ("TRMD", "Tanker"), ("GNK", "Dry bulk"), ("FLNG", "LNG ships")]
-WL_FOOT_SOL = ("UPS is 9% over the 50-day, XPO 7%. Rails all sit 1-2% over.", "ODFL is 2% under, MATX 7%. Tankers sit at their 50-day after a big year.")
-WL_FOOT_SPC = ("GXO is 13% over the 50-day, ZIM 10% and at its high.", "HUBG is 19% under, FLNG 14%, WERN 12%.")
+WL_FOOT_SOL = ("UPS is 9% over the 50-day, XPO 8%. Rails all sit 0-2% over.", "ODFL is 2% under, MATX 7%. Tankers sit at their 50-day after a big year.")
+WL_FOOT_SPC = ("GXO is 12% over the 50-day, ZIM 10% and at its high.", "HUBG is 19% under, FLNG 14%, WERN 12%.")
 ETFS = [("IYT", "iShares", "US transports: UNP, UBER, UPS, FDX.", "Core transports", "NAVY"),
         ("XTN", "SPDR", "Equal-weight transportation.", "Breadth", "GOLD"),
         ("BOAT", "SonicShares", "Global shipping companies.", "Shipping", "PURP"),
@@ -80,3 +80,5 @@ SITE_CAL = [(None, "FDX", "FedEx", "Peak season read", "earnings", False, "Mid-D
             (None, "FRO", "Frontline", "Tanker rates", "earnings", False, "Late Feb")]
 CAL_NOTE = "All dates estimated from past timing."
 R = {}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

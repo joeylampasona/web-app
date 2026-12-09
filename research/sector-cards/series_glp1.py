@@ -9,7 +9,7 @@ NOTE = ("Lilly won 2026: its pill Foundayo was approved Apr 1, and LLY is +33% Y
 STYLES = {"Leader": "NAVY", "Pipeline": "PURP", "Picks + shovels": "GREEN", "Said to lose": "RED"}
 TONE = {"Leader": "brand", "Pipeline": "violet", "Picks + shovels": "gain", "Said to lose": "loss"}
 FLAG = ("Within 5% of highs", "GOLD")
-FOOT1 = "LLY +33% YTD, NVO -20%. HIMS -45% in a month. Snack makers and RMD shrugged off the threat."
+FOOT1 = "LLY +32% YTD, NVO -21%. HIMS -45% in a month. Snack makers and RMD shrugged off the threat."
 FOOT2 = "Picks + shovels = paid on volume, whoever's drug wins."
 L = [
 dict(n="THE LEADERS", s="Lilly vs Novo", st="Leader", hot=True, short="The two companies that own the market.",
@@ -24,7 +24,7 @@ dict(n="NEXT-GEN PIPELINE", s="Who is third", st="Pipeline", short="Drugs aiming
  how=["Trial data drives the stock", "Partnership or buyout by big pharma", "Approval years away for most"],
  solid=[p("AMGN", "Amgen: MariTide monthly shot")], spec=[p("VKTX", "Viking: shot + pill", True), p("RYTM", "Rhythm: rare obesity"), p("GPCR", "Structure: pill, -74% YTD", True)],
  cat=["Trial readouts", "Buyouts by big pharma"], risk=["Failed or messy data", "GPCR and ALT down 61-74% YTD"],
- read="AMGN is 1% from its high. RYTM is 17% over the 50-day. GPCR is 15% under.", next="Data readouts through 2027 (dates vary)"),
+ read="AMGN is 1% from its high. RYTM is 19% over the 50-day. GPCR is 15% under.", next="Data readouts through 2027 (dates vary)"),
 dict(n="TELEHEALTH", s="Cash-pay weight loss", st="Said to lose", short="Online clinics prescribing GLP-1s.",
  what="Online clinics that prescribe weight-loss drugs for cash. Copycat compounded drugs built the business; the FDA is now closing that door.",
  how=["Monthly subscriptions", "Compounded or branded drugs", "Cross-sell other treatments"],
@@ -51,8 +51,8 @@ WL_SOL = [("LLY", "Leader"), ("NVO", "Leader"), ("AMGN", "Pipeline"), ("TMO", "S
           ("MDLZ", "Snacks"), ("HSY", "Snacks"), ("RMD", "Sleep apnea")]
 WL_SPC = [("VKTX", "Pipeline"), ("RYTM", "Pipeline"), ("GPCR", "Pipeline"), ("ALT", "Pipeline"), ("HIMS", "Telehealth"), ("KHC", "Food"),
           ("CAG", "Food"), ("PLNT", "Gyms")]
-WL_FOOT_SOL = ("LLY, AMGN, TMO and BDX are 4-8% over the 50-day and near highs.", "WST is the only one under: 6% below.")
-WL_FOOT_SPC = ("RYTM is 17% over the 50-day. VKTX is 9% over after a 19% month.", "HIMS is 39% under, ALT 31%. Binary names: size small.")
+WL_FOOT_SOL = ("LLY, AMGN, TMO and BDX are 4-8% over the 50-day and near highs.", "WST is the only one under: 7% below.")
+WL_FOOT_SPC = ("RYTM is 19% over the 50-day. VKTX is 9% over after a 20% month.", "HIMS is 39% under, ALT 30%. Binary names: size small.")
 ETFS = [("XLV", "SPDR", "Health care: LLY, JNJ, ABBV, UNH.", "Core health care", "NAVY"),
         ("IBB", "iShares", "Large biotech: AMGN, VRTX, GILD.", "Large biotech", "GREEN"),
         ("XBI", "SPDR", "Equal-weight biotech, more small caps.", "Pipeline bets", "PURP"),
@@ -73,3 +73,5 @@ SITE_CAL = [(None, "LLY", "JPM Healthcare Conference", "2027 outlooks", "event",
             (None, "HIMS", "Hims & Hers", "After the FDA move", "earnings", False, "Late Feb")]
 CAL_NOTE = "All dates estimated from past timing. Trial readout dates vary."
 R = {"Buyouts by big pharma": "Takeovers by big pharma", "Cross-sell other treatments": "Add other treatments", "Partnership or buyout by big pharma": "Partnership or takeover by big pharma", "sell nearly all GLP-1 drugs": "make nearly all GLP-1 drugs", "were sold off when": "fell when"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

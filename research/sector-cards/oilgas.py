@@ -52,7 +52,7 @@ dict(n="MINERALS + ROYALTIES",s="Own the land, not the rigs",st="Spec",short="Ro
  read="VNOM sits on its 50-day. TPL is 12% under and half its high.",next="Early Feb: VNOM (est.)  |  Mid-Feb: TPL (est.)"),
 ]
 cfg=dict(layers=L,styles=S,series="OIL + GAS MAP",map_title="OIL + GAS",flag=("Catalyst within 60 days",GOLD),
- map_foot1="War sent WTI to \\$119. It is \\$81 now, -11% in a month on glut fears. Midstream is the strong corner.",map_foot2="Major = cushioned  |  Oil beta = moves with crude  |  Toll road = paid on volume")
+ map_foot1="War sent WTI to \\$119. It is \\$82 now, -9% in a month on glut fears. Midstream is the strong corner.",map_foot2="Major = cushioned  |  Oil beta = moves with crude  |  Toll road = paid on volume")
 if __name__=="__main__":
     import os; os.makedirs("oilgas",exist_ok=True)
     build_map(cfg,"oilgas/OilGas_Map.png")

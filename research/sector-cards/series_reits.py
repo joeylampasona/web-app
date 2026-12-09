@@ -98,3 +98,5 @@ SITE_CAL = [("2026-12-09", "", "Fed rate decision", "REITs move with rates", "ev
             (None, "AMT", "American Tower", "Carrier leasing", "earnings", False, "Late Feb")]
 CAL_NOTE = "Earnings dates estimated from past timing."
 R = {}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

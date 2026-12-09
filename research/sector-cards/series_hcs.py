@@ -59,14 +59,14 @@ WL_SPC = [("CVS", "Insurer + pharmacy"), ("CNC", "Medicaid plans"), ("OSCR", "AC
           ("CYH", "Hospitals"), ("ENSG", "Nursing homes"), ("ACHC", "Behavioral"), ("DVA", "Dialysis"), ("OPCH", "Home infusion"),
           ("DOCS", "Doctor network"), ("WAY", "Billing")]
 WL_FOOT_SOL = ("Labs and distributors lead: LH 10% over the 50-day, DGX 9%, COR 8%.", "Insurers are under it: ELV 7%, CI 7%, UNH 6%.")
-WL_FOOT_SPC = ("ENSG and ACHC are 8% over the 50-day.", "CYH is 52% under, OSCR 18%, ALHC 15%. Policy-driven: size small.")
+WL_FOOT_SPC = ("ENSG and ACHC are 8% over the 50-day.", "CYH is 53% under, OSCR 17%, ALHC 15%. Policy-driven: size small.")
 ETFS = [("XLV", "SPDR", "All of health care: LLY, UNH, JNJ.", "Broad health", "NAVY"),
         ("IHF", "iShares", "Providers and insurers: UNH, ELV, CVS.", "Services", "RED"),
         ("XHS", "SPDR", "Equal-weight providers and services.", "Breadth", "GREEN"),
         ("IHI", "iShares", "Medical devices (see Medtech).", "Devices", "GOLD"),
         ("XBI", "SPDR", "Equal-weight biotech.", "Biotech", "PURP")]
 SHELF = "Leveraged health care ETFs: trade only, never hold"
-ETF_FOOT = ("XHS (equal weight) is +33% YTD and over its 50-day.", "IHF, heavy on insurers, is 2% under it.")
+ETF_FOOT = ("XHS (equal weight) is +34% YTD and over its 50-day.", "IHF, heavy on insurers, is 2% under it.")
 CAL_SUB = "Policy dates and earnings, Dec 2026 to Apr 2027"
 CAL_SECTIONS = [("JANUARY 2027", [("Mid-Jan", "UNH", "Opens health earnings", False), ("Mid-Jan", "", "ACA enrollment totals", False),
                                   ("Late Jan", "ELV  CI  CVS  HCA", "Insurers and hospitals", False)]),
@@ -84,3 +84,5 @@ SITE_CAL = [(None, "UNH", "UnitedHealth", "Opens health earnings", "earnings", F
             (None, "", "CMS final rate notice", "Final 2027 Medicare Advantage rates", "event", False, "Early Apr")]
 CAL_NOTE = "All dates estimated from past timing."
 R = {}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

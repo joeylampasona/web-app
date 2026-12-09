@@ -3,13 +3,13 @@ def p(t, r, b=False): return (t, r, b)
 SLUG, TITLE, AFTER, PREFIX = "brands-restaurants", "Brands, Apparel + Restaurants", "autos-evs", "Brands"
 MAP_TITLE, SERIES = "BRANDS + RESTAURANTS", "BRANDS + RESTAURANTS MAP"
 DEK = "6 layers of consumer brands: athletic and footwear, fashion and luxury, beauty, fast casual, quick service, and sit-down dining and coffee."
-NOTE = ("Two different years. Athletic brands were crushed: LULU -54% YTD, NKE -47%, ONON -35%, DECK -27%. Restaurants did the opposite: "
+NOTE = ("Two different years. Athletic brands were crushed: LULU -54% YTD, NKE -46%, ONON -35%, DECK -27%. Restaurants did the opposite: "
         "every restaurant in the series except BROS is over its 50-day, and YUM, QSR, DRI and SBUX are within 3% of their highs. "
         "CROX (+83%) and ELF (+58%) were the standout brands.")
 STYLES = {"Brand": "NAVY", "Traffic": "GREEN", "Trend-driven": "PURP", "Turnaround": "RED"}
 TONE = {"Brand": "brand", "Traffic": "gain", "Trend-driven": "violet", "Turnaround": "loss"}
 FLAG = ("Over the 50-day", "GOLD")
-FOOT1 = "Athletic brands crushed (LULU -54%, NKE -47%). Restaurants nearly all over the 50-day."
+FOOT1 = "Athletic brands crushed (LULU -54%, NKE -46%). Restaurants nearly all over the 50-day."
 FOOT2 = "Brand = pricing power  |  Traffic = lives on visits  |  Trend-driven = rides what is hot"
 L = [
 dict(n="ATHLETIC + FOOTWEAR", s="Sneakers and activewear", st="Turnaround", short="Sportswear and shoe brands.",
@@ -56,8 +56,8 @@ WL_SOL = [("NKE", "Athletic"), ("LULU", "Athletic"), ("DECK", "Footwear"), ("RL"
 WL_SPC = [("ONON", "Running"), ("CROX", "Footwear"), ("BIRK", "Footwear"), ("UAA", "Athletic"), ("LEVI", "Denim"), ("VFC", "Outdoor"),
           ("CPRI", "Handbags"), ("ELF", "Beauty"), ("CAVA", "Fast casual"), ("SG", "Fast casual"), ("SHAK", "Burgers"), ("DPZ", "Pizza"),
           ("WING", "Chicken"), ("BROS", "Coffee")]
-WL_FOOT_SOL = ("Restaurants and beauty hold the 50-day: CMG is 14% over, MCD 9%.", "NKE, LULU and DECK are 5-9% under. Let them base before touching.")
-WL_FOOT_SPC = ("SG is 20% over the 50-day, CROX 12%, WING 12%.", "ONON, BIRK and BROS are 6-8% under.")
+WL_FOOT_SOL = ("Restaurants and beauty hold the 50-day: CMG is 14% over, MCD 9%.", "NKE, LULU and DECK are 6-9% under. Let them base before touching.")
+WL_FOOT_SPC = ("SG is 20% over the 50-day, CROX 12%, WING 11%.", "ONON, BIRK and BROS are 4-7% under.")
 ETFS = [("XRT", "SPDR", "Equal-weight retail.", "Broad retail", "NAVY"),
         ("XLY", "SPDR", "Consumer discretionary: AMZN, TSLA, MCD.", "Big consumer", "GOLD"),
         ("PEJ", "Invesco", "Leisure: restaurants, hotels, events.", "Restaurants", "GREEN"),
@@ -79,3 +79,5 @@ SITE_CAL = [(None, "NKE", "Nike", "Turnaround read", "earnings", False, "Mid-Dec
 CAL_NOTE = "All dates estimated from past timing."
 R = {"a small treat people keep buying": "a small treat people keep paying for", "Wholesale to stores plus own stores": "Wholesale to stores plus own stores",
      "Direct online sales carry margin": "Direct online orders carry margin", "ULTA earns on every brand's sales": "ULTA earns on every brand it carries"}
+
+NOTE_PRICES = "Prices: Tue Dec 8 close."

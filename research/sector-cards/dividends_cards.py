@@ -4,7 +4,7 @@ from engine import _fig,_box,_w
 from matplotlib.patches import FancyBboxPatch
 from div_data import DV
 D.update(DV)
-N="Prices: Mon Dec 7 close."
+N="Prices: Tue Dec 8 close."
 # Tonight's yields when refresh.py has fetched them; otherwise the yield written
 # when the series was researched, which stays in the role text below.
 import json as _j, os as _o, re as _re
@@ -26,9 +26,9 @@ spc=[("KMB","Staples, 4.7%"),("CLX","Staples, 4.4%"),("GIS","Staples, 7.3%"),("P
      ("IBM","Tech, 2.5%"),("UPS","Industrial, 5.7%"),("TGT","Retail, 2.6%"),("ARCC","BDC, 10.2%"),("AGNC","mREIT, 18.6%")]
 sol, spc = _live(sol), _live(spc)
 watchlist("DIVIDEND WATCHLIST","Solid picks: status vs the 50-day, yield in the layer column",sol,"SOLID",NAVY,
-  ("Defensives hold the 50-day: PG is 9% over, DUK 6%, VZ 7%.","MSFT is 11% under, JPM and XOM 4-5%. Those are the ones to watch for a turn."),"dividends/Dividends_Watchlist_Solid.png",note=N)
+  ("Defensives hold the 50-day: PG is 9% over, VZ 7%, DUK 5%.","MSFT is 7% under, JPM 6%, XOM 4%. Those are the ones to watch for a turn."),"dividends/Dividends_Watchlist_Solid.png",note=N)
 watchlist("DIVIDEND WATCHLIST","Speculative picks: status vs the 50-day, yield in the layer column",spc,"SPECULATIVE",PURP,
-  ("CLX is 19% over the 50-day after an 18% month. Let it rest.","AGNC is 9% under and GIS 2% under. A big yield on a falling stock is a warning."),"dividends/Dividends_Watchlist_Spec.png",note=N)
+  ("CLX is 18% over the 50-day after a 17% month. Let it rest.","AGNC is 10% under and GIS 3% under. A big yield on a falling stock is a warning."),"dividends/Dividends_Watchlist_Spec.png",note=N)
 etf_card("DIVIDEND ETFs","Ways to own dividends in one fund",
  [("SCHD","Schwab","100 quality payers: cash flow + dividend growth.","Core income",NAVY),
   ("VIG","Vanguard","Stocks with 10+ years of raises.","Dividend growth",GOLD),
