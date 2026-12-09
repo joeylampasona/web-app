@@ -1639,22 +1639,32 @@ export interface FilingEvent {
   /** The filing's own sentence, where the event was read from its text. */
   quote: string;
   url: string;
-  group?: "flags" | "executives" | "restructuring" | "offerings" | "stakes";
+  group?: FilingList;
   /** The form filed, where it is not an 8-K: 424B5, 13D and so on. */
   form?: string | null;
   /** An offering: how it is sold, its gross size and that against market value. */
   how?: string | null; amount?: number | null; pct_cap?: number | null;
   /** A large holder: per cent of the class, as of `effective`. */
   percent?: number | null;
+  /** A notice of sale made under a plan set in advance. */
+  planned?: boolean;
+  /** A lock-up: days until its estimated end; negative once past. */
+  days_left?: number;
+  /** The cross-reference: what lined up at this company, each with its date. */
+  signals?: { family: string; label: string; date: string }[];
 }
-export type FilingRow = FilingEvent & { symbol: string; name: string };
+export type FilingList = "lined_up" | "flags" | "executives" | "restructuring" | "offerings"
+  | "stakes" | "deals" | "planned" | "lockups" | "index";
+/** `also`: what else is going on at the same company, beside this row. */
+export type FilingRow = FilingEvent & { symbol: string; name: string; also?: string[] };
 export interface FilingsFile {
   as_of: string;
   days: number;
-  counts: { flags: number; executives: number; restructuring: number; week: number;
-            offerings?: number; stakes?: number };
+  counts: { flags: number; executives: number; restructuring: number; week: number }
+    & Partial<Record<FilingList, number>>;
+  /** A file from before a list existed does not carry it. */
   lists: Record<"flags" | "executives" | "restructuring", { total: number; rows: FilingRow[] }>
-    & Partial<Record<"offerings" | "stakes", { total: number; rows: FilingRow[] }>>;
+    & Partial<Record<FilingList, { total: number; rows: FilingRow[] }>>;
   labels: Record<string, string>;
   copy: { header: string; footer: string };
   gated?: boolean;

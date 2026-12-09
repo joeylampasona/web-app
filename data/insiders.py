@@ -319,6 +319,30 @@ def _synthetic(conn: sqlite3.Connection, symbols: list[str]) -> tuple[int, int]:
     return added, parsed
 
 
+def window_totals(conn: sqlite3.Connection, symbols: Iterable[str], as_of: dt.date,
+                  days: int = 30) -> dict[str, dict]:
+    """Open-market buying and selling by insiders at each company over the
+    last `days`: {symbol: {"bought", "sold", "last_buy", "last_sell"}} in
+    dollars, for the companies with any. Only P and S, as in `recent`: what
+    somebody chose to do, not a grant or shares withheld for tax."""
+    wanted = {s.upper() for s in symbols}
+    first = (as_of - dt.timedelta(days=days)).isoformat()
+    out: dict[str, dict] = {}
+    for row in conn.execute(
+            "SELECT symbol, code, SUM(COALESCE(value, 0)) AS total, MAX(traded_at) AS last"
+            " FROM insider_transactions WHERE traded_at >= ? AND traded_at <= ?"
+            " AND code IN ('P','S') GROUP BY symbol, code", (first, as_of.isoformat())):
+        if row["symbol"] not in wanted:
+            continue
+        entry = out.setdefault(row["symbol"], {"bought": 0.0, "sold": 0.0,
+                                               "last_buy": None, "last_sell": None})
+        if row["code"] == "P":
+            entry["bought"], entry["last_buy"] = float(row["total"] or 0), row["last"]
+        else:
+            entry["sold"], entry["last_sell"] = float(row["total"] or 0), row["last"]
+    return out
+
+
 def recent(conn: sqlite3.Connection, symbols: Iterable[str], days: int = 60,
            limit: int = 250) -> list[dict]:
     """Open-market decisions across the universe, newest first.

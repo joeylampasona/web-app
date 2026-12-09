@@ -1859,6 +1859,11 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
 .fl-what .badge { margin-right: 4px; }
 .fl-quote { margin-top: 4px; font-family: var(--font-prose); font-size: 14px; line-height: 1.4; }
 .fl-filed-line { display: none; }
+.fl-also { margin-top: 4px; color: var(--text-secondary); }
+.fl-signals { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 3px; }
+.fl-signals .badge { font-size: 11.5px; }
+.fl-lists { display: flex; flex-wrap: wrap; align-self: flex-start; max-width: 100%; }
+.fl-count { margin-left: 6px; font-family: var(--font-mono); font-size: 0.85em; opacity: 0.6; }
 @media (max-width: 600px) {
   .fl-filed { display: none; }
   .fl-filed-line { display: block; margin-top: 2px; }

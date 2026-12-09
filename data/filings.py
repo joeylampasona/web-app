@@ -57,6 +57,9 @@ FORMS = frozenset({
     "424B3", "424B4", "424B5", "424B7", "S-1", "S-3", "S-3ASR", "FWP",
     "SC 13D", "SC 13D/A", "SC 13G", "SCHEDULE 13D", "SCHEDULE 13D/A", "SCHEDULE 13G",
     "144",
+    # A report that will be late, and the forms a deal or a fight is made on.
+    "NT 10-K", "NT 10-Q",
+    "SC TO-T", "SC TO-I", "SC 14D9", "DEFM14A", "PREM14A", "DEFC14A", "PREC14A",
 })
 
 #: Exhibits opened per filing, and the size past which one is skipped.
@@ -254,7 +257,25 @@ ITEM_EVENTS = {
     "2.06": ("impairment", "A material write-down of an asset"),
     "2.05": ("restructuring", "Exit or restructuring costs: a closure or layoffs"),
     "3.02": ("private_sale", "Sold stock or convertibles privately, without registering the sale"),
+    "2.01": ("acquisition", "Completed buying or selling a business or major assets"),
+    "5.01": ("control", "A change in who controls the company"),
 }
+#: Forms that are news by being filed at all: form -> (kind, what it means).
+FORM_EVENTS = {
+    "NT 10-K": ("late_filing", "Told the SEC it cannot file its annual report on time"),
+    "NT 10-Q": ("late_filing", "Told the SEC it cannot file its quarterly report on time"),
+    "SC TO-I": ("issuer_tender", "Offering to buy back its own shares by tender"),
+    "SC 14D9": ("tender_response", "Told its shareholders what it makes of a tender offer for their shares"),
+    "DEFM14A": ("merger_vote", "Asked its shareholders to vote on a merger"),
+    "PREM14A": ("merger_vote", "Preparing to ask its shareholders to vote on a merger"),
+    "SC TO-T": ("tender", "A buyer has made a tender offer for its shares"),
+    "PREC14A": ("proxy_fight", "A contested shareholder vote is being prepared"),
+    "DEFC14A": ("proxy_fight", "A contested shareholder vote: proxy materials sent in a fight"),
+}
+#: Forms somebody else can file about a company. The same filing is listed
+#: under the filer too, so these are kept only when SEC's own header names
+#: the company they were logged under as the subject.
+THIRD_PARTY_FORMS = ("SC TO-T", "PREC14A", "DEFC14A")
 #: Which list on the page each kind belongs to.
 GROUPS = {
     "restatement": "flags", "auditor": "flags", "delisting": "flags", "bankruptcy": "flags",
@@ -264,10 +285,16 @@ GROUPS = {
     # Read by data/offerings.py and data/stakes.py from the same log.
     "private_sale": "offerings", "offering": "offerings",
     "stake": "stakes",
+    "late_filing": "flags",
+    "acquisition": "deals", "control": "deals", "issuer_tender": "deals", "tender": "deals",
+    "tender_response": "deals", "merger_vote": "deals", "proxy_fight": "deals",
+    # Read by data/planned.py; written by data/indexes.py.
+    "planned_sale": "planned",
+    "index_add": "index", "index_remove": "index",
 }
 LABELS = {kind: label for kind, label in ITEM_EVENTS.values()}
 #: The flags a room should hear about the night they are filed.
-URGENT = ("restatement", "delisting", "bankruptcy", "default", "auditor")
+URGENT = ("restatement", "delisting", "bankruptcy", "default", "auditor", "late_filing")
 
 
 def item_kinds(items: str) -> list[str]:
@@ -296,6 +323,95 @@ def flag_new(conn: sqlite3.Connection, today: dt.date) -> dict:
         mark_read(conn, "items", filing["accession"])
     conn.commit()
     return out
+
+
+def note_event(conn: sqlite3.Connection, key: str, kind: str, symbol: str, day: dt.date,
+               detail: dict, url: str = "", read_by: str = "list") -> bool:
+    """Keep an event that is not a filing (an index change, say) beside the
+    ones that are, so the page, the room and the alerts treat it the same.
+    `key` stands where the accession number would."""
+    added = conn.execute(
+        "INSERT OR IGNORE INTO filing_events(accession, kind, symbol, filed, accepted, detail,"
+        " quote, url, read_by) VALUES (?, ?, ?, ?, ?, ?, '', ?, ?)",
+        (key, kind, symbol.upper(), day.isoformat(), f"{day.isoformat()}T00:00:00.000Z",
+         json.dumps(detail), url, read_by))
+    return bool(added.rowcount)
+
+
+_SUBJECT = re.compile(r"SUBJECT COMPANY:.*?CENTRAL INDEX KEY:\s*(\d+)", re.DOTALL | re.IGNORECASE)
+_FILED_BY = re.compile(r"FILED BY:.*?COMPANY CONFORMED NAME:\s*([^\n<]+)", re.DOTALL | re.IGNORECASE)
+_FILER = re.compile(r"FILER:.*?CENTRAL INDEX KEY:\s*(\d+)", re.DOTALL | re.IGNORECASE)
+
+
+def header_parties(text: str) -> dict:
+    """Who a filing is about and who filed it, from SEC's header for it.
+
+    A filing one party makes about another names a "subject company" and is
+    "filed by" someone; a company's own filing names only a "filer".
+    Returns {"subject", "filer", "filed_by"}, numbers as ints, any of them
+    None when the header does not say.
+    """
+    subject, filer, by = _SUBJECT.search(text or ""), _FILER.search(text or ""), _FILED_BY.search(text or "")
+    return {"subject": int(subject.group(1)) if subject else None,
+            "filer": int(filer.group(1)) if filer else None,
+            "filed_by": " ".join(by.group(1).split())[:80] if by else None}
+
+
+def is_subject(parties: dict, cik: str) -> bool:
+    """Whether the filing is about this company: named as the subject, or,
+    where nobody is, filed by the company itself."""
+    own = int(str(cik).upper().replace("CIK", ""))
+    if parties.get("subject") is not None:
+        return parties["subject"] == own
+    return parties.get("filer") == own
+
+
+def flag_forms(conn: sqlite3.Connection, today: dt.date, *,
+               budget_seconds: float = 90, sleep=time.sleep, clock=time.monotonic,
+               session: requests.Session | None = None) -> dict:
+    """Turn logged filings into events by the form they were made on: a
+    report that will be late, a tender offer, a merger vote, a proxy fight.
+
+    A company's own forms need no request. The ones another party can file
+    are checked against SEC's header for the filing first, one small request
+    each, and dropped when they are about somebody else.
+
+    Never raises. Returns {"filings", "events", "elsewhere", "status"}.
+    """
+    out = {"filings": 0, "events": 0, "elsewhere": 0, "status": "ok"}
+    try:
+        session = session or requests.Session()
+        agent = edgar._user_agent()
+        started = clock()
+        for filing in unread(conn, "forms", FORM_EVENTS, today):
+            kind, _ = FORM_EVENTS[filing["form"]]
+            detail = {"form": filing["form"]}
+            if filing["form"] in THIRD_PARTY_FORMS:
+                if clock() - started > budget_seconds:
+                    break
+                reply = session.get(
+                    f"{folder_of(filing['cik'], filing['accession'])}/{filing['accession']}-index-headers.html",
+                    headers={"User-Agent": agent}, timeout=30)
+                sleep(edgar.REQUEST_PAUSE)
+                if reply.status_code != 200:
+                    continue                           # asked again tomorrow
+                parties = header_parties(reply.text)
+                if not is_subject(parties, filing["cik"]):
+                    out["elsewhere"] += 1
+                    mark_read(conn, "forms", filing["accession"])
+                    continue
+                if parties.get("filed_by"):
+                    detail["by"] = parties["filed_by"]
+            out["filings"] += 1
+            out["events"] += _store_event(conn, filing, kind, detail, "", "form")
+            mark_read(conn, "forms", filing["accession"])
+        conn.commit()
+        return out
+    except Exception as exc:                          # noqa: BLE001 - never the nightly
+        conn.rollback()
+        out["status"] = "down"
+        log.warning("filings by form: %s: %s", type(exc).__name__, str(exc)[:160])
+        return out
 
 
 # --------------------------------------------------------- executive changes
@@ -584,6 +700,29 @@ def unposted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS
         item["key"], item["kind"] = row["kind"], base_kind(row["kind"])
         out.append(item)
     return out
+
+
+def unalerted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS) -> list[dict]:
+    """Events nobody who starred the stock has been emailed about, oldest first."""
+    first = (today - dt.timedelta(days=days)).isoformat()
+    out = []
+    for row in conn.execute(
+            "SELECT * FROM filing_events WHERE emailed_at IS NULL AND filed >= ?"
+            " ORDER BY filed, accepted", (first,)):
+        item = dict(row)
+        try:
+            item["detail"] = json.loads(row["detail"] or "{}")
+        except ValueError:
+            item["detail"] = {}
+        item["key"], item["kind"] = row["kind"], base_kind(row["kind"])
+        out.append(item)
+    return out
+
+
+def mark_alerted(conn: sqlite3.Connection, keys: Iterable[tuple[str, str]]) -> None:
+    conn.executemany("UPDATE filing_events SET emailed_at = datetime('now')"
+                     " WHERE accession = ? AND kind = ?", list(keys))
+    conn.commit()
 
 
 def mark_posted(conn: sqlite3.Connection, keys: Iterable[tuple[str, str]]) -> None:

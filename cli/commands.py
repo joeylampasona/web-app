@@ -370,7 +370,7 @@ def cmd_catalysts(args) -> int:
     # them, stopped by the clock); the readers then work from that log, so a
     # company is asked about once however many things are looked for.
     from data import (buybacks as buybacks_mod, filings as filings_mod,
-                      offerings as offerings_mod, stakes as stakes_mod)
+                      offerings as offerings_mod, planned as planned_mod, stakes as stakes_mod)
     say = lambda m: print(f"  → {m}", flush=True)      # noqa: E731
     by_size = sorted(market.universe, key=lambda s: -(market.caps.get(s) or 0.0))
     company_names = {s: r.name for s, r in market.refs.items()}
@@ -385,6 +385,11 @@ def cmd_catalysts(args) -> int:
     print(f"  → Filings: {flagged['events']:,} flagged by item; {senior['opened']:,} of "
           f"{senior['filings']:,} officer filings opened, {senior['events']:,} senior changes.",
           flush=True)
+    # A report that will be late, a tender offer, a merger vote, a proxy fight:
+    # taken from the form a filing was made on.
+    formed = filings_mod.flag_forms(conn, dt.date.today())
+    print(f"  → Filings by form: {formed['events']:,} late reports and deals kept, "
+          f"{formed['elsewhere']:,} about another company ({formed['status']}).", flush=True)
     # The company selling stock, or its holders theirs: prospectus covers.
     sold = offerings_mod.read_new(conn, company_names, dt.date.today(), notice=say)
     print(f"  → Offerings: {sold['opened']:,} of {sold['filings']:,} prospectus supplements "
@@ -394,6 +399,11 @@ def cmd_catalysts(args) -> int:
     print(f"  → Large holders: {held['opened']:,} of {held['filings']:,} schedules opened, "
           f"{held['events']:,} stakes kept, {held['elsewhere']:,} about another company "
           f"({held['status']}).", flush=True)
+    # Insiders giving notice that they mean to sell: Form 144.
+    notices = planned_mod.read_new(conn, dt.date.today(), notice=say)
+    print(f"  → Planned sales: {notices['opened']:,} of {notices['filings']:,} notices opened, "
+          f"{notices['events']:,} kept, {notices['small']:,} too small, "
+          f"{notices['elsewhere']:,} about another company ({notices['status']}).", flush=True)
     # A buyback newly authorised or enlarged.
     got = buybacks_mod.read_new(conn, company_names, dt.date.today(), notice=say)
     buybacks_mod.record(conn, market.as_of, got)
@@ -1054,6 +1064,10 @@ def cmd_publish(args) -> int:
           f"{len(buyback_data['events']):,} announcements on file.", flush=True)
     from data import filings as filings_mod
     filing_events = filings_mod.events(conn, market.universe, market.as_of)
+    # What insiders did on the open market in the last month, for the
+    # cross-reference on the Filings page.
+    from data import insiders as insiders_window_mod
+    insider_window = insiders_window_mod.window_totals(conn, market.universe, market.as_of)
     print(f"  → Filings: {len(filing_events):,} events on file.", flush=True)
     from data import dividends as dividends_mod
     paying = dividends_mod.load(conn, market.as_of)
@@ -1140,6 +1154,7 @@ def cmd_publish(args) -> int:
                              reported_dates=reported,
                              buybacks=buyback_data,
                              filings=filing_events,
+                             insider_window=insider_window,
                              eps_records=eps_records,
                              index_levels=index_levels,
                              rates=rates,
@@ -2126,6 +2141,29 @@ def cmd_buybacks(args) -> int:
             print(f"  posted to {room}")
         else:
             print("  no webhook set; not posted")
+    return 0
+
+
+def cmd_filingalerts(args) -> int:
+    """What was filed about each subscriber's starred stocks, as one email each."""
+    from data.market import load
+    from digest import filing_alerts
+    conn = _conn()
+    market = load(conn)
+    items = filing_alerts.gather(
+        conn, market.universe, {s: r.name for s, r in market.refs.items()},
+        {s: r.list_date for s, r in market.refs.items() if r.list_date}, dt.date.today())
+    _banner(f"Filing alerts — {len(items)} event(s) not yet emailed")
+    for item in items[:40]:
+        print(f"  {item['symbol']:6} {item['line'][:100]}")
+    try:
+        failed = filing_alerts.run(conn, items, send=bool(getattr(args, "send", False)),
+                                   notice=lambda m: print(m, flush=True))
+    except Exception as exc:                          # noqa: BLE001 - never the nightly
+        print(f"  filing alerts failed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+        return 0
+    if failed:
+        print(f"  {failed} email(s) not sent; see above.", flush=True)
     return 0
 
 

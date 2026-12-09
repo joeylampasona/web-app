@@ -1,8 +1,11 @@
 """Which companies are in the S&P 500.
 
 A tag on a stock's page and a filter on a screen, nothing more. Membership
-changes a handful of times a year, so the list is fetched once a week and
-kept in the database; a night it cannot be fetched uses the list it has.
+changes a handful of times a year. The list is asked for each night and kept
+in the database; a night it cannot be fetched uses the list it has. When the
+list changes, who joined and who left is kept as an event beside the filings
+(data/filings.py), dated the night the change was seen, which is on or after
+the day it took effect and well after it was announced.
 
 The source is the maintained public list at github.com/datasets, which is a
 CSV of the current constituents. It is a convenience copy and not S&P's own
@@ -30,7 +33,9 @@ AGENT = "tape-research"
 TIMEOUT = 30
 
 #: Days before the list is asked for again.
-REFRESH_DAYS = 6
+REFRESH_DAYS = 1
+#: More changes than this in one night is a broken file, not a rebalance.
+MAX_CHANGES = 8
 
 #: The index holds about 503 lines for 500 companies. A file far from that
 #: is a moved file, an error page or a different list.
@@ -73,16 +78,32 @@ def refresh(conn, today: dt.date, notice=None) -> dict:
                 "fetched_on": kept["fetched_on"] if kept else None}
     store.set_kv(conn, KV_KEY, json.dumps(
         {"fetched_on": today.isoformat(), "symbols": symbols}, separators=(",", ":")))
+    added = sorted(set(symbols) - set(kept["symbols"])) if kept else []
+    left = sorted(set(kept["symbols"]) - set(symbols)) if kept else []
+    if added or left:
+        _note_changes(conn, today, added, left)
     if notice:
         changed = ""
-        if kept:
-            added = sorted(set(symbols) - set(kept["symbols"]))
-            left = sorted(set(kept["symbols"]) - set(symbols))
-            if added or left:
-                changed = (f" Joined: {', '.join(added) or 'none'}. "
-                           f"Left: {', '.join(left) or 'none'}.")
+        if added or left:
+            changed = (f" Joined: {', '.join(added) or 'none'}. "
+                       f"Left: {', '.join(left) or 'none'}.")
         notice(f"S&P 500 list refreshed: {len(symbols)} lines.{changed}")
     return {"status": "refreshed", "count": len(symbols), "fetched_on": today.isoformat()}
+
+
+def _note_changes(conn, today: dt.date, added: list[str], left: list[str]) -> None:
+    """Keep who joined and who left as events. Never costs the refresh."""
+    if len(added) + len(left) > MAX_CHANGES:
+        return
+    try:
+        from data import filings                        # noqa: PLC0415
+        for kind, symbols in (("index_add", added), ("index_remove", left)):
+            for symbol in symbols:
+                filings.note_event(conn, f"sp500-{today.isoformat()}-{symbol}", kind, symbol,
+                                   today, {"index": "S&P 500"})
+        conn.commit()
+    except Exception as exc:                            # noqa: BLE001
+        log.warning("index changes not kept: %s", type(exc).__name__)
 
 
 def _kept(conn) -> dict | None:

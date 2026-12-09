@@ -1,7 +1,7 @@
 import "server-only";
 import {
-  getDealerGamma, getBreadth, getEarnings, getEdition, getEditions, getIndexes,
-  getMarketContext, getMeta, getRadar, getScreen, getSearchIndex, getStock,
+  getBuybacks, getDealerGamma, getBreadth, getEarnings, getEdition, getEditions, getFilings,
+  getIndexes, getMarketContext, getMeta, getRadar, getScreen, getSearchIndex, getStock,
 } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
 import { readReporters } from "./note";
@@ -637,6 +637,168 @@ const topStocksTool: Tool = {
   },
 };
 
+// ---------------------------------------------------- filings and buybacks
+
+const FILING_LISTS = ["lined_up", "flags", "executives", "offerings", "stakes", "deals", "planned",
+                      "lockups", "index", "restructuring"];
+const FILING_ROWS = 30;
+
+/** One row of a filings list, cut to what a model needs. */
+function filingRow(row: Loose): Loose {
+  return {
+    symbol: row.symbol, name: row.name, date: row.filed, what: row.what,
+    ...pick(row, ["form", "effective", "pct_cap", "percent", "days_left"]),
+    amount_usd: n(row.amount, 0) ?? undefined,
+    lined_up: arr(row.signals).length ? arr(row.signals).map((s) => `${s.label} (${s.date})`) : undefined,
+    also_at_this_company: arr(row.also).length ? row.also : undefined,
+    quote: row.quote ? clip(row.quote, 220) : undefined,
+    page: row.symbol ? `/stocks/${row.symbol}` : undefined,
+  };
+}
+
+const getFilingsTool: Tool = {
+  name: "get_filings",
+  title: "Filings worth knowing",
+  description:
+    "What companies, their insiders and their large holders have recently filed with the SEC, "
+    + "and where those things line up. Lists: lined_up (companies with two or more different "
+    + "kinds of thing in 30 days, such as a buyback while insiders sell), flags (restatements, "
+    + "late reports, auditor changes, listing notices, bankruptcies, write-downs), executives "
+    + "(a CEO, CFO, COO, president or chair leaving or arriving), offerings (the company selling "
+    + "stock, at-the-market programmes, holders reselling), stakes (13D and 13G holders over "
+    + "5%), deals (tender offers, merger votes, proxy fights), planned (Form 144 notices of "
+    + "insider sales of $1M or more), lockups (estimated lock-up expiries for recent listings), "
+    + "index (S&P 500 additions and removals), restructuring. Give a list for its rows, or a "
+    + "symbol for everything about one company. With neither, returns the counts and what "
+    + "lines up. A row says a filing exists, not what to make of it.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      list: { type: "string", enum: FILING_LISTS, description: "Which list. Omit for the overview." },
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8,
+                description: "One company's own filings instead of a list." },
+    },
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const published = getFilings();
+    if (!published) return failed("The filings lists have not been built yet; they arrive with the next nightly run.");
+    const notes = ["Taken from SEC filings the evening they are made, not the minute.",
+                   "A row says a filing exists. It is not a verdict and not investment advice."];
+    if (typeof args.symbol === "string") {
+      const symbol = args.symbol.toUpperCase();
+      const stock = getStock(symbol);
+      if (!stock) return failed(`${symbol} is not a stock this site follows.`);
+      const paid = stock.filings_gated ? obj(await context.gated(`stocks/paid/${symbol.toLowerCase()}.json`)) : {};
+      const rows = arr(stock.filings ?? paid.filings);
+      if (!rows.length && stock.filings_gated) {
+        return say({ as_of: published.as_of, symbol, withheld: "This company has filings on these lists; the rows are for subscribers.",
+                     page: `/stocks/${symbol}#news` });
+      }
+      return say({
+        as_of: published.as_of, notes, symbol, name: stock.name, window_days: published.days,
+        nothing_filed: rows.length ? undefined : "Nothing on these lists for this company in the window.",
+        rows: rows.slice(0, FILING_ROWS).map((row) => ({ list: row.group, ...filingRow({ ...row, symbol: undefined }) })),
+        pages: { stock: `/stocks/${symbol}#news`, filings: "/stocks/flows/filings" },
+      });
+    }
+    const whole = published.gated ? obj(await context.gated("market/filings.json")) : {};
+    const full = Boolean(whole.lists);
+    const lists = obj(full ? whole.lists : published.lists);
+    const labels = obj(published.labels);
+    if (typeof args.list === "string") {
+      const entry = obj(lists[args.list]);
+      const rows = arr(entry.rows);
+      return say({
+        as_of: published.as_of, notes, list: labels[args.list] ?? args.list,
+        total: entry.total ?? rows.length, shown: Math.min(rows.length, FILING_ROWS),
+        sample_only: full ? undefined : "These are the first few rows; the whole list is for subscribers.",
+        rows: rows.slice(0, FILING_ROWS).map(filingRow),
+        page: "/stocks/flows/filings",
+      }, "Ask about one company with symbol instead.");
+    }
+    return say({
+      as_of: published.as_of, notes, window_days: published.days,
+      counts: Object.fromEntries(Object.entries(obj(published.counts)).map(([key, value]) => [labels[key] ?? key, value])),
+      lined_up: arr(obj(lists.lined_up).rows).slice(0, 12).map(filingRow),
+      newest_red_flags: arr(obj(lists.flags).rows).slice(0, 6).map(filingRow),
+      page: "/stocks/flows/filings",
+    });
+  },
+};
+
+const BUYBACK_LISTS = ["announced", "spenders", "by_size", "opening", "opened"];
+
+const getBuybacksTool: Tool = {
+  name: "get_buybacks",
+  title: "Buybacks",
+  description:
+    "Share buybacks from company filings. Lists: announced (programmes newly authorised or "
+    + "enlarged, read from 8-Ks), spenders (most cash spent on its own stock over the last "
+    + "four quarters filed), by_size (the same against market value), opening and opened "
+    + "(companies whose estimated buyback window is about to open or just has). Give a list, "
+    + "or a symbol for one company: what it spent by quarter, its programme, what is left and "
+    + "its window. Spending is up to a quarter old; the window is an estimate from reporting "
+    + "dates, not something a company files.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      list: { type: "string", enum: BUYBACK_LISTS, description: "Which list. Omit for announced." },
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "One company instead of a list." },
+    },
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const published = getBuybacks();
+    if (!published) return failed("The buyback figures have not been built yet; they arrive with the next nightly run.");
+    const notes = ["Dollar figures are from each company's own filings and up to a quarter old.",
+                   "A buyback window is an estimate from reporting dates. A programme is permission, not a purchase."];
+    if (typeof args.symbol === "string") {
+      const symbol = args.symbol.toUpperCase();
+      const stock = getStock(symbol);
+      if (!stock) return failed(`${symbol} is not a stock this site follows.`);
+      const paid = stock.buyback_gated ? obj(await context.gated(`stocks/paid/${symbol.toLowerCase()}.json`)) : {};
+      const block = obj(stock.buyback ?? paid.buyback);
+      if (!Object.keys(block).length) {
+        return say({ as_of: published.as_of, symbol,
+                     note: stock.buyback_gated ? "This company's buyback figures are for subscribers."
+                       : "Its filings show no stock bought back in the last two years and no programme announced.",
+                     page: `/stocks/${symbol}#ownership` });
+      }
+      return say({
+        as_of: published.as_of, notes, symbol, name: stock.name,
+        spent_last_four_quarters_usd: n(block.spent_ttm, 0), pct_of_market_value: n(block.pct_cap, 1),
+        spent_four_quarters_before_usd: n(block.spent_prior_ttm, 0),
+        by_quarter: arr(block.quarters).map((q) => ({ quarter_end: q.end, spent_usd: n(q.spent, 0) })),
+        programme: block.authorized ?? undefined, left_on_programme: block.remaining ?? undefined,
+        window_estimate: block.window ?? undefined,
+        announced: arr(block.announced).map((a) => pick(a, ["filed", "kind", "amount", "pct_cap", "total", "expires"])),
+        pages: { stock: `/stocks/${symbol}#ownership`, buybacks: "/stocks/flows/buybacks" },
+      });
+    }
+    const whole = published.gated ? obj(await context.gated("market/buybacks.json")) : {};
+    const full = Boolean(whole.lists);
+    const key = typeof args.list === "string" ? args.list : "announced";
+    const entry = obj(obj(full ? whole.lists : published.lists)[key]);
+    const rows = arr(entry.rows);
+    return say({
+      as_of: published.as_of, notes, list: obj(published.labels)[key] ?? key,
+      counts: published.counts, total: entry.total ?? rows.length,
+      sample_only: full ? undefined : "These are the first few rows; the whole list is for subscribers.",
+      units: "amounts in dollars; pct_cap is per cent of the company's market value.",
+      rows: rows.slice(0, FILING_ROWS).map((row) => ({
+        symbol: row.symbol, name: row.name,
+        ...pick(row, ["filed", "kind", "amount", "pct_cap", "expires", "spent_ttm"], 1),
+        window: row.window ?? undefined, page: `/stocks/${row.symbol}#ownership`,
+      })),
+      page: "/stocks/flows/buybacks",
+    }, "Ask about one company with symbol instead.");
+  },
+};
+
 /** Every lookup the Ask box has. */
 export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, getStockTool,
-                              getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool];
+                              getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool,
+                              getFilingsTool, getBuybacksTool];

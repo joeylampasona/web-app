@@ -536,6 +536,22 @@ jobs:
           DISCORD_WEBHOOK_BUYBACKS: ${{ secrets.DISCORD_WEBHOOK_BUYBACKS }}
         run: python -m cli buybacks --send
 
+      # The same events, by email, to subscribers who starred the stock and
+      # have watchlist alerts switched on: one email a person, only on a night
+      # one of their stocks has something. Not sent on a rerun (post=false),
+      # and each event is emailed about once.
+      - name: Filing alerts to watchlists
+        id: filingalerts
+        continue-on-error: true
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && github.event.inputs.post != 'false'
+        env:
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_FROM: "The Tape <noreply@thetape.cc>"
+          SITE_URL: https://thetape.cc
+        run: python -m cli filingalerts --send
+
       # The X post, as a draft, to Discord. After the summary so it is the
       # last message there and the easiest to find and copy.
       #

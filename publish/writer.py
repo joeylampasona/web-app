@@ -188,6 +188,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             reported_dates: dict[str, list] | None = None,
             buybacks: dict | None = None,
             filings: list[dict] | None = None,
+            insider_window: dict[str, dict] | None = None,
             index_levels: dict | None = None,
             rates: dict | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
@@ -685,7 +686,13 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
         from publish import filings as filings_mod
         filings_whole, filing_blocks = filings_mod.build(
             filings, {s: r.name for s, r in market.refs.items()}, set(market.universe), as_of,
-            caps=market.caps)
+            caps=market.caps,
+            # For the lock-up list and the cross-reference: when each stock
+            # began trading, what its insiders did on the open market in the
+            # last month, and the buybacks announced.
+            listed={s: r.list_date for s, r in market.refs.items() if r.list_date},
+            insiders=insider_window,
+            buybacks=(buybacks or {}).get("events") if buybacks else None)
         if filings_whole:
             filings_public, _ = gatedmod.split_filings(filings_whole)
             written.append(_write(out / "market" / "filings.json", filings_public))

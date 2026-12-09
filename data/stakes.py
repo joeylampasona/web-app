@@ -153,7 +153,21 @@ def read_new(conn: sqlite3.Connection, today: dt.date, *,
                 continue                               # opened again tomorrow
             out["opened"] += 1
             found = parse(reply.text)
-            if not about(found, filing["cik"]):
+            ours = about(found, filing["cik"])
+            if not ours and found["issuer_cik"] is None:
+                # The file did not name its issuer in a field this knows: ask
+                # SEC's header for the filing who it is about instead.
+                header = session.get(
+                    f"{filings.folder_of(filing['cik'], filing['accession'])}"
+                    f"/{filing['accession']}-index-headers.html",
+                    headers={"User-Agent": agent}, timeout=30)
+                sleep(edgar.REQUEST_PAUSE)
+                if header.status_code != 200:
+                    continue                           # opened again tomorrow
+                parties = filings.header_parties(header.text)
+                ours = parties["subject"] is not None and filings.is_subject(parties, filing["cik"])
+                out["by_header"] = out.get("by_header", 0) + 1
+            if not ours:
                 out["elsewhere"] += 1
             else:
                 detail = {"form": FORMS[filing["form"]], "holders": found["holders"],

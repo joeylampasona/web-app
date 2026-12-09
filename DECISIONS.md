@@ -1349,3 +1349,51 @@ whole files and show them whole.
   are matched loosely from the published schema. If the field names miss,
   nothing is kept and the nightly's line shows every schedule as "about
   another company"; that line is the first thing to read after a run.
+
+## Filings, widened and cross-referenced (2026-12-09)
+
+- **Late reports and deals are taken from the form.** NT 10-K and NT 10-Q
+  (a report that will be late) join the red flags. Tender offers, merger
+  votes, proxy fights, a change of control and a completed acquisition are a
+  Deals list. No document is read: the form, or the 8-K item, is the fact.
+- **A form somebody else can file is checked against SEC's header.** A tender
+  offer is filed by the buyer about the target and is listed under both. The
+  filing's header names its subject company; the event is kept only for
+  that company. One small request, and only for those forms.
+- **Planned insider sales are Form 144, $1M and up.** The notice comes before
+  the Form 4 the Insiders view reads. It is a notice of intent, not a sale,
+  and the page says so, and says when the sale was arranged under a plan set
+  in advance. There are hundreds a night; a floor keeps the list readable.
+- **A lock-up date is an estimate and is called one.** 180 days from the
+  first day of trading. The company's own terms are not read, early-release
+  clauses are not known, and a company that listed without an IPO has no
+  lock-up; the row says "a standard lock-up would end about".
+- **Index changes are dated the night they are seen**, in a public copy of
+  the constituents asked for nightly. That is on or after the effective day
+  and well after the announcement, when most of the forced buying happens.
+  S&P does not publish announcements in a form a job can read.
+- **"Lined up" is the cross-reference.** Every signal belongs to a family
+  (insiders selling, the company selling stock, a buyback announced, a red
+  flag, a senior departure, a 13D holder, a deal, a lock-up ending, an index
+  change), and a company is listed when two or more families are present in
+  the same thirty days. A family is what is happening, not which form said
+  so: a notice of sale and the sale are one thing. Open-market insider
+  trades come from the Form 4 data the site already has, with a floor
+  ($2M sold, $100K bought) so routine selling is not a signal. Known pairs
+  get a plain sentence ("The company is buying its stock while its insiders
+  sell theirs"); the rest say how many things. A coincidence in time, set
+  out with dates. Not a score and not a call.
+- **Every row says what else is going on at the company** ("Also at MU:
+  Buyback announced · Insiders selling"), from the same signals.
+- **Watchlist alerts now cover filings.** One email a night to a subscriber
+  with alerts on, when a starred stock has a flag, a senior change, a sale of
+  stock, a buyback, a 13D, a deal, a large notice of sale, an index change or
+  a lock-up within a week. Same switch as the pivot alerts, same subscribers-
+  only rule. Sent once: the mark is on the event in the nightly's database,
+  not on the person, so no address or account id is kept there. Not sent on
+  a rerun.
+- **Ask can read all of it**: `get_filings` and `get_buybacks`, on the same
+  terms as the pages (the sample for a reader, the whole for a subscriber).
+- **Not seen against real filings**, as before: the Form 144 field names and
+  SEC's header layout are from memory of the published formats. Each reader's
+  line in the nightly log counts what it opened, kept and dropped.

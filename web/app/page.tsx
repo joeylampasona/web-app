@@ -176,13 +176,17 @@ export default function Home() {
   // Red flags and senior changes filed in the same three days, newest first.
   const filed = getFilings();
   const newFilings = filed
-    ? [...filed.lists.flags.rows, ...filed.lists.executives.rows,
+    ? [// Where two different kinds of thing line up at one company, first.
+       ...(filed.lists.lined_up?.rows ?? []),
+       ...filed.lists.flags.rows, ...filed.lists.executives.rows,
        // The company selling stock, and a holder who may push for change.
        ...(filed.lists.offerings?.rows ?? []).filter((f) => f.kind === "offering" && f.how !== "resale"),
-       ...(filed.lists.stakes?.rows ?? []).filter((f) => f.form === "13D")]
+       ...(filed.lists.stakes?.rows ?? []).filter((f) => f.form === "13D"),
+       ...(filed.lists.deals?.rows ?? []).filter((f) => f.kind !== "acquisition"),
+       ...(filed.lists.index?.rows ?? [])]
         .filter((f) => sinceDay && f.filed >= sinceDay)
         .sort((a, b) => (a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0))
-        .slice(0, 6)
+        .slice(0, 8)
     : [];
 
   return (
@@ -290,10 +294,14 @@ export default function Home() {
               <div key={`${f.symbol}-${f.filed}-${f.kind}-${i}`} className="today-row today-row--filing">
                 <TickerLink symbol={f.symbol} className="mono mover-sym">{f.symbol}</TickerLink>
                 <span>
-                  {f.what}
-                  <span className="caption dim" style={{ display: "block" }}>{f.name}</span>
+                  {f.kind === "lined_up" ? <strong>{f.what}</strong> : f.what}
+                  <span className="caption dim" style={{ display: "block" }}>
+                    {f.name}{f.signals?.length ? ` · ${f.signals.map((s) => s.label).join(" · ")}` : ""}
+                  </span>
                 </span>
-                <span className="caption dim">filed {shortDate(f.filed)}</span>
+                <span className="caption dim">
+                  {f.kind === "lined_up" || f.kind.startsWith("index_") ? "" : "filed "}{shortDate(f.filed)}
+                </span>
               </div>
             ))}
           </div>

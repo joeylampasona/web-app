@@ -360,8 +360,8 @@ indexes.requests.get = lambda url, timeout=None, headers=None: pages.pop(0)
 pages[:] = [Page(200, LIST)]
 said: list[str] = []
 check("fetched and kept", indexes.refresh(book, dt.date(2026, 11, 25), said.append)["count"], 502)
-check("not asked again within the week",
-      (indexes.refresh(book, dt.date(2026, 11, 27), said.append)["status"], len(pages)),
+check("not asked again the same night",
+      (indexes.refresh(book, dt.date(2026, 11, 25), said.append)["status"], len(pages)),
       ("fresh", 0))
 pages[:] = [Page(200, "Symbol,Security\nAAA,One\nBBB,Two\n")]
 check("a list of the wrong size is not believed; the kept one stands",

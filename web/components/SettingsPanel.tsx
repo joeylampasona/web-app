@@ -218,7 +218,8 @@ function WatchlistAlerts() {
     return (
       <p className="caption dim" style={{ margin: 0 }}>
         Watchlist alerts — an email when a stock you starred reaches its
-        pivot — come with a subscription.
+        pivot, or has something filed about it worth knowing — come with a
+        subscription.
       </p>
     );
   }
@@ -246,9 +247,12 @@ function WatchlistAlerts() {
         {watchlistAlerts
           ? "During market hours, checked every fifteen minutes on delayed "
             + "quotes: a starred stock crossing its pivot, within 1.5% of it, "
-            + "or a breakdown through its level. Each at most once a day."
-          : "An email when a stock on your watchlist reaches its pivot. "
-            + "Only stocks forming a base on a screen can trigger one."}
+            + "or a breakdown through its level. Each at most once a day. "
+            + "And one email on a night something worth knowing is filed "
+            + "about a starred stock: a red flag, a senior departure, a sale "
+            + "of stock, a buyback, a deal."
+          : "An email when a stock on your watchlist reaches its pivot, and "
+            + "one on a night something worth knowing is filed about it."}
       </p>
       {error && (
         <p className="footnote" style={{ margin: 0, color: "var(--warn)" }}>

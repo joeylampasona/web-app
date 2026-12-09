@@ -35,8 +35,20 @@ from data import filings as source
 LIST_ROWS = 60
 DAYS = 120
 
-LISTS = {"flags": "Red flags", "executives": "Executive changes", "restructuring": "Restructuring",
-         "offerings": "Offerings", "stakes": "Large holders"}
+LISTS = {"lined_up": "Lined up", "flags": "Red flags", "executives": "Executive changes",
+         "restructuring": "Restructuring", "offerings": "Offerings", "stakes": "Large holders",
+         "deals": "Deals", "planned": "Planned sales", "lockups": "Lock-ups", "index": "Index changes"}
+
+#: A standard lock-up: insiders and early investors may not sell for this
+#: many days after an IPO. The usual term, not a fact about any one company.
+LOCKUP_DAYS = 180
+#: Shown from this many days before the estimated end to this many after.
+LOCKUP_AHEAD, LOCKUP_BEHIND = 60, 14
+#: How far back two things count as happening together.
+CROSS_DAYS = 30
+#: A stock's own block keeps this many planned-sale notices; a large company
+#: has dozens a quarter.
+BLOCK_PLANNED = 5
 
 ROLE = {"CEO": "chief executive", "CFO": "chief financial officer",
         "COO": "chief operating officer", "President": "president", "Chair": "chair"}
@@ -107,6 +119,32 @@ def _stake(detail: dict) -> str:
     return f"{who} reported a passive stake of {stake}"
 
 
+def _planned(detail: dict) -> str:
+    """A notice of intent to sell, in a line."""
+    who = detail.get("person") or "An insider"
+    role = (detail.get("relationship") or "").strip().lower()
+    shares, value = _count(detail.get("shares")), dollars(detail.get("value"))
+    line = f"{who}" + (f" ({role})" if role else "") + " gave notice of selling"
+    line += f" {shares} shares" if shares else " shares"
+    line += f", about {value}" if value else ""
+    if detail.get("plan_date"):
+        line += ", under a plan set in advance"
+    return line
+
+
+def _by_form(detail: dict) -> str | None:
+    """The line for an event taken from the form it was filed on."""
+    found = source.FORM_EVENTS.get(detail.get("form") or "")
+    if not found:
+        return None
+    line = found[1]
+    if found[0] == "tender" and detail.get("by"):
+        line = f"{detail['by']} has made a tender offer for its shares"
+    elif found[0] == "proxy_fight" and detail.get("by"):
+        line += f", filed by {detail['by']}"
+    return line
+
+
 def describe(event: dict) -> str:
     """One event in a line of plain words."""
     kind, detail = event["kind"], event.get("detail") or {}
@@ -114,6 +152,14 @@ def describe(event: dict) -> str:
         return _offering(detail)
     if kind == "stake":
         return _stake(detail)
+    if kind == "planned_sale":
+        return _planned(detail)
+    if kind in ("index_add", "index_remove"):
+        index = detail.get("index") or "S&P 500"
+        return f"Added to the {index}" if kind == "index_add" else f"Removed from the {index}"
+    by_form = _by_form(detail)
+    if by_form:
+        return by_form
     if kind in source.LABELS:
         return source.LABELS[kind]
     role = ROLE.get(detail.get("role"), "senior officer")
@@ -142,24 +188,202 @@ def _row(event: dict, names: dict[str, str], caps: dict[str, float | None]) -> d
     elif event["kind"] == "stake":
         row.update({"form": detail.get("form"), "percent": detail.get("percent"),
                     "effective": detail.get("event_date")})
+    elif event["kind"] == "planned_sale":
+        row.update({"form": "144", "amount": detail.get("value"),
+                    "effective": detail.get("sale_date"), "planned": bool(detail.get("plan_date"))})
+    elif detail.get("form"):
+        row["form"] = detail["form"]
     return row
 
 
+def lockups(listed: dict[str, dt.date], names: dict[str, str], universe: set[str],
+            as_of: dt.date) -> list[dict]:
+    """Recent listings whose standard lock-up ends soon or just has, soonest
+    first. The date is the usual 180 days from the first day of trading: no
+    filing is read for the company's own terms, and a company that listed
+    without an IPO has no lock-up at all. The row says so."""
+    out = []
+    for symbol, first in listed.items():
+        if symbol not in universe or not first:
+            continue
+        ends = first + dt.timedelta(days=LOCKUP_DAYS)
+        if not -LOCKUP_BEHIND <= (ends - as_of).days <= LOCKUP_AHEAD:
+            continue
+        passed = ends <= as_of
+        out.append({
+            "symbol": symbol, "name": names.get(symbol, symbol), "filed": first.isoformat(),
+            "kind": "lockup",
+            "what": (f"A standard lock-up {'ended' if passed else 'would end'} about "
+                     f"{ends:%b} {ends.day}, {LOCKUP_DAYS} days after it began trading"),
+            "effective": ends.isoformat(), "days_left": (ends - as_of).days,
+            "role": None, "person": None, "reason": None, "quote": "", "url": ""})
+    # Still ahead first, soonest first; then the ones just past, newest first.
+    ahead = sorted((r for r in out if r["days_left"] >= 0), key=lambda row: row["effective"])
+    past = sorted((r for r in out if r["days_left"] < 0), key=lambda row: row["effective"], reverse=True)
+    return ahead + past
+
+
+# ------------------------------------------------------------ cross-reference
+#
+# Each list answers one question about a company. This puts the answers side
+# by side: a company whose different lists have each had something on them in
+# the same thirty days. Every signal belongs to a family, and a stock is
+# listed when two or more families are present. A family is what is
+# happening, not which form said so: an insider's notice of sale and the sale
+# itself are one thing, not two.
+
+FAMILY_LABEL = {
+    "flag": "Red flag", "exec_out": "Senior departure", "company_selling": "Company selling stock",
+    "holder_supply": "Holders selling", "insider_selling": "Insiders selling",
+    "insider_buying": "Insiders buying", "buyback": "Buyback announced",
+    "activist": "13D holder", "deal": "Deal", "lockup": "Lock-up ending",
+    "index_add": "Joined the index", "index_remove": "Left the index",
+    "restructuring": "Restructuring",
+}
+#: (families that must all be present, what that amounts to), first match wins.
+READINGS = [
+    (("buyback", "insider_selling"), "The company is buying its stock while its insiders sell theirs"),
+    (("buyback", "company_selling"), "Announced a buyback and sold stock in the same month"),
+    (("buyback", "insider_buying"), "The company and its insiders are both buying"),
+    (("company_selling", "insider_selling"), "The company and its insiders are both selling"),
+    (("company_selling", "lockup"), "New stock for sale as its lock-up nears its end"),
+    (("lockup", "insider_selling"), "Insiders lining up to sell as the lock-up ends"),
+    (("activist", "insider_buying"), "A holder who may push for change, and insiders buying"),
+    (("activist", "exec_out"), "A holder who may push for change, and a senior departure"),
+    (("activist", "deal"), "A holder who may push for change, and a deal on the table"),
+    (("flag", "exec_out"), "A red flag and a senior departure in the same month"),
+    (("flag", "insider_selling"), "A red flag, with insiders selling"),
+    (("flag", "company_selling"), "A red flag, and the company selling stock"),
+    (("exec_out", "insider_selling"), "A senior departure, with insiders selling"),
+    (("index_add", "insider_selling"), "Joining the index while insiders sell"),
+    (("index_add", "company_selling"), "Joining the index and selling stock into it"),
+]
+#: Open-market insider trades under these totals in the window are not a signal.
+INSIDER_SELL_FLOOR = 2_000_000.0
+INSIDER_BUY_FLOOR = 100_000.0
+
+
+def family_of(row: dict) -> str | None:
+    """The family a page row belongs to, or None when it is not one that is
+    cross-referenced (a passive 13G, a private sale, an appointment)."""
+    kind = row["kind"]
+    if kind in source.URGENT or kind == "impairment":
+        return "flag"
+    if kind == "departure":
+        return "exec_out" if row.get("role") in ("CEO", "CFO") else None
+    if kind == "offering":
+        return "holder_supply" if row.get("how") == "resale" else "company_selling"
+    if kind == "stake":
+        return "activist" if row.get("form") in ("13D", "13D/A") else None
+    if kind in ("tender", "tender_response", "merger_vote", "proxy_fight", "issuer_tender", "control"):
+        return "buyback" if kind == "issuer_tender" else "deal"
+    if kind == "planned_sale":
+        return "insider_selling"
+    if kind == "lockup":
+        return "lockup"
+    if kind in ("index_add", "index_remove", "restructuring"):
+        return kind
+    return None
+
+
+def cross(rows: list[dict], names: dict[str, str], as_of: dt.date,
+          insiders: dict[str, dict] | None = None,
+          buybacks: list[dict] | None = None) -> tuple[list[dict], dict[str, list[dict]]]:
+    """(the stocks with two or more families present, each stock's signals).
+
+    `rows` are the page's rows of every list; `insiders` is {symbol: {"bought",
+    "sold", "last_buy", "last_sell"}} for open-market trades in the window;
+    `buybacks` are announced programmes. A signal is {"family", "label",
+    "date"}, the newest of its family.
+    """
+    first = (as_of - dt.timedelta(days=CROSS_DAYS)).isoformat()
+    found: dict[str, dict[str, str]] = {}
+
+    def add(symbol: str, family: str | None, day: str | None) -> None:
+        if family and day:
+            have = found.setdefault(symbol, {})
+            have[family] = max(have.get(family, ""), day)
+    for row in rows:
+        if row["kind"] == "lockup":
+            # Counted from a month before it ends to two weeks after.
+            if -LOCKUP_BEHIND <= row["days_left"] <= CROSS_DAYS:
+                add(row["symbol"], "lockup", row["effective"])
+        elif row["filed"] >= first:
+            add(row["symbol"], family_of(row), row["filed"])
+    for symbol, trades in (insiders or {}).items():
+        if (trades.get("sold") or 0) >= INSIDER_SELL_FLOOR:
+            add(symbol, "insider_selling", trades.get("last_sell"))
+        if (trades.get("bought") or 0) >= INSIDER_BUY_FLOOR:
+            add(symbol, "insider_buying", trades.get("last_buy"))
+    for event in buybacks or []:
+        if event.get("filed", "") >= first:
+            add(event["symbol"], "buyback", event["filed"])
+
+    signals = {symbol: sorted(({"family": f, "label": FAMILY_LABEL[f], "date": d}
+                               for f, d in have.items()), key=lambda s: s["date"], reverse=True)
+               for symbol, have in found.items()}
+    lined = []
+    for symbol, have in signals.items():
+        families = {s["family"] for s in have}
+        if len(families) < 2 or families == {"insider_selling", "insider_buying"}:
+            # One thing, or insiders on both sides of the market, which is
+            # two people disagreeing and not two things lining up.
+            continue
+        known = next((text for needed, text in READINGS if families.issuperset(needed)), None)
+        labels = [s["label"] for s in have]
+        # No sentence of its own: named by its parts, as one sentence.
+        parts = [labels[0]] + [label[:1].lower() + label[1:] for label in labels[1:]]
+        reading = known or (", ".join(parts[:-1]) + " and " + parts[-1] + f", within {CROSS_DAYS} days")
+        lined.append({"symbol": symbol, "name": names.get(symbol, symbol),
+                      # The newest of them; a lock-up still ahead does not date the row.
+                      "filed": max([s["date"] for s in have if s["date"] <= as_of.isoformat()]
+                                   or [as_of.isoformat()]),
+                      "kind": "lined_up", "what": reading, "signals": have, "paired": bool(known),
+                      "role": None, "person": None, "effective": None, "reason": None,
+                      "quote": "", "url": ""})
+    # The pairs that mean something together first, then the most things at
+    # once, the newest first among equals.
+    lined.sort(key=lambda row: (row.pop("paired"), len(row["signals"]), row["filed"]), reverse=True)
+    return lined, signals
+
+
 def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: dt.date,
-          caps: dict[str, float | None] | None = None
+          caps: dict[str, float | None] | None = None, *,
+          listed: dict[str, dt.date] | None = None,
+          insiders: dict[str, dict] | None = None,
+          buybacks: list[dict] | None = None,
           ) -> tuple[dict[str, Any] | None, dict[str, list[dict]]]:
     """(the page's file, each stock's own recent events). The file is always
     built once the tracker has run, even with empty lists: "nothing was filed"
-    is an answer and is different from "not built yet"."""
+    is an answer and is different from "not built yet".
+
+    `listed` is each recent listing's first day of trading, for the lock-up
+    list; `insiders` and `buybacks` are what the cross-reference sets beside
+    the filings (see `cross`).
+    """
     first = (as_of - dt.timedelta(days=DAYS)).isoformat()
     rows = [(_row(e, names, caps or {}), e["group"]) for e in events
             if e["symbol"] in universe and e["filed"] >= first]
+    rows += [(row, "lockups") for row in lockups(listed or {}, names, universe, as_of)]
+    lined, signals = cross([row for row, _ in rows], names, as_of,
+                           {s: t for s, t in (insiders or {}).items() if s in universe},
+                           [e for e in buybacks or [] if e["symbol"] in universe])
+    rows = [(row, "lined_up") for row in lined] + rows
     lists: dict[str, list[dict]] = {key: [] for key in LISTS}
     by_symbol: dict[str, list[dict]] = {}
+    planned_kept: dict[str, int] = {}
     for row, group in rows:
+        if group != "lined_up":
+            # What else is going on at this company, beside this row.
+            mine = family_of(row)
+            row["also"] = [s["label"] for s in signals.get(row["symbol"], []) if s["family"] != mine]
         lists[group].append(row)
+        if group == "planned":
+            planned_kept[row["symbol"]] = planned_kept.get(row["symbol"], 0) + 1
+            if planned_kept[row["symbol"]] > BLOCK_PLANNED:
+                continue
         by_symbol.setdefault(row["symbol"], []).append(
-            {k: v for k, v in row.items() if k not in ("symbol", "name")} | {"group": group})
+            {k: v for k, v in row.items() if k not in ("symbol", "name", "also")} | {"group": group})
     # Holders who may push for change before the passive ones, each newest
     # first: index funds crossing 5% are many and would bury them.
     lists["stakes"].sort(key=lambda row: row.get("form") == "13G")
@@ -168,13 +392,31 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
         "as_of": as_of.isoformat(),
         "days": DAYS,
         "counts": {key: len(found) for key, found in lists.items()}
-                  | {"week": sum(1 for row, _ in rows if row["filed"] >= week)},
+                  | {"week": sum(1 for row, group in rows
+                                 if group not in ("lined_up", "lockups") and row["filed"] >= week)},
         "lists": {key: {"total": len(found), "rows": found[:LIST_ROWS]}
                   for key, found in lists.items()},
         "labels": LISTS,
         "copy": COPY,
     }
     return payload, by_symbol
+
+
+#: A notice of sale this large is worth a line in the room.
+ROOM_PLANNED_VALUE = 25_000_000.0
+
+
+def worth_alerting(event: dict) -> bool:
+    """Whether a subscriber who starred the stock is emailed about it. Wider
+    than the room: it is their stock, so any flag, any of the five offices,
+    any sale of stock, any 13D and its amendments, any deal, a large notice
+    of sale and an index change. Not a passive 13G or a private sale."""
+    kind, detail = event["kind"], event.get("detail") or {}
+    if kind in ("private_sale", "acquisition", "restructuring"):
+        return False
+    if kind == "stake":
+        return detail.get("form") in ("13D", "13D/A")
+    return kind in source.GROUPS
 
 
 def worth_posting(event: dict) -> bool:
@@ -191,6 +433,11 @@ def worth_posting(event: dict) -> bool:
         return detail.get("seller") != "holders"
     if event["kind"] == "stake":
         return detail.get("form") == "13D"
+    if event["kind"] in ("tender", "merger_vote", "proxy_fight", "issuer_tender",
+                         "index_add", "index_remove"):
+        return True
+    if event["kind"] == "planned_sale":
+        return (detail.get("value") or 0) >= ROOM_PLANNED_VALUE
     return (event["kind"] in ("departure", "appointment")
             and (event.get("detail") or {}).get("role") in ("CEO", "CFO"))
 

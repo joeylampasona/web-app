@@ -87,7 +87,7 @@ export const TABS: NavTab[] = [
           { href: "/stocks/flows/congress", label: "Congress trades", blurb: "Stock trades reported by members of the House." },
           { href: "/stocks/flows/funds", label: "Hedge funds", blurb: "What the tracked funds held, opened and sold last quarter." },
           { href: "/stocks/flows/buybacks", label: "Buybacks", blurb: "Programmes announced, what companies actually spent on their own stock, and when their window to buy opens." },
-          { href: "/stocks/flows/filings", label: "Filings worth knowing", blurb: "Red flags, executive changes, stock offerings and new large holders, from what companies file with the SEC." },
+          { href: "/stocks/flows/filings", label: "Filings worth knowing", blurb: "Red flags, executive changes, offerings, deals, large holders and planned insider sales from SEC filings, and where they line up." },
           { href: "/stocks/flows/volume", label: "Relative volume", blurb: "Who traded unusually heavily today." },
           { href: "/stocks/flows/gap-fade", label: "Gap fade watch", blurb: "Liquid names that gapped with no news behind the move." },
         ] },

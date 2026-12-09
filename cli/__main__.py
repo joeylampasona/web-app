@@ -66,6 +66,9 @@ def main(argv: list[str] | None = None) -> int:
     p_fil = sub.add_parser("filings",
                            help="red flags and senior changes filed and not yet sent to Discord")
     p_fil.add_argument("--send", action="store_true", help="post it to Discord")
+    p_fa = sub.add_parser("filingalerts",
+                          help="email subscribers what was filed about the stocks they starred")
+    p_fa.add_argument("--send", action="store_true", help="send the emails and mark them sent")
     p_buy = sub.add_parser("buybacks",
                            help="buybacks announced and not yet sent to Discord")
     p_buy.add_argument("--send", action="store_true", help="post it to Discord")
