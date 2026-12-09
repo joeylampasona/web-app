@@ -59,7 +59,7 @@ def _told_lockups(conn: sqlite3.Connection) -> set[str]:
 
 def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, str],
            listed: dict[str, dt.date], today: dt.date,
-           windows: list[dict] | None = None) -> list[dict]:
+           windows: list[dict] | None = None, ipos: list[dict] | None = None) -> list[dict]:
     """Everything not yet emailed about, as {"symbol", "line", "date", "url",
     "mark"}; `mark` says how to record that it was sent.
 
@@ -85,7 +85,8 @@ def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, s
                     "date": row["filed"], "url": row["url"] or "",
                     "mark": ("buyback", row["accession"], "")})
     told = _told_lockups(conn)
-    for row in page.lockups(listed, names, keep, today):
+    started, from_ipo = page.lockup_dates(listed, ipos)
+    for row in page.lockups(started, names, keep, today, priced=from_ipo):
         key = f"{row['symbol']}:{row['effective']}"
         if 0 <= row["days_left"] <= LOCKUP_WITHIN and key not in told:
             out.append({"symbol": row["symbol"], "line": row["what"], "date": today.isoformat(),

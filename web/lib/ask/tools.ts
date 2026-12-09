@@ -639,8 +639,8 @@ const topStocksTool: Tool = {
 
 // ---------------------------------------------------- filings and buybacks
 
-const FILING_LISTS = ["lined_up", "flags", "executives", "offerings", "stakes", "deals", "planned",
-                      "lockups", "index", "restructuring"];
+const FILING_LISTS = ["lined_up", "setups", "flags", "executives", "offerings", "stakes", "deals", "planned",
+                      "dividends", "ipos", "lockups", "index", "restructuring"];
 const FILING_ROWS = 30;
 
 /** One row of a filings list, cut to what a model needs. */
@@ -668,7 +668,9 @@ const getFilingsTool: Tool = {
     + "stock, at-the-market programmes, holders reselling), stakes (13D and 13G holders over "
     + "5%), deals (tender offers, merger votes, proxy fights), planned (Form 144 notices of "
     + "insider sales of $1M or more), lockups (estimated lock-up expiries for recent listings), "
-    + "index (S&P 500 additions and removals), restructuring. Give a list for its rows, or a "
+    + "index (S&P 500 additions and removals), dividends (raised, cut or first declared), ipos "
+    + "(expected, just priced and newly filed IPOs), setups (stocks forming or breaking out on a "
+    + "screen that have a tailwind or a warning beside them), restructuring. Give a list for its rows, or a "
     + "symbol for everything about one company. With neither, returns the counts and what "
     + "lines up. A row says a filing exists, not what to make of it.",
   inputSchema: {
@@ -728,7 +730,7 @@ const getFilingsTool: Tool = {
   },
 };
 
-const BUYBACK_LISTS = ["announced", "spenders", "by_size", "opening", "opened"];
+const BUYBACK_LISTS = ["announced", "spenders", "by_size", "shrinking", "diluting", "opening", "opened"];
 
 const getBuybacksTool: Tool = {
   name: "get_buybacks",
@@ -737,7 +739,9 @@ const getBuybacksTool: Tool = {
     "Share buybacks from company filings. Lists: announced (programmes newly authorised or "
     + "enlarged, read from 8-Ks), spenders (most cash spent on its own stock over the last "
     + "four quarters filed), by_size (the same against market value), opening and opened "
-    + "(companies whose estimated buyback window is about to open or just has). Give a list, "
+    + "(companies whose estimated buyback window is about to open or just has), shrinking and "
+    + "diluting (whose diluted share count fell or rose most over a year, which says whether "
+    + "buying actually shrank the company or only offset stock issued). Give a list, "
     + "or a symbol for one company: what it spent by quarter, its programme, what is left and "
     + "its window. Spending is up to a quarter old; the window is an estimate from reporting "
     + "dates, not something a company files.",
@@ -772,6 +776,7 @@ const getBuybacksTool: Tool = {
         spent_last_four_quarters_usd: n(block.spent_ttm, 0), pct_of_market_value: n(block.pct_cap, 1),
         spent_four_quarters_before_usd: n(block.spent_prior_ttm, 0),
         by_quarter: arr(block.quarters).map((q) => ({ quarter_end: q.end, spent_usd: n(q.spent, 0) })),
+        share_count_a_year_on: block.shares ?? undefined,
         programme: block.authorized ?? undefined, left_on_programme: block.remaining ?? undefined,
         window_estimate: block.window ?? undefined,
         announced: arr(block.announced).map((a) => pick(a, ["filed", "kind", "amount", "pct_cap", "total", "expires"])),
@@ -791,7 +796,9 @@ const getBuybacksTool: Tool = {
       rows: rows.slice(0, FILING_ROWS).map((row) => ({
         symbol: row.symbol, name: row.name,
         ...pick(row, ["filed", "kind", "amount", "pct_cap", "expires", "spent_ttm"], 1),
-        window: row.window ?? undefined, page: `/stocks/${row.symbol}#ownership`,
+        window: row.window ?? undefined,
+        share_count_change_pct_1y: n(obj(row.shares).change_pct, 1) ?? undefined,
+        page: `/stocks/${row.symbol}#ownership`,
       })),
       page: "/stocks/flows/buybacks",
     }, "Ask about one company with symbol instead.");

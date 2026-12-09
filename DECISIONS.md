@@ -1420,3 +1420,41 @@ whole files and show them whole.
   "previously announced" is not listed, and an "offering" with no size, no
   share count and no stated way of selling (a registration for some later
   exchange) is not one.
+
+## Share count, the event record, dividends and IPOs (2026-12-09)
+
+- **Whether a buyback shrinks the company is a separate fact from what it
+  cost.** The weighted-average diluted share count for the latest quarter or
+  year filed, against the same period a year before. Both figures come from
+  the most recent filing that states each period, so the year-ago count is
+  the one restated for any split since; checked against six companies' real
+  filings, one of them through a four-for-one split. A change past 40% is a
+  merger or an unrestated split and is left out. Kept for every company that
+  files a count, buyer or not: "Share count falling" and "Share count
+  rising" are lists on the Buybacks page, and a company that spends on
+  buybacks while its count rises is told so in a sentence on its card.
+- **What happened next is a record, not a forecast.** For each kind of event
+  the median move from the close before the filing to the close five and
+  twenty sessions after, against SPY over the same days. The clock starts at
+  the close before because SEC's timestamp cannot be trusted to say whether a
+  filing landed before, during or after the session. A kind shows no figure
+  until ten of its events have settled; the trackers began in December 2026,
+  so for the first weeks the table mostly says how many it is waiting for.
+  Counts and medians, no names: public in full.
+- **Dividend changes come from the history already fetched.** The latest
+  regular payment against the one before it at the same frequency, when it
+  was declared in the last 45 days. A move from quarterly to monthly is not
+  a cut, and a special is not the regular dividend. Found when the company's
+  dividend is next looked up, which is within a fortnight, and dated the
+  night it was seen. A cut is a warning beside a setup, goes to the room and
+  has a row in the record; a raise is on the page.
+- **The IPO calendar is Nasdaq's public one**, for every US exchange: two
+  requests a night, seven months on the first. Blank-check companies are
+  left out by name and by the ten-dollar unit; there are more of them than
+  of everything else. A later stage replaces an earlier one and never the
+  reverse, because the calendar lists a priced deal under "filed" as well.
+- **A lock-up now runs from the day the IPO priced.** With the calendar on
+  file the lock-up list is its priced deals and only those. A first day of
+  trading cannot tell an IPO from a spin-off or a move between exchanges,
+  and only an IPO has a lock-up. Without the calendar the list falls back to
+  first days of trading and says so.

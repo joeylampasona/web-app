@@ -41,6 +41,58 @@ def _latest_regular(rows: list[dict]) -> dict | None:
     return None
 
 
+#: A change declared longer ago than this is history, not news.
+CHANGE_DAYS = 45
+#: A regular payout has to move this much to be a raise or a cut.
+CHANGE_PCT = 1.0
+
+
+def change(rows: list[dict], today: dt.date, limit: int = 12) -> dict | None:
+    """Whether the latest regular dividend is a raise, a cut or a first one:
+    {"kind", "from", "to", "pct", "frequency", "declared", "ex_date"}, or
+    None. Only a payout declared in the last CHANGE_DAYS counts, and only
+    against the one before it at the same frequency: a company that moves
+    from quarterly to monthly has not cut its dividend by two thirds."""
+    regular = sorted((r for r in rows if (r.get("dividend_type") or "CD") in REGULAR
+                      and r.get("cash_amount")),
+                     key=lambda r: r.get("ex_dividend_date") or "", reverse=True)
+    if not regular:
+        return None
+    latest = regular[0]
+    declared = latest.get("declaration_date") or latest.get("ex_dividend_date") or ""
+    try:
+        if not 0 <= (today - dt.date.fromisoformat(declared)).days <= CHANGE_DAYS:
+            return None
+    except ValueError:
+        return None
+    base = {"to": float(latest["cash_amount"]), "frequency": int(latest.get("frequency") or 0),
+            "declared": declared, "ex_date": latest.get("ex_dividend_date")}
+    if len(regular) == 1:
+        # The whole history came back and this is all of it.
+        return dict(base, kind="dividend_start", pct=None, **{"from": None}) if len(rows) < limit else None
+    before = regular[1]
+    if int(before.get("frequency") or 0) != base["frequency"] or not before.get("cash_amount"):
+        return None
+    was = float(before["cash_amount"])
+    pct = 100.0 * (base["to"] / was - 1.0)
+    if abs(pct) < CHANGE_PCT:
+        return None
+    return dict(base, kind="dividend_raise" if pct > 0 else "dividend_cut", pct=round(pct, 1),
+                **{"from": was})
+
+
+def _note_change(conn: sqlite3.Connection, symbol: str, found: dict, today: dt.date) -> None:
+    """Keep a change beside the filings (data/filings.py), dated the night it
+    was seen. Never costs the refresh."""
+    try:
+        from data import filings                        # noqa: PLC0415
+        detail = {k: found[k] for k in ("from", "to", "pct", "frequency", "declared", "ex_date")}
+        filings.note_event(conn, f"div-{symbol}-{found['ex_date'] or found['declared']}",
+                           found["kind"], symbol, today, detail, read_by="list")
+    except Exception as exc:                            # noqa: BLE001
+        log.warning("dividend change for %s not kept: %s", symbol, type(exc).__name__)
+
+
 def refresh(conn: sqlite3.Connection, adapter, symbols: list[str], today: dt.date | None = None,
             budget: int = BUDGET, notice=None) -> dict:
     """Ask for the stalest names first, up to the budget. Never raises on one name."""
@@ -60,6 +112,9 @@ def refresh(conn: sqlite3.Connection, adapter, symbols: list[str], today: dt.dat
         row = _latest_regular(payload.get("results") or [])
         if row:
             stored += 1
+        moved = change(payload.get("results") or [], today)
+        if moved:
+            _note_change(conn, symbol, moved, today)
         conn.execute(
             "INSERT INTO dividends(symbol, cash, frequency, ex_date, pay_date, fetched_at)"
             " VALUES (?,?,?,?,?,?) ON CONFLICT(symbol) DO UPDATE SET cash=excluded.cash,"

@@ -268,6 +268,65 @@ check("the room is told once, with the size against the company",
             "through 2028-12-31 · filed 2026-12-08\n<https://thetape.cc/stocks/flows/buybacks>")
 check("nothing to say is nothing said", page.message([], names, caps, "x"), None)
 
+# ------------------------------------------------- is the count actually falling
+def shares(rows):
+    return {"units": {"shares": rows}}
+
+
+# A company that split four for one in mid 2026. The 10-Q a year later states
+# last year's quarter again, restated; the original filing's figure is the
+# unsplit one and must lose to it.
+SPLIT = {"us-gaap": {"WeightedAverageNumberOfDilutedSharesOutstanding": shares([
+    duration("2025-08-01", "2025-10-31", 251e6, "2025-12-03"),
+    duration("2025-08-01", "2025-10-31", 1005e6, "2026-11-23"),
+    duration("2025-02-01", "2026-01-31", 250e6, "2026-03-05"),
+    duration("2026-02-01", "2026-10-31", 1042e6, "2026-11-23"),
+    duration("2026-08-01", "2026-10-31", 1052e6, "2026-11-23"),
+])}}
+got = buybacks.share_count(SPLIT, TODAY)
+check("the quarter against the same quarter a year before, restated for the split",
+      (got["shares"], got["year_ago"], got["change_pct"], got["period"], got["as_of"]),
+      (1052000000, 1005000000, 4.68, "quarter", "2026-10-31"))
+# A company whose last filing was its annual report: the year against the year.
+ANNUAL = {"us-gaap": {"WeightedAverageNumberOfDilutedSharesOutstanding": shares([
+    duration("2024-09-29", "2025-09-27", 15004.7e6, "2026-11-03"),
+    duration("2026-03-29", "2026-06-27", 14714.7e6, "2026-07-31"),
+    duration("2025-03-30", "2025-06-28", 14948.2e6, "2026-07-31"),
+    duration("2025-09-28", "2026-09-26", 14720.3e6, "2026-11-03"),
+])}}
+got = buybacks.share_count(ANNUAL, TODAY)
+check("after an annual report, the year against the year before",
+      (got["period"], got["as_of"], got["change_pct"]), ("year", "2026-09-26", -1.9))
+check("a sixteen-week first quarter is still a quarter",
+      buybacks.share_count({"us-gaap": {"WeightedAverageNumberOfDilutedSharesOutstanding": shares([
+          duration("2025-02-02", "2025-05-24", 665e6, "2026-06-26"),
+          duration("2026-02-01", "2026-05-23", 615e6, "2026-06-26")])}}, TODAY)["change_pct"], -7.52)
+check("an unrestated split is left out, not shown as a 300% rise",
+      buybacks.share_count({"us-gaap": {"WeightedAverageNumberOfDilutedSharesOutstanding": shares([
+          duration("2025-08-01", "2025-10-31", 251e6, "2025-12-03"),
+          duration("2026-08-01", "2026-10-31", 1052e6, "2026-11-23")])}}, TODAY), None)
+check("nothing a year apart is nothing to compare",
+      buybacks.share_count({"us-gaap": {"WeightedAverageNumberOfDilutedSharesOutstanding": shares([
+          duration("2026-08-01", "2026-10-31", 1052e6, "2026-11-23")])}}, TODAY), None)
+check("a company that buys nothing still has its count kept",
+      (buybacks.facts(SPLIT, TODAY)["shares"]["change_pct"], buybacks.facts(SPLIT, TODAY)["spent_ttm"]), (4.68, None))
+
+count = lambda pct: {"shares": 1e9, "as_of": "2026-09-30", "period": "quarter", "year_ago": 1e9,  # noqa: E731
+                     "year_ago_as_of": "2025-09-30", "change_pct": pct}
+facts_c = {"BIG": dict(facts_by["BIG"], shares=count(0.4)), "SML": dict(facts_by["SML"], shares=count(-6.0)),
+           "DIL": {"quarters": [], "spent_ttm": None, "spent_prior_ttm": None, "authorized": None,
+                   "remaining": None, "period_end": None, "last_quarter": None, "shares": count(9.5)},
+           "FLAT": {"quarters": [], "spent_ttm": None, "spent_prior_ttm": None, "authorized": None,
+                    "remaining": None, "period_end": None, "last_quarter": None, "shares": count(0.2)}}
+whole_c, blocks_c = page.build(facts_c, [], caps, names, {"BIG", "SML", "DIL", "FLAT"}, {}, {}, TODAY)
+check("falling most first, rising most first",
+      ([r["symbol"] for r in whole_c["lists"]["shrinking"]["rows"]],
+       [r["symbol"] for r in whole_c["lists"]["diluting"]["rows"]]), (["SML"], ["DIL"]))
+check("buying, and the count did not fall", whole_c["counts"]["buying_not_shrinking"], 1)
+check("a diluter has a block; a company doing neither has nothing to say",
+      ("DIL" in blocks_c, "FLAT" in blocks_c, blocks_c["DIL"]["window"]), (True, False, None))
+check("the count rides on the spending rows", whole_c["lists"]["spenders"]["rows"][0]["shares"]["change_pct"], 0.4)
+
 print()
 if FAILED:
     print(f"{len(FAILED)} failed: {', '.join(FAILED)}")

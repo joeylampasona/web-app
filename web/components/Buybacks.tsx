@@ -8,7 +8,7 @@ import { buybackDollars } from "@/lib/buybackFormat";
 import { longDate } from "@/lib/format";
 import { useGated } from "@/lib/useGated";
 import type {
-  BuybackAnnouncedRow, BuybackAnnouncement, BuybackBlock, BuybackRow, BuybacksFile,
+  BuybackAnnouncedRow, BuybackAnnouncement, BuybackBlock, BuybackRow, BuybackShares, BuybacksFile,
   BuybackWindow, StockFile,
 } from "@/lib/types";
 
@@ -21,7 +21,7 @@ import type {
  * is filed; a window is an estimate with a day it is expected to change.
  * None of them is "now", and the page does not let any of them pass for it.
  */
-const ORDER = ["announced", "spenders", "by_size", "opening", "opened"] as const;
+const ORDER = ["announced", "spenders", "by_size", "shrinking", "diluting", "opening", "opened"] as const;
 type ListKey = (typeof ORDER)[number];
 
 const KIND: Record<string, string> = {
@@ -89,18 +89,50 @@ function Announcement({ item }: { item: BuybackAnnouncement }) {
   );
 }
 
+/** "14.7B": a share count. */
+function count(shares: number): string {
+  if (shares >= 1e9) return `${(shares / 1e9).toFixed(2)}B`;
+  return shares >= 1e6 ? `${(shares / 1e6).toFixed(0)}M` : shares.toLocaleString("en-US");
+}
+
+/** The change in a share count over a year. Falling is the point of a
+ *  buyback, so falling is the green one. */
+export function SharesChange({ shares }: { shares: BuybackShares | null | undefined }) {
+  if (!shares) return <span className="dim">—</span>;
+  const c = shares.change_pct;
+  return (
+    <span className={c <= -1 ? "gain" : c >= 3 ? "loss" : undefined}
+          title={`${count(shares.shares)} diluted shares for the ${shares.period} to ${shares.as_of}, against ${count(shares.year_ago)} a year before.`}>
+      {c > 0 ? "+" : c < 0 ? "−" : ""}{Math.abs(c).toFixed(1)}%
+    </span>
+  );
+}
+
 /** One company. The same card on the Buybacks view and on the stock's page. */
 export function BuybackCard({ block, symbol }: { block: BuybackBlock; symbol?: string }) {
   const peak = Math.max(...block.quarters.map((q) => q.spent), 1);
+  const s = block.shares;
+  // Spent on buybacks, and the count did not fall: say so in a sentence.
+  const offset = s && (block.spent_ttm ?? 0) > 0 && s.change_pct > -1;
   const change = block.spent_ttm != null && block.spent_prior_ttm
     ? 100 * (block.spent_ttm / block.spent_prior_ttm - 1) : null;
   return (
     <div className="stack" style={{ gap: "var(--gap-md)" }}>
       <div className="macro-stats">
-        <div>
-          <b>{dollars(block.spent_ttm)}</b>
-          <span>spent on its own stock<br /><i>last four quarters filed</i></span>
-        </div>
+        {block.spent_ttm != null ? (
+          <div>
+            <b>{dollars(block.spent_ttm)}</b>
+            <span>spent on its own stock<br /><i>last four quarters filed</i></span>
+          </div>
+        ) : !block.quarters.length ? (
+          <div><b>None</b><span>bought back<br /><i>in the quarters it has filed</i></span></div>
+        ) : null}
+        {s && (
+          <div>
+            <b><SharesChange shares={s} /></b>
+            <span>share count in a year<br /><i>{count(s.shares)} diluted, {s.period} to {longDate(s.as_of)}</i></span>
+          </div>
+        )}
         {block.pct_cap != null && (
           <div><b>{block.pct_cap.toFixed(1)}%</b><span>of its market value</span></div>
         )}
@@ -123,6 +155,14 @@ export function BuybackCard({ block, symbol }: { block: BuybackBlock; symbol?: s
           </div>
         )}
       </div>
+
+      {offset && s && (
+        <p className="footnote muted" style={{ margin: 0, maxWidth: "70ch" }}>
+          It spent {dollars(block.spent_ttm)} buying stock and its share count
+          {s.change_pct >= 1 ? ` still rose ${s.change_pct.toFixed(1)}%` : " was about flat"} over the year:
+          the buying went on offsetting shares issued, to staff or for deals, more than on shrinking the company.
+        </p>
+      )}
 
       {block.window && <div><WindowLine window={block.window} /></div>}
 
@@ -253,6 +293,40 @@ function AnnouncedTable({ rows, onPick }: { rows: BuybackAnnouncedRow[]; onPick:
   );
 }
 
+/** Who is really shrinking and who is growing: the count, a year on. */
+function CountTable({ rows, onPick }: { rows: BuybackRow[]; onPick: (s: string) => void }) {
+  if (!rows.length) return <div className="card muted footnote">Nothing on this list tonight.</div>;
+  return (
+    <div className="scroll-x">
+      <table className="data">
+        <thead>
+          <tr>
+            <th className="text">Stock</th><th>Share count, a year on</th><th>Diluted shares</th>
+            <th>A year before</th><th>Spent on buybacks, 4 quarters</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.symbol}>
+              <td className="text">
+                <button type="button" className="tk-sym mono" onClick={() => onPick(r.symbol)}>{r.symbol}</button>
+                <div className="caption muted">{r.name}</div>
+              </td>
+              <td style={{ fontWeight: 700 }}><SharesChange shares={r.shares} /></td>
+              <td>
+                {r.shares ? count(r.shares.shares) : "—"}
+                {r.shares && <div className="caption dim">{r.shares.period} to {quarterLabel(r.shares.as_of)}</div>}
+              </td>
+              <td>{r.shares ? count(r.shares.year_ago) : "—"}</td>
+              <td>{r.spent_ttm ? dollars(r.spent_ttm) : <span className="dim">None</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function SpendTable({ rows, lead, onPick }: { rows: BuybackRow[]; lead: ListKey; onPick: (s: string) => void }) {
   if (!rows.length) return <div className="card muted footnote">Nothing on this list tonight.</div>;
   const windows = lead === "opening" || lead === "opened";
@@ -262,7 +336,7 @@ function SpendTable({ rows, lead, onPick }: { rows: BuybackRow[]; lead: ListKey;
         <thead>
           <tr>
             <th className="text">Stock</th>
-            <th>Spent, 4 quarters</th><th>Of its value</th><th>Last quarter</th>
+            <th>Spent, 4 quarters</th><th>Of its value</th><th>Share count, 1 yr</th><th>Last quarter</th>
             <th>Left on programme</th>
             <th className="text">{windows ? (lead === "opening" ? "Window opens about" : "Window opened about") : "Window"}</th>
           </tr>
@@ -276,6 +350,7 @@ function SpendTable({ rows, lead, onPick }: { rows: BuybackRow[]; lead: ListKey;
               </td>
               <td style={lead === "spenders" ? { fontWeight: 700 } : undefined}>{dollars(r.spent_ttm)}</td>
               <td style={lead === "by_size" ? { fontWeight: 700 } : undefined}>{r.pct_cap != null ? `${r.pct_cap.toFixed(1)}%` : "—"}</td>
+              <td><SharesChange shares={r.shares} /></td>
               <td>
                 {r.last_quarter ? dollars(r.last_quarter.spent) : "—"}
                 {r.last_quarter && <div className="caption dim">to {quarterLabel(r.last_quarter.end)}</div>}
@@ -305,6 +380,8 @@ const NOTE: Record<ListKey, string> = {
   by_size: "The same spend as a share of the company's market value.",
   opening: "Companies that buy, whose window is expected to open in the next ten days, soonest first. An estimate.",
   opened: "Companies that buy, whose window is estimated to have opened in the last five days.",
+  shrinking: "Companies whose share count fell most over a year, whatever they spent: the buybacks that actually shrank the company. Diluted weighted-average shares, the latest quarter or year filed against the same one a year before.",
+  diluting: "Companies whose share count grew most over a year, from stock issued to staff, sold or paid in deals. Some of them are also buying stock back.",
 };
 
 export function Buybacks({ file: published }: { file: BuybacksFile }) {
@@ -338,13 +415,16 @@ export function Buybacks({ file: published }: { file: BuybacksFile }) {
         <div><b>{c.announced}</b><span>programmes announced<br /><i>in the last {c.announced_days} days</i></span></div>
         <div><b>{c.buying.toLocaleString("en-US")}</b><span>companies buying<br /><i>of {c.companies.toLocaleString("en-US")} with figures</i></span></div>
         <div><b>{dollars(c.spent_ttm)}</b><span>spent between them<br /><i>last four quarters filed</i></span></div>
+        {c.shrinking != null && (
+          <div><b>{c.shrinking.toLocaleString("en-US")}</b><span>share counts falling<br /><i>{c.buying_not_shrinking ?? 0} buying without shrinking</i></span></div>
+        )}
         <div><b>{c.opening}</b><span>windows opening<br /><i>in the next ten days, estimated</i></span></div>
       </div>
 
       <div className="stack" style={{ gap: "var(--gap-md)" }}>
         <TickerSearch value={query} onChange={setQuery} options={options}
                       placeholder="A ticker, such as AAPL"
-                      hint="One company: what it spent by quarter, its programme, its window and what it has announced." />
+                      hint="One company: what it spent by quarter, whether its share count is falling, its programme and its window." />
         {!typed && (
           <TickerPicks title="Buying most" onPick={setQuery}
                        rows={file.lists.spenders.rows.slice(0, 8).map((r) => ({
@@ -359,7 +439,7 @@ export function Buybacks({ file: published }: { file: BuybacksFile }) {
         <div className="ruled-head">
           <h2>{file.labels[list] ?? list}</h2>
           <span className="view-switch" role="group" aria-label="Which list">
-            {ORDER.map((k) => (
+            {ORDER.filter((k) => file.lists[k]).map((k) => (
               <a key={k} role="button" tabIndex={0} aria-current={list === k ? "page" : undefined}
                  onClick={() => setList(k)}
                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setList(k); }}>
@@ -376,7 +456,9 @@ export function Buybacks({ file: published }: { file: BuybacksFile }) {
         </p>
         {list === "announced"
           ? <AnnouncedTable rows={file.lists.announced.rows} onPick={setQuery} />
-          : <SpendTable rows={current.rows as BuybackRow[]} lead={list} onPick={setQuery} />}
+          : list === "shrinking" || list === "diluting"
+            ? <CountTable rows={current.rows as BuybackRow[]} onPick={setQuery} />
+            : <SpendTable rows={current.rows as BuybackRow[]} lead={list} onPick={setQuery} />}
         {locked && current.total > current.rows.length && (checking
           ? <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
           : <Locked what="Each list in full, and any company's own figures," shown={current.rows.length} total={current.total} />)}

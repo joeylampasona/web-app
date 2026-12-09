@@ -337,7 +337,9 @@ def stale(conn: sqlite3.Connection, symbols: Iterable[str],
     fresh = {row["symbol"] for row in conn.execute(
         "SELECT symbol FROM fundamentals_xbrl WHERE fetched_at > datetime('now', ?)"
         " AND (payload = 'null' OR payload LIKE '%\"quarters\"%')"
-        " AND symbol IN (SELECT symbol FROM buyback_facts)",
+        # ...and one stored before the share count was read with them.
+        " AND symbol IN (SELECT symbol FROM buyback_facts"
+        "                WHERE payload = 'null' OR payload LIKE '%\"shares\"%')",
         (f"-{int(max_age_days)} days",))}
     return [s for s in symbols if s not in fresh]
 

@@ -6,7 +6,7 @@ import { Locked } from "@/components/Locked";
 import { TickerPicks, TickerSearch, useFlowTicker } from "@/components/TickerSearch";
 import { longDate } from "@/lib/format";
 import { useGated } from "@/lib/useGated";
-import type { FilingEvent, FilingRow, FilingsFile, StockFile } from "@/lib/types";
+import type { FilingEvent, FilingRecord, FilingRow, FilingsFile, StockFile } from "@/lib/types";
 
 /**
  * Filings worth knowing: what companies, their insiders and their holders
@@ -23,7 +23,7 @@ import type { FilingEvent, FilingRow, FilingsFile, StockFile } from "@/lib/types
  * coincidence in time set out plainly, not a call.
  */
 const ORDER = ["lined_up", "setups", "flags", "executives", "offerings", "stakes", "deals", "planned",
-               "lockups", "index", "restructuring"] as const;
+               "dividends", "ipos", "lockups", "index", "restructuring"] as const;
 type ListKey = (typeof ORDER)[number];
 
 /** A short name for the kind, for the badge beside the sentence. */
@@ -37,6 +37,8 @@ const KIND: Record<string, string> = {
   tender_response: "Tender offer", merger_vote: "Merger vote", proxy_fight: "Proxy fight",
   planned_sale: "Notice of sale", lockup: "Lock-up", index_add: "Index", index_remove: "Index",
   lined_up: "Lined up", setup: "On a screen",
+  dividend_cut: "Dividend cut", dividend_raise: "Dividend raised", dividend_start: "First dividend",
+  ipo_upcoming: "Expected", ipo_priced: "Priced", ipo_filed: "Filed",
 };
 const TONE: Record<string, [string, string]> = {
   tailwind: ["Tailwind", "badge badge--gain"], warning: ["Warning", "badge badge--warn"],
@@ -49,7 +51,7 @@ function dollars(amount: number): string {
   return amount >= 1e7 ? `$${Math.round(amount / 1e6)}M` : `$${(amount / 1e6).toFixed(1)}M`;
 }
 /** The ones a holder would want to hear the night they are filed. */
-const SERIOUS = new Set(["restatement", "delisting", "bankruptcy", "default", "late_filing"]);
+const SERIOUS = new Set(["restatement", "delisting", "bankruptcy", "default", "late_filing", "dividend_cut"]);
 const CAUTION = new Set(["auditor", "impairment", "departure", "offering", "planned_sale", "lockup",
                          "index_remove", "proxy_fight"]);
 
@@ -63,9 +65,12 @@ export function FilingBadge({ kind }: { kind: string }) {
 /** The date line under a row. A lock-up and a cross-reference are not
  *  filings, so they do not say "filed". */
 function when(event: FilingEvent): string {
-  if (event.kind === "lockup") return `Began trading ${longDate(event.filed)}`;
+  if (event.kind === "lockup") return `${event.priced ? "IPO priced" : "Began trading"} ${longDate(event.filed)}`;
   if (event.kind === "lined_up" || event.kind === "setup") return `Latest ${longDate(event.filed)}`;
   if (event.kind === "index_add" || event.kind === "index_remove") return `Seen in the list ${longDate(event.filed)}`;
+  if (event.kind.startsWith("dividend_")) return `Seen ${longDate(event.filed)}`;
+  if (event.kind === "ipo_upcoming") return `Expected ${longDate(event.filed)}`;
+  if (event.kind === "ipo_priced") return `Priced ${longDate(event.filed)}`;
   return `Filed ${longDate(event.filed)}`;
 }
 
@@ -73,6 +78,7 @@ function effectiveLabel(kind: string): string {
   if (kind === "stake") return "stake as of";
   if (kind === "planned_sale") return "sale from about";
   if (kind === "lockup") return "ends about";
+  if (kind.startsWith("dividend_")) return "declared";
   return "effective";
 }
 
@@ -188,6 +194,8 @@ function extraHead(list: ListKey) {
   if (list === "planned") return <><th>Worth</th><th className="text fl-filed">Sale from about</th></>;
   if (list === "lockups") return <><th className="text">Ends about</th><th className="fl-filed">Days</th></>;
   if (list === "setups") return <th className="text fl-filed">Screens</th>;
+  if (list === "dividends") return <th className="text fl-filed">Declared</th>;
+  if (list === "ipos") return <th>Size</th>;
   return null;
 }
 
@@ -232,6 +240,10 @@ function extraCells(list: ListKey, r: FilingRow) {
       </>
     );
   }
+  if (list === "dividends") {
+    return <td className="text fl-filed" style={{ whiteSpace: "nowrap" }}>{day(r.effective)}</td>;
+  }
+  if (list === "ipos") return <td style={{ fontWeight: 700 }}>{r.amount ? dollars(r.amount) : "—"}</td>;
   if (list === "setups") {
     return (
       <td className="text fl-filed">
@@ -246,7 +258,8 @@ function extraCells(list: ListKey, r: FilingRow) {
 
 /** "Filed" for most lists; the first day of trading for a lock-up. */
 const DATE_HEAD: Partial<Record<ListKey, string>> = {
-  lockups: "Began trading", lined_up: "Latest", setups: "Latest", index: "Seen",
+  lockups: "Listed", lined_up: "Latest", setups: "Latest", index: "Seen", dividends: "Seen",
+  ipos: "Date",
 };
 
 function Table({ rows, list, onPick, withheld }: {
@@ -258,13 +271,14 @@ function Table({ rows, list, onPick, withheld }: {
     return (
       <div className="card muted footnote">
         {list === "lined_up" ? "No company has two different kinds of thing in the last thirty days."
+          : list === "ipos" ? "Nothing is expected to price, and nothing has priced or filed in the last thirty days."
           : list === "setups" ? "No stock forming or breaking out on a screen has a tailwind or a warning beside it tonight."
           : list === "lockups" ? "No recent listing is near the end of a standard lock-up."
           : "Nothing of this kind in this window."}
       </div>
     );
   }
-  const linked = list !== "lined_up" && list !== "setups" && list !== "lockups" && list !== "index";
+  const linked = !["lined_up", "setups", "lockups", "index", "dividends", "ipos"].includes(list);
   return (
     <div className="scroll-x">
       <table className="data">
@@ -281,7 +295,10 @@ function Table({ rows, list, onPick, withheld }: {
           {rows.map((r, i) => (
             <tr key={`${r.symbol}-${r.filed}-${r.kind}-${r.role ?? ""}-${i}`}>
               <td className="text">
-                <button type="button" className="tk-sym mono" onClick={() => onPick(r.symbol)}>{r.symbol}</button>
+                {/* A company coming to market has no page here yet. */}
+                {list === "ipos" && !r.followed
+                  ? <span className="mono" style={{ fontWeight: 700 }}>{r.symbol || "—"}</span>
+                  : <button type="button" className="tk-sym mono" onClick={() => onPick(r.symbol)}>{r.symbol}</button>}
                 <div className="caption muted">{r.name}</div>
               </td>
               <td className="text fl-filed" style={{ whiteSpace: "nowrap" }}>{longDate(r.filed)}</td>
@@ -326,9 +343,68 @@ const NOTE: Record<ListKey, string> = {
   stakes: "Someone reporting more than 5% of a company: on Schedule 13D when they may push for change, 13G when passive. The stake is as of the date shown, not the day it was filed.",
   deals: "Tender offers, merger votes, proxy fights, a change of control and deals completed, by the form or item filed.",
   planned: "Insiders giving notice on Form 144 that they mean to sell $1M or more. A notice, not a sale: the shares may be sold over the next ninety days or not at all, and many are under plans set months ago.",
-  lockups: "Recent listings near the end of a standard 180-day lock-up, when insiders and early investors are usually first free to sell. An estimate from the first day of trading: the company's own terms are not read, and a company that listed without an IPO has no lock-up.",
+  dividends: "Regular dividends raised, cut or declared for the first time, each against the payment before it at the same frequency. Found within a fortnight of being declared, when the company's dividend is next looked up, and dated the night it was seen.",
+  ipos: "Companies expected to price an IPO, those that priced in the last thirty days, and those that have newly filed, from Nasdaq's calendar for every US exchange. Blank-check companies are left out. A date here is the exchange's expectation and can move. Most are not companies this site follows yet.",
+  lockups: "Recent IPOs near the end of a standard 180-day lock-up, when insiders and early investors are usually first free to sell. The 180 days run from the day the IPO priced, or from the first day of trading where the pricing is not on file. An estimate: the company's own terms are not read.",
   index: "Companies added to or removed from the S&P 500, dated the night the change was seen in the list, which is on or after the day it took effect.",
 };
+
+/** A median move, signed, or how many more events it is waiting on. */
+function Median({ value, n, min }: { value: number | undefined; n: number; min: number }) {
+  if (value == null) return <span className="dim">{n} of {min} needed</span>;
+  return <span className={value > 0 ? "gain" : value < 0 ? "loss" : undefined}>
+    {value > 0 ? "+" : value < 0 ? "−" : ""}{Math.abs(value).toFixed(1)}%
+  </span>;
+}
+
+/**
+ * What happened next. The screens keep a record of what their breakouts went
+ * on to do; this is the same for filings. It says nothing about a kind until
+ * enough of them have settled, and for the first weeks that is most of them.
+ */
+export function FilingRecordTable({ record }: { record: FilingRecord }) {
+  const any = record.rows.some((r) => r.events > 0);
+  const against = record.benchmark ? `against ${record.benchmark} over the same days` : "not set against the market";
+  return (
+    <section className="ruled stack" style={{ gap: "var(--gap-md)", paddingTop: "var(--pad-md)" }}>
+      <div className="ruled-head"><h2>What happened next</h2></div>
+      <p className="caption muted" style={{ margin: 0, maxWidth: "96ch" }}>
+        The median move of a stock after each kind of event, from the close before the filing to the
+        close five and twenty sessions after it, {against}.{" "}
+        {record.since ? `Counted since ${longDate(record.since)}. ` : ""}
+        A kind shows no figure until {record.min_events} of its events are old enough, so early on most
+        of this says how many it is waiting for. What did happen, not what will.
+      </p>
+      {!any ? (
+        <div className="card muted footnote">No event is on file yet.</div>
+      ) : (
+        <div className="scroll-x">
+          <table className="data">
+            <thead>
+              <tr>
+                <th className="text">After</th><th>Events</th>
+                <th>5 sessions, median</th><th className="fl-filed">Up</th>
+                <th>20 sessions, median</th><th className="fl-filed">Up</th>
+              </tr>
+            </thead>
+            <tbody>
+              {record.rows.map((r) => (
+                <tr key={r.key}>
+                  <td className="text">{r.label}</td>
+                  <td>{r.events}</td>
+                  <td style={{ fontWeight: 700 }}><Median value={r.median5} n={r.n5 ?? 0} min={record.min_events} /></td>
+                  <td className="fl-filed">{r.up5 != null ? `${r.up5}%` : "—"}</td>
+                  <td style={{ fontWeight: 700 }}><Median value={r.median20} n={r.n20 ?? 0} min={record.min_events} /></td>
+                  <td className="fl-filed">{r.up20 != null ? `${r.up20}%` : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function Filings({ file: published }: { file: FilingsFile }) {
   const whole = useGated<FilingsFile>(published.gated ? "market/filings.json" : null);
@@ -346,11 +422,15 @@ export function Filings({ file: published }: { file: FilingsFile }) {
 
   const options = useMemo(() => {
     const seen = new Map<string, string>();
-    for (const key of ORDER) for (const row of file.lists[key]?.rows ?? []) seen.set(row.symbol, row.name);
+    for (const key of ORDER) {
+      for (const row of file.lists[key]?.rows ?? []) {
+        if (row.symbol && row.followed !== false) seen.set(row.symbol, row.name);
+      }
+    }
     return [...seen.entries()].map(([symbol, name]) => ({ symbol, name }));
   }, [file]);
   const latest = useMemo(() => {
-    const rows = ORDER.filter((key) => key !== "lined_up" && key !== "setups" && key !== "lockups")
+    const rows = ORDER.filter((key) => !["lined_up", "setups", "lockups", "ipos"].includes(key))
       .flatMap((key) => file.lists[key]?.rows ?? [])
       .sort((a, b) => (a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0));
     const seen = new Set<string>();
@@ -418,6 +498,8 @@ export function Filings({ file: published }: { file: FilingsFile }) {
             ? <Locked what="Which stocks on the screens have a tailwind or a warning beside them" />
             : <Locked what="Each list in full, and any company's own filings," shown={current.rows.length} total={current.total} />)}
       </section>
+
+      {published.record && <FilingRecordTable record={published.record} />}
     </div>
   );
 }

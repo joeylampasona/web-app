@@ -97,9 +97,63 @@ def _stated(facts: dict, concepts: list[str]) -> dict | None:
     return {"amount": amount, "as_of": as_of.isoformat(), "first_stated": first.isoformat()}
 
 
+#: The share count that earnings per share is worked out on. Diluted first:
+#: it counts the options and units that will become shares.
+SHARES = ["WeightedAverageNumberOfDilutedSharesOutstanding",
+          "WeightedAverageNumberOfSharesOutstandingBasic"]
+#: A quarter is thirteen weeks, but a retailer's first can be sixteen.
+_QUARTER_DAYS = (77, 120)
+_YEAR_DAYS = (350, 380)
+#: A count older than this says nothing about now.
+SHARES_FRESH_DAYS = 250
+#: A change past this in a year is a merger or an unrestated split, not
+#: buying or issuing in the ordinary way; it is left out rather than shown.
+SHARES_MAX_CHANGE = 40.0
+
+
+def share_count(doc_facts: dict, today: dt.date | None = None) -> dict | None:
+    """Whether the share count is actually falling: the latest period's
+    weighted-average share count against the same period a year before.
+
+    A buyback's spend says what went out of the door. This says what it
+    bought: a company can spend billions and end the year with as many shares
+    as it started, when the buying only offsets what it pays staff in stock.
+
+    Both figures come from the most recent filing that states each period, so
+    the year-ago count is the one restated for any split since. A quarter is
+    compared with the same quarter a year earlier and a full year with the
+    year before, whichever the company filed last.
+
+    Returns {"shares", "as_of", "period", "year_ago", "year_ago_as_of",
+    "change_pct"}, or None when there is no pair to compare.
+    """
+    from data import fundamentals                      # noqa: PLC0415 - avoids a cycle
+    today = today or dt.date.today()
+    rows = fundamentals._durations(doc_facts, SHARES, unit="shares")
+    best = None
+    for period, (low, high) in (("quarter", _QUARTER_DAYS), ("year", _YEAR_DAYS)):
+        mine = sorted((e, v) for s, e, v in rows if low <= (e - s).days <= high and v > 0)
+        if not mine:
+            continue
+        end, value = mine[-1]
+        before = [(e, v) for e, v in mine if _YEAR_DAYS[0] <= (end - e).days <= _YEAR_DAYS[1]]
+        if before and (best is None or end > best[1]):
+            best = (period, end, value, before[-1])
+    if best is None:
+        return None
+    period, end, value, (was_end, was) = best
+    change = 100.0 * (value / was - 1.0)
+    if (today - end).days > SHARES_FRESH_DAYS or abs(change) > SHARES_MAX_CHANGE:
+        return None
+    return {"shares": round(value), "as_of": end.isoformat(), "period": period,
+            "year_ago": round(was), "year_ago_as_of": was_end.isoformat(),
+            "change_pct": round(change, 2)}
+
+
 def facts(doc_facts: dict, today: dt.date | None = None) -> dict | None:
     """The buyback figures in a companyfacts document, or None when the
-    company has neither bought stock back lately nor stated a programme."""
+    company has neither bought stock back lately, nor stated a programme, nor
+    filed a share count to compare."""
     from data import fundamentals                      # noqa: PLC0415 - avoids a cycle
     today = today or dt.date.today()
     quarters = fundamentals._quarters(fundamentals._durations(doc_facts, SPEND))
@@ -127,12 +181,14 @@ def facts(doc_facts: dict, today: dt.date | None = None) -> dict | None:
     if remaining:
         remaining.pop("first_stated", None)
     bought = any(q["spent"] > 0 for q in spent)
-    if not bought and not authorized and not remaining:
+    shares = share_count(doc_facts, today)
+    if not bought and not authorized and not remaining and not shares:
         return None
     return {"period_end": spent[-1]["end"] if spent else None,
-            "quarters": spent, "spent_ttm": ttm, "spent_prior_ttm": prior,
-            "last_quarter": spent[-1] if spent else None,
-            "authorized": authorized, "remaining": remaining}
+            "quarters": spent if bought else [], "spent_ttm": ttm if bought else None,
+            "spent_prior_ttm": prior if bought else None,
+            "last_quarter": spent[-1] if spent and bought else None,
+            "authorized": authorized, "remaining": remaining, "shares": shares}
 
 
 def load_facts(conn: sqlite3.Connection) -> dict[str, dict]:

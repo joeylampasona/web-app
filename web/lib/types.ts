@@ -1598,6 +1598,13 @@ export interface BuybackAnnouncement {
   expires: string | null; pct_cap: number | null;
   quote: string; url: string;
 }
+/** Whether the share count is actually falling: the weighted-average diluted
+ *  count for the latest quarter or year filed, against the same period a
+ *  year before (restated for splits). */
+export interface BuybackShares {
+  shares: number; as_of: string; period: "quarter" | "year";
+  year_ago: number; year_ago_as_of: string; change_pct: number;
+}
 /** One company's buybacks, on its own page. */
 export interface BuybackBlock {
   quarters: { end: string; spent: number }[];
@@ -1607,6 +1614,7 @@ export interface BuybackBlock {
   remaining: BuybackStated | null;
   window: BuybackWindow | null;
   announced: BuybackAnnouncement[];
+  shares?: BuybackShares | null;
 }
 export interface BuybackRow {
   symbol: string; name: string;
@@ -1614,18 +1622,23 @@ export interface BuybackRow {
   last_quarter: { end: string; spent: number } | null;
   authorized: BuybackStated | null; remaining: BuybackStated | null;
   window: BuybackWindow | null;
+  shares?: BuybackShares | null;
 }
 export type BuybackAnnouncedRow = BuybackAnnouncement & { symbol: string; name: string };
 export interface BuybacksFile {
   as_of: string;
   counts: { companies: number; buying: number; announced: number; announced_days: number;
-            opening: number; opened: number; spent_ttm: number };
+            opening: number; opened: number; spent_ttm: number;
+            counted?: number; shrinking?: number; diluting?: number; buying_not_shrinking?: number };
   lists: {
     announced: { total: number; rows: BuybackAnnouncedRow[] };
     spenders: { total: number; rows: BuybackRow[] };
     by_size: { total: number; rows: BuybackRow[] };
     opening: { total: number; rows: BuybackRow[] };
     opened: { total: number; rows: BuybackRow[] };
+    /** Absent on a file from before the share count was read. */
+    shrinking?: { total: number; rows: BuybackRow[] };
+    diluting?: { total: number; rows: BuybackRow[] };
   };
   labels: Record<string, string>;
   copy: { header: string; footer: string };
@@ -1653,8 +1666,10 @@ export interface FilingEvent {
   percent?: number | null;
   /** A notice of sale made under a plan set in advance. */
   planned?: boolean;
-  /** A lock-up: days until its estimated end; negative once past. */
+  /** A lock-up: days until its estimated end; negative once past. `priced`
+   *  when the 180 days run from an IPO pricing date on file. */
   days_left?: number;
+  priced?: boolean;
   /** The cross-reference: what lined up at this company, each with its date. */
   signals?: FilingSignal[];
   /** A stock on a screen: which way its signals lean, and the screens. */
@@ -1668,9 +1683,10 @@ export interface FilingSignal {
   tone?: "tailwind" | "warning" | "neutral";
 }
 export type FilingList = "lined_up" | "setups" | "flags" | "executives" | "restructuring" | "offerings"
-  | "stakes" | "deals" | "planned" | "lockups" | "index";
-/** `also`: what else is going on at the same company, beside this row. */
-export type FilingRow = FilingEvent & { symbol: string; name: string; also?: string[] };
+  | "stakes" | "deals" | "planned" | "dividends" | "ipos" | "lockups" | "index";
+/** `also`: what else is going on at the same company, beside this row.
+ *  `followed` is false on an IPO row for a company the site has no page for. */
+export type FilingRow = FilingEvent & { symbol: string; name: string; also?: string[]; followed?: boolean };
 export interface FilingsFile {
   as_of: string;
   days: number;
@@ -1683,4 +1699,14 @@ export interface FilingsFile {
   copy: { header: string; footer: string };
   gated?: boolean;
   free_rows?: number;
+  /** What stocks went on to do after each kind of event (data/outcomes.py). */
+  record?: FilingRecord | null;
+}
+export interface FilingRecord {
+  as_of: string; since: string | null; benchmark: string | null;
+  horizons: number[]; min_events: number;
+  /** `median5`, `up5` and the like are absent until enough events have settled. */
+  rows: { key: string; label: string; events: number;
+          n5?: number; median5?: number; up5?: number;
+          n20?: number; median20?: number; up20?: number }[];
 }

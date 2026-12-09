@@ -353,6 +353,9 @@ def cmd_catalysts(args) -> int:
     # is the stage that reaches the network.
     from data import indexes as indexes_mod
     indexes_mod.refresh(conn, market.as_of, notice=lambda m: print(f"  → {m}", flush=True))
+    # Companies about to list, just listed and newly filed: Nasdaq's calendar.
+    from data import ipos as ipos_mod
+    ipos_mod.refresh(conn, dt.date.today(), notice=lambda m: print(f"  → {m}", flush=True))
 
     # The VIX against its three-month version, read once a night.
     from catalysts import volatility as volatility_mod
@@ -1068,6 +1071,12 @@ def cmd_publish(args) -> int:
     # cross-reference on the Filings page.
     from data import insiders as insiders_window_mod
     insider_window = insiders_window_mod.window_totals(conn, market.universe, market.as_of)
+    # What stocks went on to do after each kind of event, so far.
+    from data import outcomes as outcomes_mod
+    filing_record = outcomes_mod.record(conn, market.universe, market.as_of)
+    settled = sum(row.get("n5", 0) for row in filing_record["rows"])
+    print(f"  → Event record: {sum(r['events'] for r in filing_record['rows']):,} events on file, "
+          f"{settled:,} five sessions old.", flush=True)
     print(f"  → Filings: {len(filing_events):,} events on file.", flush=True)
     from data import dividends as dividends_mod
     paying = dividends_mod.load(conn, market.as_of)
@@ -1155,6 +1164,8 @@ def cmd_publish(args) -> int:
                              buybacks=buyback_data,
                              filings=filing_events,
                              insider_window=insider_window,
+                             filing_record=filing_record,
+                             ipo_deals=_ipo_deals(conn),
                              eps_records=eps_records,
                              index_levels=index_levels,
                              rates=rates,
@@ -2144,6 +2155,16 @@ def cmd_buybacks(args) -> int:
     return 0
 
 
+def _ipo_deals(conn) -> list[dict]:
+    """The IPO calendar kept on file, or nothing when it cannot be read."""
+    try:
+        from data import ipos as ipos_mod
+        return ipos_mod.load(conn)
+    except Exception as exc:                          # noqa: BLE001 - never the nightly
+        print(f"  IPO calendar not loaded: {type(exc).__name__}", flush=True)
+        return []
+
+
 def cmd_filingalerts(args) -> int:
     """What was filed about each subscriber's starred stocks, as one email each."""
     from data.market import load
@@ -2164,7 +2185,7 @@ def cmd_filingalerts(args) -> int:
     items = filing_alerts.gather(
         conn, market.universe, {s: r.name for s, r in market.refs.items()},
         {s: r.list_date for s, r in market.refs.items() if r.list_date}, dt.date.today(),
-        windows=windows)
+        windows=windows, ipos=_ipo_deals(conn))
     _banner(f"Filing alerts — {len(items)} event(s) not yet emailed")
     for item in items[:40]:
         print(f"  {item['symbol']:6} {item['line'][:100]}")

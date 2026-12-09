@@ -204,6 +204,8 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             buybacks: dict | None = None,
             filings: list[dict] | None = None,
             insider_window: dict[str, dict] | None = None,
+            filing_record: dict | None = None,
+            ipo_deals: list[dict] | None = None,
             index_levels: dict | None = None,
             rates: dict | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
@@ -509,7 +511,8 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             filings, {s: r.name for s, r in market.refs.items()}, set(market.universe), as_of,
             listed={s: r.list_date for s, r in market.refs.items() if r.list_date},
             insiders=insider_window,
-            buybacks=(buybacks or {}).get("events") if buybacks else None)
+            buybacks=(buybacks or {}).get("events") if buybacks else None,
+            ipos=ipo_deals)
 
     # ---- screens ------------------------------------------------------
     screen_files: dict[str, dict] = {}
@@ -725,8 +728,13 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             buybacks=(buybacks or {}).get("events") if buybacks else None,
             # Long screens only, and only the stages still being decided: a
             # warning beside a breakdown reads the other way round.
-            setups=_setups_by_symbol(result.screens, param_module))
+            setups=_setups_by_symbol(result.screens, param_module),
+            ipos=ipo_deals)
         if filings_whole:
+            # What stocks went on to do after each kind of event. Counts and
+            # medians, no names: public in full.
+            if filing_record:
+                filings_whole["record"] = filing_record
             filings_public, _ = gatedmod.split_filings(filings_whole)
             written.append(_write(out / "market" / "filings.json", filings_public))
             gated_documents.append(

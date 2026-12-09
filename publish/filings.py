@@ -38,7 +38,10 @@ DAYS = 120
 LISTS = {"lined_up": "Lined up", "setups": "On a screen", "flags": "Red flags",
          "executives": "Executive changes",
          "restructuring": "Restructuring", "offerings": "Offerings", "stakes": "Large holders",
-         "deals": "Deals", "planned": "Planned sales", "lockups": "Lock-ups", "index": "Index changes"}
+         "deals": "Deals", "planned": "Planned sales", "dividends": "Dividends",
+         "ipos": "IPOs", "lockups": "Lock-ups", "index": "Index changes"}
+#: How long a priced or newly filed IPO stays on its list.
+IPO_DAYS = 30
 
 #: A standard lock-up: insiders and early investors may not sell for this
 #: many days after an IPO. The usual term, not a fact about any one company.
@@ -146,9 +149,75 @@ def _by_form(detail: dict) -> str | None:
     return line
 
 
+_EVERY = {1: "a year", 2: "every six months", 4: "a quarter", 12: "a month"}
+
+
+def _cash(value: float) -> str:
+    """A payout per share: cents at least, more places only when it has them."""
+    text = f"{value:,.4f}".rstrip("0")
+    whole, _, cents = text.partition(".")
+    return f"${whole}.{cents.ljust(2, '0')}"
+
+
+def _dividend(kind: str, detail: dict) -> str:
+    """A dividend raised, cut or begun, in a line."""
+    to, was, pct = detail.get("to"), detail.get("from"), detail.get("pct")
+    every = _EVERY.get(detail.get("frequency"), "a payment")
+    amount = _cash(to) if to else ""
+    if kind == "dividend_start":
+        return f"Declared a first regular dividend on record, {amount} {every}" if amount else "Declared a first regular dividend"
+    verb = "Raised" if kind == "dividend_raise" else "Cut"
+    line = f"{verb} its dividend" + (f" {abs(pct):.0f}%" if pct is not None else "")
+    if amount and was:
+        line += f", to {amount} {every} from {_cash(was)}"
+    return line
+
+
+def ipo_rows(deals: list[dict], universe: set[str], as_of: dt.date) -> list[dict]:
+    """The IPO calendar as rows: what is expected to price, soonest first;
+    then what priced in the last thirty days; then what has newly filed.
+    Most of these companies are not ones the site follows yet, and the row
+    says so with `followed`."""
+    floor = (as_of - dt.timedelta(days=IPO_DAYS)).isoformat()
+    today = as_of.isoformat()
+    out = []
+    for deal in deals:
+        status, day = deal.get("status"), deal.get("date") or ""
+        if status == "upcoming" and day < today:
+            continue
+        if status in ("priced", "filed") and not floor <= day <= today:
+            continue
+        if status not in ("upcoming", "priced", "filed"):
+            continue
+        low, high = deal.get("price_low"), deal.get("price_high")
+        price = (f"${low:,.2f}" if low and low == high else f"${low:,.2f} to ${high:,.2f}" if low and high else "")
+        shares, size = _count(deal.get("shares")), dollars(deal.get("amount"))
+        if status == "upcoming":
+            what = "Expected to price" + (f" at {price}" if price else "")
+        elif status == "priced":
+            what = "Priced its IPO" + (f" at {price}" if price else "")
+        else:
+            what = "Filed to go public"
+        what += (f", {shares} shares" if shares and status != "filed" else "") + (f", {size}" if size else "")
+        if deal.get("exchange"):
+            what += f", on {deal['exchange']}"
+        symbol = deal.get("symbol") or ""
+        out.append({"symbol": symbol, "name": deal.get("name") or symbol, "filed": day,
+                    "kind": f"ipo_{status}", "what": what, "amount": deal.get("amount"),
+                    "effective": None,
+                    "followed": bool(symbol) and symbol in universe,
+                    "role": None, "person": None, "reason": None, "quote": "", "url": ""})
+    order = {"ipo_upcoming": 0, "ipo_priced": 1, "ipo_filed": 2}
+    out.sort(key=lambda row: row["filed"], reverse=True)
+    upcoming = sorted((r for r in out if r["kind"] == "ipo_upcoming"), key=lambda row: row["filed"])
+    return upcoming + sorted((r for r in out if r["kind"] != "ipo_upcoming"), key=lambda row: order[row["kind"]])
+
+
 def describe(event: dict) -> str:
     """One event in a line of plain words."""
     kind, detail = event["kind"], event.get("detail") or {}
+    if kind.startswith("dividend_"):
+        return _dividend(kind, detail)
     if kind == "offering":
         return _offering(detail)
     if kind == "stake":
@@ -192,17 +261,37 @@ def _row(event: dict, names: dict[str, str], caps: dict[str, float | None]) -> d
     elif event["kind"] == "planned_sale":
         row.update({"form": "144", "amount": detail.get("value"),
                     "effective": detail.get("sale_date"), "planned": bool(detail.get("plan_date"))})
+    elif event["kind"].startswith("dividend_"):
+        row["effective"] = detail.get("declared")
     elif detail.get("form"):
         row["form"] = detail["form"]
     return row
 
 
+def lockup_dates(listed: dict[str, dt.date], ipos: list[dict] | None) -> tuple[dict[str, dt.date], bool]:
+    """(when each stock's lock-up clock started, whether those are IPO
+    pricing dates). With the IPO calendar on file the dates are its priced
+    deals and only those: a first day of trading does not say whether a
+    company came by IPO, a spin-off or a move from another exchange, and
+    only an IPO has a lock-up. Without it, the first day of trading is all
+    there is, and the rows say so."""
+    priced = {}
+    for deal in ipos or []:
+        if deal.get("status") == "priced" and deal.get("symbol"):
+            try:
+                priced[deal["symbol"]] = dt.date.fromisoformat(deal["date"])
+            except (TypeError, ValueError):
+                continue
+    return (priced, True) if priced else (dict(listed or {}), False)
+
+
 def lockups(listed: dict[str, dt.date], names: dict[str, str], universe: set[str],
-            as_of: dt.date) -> list[dict]:
+            as_of: dt.date, priced: bool = False) -> list[dict]:
     """Recent listings whose standard lock-up ends soon or just has, soonest
-    first. The date is the usual 180 days from the first day of trading: no
-    filing is read for the company's own terms, and a company that listed
-    without an IPO has no lock-up at all. The row says so."""
+    first. The date is the usual 180 days: no filing is read for the
+    company's own terms. `priced` says the dates are IPO pricing dates;
+    otherwise they are first days of trading, and a company that listed
+    without an IPO has no lock-up at all. The row says which."""
     out = []
     for symbol, first in listed.items():
         if symbol not in universe or not first:
@@ -215,7 +304,9 @@ def lockups(listed: dict[str, dt.date], names: dict[str, str], universe: set[str
             "symbol": symbol, "name": names.get(symbol, symbol), "filed": first.isoformat(),
             "kind": "lockup",
             "what": (f"A standard lock-up {'ended' if passed else 'would end'} about "
-                     f"{ends:%b} {ends.day}, {LOCKUP_DAYS} days after it began trading"),
+                     f"{ends:%b} {ends.day}, {LOCKUP_DAYS} days after "
+                     + ("its IPO priced" if priced else "it began trading")),
+            "priced": priced,
             "effective": ends.isoformat(), "days_left": (ends - as_of).days,
             "role": None, "person": None, "reason": None, "quote": "", "url": ""})
     # Still ahead first, soonest first; then the ones just past, newest first.
@@ -239,7 +330,7 @@ FAMILY_LABEL = {
     "insider_buying": "Insiders buying", "buyback": "Buyback announced",
     "activist": "13D holder", "deal": "Deal", "lockup": "Lock-up ending",
     "index_add": "Joined the index", "index_remove": "Left the index",
-    "restructuring": "Restructuring",
+    "restructuring": "Restructuring", "dividend_cut": "Dividend cut",
 }
 #: Which way a signal leans for somebody looking at a long setup. A reading
 #: aid for the screens, not a score: insiders buying, the company buying and
@@ -249,6 +340,7 @@ TONE = {
     "insider_buying": "tailwind", "buyback": "tailwind", "activist": "tailwind", "index_add": "tailwind",
     "flag": "warning", "exec_out": "warning", "company_selling": "warning", "holder_supply": "warning",
     "insider_selling": "warning", "lockup": "warning", "index_remove": "warning",
+    "dividend_cut": "warning",
     "deal": "neutral", "restructuring": "neutral",
 }
 #: The stages of a screen a reader is still deciding about.
@@ -294,7 +386,7 @@ def family_of(row: dict) -> str | None:
         return "insider_selling"
     if kind == "lockup":
         return "lockup"
-    if kind in ("index_add", "index_remove", "restructuring"):
+    if kind in ("index_add", "index_remove", "restructuring", "dividend_cut"):
         return kind
     return None
 
@@ -364,14 +456,16 @@ def cross(rows: list[dict], names: dict[str, str], as_of: dt.date,
 def signals_by_symbol(events: list[dict], names: dict[str, str], universe: set[str], as_of: dt.date,
                       *, listed: dict[str, dt.date] | None = None,
                       insiders: dict[str, dict] | None = None,
-                      buybacks: list[dict] | None = None) -> dict[str, list[dict]]:
+                      buybacks: list[dict] | None = None,
+                      ipos: list[dict] | None = None) -> dict[str, list[dict]]:
     """Each company's signals from the last thirty days, newest first, for
     the screens to carry beside a setup: {"family", "label", "date", "tone"}.
     The same signals the cross-reference lists, including for a company with
     only one."""
     first = (as_of - dt.timedelta(days=DAYS)).isoformat()
     rows = [_row(e, names, {}) for e in events if e["symbol"] in universe and e["filed"] >= first]
-    rows += lockups(listed or {}, names, universe, as_of)
+    started, from_ipo = lockup_dates(listed or {}, ipos)
+    rows += lockups(started, names, universe, as_of, priced=from_ipo)
     return cross(rows, names, as_of,
                  {s: t for s, t in (insiders or {}).items() if s in universe},
                  [e for e in buybacks or [] if e["symbol"] in universe])[1]
@@ -412,6 +506,7 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
           insiders: dict[str, dict] | None = None,
           buybacks: list[dict] | None = None,
           setups: dict[str, list[dict]] | None = None,
+          ipos: list[dict] | None = None,
           ) -> tuple[dict[str, Any] | None, dict[str, list[dict]]]:
     """(the page's file, each stock's own recent events). The file is always
     built once the tracker has run, even with empty lists: "nothing was filed"
@@ -424,7 +519,8 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
     first = (as_of - dt.timedelta(days=DAYS)).isoformat()
     rows = [(_row(e, names, caps or {}), e["group"]) for e in events
             if e["symbol"] in universe and e["filed"] >= first]
-    rows += [(row, "lockups") for row in lockups(listed or {}, names, universe, as_of)]
+    started, from_ipo = lockup_dates(listed or {}, ipos)
+    rows += [(row, "lockups") for row in lockups(started, names, universe, as_of, priced=from_ipo)]
     lined, signals = cross([row for row, _ in rows], names, as_of,
                            {s: t for s, t in (insiders or {}).items() if s in universe},
                            [e for e in buybacks or [] if e["symbol"] in universe])
@@ -436,6 +532,9 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
                           signals, names, as_of)
     lists: dict[str, list[dict]] = {key: [] for key in LISTS}
     lists["setups"] = screened
+    # Companies coming to market. Not events about a followed company, so not
+    # part of any stock's block or the cross-reference.
+    lists["ipos"] = ipo_rows(ipos or [], universe, as_of)
     by_symbol: dict[str, list[dict]] = {}
     planned_kept: dict[str, int] = {}
     for row, group in rows:
@@ -500,7 +599,7 @@ def worth_posting(event: dict) -> bool:
     if event["kind"] == "stake":
         return detail.get("form") == "13D"
     if event["kind"] in ("tender", "merger_vote", "proxy_fight", "issuer_tender",
-                         "index_add", "index_remove"):
+                         "index_add", "index_remove", "dividend_cut"):
         return True
     if event["kind"] == "planned_sale":
         return (detail.get("value") or 0) >= ROOM_PLANNED_VALUE

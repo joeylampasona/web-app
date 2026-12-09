@@ -34,6 +34,10 @@ OPENING_DAYS = 10
 OPENED_DAYS = 5
 #: Below this, "bought back 0.01% of itself" is noise, not a buyer.
 MIN_SPEND = 5e6
+#: A share count has to move this much in a year to be on a list. Under it
+#: is rounding, and stock pay roughly matched by buying.
+SHRINKING_PCT = -1.0
+DILUTING_PCT = 3.0
 
 COPY = {
     "header": ("Companies buying their own stock: the programmes announced, what was actually "
@@ -44,7 +48,10 @@ COPY = {
                "never completed. The window is an estimate from the company's reporting dates: "
                "by common practice a company stops buying about two weeks before a quarter ends "
                "and starts again two trading days after it reports, but no filing says so and a "
-               "company with a pre-arranged plan can buy throughout. Not a signal."),
+               "company with a pre-arranged plan can buy throughout. The share count is the "
+               "weighted-average diluted count for the latest quarter or year filed against the "
+               "same period a year before, restated for splits; it is what the buying actually "
+               "achieved after stock issued to staff and for deals. Not a signal."),
 }
 
 
@@ -65,6 +72,13 @@ def block(facts: dict | None, events: list[dict], cap: float | None,
     if not facts and not events:
         return None
     facts = facts or {}
+    shares = facts.get("shares")
+    active = (facts.get("spent_ttm") or facts.get("quarters") or facts.get("authorized")
+              or facts.get("remaining") or events)
+    if not active and not (shares and shares["change_pct"] >= DILUTING_PCT):
+        # Nothing bought, nothing announced and a share count that is not
+        # growing: there is nothing to say on its page.
+        return None
     ttm = facts.get("spent_ttm")
     out: dict[str, Any] = {
         "quarters": facts.get("quarters") or [],
@@ -73,7 +87,10 @@ def block(facts: dict | None, events: list[dict], cap: float | None,
         "pct_cap": _pct(ttm, cap),
         "authorized": facts.get("authorized"),
         "remaining": facts.get("remaining"),
-        "window": source.window(facts.get("period_end"), reports or (), next_report, today),
+        # Whether the share count is actually falling, a year on.
+        "shares": shares,
+        "window": (source.window(facts.get("period_end"), reports or (), next_report, today)
+                   if facts.get("quarters") else None),
         "announced": [{k: e.get(k) for k in ("filed", "kind", "amount", "total", "shares",
                                              "expires", "quote", "url")}
                       | {"pct_cap": _pct(e.get("amount"), cap)} for e in events],
@@ -108,7 +125,23 @@ def build(facts: dict[str, dict], events: list[dict], caps: dict[str, float | No
                 "spent_ttm": b["spent_ttm"], "spent_prior_ttm": b["spent_prior_ttm"],
                 "pct_cap": b["pct_cap"], "last_quarter": last,
                 "authorized": b["authorized"], "remaining": b["remaining"],
-                "window": b["window"]}
+                "window": b["window"], "shares": b.get("shares")}
+
+    # The share count a year on, for every company that files one: who is
+    # really shrinking, and who is growing whatever it spends.
+    counted = {s: (facts.get(s) or {}).get("shares") for s in universe}
+    counted = {s: c for s, c in counted.items() if c}
+    shrinking = sorted((s for s, c in counted.items() if c["change_pct"] <= SHRINKING_PCT),
+                       key=lambda s: counted[s]["change_pct"])
+    diluting = sorted((s for s, c in counted.items() if c["change_pct"] >= DILUTING_PCT),
+                      key=lambda s: -counted[s]["change_pct"])
+
+    def count_row(symbol: str) -> dict:
+        b = blocks.get(symbol) or {}
+        return {"symbol": symbol, "name": names.get(symbol, symbol), "shares": counted[symbol],
+                "spent_ttm": b.get("spent_ttm"), "pct_cap": b.get("pct_cap"),
+                "last_quarter": None, "authorized": None, "remaining": None, "window": None,
+                "spent_prior_ttm": None}
 
     buying = [s for s, b in blocks.items() if (b["spent_ttm"] or 0) >= MIN_SPEND]
     spenders = sorted(buying, key=lambda s: -blocks[s]["spent_ttm"])
@@ -157,20 +190,29 @@ def build(facts: dict[str, dict], events: list[dict], caps: dict[str, float | No
         "by_size": [row(s) for s in by_size[:LIST_ROWS]],
         "opening": [row(s) for _, s in opening[:LIST_ROWS]],
         "opened": [row(s) for _, s in opened[:LIST_ROWS]],
+        "shrinking": [count_row(s) for s in shrinking[:LIST_ROWS]],
+        "diluting": [count_row(s) for s in diluting[:LIST_ROWS]],
     }
     payload = {
         "as_of": as_of.isoformat(),
         "counts": {"companies": len(blocks), "buying": len(buying),
                    "announced": len(announced), "announced_days": ANNOUNCED_DAYS,
                    "opening": len(opening), "opened": len(opened),
-                   "spent_ttm": round(sum(blocks[s]["spent_ttm"] for s in buying))},
+                   "spent_ttm": round(sum(blocks[s]["spent_ttm"] for s in buying)),
+                   "counted": len(counted), "shrinking": len(shrinking), "diluting": len(diluting),
+                   # Buying, and the share count did not fall: the spend went
+                   # on offsetting stock issued, not on shrinking the company.
+                   "buying_not_shrinking": sum(
+                       1 for s in buying if s in counted and counted[s]["change_pct"] > SHRINKING_PCT)},
         "lists": {key: {"total": {"spenders": len(spenders), "by_size": len(by_size),
                                   "opening": len(opening), "opened": len(opened),
-                                  "announced": len(announced)}[key],
+                                  "announced": len(announced), "shrinking": len(shrinking),
+                                  "diluting": len(diluting)}[key],
                         "rows": rows} for key, rows in lists.items()},
         "labels": {"announced": "Announced", "spenders": "Buying most",
                    "by_size": "Against its size", "opening": "Window opening",
-                   "opened": "Window just opened"},
+                   "opened": "Window just opened", "shrinking": "Share count falling",
+                   "diluting": "Share count rising"},
         "copy": COPY,
     }
     return payload, blocks
