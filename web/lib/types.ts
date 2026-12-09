@@ -495,6 +495,17 @@ export interface StockFile {
    *  paywall when `history_gated` is set. */
   history?: StockHistoryBlock | null;
   history_gated?: boolean;
+  /** The stock against the S&P 500, one value a bar, 100 at the first. */
+  rs_line?: (number | null)[];
+  /** The sessions the line closed at a year's high. */
+  rs_line_highs?: string[];
+  rs_line_read?: RsLineRead | null;
+  /** The last report it gapped up on. Null when it did not. */
+  earnings_gap?: EarningsGap | null;
+  /** What analysts changed in the last three months, newest first. Behind
+   *  the paywall when `rating_changes_gated` is set. */
+  rating_changes?: RatingChange[] | null;
+  rating_changes_gated?: boolean;
   /** Red flags, senior changes and restructurings it has filed lately, newest
    *  first. Behind the paywall when `filings_gated` is set. */
   filings?: FilingEvent[] | null;
@@ -1162,6 +1173,77 @@ export interface LevelsSummary {
   support: PriceLevel | null; resistance: PriceLevel | null;
   /** Every level within 25% of the close, by price. */
   levels: PriceLevel[];
+  /** The level the last session came to, if any: one row at most. */
+  tonight?: LevelTouch[];
+  /** Gaps the price has not been back to, nearest the close first. */
+  gaps?: OpenGap[];
+  /** The open gaps the last session traded into. */
+  gaps_entered?: { date: string; direction: "up" | "down"; top: number; bottom: number;
+                   closed: boolean; sessions_ago: number; earnings: boolean }[];
+  /** Volume by price, approximated from daily bars. */
+  volume_profile?: VolumeProfile | null;
+}
+
+export interface LevelTouch {
+  kind: "support" | "resistance"; price: number; touches: number;
+  sessions_ago: number; away_pct: number;
+}
+
+export interface OpenGap {
+  date: string; direction: "up" | "down"; top: number; bottom: number;
+  /** The nearer edge against the close: negative is below the price. */
+  away_pct: number; filled_pct: number; sessions_ago: number; earnings: boolean;
+}
+
+export interface VolumeProfile {
+  /** The lowest price, the width of a bin, and each bin's share per mille. */
+  low: number; step: number; shares: number[];
+  /** The middle of the busiest bin. */
+  poc: number;
+  /** The band around it holding 70% of the volume. */
+  value_area: [number, number];
+  shelves: { low: number; high: number; share_pct: number; side: "above" | "below" | "at" }[];
+  sessions: number;
+}
+
+/** What the relative strength line is doing tonight (patterns/rsline.py). */
+export interface RsLineRead {
+  new_high: boolean; high_sessions_ago: number; off_high_pct: number;
+  price_off_high_pct: number; before_price: boolean;
+  change_3m_pct: number | null; sessions: number;
+}
+
+/** The last report the stock gapped up on, and whether it has held. */
+export interface EarningsGap {
+  date: string; gap_pct: number; volume_x: number; day_low: number; day_high: number;
+  gap_bottom: number; close_vs_low_pct: number; close_vs_high_pct: number;
+  sessions_since: number; held: boolean; gap_filled: boolean;
+}
+
+/** One firm's action on one company on one day. */
+export interface RatingChange {
+  day: string; firm: string; action: "up" | "down" | "init" | "main" | "reit";
+  from_grade: string | null; to_grade: string | null;
+  target: number | null; prior_target: number | null;
+  target_move_pct: number | null; target_vs_close_pct: number | null;
+}
+
+/** A row on the At a level page or the analyst page: the stock, then the
+ *  fields its own list adds. */
+export interface BoardRow {
+  symbol: string; name: string | null; industry?: string | null;
+  close: number | null; change_pct?: number | null; rs?: number | null;
+  market_cap?: number | null;
+  [field: string]: string | number | boolean | null | undefined;
+}
+
+export interface BoardFile {
+  as_of: string;
+  lists: Record<string, { title: string; note: string; total: number; rows: BoardRow[] }>;
+  copy: { header: string; footer: string };
+  gated?: boolean; free_rows?: number;
+  days?: number;
+  asked?: { companies?: number; last?: string | null };
 }
 
 export interface MarketContextFile {

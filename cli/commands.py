@@ -428,6 +428,20 @@ def cmd_catalysts(args) -> int:
                    "Every name still had a fresh forecast; none asked about tonight."),
                   asked=asked_forecasts, answered=kept_forecasts)
 
+    # Rating changes for the largest companies every night; the rest ride on
+    # the weekly forecast refresh above.
+    from catalysts import analysts as analysts_mod
+    try:
+        swept = analysts_mod.sweep(conn, market.universe, market.caps, dt.date.today(),
+                                   notice=lambda m: print(f"  → {m}", flush=True))
+    except Exception as exc:                          # noqa: BLE001
+        swept = {"asked": 0, "answered": 0, "new": 0, "status": type(exc).__name__}
+        print(f"  → rating changes: the sweep failed ({type(exc).__name__}).", flush=True)
+    health.record(conn, "rating_changes", market.as_of,
+                  (f"{swept['answered']:,} of {swept['asked']:,} of the largest companies "
+                   f"answered, {swept['new']:,} new actions ({swept['status']})."),
+                  asked=swept["asked"], answered=swept["answered"])
+
     from catalysts import gamma as gammamod
     gamma_profiles: dict = {}
     # The day's option volume per company, off the same chains: no request.
@@ -1142,12 +1156,18 @@ def cmd_publish(args) -> int:
         print(f"  → Treasury yields: {'as of ' + rates['as_of'] if rates.get('available') else rates.get('why')}.",
               flush=True)
 
+    # What analysts changed lately, from the table the catalysts stage fills.
+    from catalysts import analysts as analysts_mod
+    rating_changes = {"actions": analysts_mod.load(conn, market.universe, market.as_of),
+                      "asked": analysts_mod.asked_summary(conn)}
+
     written = writer.publish(market, bundle, result, calendar, iv_rows, changes, backtests,
                              follow=follow, insiders=insider_rows,
                              news=news_rows, desk=desk_rows, desk_run=desk_run,
                              releases=release_rows, gamma=gamma_rows,
                              insider_recent=insider_recent,
                              forecasts=forecast_rows,
+                             rating_changes=rating_changes,
                              lost_leaders=lost_leaders,
                              lost_leader_reasons=lost_reasons,
                              positioning=positioning,
@@ -1480,7 +1500,22 @@ def cmd_weekahead(args) -> int:
         implied = {}
     today = (dt.date.fromisoformat(args.day) if getattr(args, "day", None)
              else dt.datetime.now(discord.NEW_YORK).date())
-    message = discord.week_ahead_message(upcoming, _names_on_screens(out), implied, today)
+    # What else is dated in the week, from the same published tree the
+    # Sunday letter reads: releases, lock-ups ending, IPOs expected to price,
+    # buyback windows reopening. Earnings are the post's own first half.
+    also: dict[str, list[str]] = {}
+    try:
+        from digest import compose
+        monday, _ = discord.coming_week(today)
+        for entry in compose.week_days(out, monday - dt.timedelta(days=3)):
+            lines = [f"{item['kind']}: {item['text']}" for item in entry["items"]
+                     if item["kind"] != "Earnings"]
+            if lines:
+                also[entry["date"]] = lines
+    except Exception as exc:                          # noqa: BLE001
+        print(f"  (the week's other dates could not be read: {type(exc).__name__})")
+    message = discord.week_ahead_message(upcoming, _names_on_screens(out), implied, today,
+                                         also=also)
     if not message:
         print("Nobody in the universe reports in the week to come.")
         return 0

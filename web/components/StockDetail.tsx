@@ -16,6 +16,9 @@ import { EarningsPriced } from "./EarningsPriced";
 import { FundamentalsPanel } from "./FundamentalsPanel";
 import { GatedHolders } from "./Holders";
 import { levelLines, LevelsPanel } from "./LevelsPanel";
+import { chartProfile, EarningsGapNote, GapsPanel, gapZones, RatingChangesPanel, RsLineKey,
+         RsLineNote, ShelvesPanel, TonightLine } from "./LevelExtras";
+import { PositionSize } from "./PositionSize";
 import { PriceMarkers, ReclaimReadout, VwapKey, weekLines } from "./PriceMarkers";
 import { StockLeadership } from "./Leadership";
 import { StockPassport } from "./StockPassport";
@@ -115,7 +118,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   // them over the published file, so everything below reads one `stock`.
   const paid = useGated<Partial<StockFile>>(
     published.levels_gated || published.options_gated || published.buyback_gated
-      || published.filings_gated || published.history_gated
+      || published.filings_gated || published.history_gated || published.rating_changes_gated
       ? `stocks/paid/${published.symbol.toLowerCase()}.json` : null);
   const stock = useMemo(
     () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
@@ -125,6 +128,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   const checking = paid.state === "loading";
   const filingsLocked = Boolean(published.filings_gated || published.buyback_gated) && paid.state !== "ready";
   const historyLocked = Boolean(published.history_gated) && paid.state !== "ready";
+  const ratingsLocked = Boolean(published.rating_changes_gated) && paid.state !== "ready";
   const setup = stock.primary_setup;
   const [tab, setTab] = useState<HubTab>("overview");
   useEffect(() => {
@@ -186,7 +190,21 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
       ? { short: "VWAP", values: anchoredLine(chartBars, earningsVwap) } : null),
     [chartBars, earningsVwap]);
   const [layers, setLayers] = useState({ base: true, averages: true, levels: false,
-                                         vwap: true, cone: true, events: true });
+                                         vwap: true, cone: true, events: true,
+                                         volume: false, rs: true });
+  // Open gaps ride on the levels switch: they are prices that matter, drawn
+  // as bands where a level is a line. Volume by price and the relative
+  // strength line are switches of their own.
+  const zones = useMemo(() => gapZones(stock.levels), [stock.levels]);
+  const profile = useMemo(() => chartProfile(stock.levels), [stock.levels]);
+  const rsLine = useMemo(
+    () => (stock.rs_line && stock.rs_line.some((v) => v !== null)
+      // One dot, on the line's latest high, and only while that high is
+      // tonight's reading. A dot on every past high buried the line.
+      ? { values: stock.rs_line.slice(-chartBars.length),
+          highs: stock.rs_line_read?.new_high ? (stock.rs_line_highs ?? []).slice(-1) : [] }
+      : null),
+    [stock.rs_line, stock.rs_line_highs, stock.rs_line_read, chartBars.length]);
   // What happened at the company, set on its price: earnings, insider and
   // Congress trades, and for a subscriber its filings and buybacks.
   const events = useMemo(() => stockEvents(stock, chartBars), [stock, chartBars]);
@@ -219,10 +237,22 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
         <span aria-hidden className="swatch" style={{ borderTop: "2px solid var(--chart-ma-50)" }} />
         Averages
       </button>
-      {lines.length > 0 && (
+      {(lines.length > 0 || zones.length > 0) && (
         <button type="button" aria-pressed={layers.levels} onClick={() => flip("levels")}>
           <span aria-hidden className="swatch" style={{ borderTop: "2px dotted var(--text-secondary)" }} />
-          Levels <span className="num dim">{lines.length}</span>
+          Levels and gaps <span className="num dim">{lines.length + zones.length}</span>
+        </button>
+      )}
+      {profile && (
+        <button type="button" aria-pressed={layers.volume} onClick={() => flip("volume")}>
+          <span aria-hidden className="swatch" style={{ borderTop: "4px solid var(--text-muted)" }} />
+          Volume by price
+        </button>
+      )}
+      {rsLine && (
+        <button type="button" aria-pressed={layers.rs} onClick={() => flip("rs")}>
+          <span aria-hidden className="swatch" style={{ borderTop: "2px solid var(--chart-rs, var(--brand))" }} />
+          RS line
         </button>
       )}
       {vwapLine && (
@@ -281,17 +311,22 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                                  anchored: layers.vwap ? vwapLine : null,
                                  cone: layers.cone ? cone : null,
                                  events: layers.events ? events : null,
+                                 zones: layers.levels ? zones : null,
+                                 profile: layers.volume ? profile : null,
+                                 rsLine: layers.rs ? rsLine : null,
                                  readout: true, range }}
                      chartHead={toggles}
                      chartFoot={(layers.averages || (layers.vwap && earningsVwap)
                                  || (layers.cone && cone.length > 0)
-                                 || (layers.events && events.length > 0)) ? (
+                                 || (layers.events && events.length > 0)
+                                 || (layers.rs && rsLine)) ? (
                        <div className="stack" style={{ gap: "var(--gap-xs)" }}>
                          {layers.averages
                            && <MovingAverageKey plan={maPlan} stacked={setup.trend?.stacked} />}
                          {layers.vwap && earningsVwap && <VwapKey row={earningsVwap} />}
                          {layers.cone && furthest && cone.length > 0 && <ConeKey move={furthest.move_pct} />}
                          {layers.events && <EventsKey events={events} locked={filingsLocked} />}
+                         {layers.rs && rsLine && <RsLineKey read={stock.rs_line_read} />}
                        </div>
                      ) : null} />
         ) : (
@@ -314,6 +349,9 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                   anchored={layers.vwap ? vwapLine : null}
                   cone={layers.cone ? cone : null}
                   events={layers.events ? events : null}
+                  zones={layers.levels ? zones : null}
+                  profile={layers.volume ? profile : null}
+                  rsLine={layers.rs ? rsLine : null}
                   readout
                   range={range}
                   fallback
@@ -322,6 +360,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                 {layers.vwap && earningsVwap && <VwapKey row={earningsVwap} />}
                 {layers.cone && furthest && cone.length > 0 && <ConeKey move={furthest.move_pct} />}
                 {layers.events && <EventsKey events={events} locked={filingsLocked} />}
+                {layers.rs && rsLine && <RsLineKey read={stock.rs_line_read} />}
               </div>
             )}
           </div>
@@ -419,7 +458,57 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
                          setLayers((held) => ({ ...held, levels: true }));
                          document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
                        }} />
+          <TonightLine summary={stock.levels} />
           <PriceMarkers summary={stock.levels} avwap={stock.avwap} />
+        </section>
+      )}
+
+      {stock.levels?.gaps !== undefined && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Open gaps</div>
+          <GapsPanel summary={stock.levels}
+                     onShow={() => {
+                       setLayers((held) => ({ ...held, levels: true }));
+                       document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+                     }} />
+        </section>
+      )}
+
+      {stock.levels?.volume_profile && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Volume by price</div>
+          <ShelvesPanel summary={stock.levels}
+                        onShow={() => {
+                          setLayers((held) => ({ ...held, volume: true }));
+                          document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+                        }} />
+        </section>
+      )}
+
+      {stock.rs_line_read && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Against the S&amp;P 500</div>
+          <RsLineNote read={stock.rs_line_read} />
+        </section>
+      )}
+
+      {chartBars.length > 0 && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Position size</div>
+          <PositionSize symbol={stock.symbol} close={chartBars[chartBars.length - 1].close}
+                        atr={stock.levels?.atr ?? null}
+                        entries={[
+                          ...(setup && setup.stage === "forming" ? [{ label: "Pivot", value: setup.pivot }] : []),
+                          { label: "Last close", value: chartBars[chartBars.length - 1].close },
+                        ]}
+                        stops={[
+                          ...(stock.levels?.support ? [{ label: "Support", value: stock.levels.support.price }] : []),
+                          ...(setup && setup.bases.length
+                            ? [{ label: "Base low", value: Math.min(...setup.bases.map((b) => b.low)) }] : []),
+                          ...(stock.levels?.atr
+                            ? [{ label: "One normal day under the close",
+                                 value: chartBars[chartBars.length - 1].close - stock.levels.atr }] : []),
+                        ].filter((pick) => pick.value > 0 && pick.value < chartBars[chartBars.length - 1].close * 1.0)} />
         </section>
       )}
 
@@ -513,6 +602,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
           <GatedEarningsMoves symbol={stock.symbol} moves={stock.earnings_moves}
                               locked={Boolean(stock.earnings_moves_gated)} />
           <EpsRecord record={stock.eps_record} />
+          <EarningsGapNote gap={stock.earnings_gap} />
         </div>
       </section>
 
@@ -530,6 +620,16 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
         <GatedForecastPanel symbol={stock.symbol} forecast={stock.forecast}
                             locked={Boolean(stock.forecast_gated)} />
       </section>
+
+      {(stock.rating_changes?.length || ratingsLocked) ? (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">What analysts changed</div>
+          {ratingsLocked ? (checking
+            ? <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+            : <Locked what={`The upgrades, downgrades and target changes on ${stock.symbol} in the last three months`} />)
+            : <RatingChangesPanel rows={stock.rating_changes} />}
+        </section>
+      ) : null}
 
       <HistorySection title="The run into earnings" history={stock.history}
                       locked={historyLocked} checking={checking}

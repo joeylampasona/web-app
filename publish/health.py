@@ -39,6 +39,7 @@ SOURCES = (
     ("options", "Option chains", "Cboe, then OCC with Yahoo"),
     ("earnings_dates", "Earnings dates", "Yahoo"),
     ("forecasts", "Analyst forecasts", "Yahoo"),
+    ("rating_changes", "Analyst rating changes", "Yahoo"),
     ("filings", "Company filings", "SEC"),
     ("desk", "Market Desk", "Market Desk nightly"),
     ("desk_options", "Market Desk options reads", "Market Desk nightly"),

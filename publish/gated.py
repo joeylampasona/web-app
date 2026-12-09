@@ -140,7 +140,7 @@ FREE_FUND_SETUPS = 3
 # already know.
 FREE_PAGE_SYMBOLS = 5
 STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone", "buyback", "filings",
-                   "history")
+                   "history", "rating_changes")
 FUND_PAID_KEYS = ("levels", "avwap")
 FREE_FUND_PAGES = ("SPY", "QQQ")
 
@@ -663,6 +663,8 @@ def _split_page(payload: dict, keys: tuple, path: str,
         public["filings_gated"] = "filings" in held
     if "history" in keys:
         public["history_gated"] = "history" in held
+    if "rating_changes" in keys:
+        public["rating_changes_gated"] = "rating_changes" in held
     if not held:
         return public, None
     return public, Document(path, held, as_of)
@@ -673,7 +675,8 @@ def split_stock(payload: dict, free: set[str], as_of: dt.date) -> tuple[dict, Do
     symbol = payload["symbol"]
     if symbol in free:
         return dict(payload, levels_gated=False, options_gated=False, buyback_gated=False,
-                    filings_gated=False, history_gated=False), None
+                    filings_gated=False, history_gated=False,
+                    rating_changes_gated=False), None
     return _split_page(payload, STOCK_PAID_KEYS, f"stocks/paid/{symbol.lower()}.json", as_of)
 
 
@@ -719,6 +722,21 @@ def split_filings(payload: dict) -> tuple[dict, dict]:
                              "rows": [] if key == "setups" else entry["rows"][:FREE_FILING_ROWS]}
                        for key, entry in (payload.get("lists") or {}).items()}
     public.update({"gated": True, "free_rows": FREE_FILING_ROWS})
+    return public, payload
+
+
+FREE_BOARD_ROWS = 5
+BOARD_DOC = "market/levels.json"
+ANALYSTS_DOC = "market/analysts.json"
+
+
+def split_board(payload: dict) -> tuple[dict, dict]:
+    """(the counts and a first few rows of each list, the whole thing) for the
+    At a level page, and for the analyst rating changes: the same shape."""
+    public = dict(payload)
+    public["lists"] = {key: dict(entry, rows=entry["rows"][:FREE_BOARD_ROWS])
+                       for key, entry in (payload.get("lists") or {}).items()}
+    public.update({"gated": True, "free_rows": FREE_BOARD_ROWS})
     return public, payload
 
 

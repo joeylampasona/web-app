@@ -5,6 +5,7 @@ import { useGated } from "@/lib/useGated";
 import { useMemo, useState } from "react";
 import { CriteriaMeter } from "@/components/CriteriaMeter";
 import { levelLines, LevelsPanel } from "@/components/LevelsPanel";
+import { chartProfile, GapsPanel, gapZones, ShelvesPanel, TonightLine } from "@/components/LevelExtras";
 import { MovingAverageKey } from "@/components/MovingAverageKey";
 import { PriceMarkers, VwapKey, weekLines } from "@/components/PriceMarkers";
 import { type ChartRange, SetupChart } from "@/components/SetupChart";
@@ -41,7 +42,10 @@ export function EtfDetail({ fund: published }: { fund: EtfFile }) {
   const ranges = useMemo(() => RANGES.filter((r) => r.value === "all" || r.value <= bars.length - 15), [bars.length]);
   const [range, setRange] = useState<ChartRange | undefined>(
     () => (setup?.shape ? undefined : ranges.some((r) => r.value === 252) ? 252 : "all"));
-  const [layers, setLayers] = useState({ base: true, averages: true, levels: false, vwap: true });
+  const [layers, setLayers] = useState({ base: true, averages: true, levels: false, vwap: true,
+                                         volume: false });
+  const zones = useMemo(() => gapZones(fund.levels), [fund.levels]);
+  const profile = useMemo(() => chartProfile(fund.levels), [fund.levels]);
   const plan = useMemo(() => planMovingAverages(bars.map((b) => b.close), fund.sma200.slice(-bars.length)),
                        [bars, fund.sma200]);
   const lines = useMemo(() => [...levelLines(fund.levels), ...weekLines(fund.levels)], [fund.levels]);
@@ -63,10 +67,16 @@ export function EtfDetail({ fund: published }: { fund: EtfFile }) {
         <span aria-hidden className="swatch" style={{ borderTop: "2px solid var(--chart-ma-50)" }} />
         Averages
       </button>
-      {lines.length > 0 && (
+      {(lines.length > 0 || zones.length > 0) && (
         <button type="button" aria-pressed={layers.levels} onClick={() => flip("levels")}>
           <span aria-hidden className="swatch" style={{ borderTop: "2px dotted var(--text-secondary)" }} />
-          Levels <span className="num dim">{lines.length}</span>
+          Levels and gaps <span className="num dim">{lines.length + zones.length}</span>
+        </button>
+      )}
+      {profile && (
+        <button type="button" aria-pressed={layers.volume} onClick={() => flip("volume")}>
+          <span aria-hidden className="swatch" style={{ borderTop: "4px solid var(--text-muted)" }} />
+          Volume by price
         </button>
       )}
       {vwapLine && (
@@ -100,6 +110,8 @@ export function EtfDetail({ fund: published }: { fund: EtfFile }) {
                      sharePath="/etfs/"
                      overlays={{ base: layers.base, movingAverages: layers.averages ? plan : null,
                                  levels: layers.levels ? lines : null,
+                                 zones: layers.levels ? zones : null,
+                                 profile: layers.volume ? profile : null,
                                  anchored: layers.vwap ? vwapLine : null, readout: true, range }}
                      chartHead={toggles} chartFoot={foot} />
         ) : (
@@ -109,6 +121,8 @@ export function EtfDetail({ fund: published }: { fund: EtfFile }) {
                         symbol={fund.symbol} height="responsive"
                         movingAverages={layers.averages ? plan : null}
                         levels={layers.levels ? lines : null}
+                        zones={layers.levels ? zones : null}
+                        profile={layers.volume ? profile : null}
                         anchored={layers.vwap ? vwapLine : null}
                         readout range={range} fallback />
             {foot}
@@ -129,7 +143,28 @@ export function EtfDetail({ fund: published }: { fund: EtfFile }) {
                          setLayers((held) => ({ ...held, levels: true }));
                          document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
                        }} />
+          <TonightLine summary={fund.levels} noun="fund" />
           <PriceMarkers summary={fund.levels} avwap={fund.avwap} noun="fund" />
+        </section>
+      )}
+      {fund.levels?.gaps !== undefined && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Open gaps</div>
+          <GapsPanel summary={fund.levels}
+                     onShow={() => {
+                       setLayers((held) => ({ ...held, levels: true }));
+                       document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+                     }} />
+        </section>
+      )}
+      {fund.levels?.volume_profile && (
+        <section className="stack" style={{ gap: "var(--gap-sm)" }}>
+          <div className="eyebrow">Volume by price</div>
+          <ShelvesPanel summary={fund.levels}
+                        onShow={() => {
+                          setLayers((held) => ({ ...held, volume: true }));
+                          document.getElementById("chart")?.scrollIntoView({ behavior: "smooth" });
+                        }} />
         </section>
       )}
 

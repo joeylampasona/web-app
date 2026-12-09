@@ -70,7 +70,7 @@ from publish.gated import (BACKTEST_GATED_KEYS,  # noqa: E402
                            FREE_EARLY_THEMES, FREE_FUND_PAGES, FREE_FUND_SETUPS,
                            FREE_PAGE_SYMBOLS, FREE_SCREENER_ROWS, FUND_PAID_KEYS,
                            STOCK_PAID_KEYS, FREE_FUND_ROWS, FUND_PAID_FIELDS,
-                           FREE_BUYBACK_ROWS, FREE_FILING_ROWS)
+                           FREE_BOARD_ROWS, FREE_BUYBACK_ROWS, FREE_FILING_ROWS)
 
 
 def _load(path: pathlib.Path):
@@ -407,6 +407,20 @@ def check(out: pathlib.Path) -> list[str]:
                 f"market/filings.json names {len(on_screen)} stock(s) as on a screen "
                 f"({', '.join(str(r.get('symbol')) for r in on_screen[:5])}). Which stocks are on a "
                 "screen is the subscriber's.")
+
+    for board_name in ("levels.json", "analysts.json"):
+        board_path = out / "market" / board_name
+        if not board_path.exists():
+            continue
+        board = _load(board_path)
+        long_lists = [f"{key} ({len(entry.get('rows') or [])})"
+                      for key, entry in (board.get("lists") or {}).items()
+                      if len(entry.get("rows") or []) > FREE_BOARD_ROWS]
+        print(f"  market/{board_name:<16}{len(board.get('lists') or {})} list(s), "
+              f"{len(long_lists)} past the free rows")
+        if long_lists:
+            failures.append(
+                f"market/{board_name} lists run past {FREE_BOARD_ROWS} rows: {', '.join(long_lists)}.")
 
     buybacks_path = out / "market" / "buybacks.json"
     if buybacks_path.exists():

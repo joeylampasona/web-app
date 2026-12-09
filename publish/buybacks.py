@@ -197,6 +197,9 @@ def build(facts: dict[str, dict], events: list[dict], caps: dict[str, float | No
         "as_of": as_of.isoformat(),
         "counts": {"companies": len(blocks), "buying": len(buying),
                    "announced": len(announced), "announced_days": ANNOUNCED_DAYS,
+                   "announced_week": sum(
+                       1 for a in announced
+                       if a["filed"] >= (as_of - dt.timedelta(days=7)).isoformat()),
                    "opening": len(opening), "opened": len(opened),
                    "spent_ttm": round(sum(blocks[s]["spent_ttm"] for s in buying)),
                    "counted": len(counted), "shrinking": len(shrinking), "diluting": len(diluting),

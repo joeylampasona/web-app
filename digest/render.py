@@ -85,16 +85,51 @@ def text(d: Digest, site: str, unsubscribe_url: str) -> str:
             names = ", ".join(r["symbol"] for r in s["rows"])
             lines.append(f"  {s['screen']} ({s['total']}): {names}")
 
-    if d.week_events:
-        lines += ["", "DATED THIS WEEK"]
-        for e in d.week_events:
-            lines.append(f"  {_day(e['date'])}  {e['name']}")
+    dated = any(day["items"] for day in d.week)
+    if dated:
+        lines += ["", "THE WEEK, DAY BY DAY"]
+        for day in d.week:
+            lines.append(f"  {_day(day['date']).upper()}")
+            if not day["items"]:
+                lines.append("    Nothing dated.")
+            for item in day["items"]:
+                lines.append(f"    {item['kind']}: {item['text']}")
+        if any("±" in item["text"] for day in d.week for item in day["items"]):
+            lines.append(f"  ± {_priced_note(d.priced_record)}")
+    else:
+        if d.week_events:
+            lines += ["", "DATED THIS WEEK"]
+            for e in d.week_events:
+                lines.append(f"  {_day(e['date'])}  {e['name']}")
+        if d.priced_moves:
+            lines += ["", "PRICED FOR THE BIGGEST MOVES ON EARNINGS"]
+            for r in d.priced_moves:
+                lines.append(f"  {_day(r['date'])}  {r['symbol']}  ±{r['priced']:.1f}%")
+            lines.append(f"  {_priced_note(d.priced_record)}")
 
-    if d.priced_moves:
-        lines += ["", "PRICED FOR THE BIGGEST MOVES ON EARNINGS"]
-        for r in d.priced_moves:
-            lines.append(f"  {_day(r['date'])}  {r['symbol']}  ±{r['priced']:.1f}%")
-        lines.append(f"  {_priced_note(d.priced_record)}")
+    if d.filed or d.lined_up or d.buybacks or d.analysts:
+        lines += ["", "WHAT COMPANIES FILED"]
+        if d.filed:
+            lines.append("  " + " · ".join(f"{t['value']} {t['label'].lower()}" for t in d.filed)
+                         + ", this week.")
+        for row in d.buybacks:
+            lines.append(f"  {row['symbol']}: {row['text']}")
+        if d.lined_up:
+            lines.append("  Where two things landed together:")
+            for row in d.lined_up:
+                lines.append(f"    {row['symbol']}: {row['text']}")
+        if d.analysts:
+            lines.append(f"  Analysts, the last {d.analysts['days']} days: "
+                         f"{d.analysts['upgrades']} upgrades, {d.analysts['downgrades']} downgrades.")
+        lines.append(f"  {site}/stocks/flows/filings")
+
+    if d.levels:
+        lines += ["", "AT A LEVEL ON THE CLOSE"]
+        for row in d.levels:
+            names = f" ({', '.join(row['names'])}" + (" ..." if row["value"] > len(row["names"]) else "") + ")" \
+                if row["names"] else ""
+            lines.append(f"  {row['label']}: {row['value']}{names}")
+        lines.append(f"  {site}/stocks/levels")
 
     if d.quiet:
         lines += ["", "Nothing is set up and nothing is dated. A quiet week is a",
@@ -209,20 +244,121 @@ def _meter(cells: list[dict]) -> str:
     for i, c in enumerate(cells):
         lit, against = c["score"] == 1, c["score"] == -1
         out.append(
-            f'<td width="{100 // len(cells)}%" style="vertical-align:top;padding:10px 10px 12px 10px;'
+            f'<td width="50%" style="vertical-align:top;padding:10px 10px 12px 10px;'
             f'background-color:{BRAND if lit else RAISED};'
             f'border-top:6px solid {INK if lit else LOSS if against else BORDER};'
             f'border-bottom:1px solid {INK};'
-            + (f'border-left:1px solid {BORDER};' if i else "")
+            + (f'border-left:1px solid {BORDER};' if i % 2 else "")
             + f'font-family:{FONT};">'
+            # A lit cell is claret, and ink on claret cannot be read: its
+            # three lines are set in the paper colour instead.
             f'<div style="font-family:{MONO};font-size:9px;letter-spacing:0.08em;'
-            f'text-transform:uppercase;color:{MUTED};line-height:1.35;">{esc(c["label"])}</div>'
-            f'<div style="font-family:{MONO};font-size:22px;font-weight:700;color:{INK};'
+            f'text-transform:uppercase;color:{ONBRAND if lit else MUTED};line-height:1.35;">'
+            f'{esc(c["label"])}</div>'
+            f'<div style="font-family:{MONO};font-size:22px;font-weight:700;'
+            f'color:{ONBRAND if lit else INK};'
             f'padding:6px 0 2px 0;white-space:nowrap;">{esc(c["value"])}</div>'
-            f'<div style="font-size:12px;color:{MUTED};">{STATE[c["score"]]}</div></td>')
+            f'<div style="font-size:12px;color:{ONBRAND if lit else MUTED};">'
+            f'{STATE[c["score"]]}</div></td>')
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
             f'style="margin:18px 0 0 0;border-left:1px solid {INK};border-right:1px solid {INK};">'
-            f'<tr>{"".join(out)}</tr></table>')
+            f'{_pairs(out)}</table>')
+
+
+def _pairs(cells: list[str]) -> str:
+    """Table cells two to a row. Four across is a column of clipped figures
+    on a phone, where most of this letter is read, and a mail client gives a
+    letter no way to ask how wide it is."""
+    rows = []
+    for i in range(0, len(cells), 2):
+        pair = cells[i:i + 2]
+        if len(pair) == 1:
+            pair.append('<td width="50%" style="font-size:0;line-height:0;">&nbsp;</td>')
+        rows.append(f'<tr>{"".join(pair)}</tr>')
+    return "".join(rows)
+
+
+def _tiles(cells: list[dict]) -> str:
+    """A count each, set large over what it counts: the same build as the
+    meter above without its verdict, because these are tallies and not
+    readings."""
+    out = []
+    for i, c in enumerate(cells):
+        out.append(
+            f'<td width="50%" style="vertical-align:top;padding:10px 10px 12px 10px;'
+            f'background-color:{RAISED};border-top:3px solid {INK};border-bottom:1px solid {BORDER};'
+            + (f'border-left:1px solid {BORDER};' if i % 2 else "")
+            + f'font-family:{FONT};">'
+            f'<div style="font-family:{MONO};font-size:26px;font-weight:700;color:{INK};'
+            f'line-height:1.1;white-space:nowrap;">{esc(str(c["value"]))}</div>'
+            f'<div style="font-family:{MONO};font-size:9px;letter-spacing:0.08em;'
+            f'text-transform:uppercase;color:{MUTED};line-height:1.35;padding-top:5px;">'
+            f'{esc(c["label"])}</div></td>')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="margin:14px 0 0 0;border-left:1px solid {BORDER};border-right:1px solid {BORDER};">'
+            f'{_pairs(out)}</table>')
+
+
+#: The tag in front of each dated item, and whether it is set in claret.
+KIND_TONE = {"Fed": True, "Macro": True}
+
+
+def _tag(kind: str) -> str:
+    strong = KIND_TONE.get(kind, False)
+    return (f'<span style="font-family:{MONO};font-size:9px;letter-spacing:0.08em;'
+            f'text-transform:uppercase;padding:1px 5px;white-space:nowrap;'
+            + (f'background-color:{BRAND};color:{ONBRAND};' if strong
+               else f'border:1px solid {BORDER};color:{MUTED};')
+            + f'">{esc(kind)}</span>')
+
+
+def _week(days: list[dict]) -> str:
+    """The coming week, a ruled row a day: the day on the left, what is
+    dated on it on the right. An empty day says so; a week is five days
+    whether or not anything happens on them."""
+    rows = []
+    for day in days:
+        try:
+            date = dt.date.fromisoformat(day["date"])
+            name, number = date.strftime("%a").upper(), date.strftime("%-d %b").upper()
+        except ValueError:
+            name, number = day["date"], ""
+        if day["items"]:
+            body = "".join(
+                f'<div style="padding:0 0 {0 if i == len(day["items"]) - 1 else 6}px 0;'
+                f'font-size:14px;line-height:1.45;color:{INK};">{_tag(item["kind"])}'
+                f'&nbsp; {esc(item["text"])}</div>'
+                for i, item in enumerate(day["items"]))
+        else:
+            body = f'<div style="font-size:13px;color:{DIM};">Nothing dated.</div>'
+        rows.append(
+            f'<tr><td width="68" style="vertical-align:top;padding:11px 10px 11px 0;'
+            f'border-bottom:1px solid {BORDER};">'
+            f'<div style="font-family:{MONO};font-size:13px;font-weight:700;color:{INK};">{esc(name)}</div>'
+            f'<div style="font-family:{MONO};font-size:10px;letter-spacing:0.06em;color:{DIM};">'
+            f'{esc(number)}</div></td>'
+            f'<td style="vertical-align:top;padding:11px 0;border-bottom:1px solid {BORDER};">'
+            f'{body}</td></tr>')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+            + "".join(rows) + '</table>')
+
+
+def _named(rows: list[dict]) -> str:
+    """A ticker in the mono face and what is said of it."""
+    return "".join(
+        _row(f'<span style="font-family:{MONO};font-weight:700;">{esc(r["symbol"])}</span>'
+             f' &nbsp;<span style="color:{MUTED};">{esc(r["text"])}</span>')
+        for r in rows)
+
+
+def _sub(title: str) -> str:
+    return f'<div style="padding:16px 0 0 0;">{_caps(esc(title))}</div>'
+
+
+def _more(href: str, label: str) -> str:
+    return (f'<p style="margin:10px 0 0 0;font-size:13px;">'
+            f'<a href="{esc(href)}" style="color:{BRAND};font-weight:700;text-decoration:none;">'
+            f'{esc(label)} &rarr;</a></p>')
 
 
 RATIO_SCALE = 8.0   # a ratio's bar runs out to this many percent either side
@@ -287,25 +423,24 @@ def html(d: Digest, site: str, unsubscribe_url: str) -> str:
         f'color:{INK};white-space:nowrap;">'
         f'<span style="display:inline-block;width:13px;height:13px;background-color:{BRAND};'
         f'border:2px solid {INK};vertical-align:-1px;">&nbsp;</span>&nbsp; THE TAPE</td>'
-        f'<td align="right">{_caps("The week ahead &middot; " + esc(_long_day(d.as_of)))}</td>'
+        f'</tr><tr><td style="padding:6px 0 0 0;">'
+        f'{_caps("The week ahead &middot; measured at the close of " + esc(_long_day(d.as_of)))}</td>'
         f'</tr></table></td></tr>')
 
     # ---- the tape strip: the indexes, white on ink
     if d.indexes:
         cells = "".join(
-            f'<td style="padding:9px 14px 9px 0;font-family:{MONO};font-size:12px;'
+            f'<span style="display:inline-block;padding:4px 16px 4px 0;font-family:{MONO};font-size:12px;'
             f'color:{TAPE_MUTED};white-space:nowrap;">{esc(r["symbol"])} '
             f'<span style="color:#FFFFFF;font-weight:700;">{esc(str(r.get("close", "—")))}</span>'
             + (f' <span style="color:{"#7BD8A4" if r.get("above_200") else "#F2A08F"};">'
                f'{"▲" if r.get("above_200") else "▼"} {abs(r["vs_200_pct"]):.1f}% '
                f'{"over" if r.get("above_200") else "under"} 200d</span>'
                if r.get("vs_200_pct") is not None else "")
-            + '</td>'
+            + '</span>'
             for r in d.indexes[:3])
         parts.append(
-            f'<tr><td style="background-color:{INK};padding:0 {PAD};">'
-            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-            f'{cells}</tr></table></td></tr>')
+            f'<tr><td style="background-color:{INK};padding:6px {PAD};">{cells}</td></tr>')
 
     # ---- the read
     in_gear = sum(1 for c in d.meter if c["score"] == 1)
@@ -323,6 +458,61 @@ def html(d: Digest, site: str, unsubscribe_url: str) -> str:
         f'<p style="margin:{10 if i == 0 else 3}px 0 0 0;font-size:13px;line-height:1.5;'
         f'color:{MUTED};">&middot; {esc(c)}</p>' for i, c in enumerate(d.checks))
     parts.append(lead + '</td></tr>')
+
+    # ---- the week, a day at a time
+    dated = any(day["items"] for day in d.week)
+    if dated:
+        body = _week(d.week)
+        if any("±" in item["text"] for day in d.week for item in day["items"]):
+            body += _note("&plusmn; " + esc(_priced_note(d.priced_record)))
+        body += _more(f"{site}/markets/calendar", "The full calendar")
+        parts.append(_section("The week, day by day", body, "dated"))
+
+    if d.setups:
+        body = "".join(
+            _row(f'<strong>{esc(s["screen"])}</strong> '
+                 f'<span style="font-family:{MONO};font-size:12px;color:{DIM};">{s["total"]}</span>',
+                 f'<span style="font-family:{MONO};color:{INK};">'
+                 + esc("  ".join(r["symbol"] for r in s["rows"])) + '</span>')
+            for s in d.setups)
+        parts.append(_section("Set up", body, "by screen"))
+
+    # ---- what companies told the SEC, and what analysts changed
+    if d.filed or d.lined_up or d.buybacks or d.analysts:
+        body = _tiles(d.filed) if d.filed else ""
+        if d.buybacks:
+            body += _sub("Buybacks announced") + _named(d.buybacks)
+        if d.lined_up:
+            body += _sub("Where two things landed together") + _named(d.lined_up)
+        if d.analysts:
+            a = d.analysts
+            body += _sub(f"Analysts, the last {a['days']} days")
+            body += _row(f'<strong>{a["upgrades"]}</strong> upgrades',
+                         f'<span style="font-family:{MONO};color:{INK};">'
+                         + esc("  ".join(r["symbol"] for r in a["up_rows"])) + '</span>')
+            body += _row(f'<strong>{a["downgrades"]}</strong> downgrades',
+                         f'<span style="font-family:{MONO};color:{INK};">'
+                         + esc("  ".join(r["symbol"] for r in a["down_rows"])) + '</span>')
+        body += _note("From SEC filings read each night, and Yahoo&rsquo;s record of analyst "
+                      "actions. What was filed and who changed a rating, not what it means "
+                      "for the price.")
+        body += _more(f"{site}/stocks/flows/filings", "Every filing worth knowing")
+        parts.append(_section("What companies filed", body, "this week"))
+
+    # ---- where prices stood against their own charts
+    if d.levels:
+        body = _tiles([{"label": row["label"], "value": row["value"]} for row in d.levels])
+        body += "".join(
+            _row(esc(row["label"]),
+                 f'<span style="font-family:{MONO};color:{INK};">'
+                 + esc("  ".join(row["names"])) + '</span>')
+            for row in d.levels if row["names"])
+        body += _note("Support and resistance are prices tested three or more times in 120 "
+                      "sessions. RS line leading: the stock against the S&amp;P 500 is at a "
+                      "year&rsquo;s high and the price is not. Where prices are, not where "
+                      "they go.")
+        body += _more(f"{site}/stocks/levels", "The lists in full")
+        parts.append(_section("At a level", body, "on the close"))
 
     if d.radar:
         body = (f'<p style="margin:12px 0 0 0;font-family:{DISPLAY};font-size:26px;font-weight:700;'
@@ -345,23 +535,16 @@ def html(d: Digest, site: str, unsubscribe_url: str) -> str:
                     "of that tenth above both its 50-day and 200-day lines."),
             "breadth"))
 
-    if d.setups:
-        body = "".join(
-            _row(f'<strong>{esc(s["screen"])}</strong> '
-                 f'<span style="font-family:{MONO};font-size:12px;color:{DIM};">{s["total"]}</span>',
-                 f'<span style="font-family:{MONO};color:{INK};">'
-                 + esc("  ".join(r["symbol"] for r in s["rows"])) + '</span>')
-            for s in d.setups)
-        parts.append(_section("Set up", body, "by screen"))
-
-    if d.week_events:
+    # With no dates to lay out day by day (a tree without a calendar), the
+    # older two departments stand in.
+    if d.week_events and not dated:
         body = "".join(
             _row(f'<span style="font-family:{MONO};font-size:12px;color:{DIM};">'
                  f'{esc(_day(e["date"]).upper())}</span> &nbsp;{esc(e["name"])}')
             for e in d.week_events)
         parts.append(_section("Dated this week", body))
 
-    if d.priced_moves:
+    if d.priced_moves and not dated:
         body = "".join(
             _row(f'<span style="font-family:{MONO};font-size:12px;color:{DIM};">'
                  f'{esc(_day(r["date"]).upper())}</span> &nbsp;'

@@ -38,6 +38,21 @@ export type ChartAnchored = {
 
 type Box = { from: string; to: string; top: number; bottom: number; label?: string };
 
+/** A gap the price has not been back to: a band from the day it opened to
+ *  the right edge. An unfilled gap up sits under the price, a gap down over. */
+export type ChartZone = { from: string; top: number; bottom: number; direction: "up" | "down" };
+
+/** Volume by price, approximated from daily bars: one share a bin, lowest
+ *  price first, with the bands that stand out. */
+export type ChartProfile = {
+  low: number; step: number; shares: number[];
+  shelves: { low: number; high: number }[];
+};
+
+/** The stock against the S&P 500: one value a bar, and the sessions the
+ *  line closed at a year's high. */
+export type ChartRsLine = { values: (number | null)[]; highs: string[] };
+
 /** A chart asked to size itself picks a height from its own width, held
  *  between these so it stays readable on a phone and does not run off the
  *  bottom of a laptop screen. Rounded to a step so a slow drag across a few
@@ -174,6 +189,7 @@ function token(name: string, fallback = "transparent"): string {
 export function SetupChart({
   bars, pivot, contractions, breakoutDate, flags, symbol, height = 210, onReady,
   movingAverages, shape, levels, anchored, readout = false, range, fallback = false, cone, events,
+  zones, profile, rsLine,
 }: {
   bars: Bar[];
   /** Null when the stock is not on a screen: there is no pivot to draw. */
@@ -222,6 +238,13 @@ export function SetupChart({
    *  (lib/chartEvents.ts): earnings, insider and Congress trades, filings,
    *  buybacks. Only the stock's own page passes these. */
   events?: ChartEvent[] | null;
+  /** Open gaps, shaded from the day each opened to the right edge. */
+  zones?: ChartZone[] | null;
+  /** Volume by price, drawn as bars from the left edge. */
+  profile?: ChartProfile | null;
+  /** The relative strength line, in its own band between the price and the
+   *  volume, with a dot on each session it closed at a year's high. */
+  rsLine?: ChartRsLine | null;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const chartHandle = useRef<RangeTarget | null>(null);
@@ -260,8 +283,10 @@ export function SetupChart({
      *  come at one fixed size, which on a card this small is a dot bigger than
      *  the candles it is annotating. */
     swings: { x: number; y: number; side: "upper" | "lower" }[];
+    zones: { x1: number; x2: number; y1: number; y2: number; direction: "up" | "down" }[];
+    bins: { y1: number; y2: number; width: number; shelf: boolean }[];
     width: number;
-  }>({ boxes: [], swings: [], width: 0 });
+  }>({ boxes: [], swings: [], zones: [], bins: [], width: 0 });
 
   const boxes = useMemo<Box[]>(() => {
     if (!contractions.length || pivot === null) return [];
@@ -301,7 +326,10 @@ export function SetupChart({
           vertLines: { color: token("--chart-grid") },
           horzLines: { color: token("--chart-grid") },
         },
-        rightPriceScale: { borderColor: token("--border"), scaleMargins: { top: 0.08, bottom: 0.32 } },
+        // With the RS line on, the price gives up a band to it: price on
+        // top, the line under it, volume at the foot.
+        rightPriceScale: { borderColor: token("--border"),
+                           scaleMargins: { top: 0.08, bottom: rsLine ? 0.44 : 0.32 } },
         timeScale: { borderColor: token("--border"), rightOffset: 4, fixLeftEdge: true },
         crosshair: { mode: lw.CrosshairMode.Normal },
         handleScale: { axisPressedMouseMove: false },
@@ -331,7 +359,7 @@ export function SetupChart({
         priceScaleId: "volume",
         priceFormat: { type: "volume" },
       });
-      chart.priceScale("volume").applyOptions({ scaleMargins: { top: 0.76, bottom: 0 } });
+      chart.priceScale("volume").applyOptions({ scaleMargins: { top: rsLine ? 0.82 : 0.76, bottom: 0 } });
       volumes.setData(
         bars.map((b, i) => ({
           time: b.time,
@@ -341,6 +369,30 @@ export function SetupChart({
             : token("--chart-vol-up"),
         })) as never,
       );
+
+      if (rsLine) {
+        const points = bars
+          .map((b, i) => ({ time: b.time, value: rsLine.values[i] }))
+          .filter((p) => p.value !== null && p.value !== undefined);
+        if (points.length >= 2) {
+          const line = chart.addLineSeries({
+            priceScaleId: "rs",
+            color: token("--chart-rs", token("--brand")),
+            lineWidth: 2,
+            priceLineVisible: false,
+            lastValueVisible: false,
+            crosshairMarkerVisible: false,
+          });
+          chart.priceScale("rs").applyOptions({ scaleMargins: { top: 0.6, bottom: 0.22 } });
+          line.setData(points as never);
+          const drawn = new Set(points.map((p) => p.time));
+          const dots = rsLine.highs.filter((day) => drawn.has(day)).map((day) => ({
+            time: day, position: "inBar", color: token("--chart-rs", token("--brand")),
+            shape: "circle", size: 1,
+          }));
+          if (dots.length) line.setMarkers(dots as never);
+        }
+      }
 
       // Moving averages. The plan is already in slowest-first order, so a fast
       // line crossing a slow one is drawn on top of it rather than hidden
@@ -547,7 +599,31 @@ export function SetupChart({
             swings.push({ x, y, side });
           }
         }
-        setOverlay({ boxes: projected, swings, width });
+        const edge = scale.width();
+        const gapBands = (zones ?? []).map((zone) => {
+          const start = scale.timeToCoordinate(zone.from as never);
+          const y1 = candles.priceToCoordinate(zone.top);
+          const y2 = candles.priceToCoordinate(zone.bottom);
+          if (y1 === null || y2 === null) return null;
+          // A gap older than the first bar here starts at the left edge.
+          return { x1: Math.max(0, start ?? 0), x2: edge, y1, y2, direction: zone.direction };
+        }).filter(Boolean) as { x1: number; x2: number; y1: number; y2: number; direction: "up" | "down" }[];
+
+        const bins: { y1: number; y2: number; width: number; shelf: boolean }[] = [];
+        if (profile && profile.shares.length) {
+          const peak = Math.max(...profile.shares) || 1;
+          const reach = Math.min(130, edge * 0.24);
+          profile.shares.forEach((share, index) => {
+            const bottom = profile.low + index * profile.step;
+            const y1 = candles.priceToCoordinate(bottom + profile.step);
+            const y2 = candles.priceToCoordinate(bottom);
+            if (y1 === null || y2 === null || share <= 0) return;
+            const middle = bottom + profile.step / 2;
+            bins.push({ y1, y2, width: (share / peak) * reach,
+                        shelf: profile.shelves.some((s) => middle >= s.low && middle <= s.high) });
+          });
+        }
+        setOverlay({ boxes: projected, swings, zones: gapBands, bins, width });
       };
 
       project();
@@ -572,7 +648,7 @@ export function SetupChart({
       cleanup();
     };
   }, [bars, pivot, boxes, breakoutDate, flags, drawnHeight, onReady,
-      movingAverages, shape, levels, anchored, readout, cone, events]);
+      movingAverages, shape, levels, anchored, readout, cone, events, zones, profile, rsLine]);
 
   const shown = pointed !== null && pointed < bars.length ? pointed : bars.length - 1;
 
@@ -596,6 +672,39 @@ export function SetupChart({
         height={drawnHeight}
         aria-hidden
       >
+        {rsLine && (
+          <text x={4} y={Math.round(drawnHeight * 0.6) - 3} fill="var(--chart-rs, var(--brand))"
+                fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.08em">
+            RS LINE · VS S&amp;P 500
+          </text>
+        )}
+        {/* Volume by price, from the left edge: how much changed hands in
+            each band of prices, longest where the most did. The bands that
+            stand out are drawn heavier. */}
+        {overlay.bins.map((bin, index) => (
+          <rect key={`bin-${index}`} x={0} y={Math.min(bin.y1, bin.y2) + 0.5}
+                width={Math.max(1, bin.width)}
+                height={Math.max(1, Math.abs(bin.y2 - bin.y1) - 1)}
+                fill="var(--text-secondary)" opacity={bin.shelf ? 0.34 : 0.13} />
+        ))}
+        {/* Open gaps: shaded from the session each opened to the right edge. */}
+        {overlay.zones.map((zone, index) => (
+          <g key={`zone-${index}`}>
+            <rect x={zone.x1} y={Math.min(zone.y1, zone.y2)}
+                  width={Math.max(2, zone.x2 - zone.x1)}
+                  height={Math.max(2, Math.abs(zone.y2 - zone.y1))}
+                  fill={zone.direction === "up" ? "var(--gain)" : "var(--loss)"} opacity={0.1} />
+            <line x1={zone.x1} x2={zone.x2} y1={zone.y1} y2={zone.y1}
+                  stroke={zone.direction === "up" ? "var(--gain)" : "var(--loss)"}
+                  strokeWidth={0.75} strokeDasharray="2 3" opacity={0.7} />
+            <line x1={zone.x1} x2={zone.x2} y1={zone.y2} y2={zone.y2}
+                  stroke={zone.direction === "up" ? "var(--gain)" : "var(--loss)"}
+                  strokeWidth={0.75} strokeDasharray="2 3" opacity={0.7} />
+            <text x={zone.x1 + 3} y={Math.min(zone.y1, zone.y2) - 3}
+                  fill={zone.direction === "up" ? "var(--gain)" : "var(--loss)"}
+                  fontSize="9" fontFamily="var(--font-mono)">gap</text>
+          </g>
+        ))}
         {/* The tops and bottoms the two trendlines were fitted through. Hollow,
             so a candle underneath still reads; offset off the extreme so the
             ring sits beside the wick rather than on it. */}

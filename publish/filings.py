@@ -214,6 +214,15 @@ def ipo_rows(deals: list[dict], universe: set[str], as_of: dt.date) -> list[dict
     return upcoming + sorted((r for r in out if r["kind"] != "ipo_upcoming"), key=lambda row: order[row["kind"]])
 
 
+def _week_counts(rows: list, week: str) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for row, group in rows:
+        if group in ("lined_up", "lockups", "setups", "ipos") or row["filed"] < week:
+            continue
+        out[group] = out.get(group, 0) + 1
+    return out
+
+
 def describe(event: dict) -> str:
     """One event in a line of plain words."""
     kind, detail = event["kind"], event.get("detail") or {}
@@ -569,6 +578,10 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
         "counts": {key: len(found) for key, found in lists.items() if key != "setups"}
                   | {"week": sum(1 for row, group in rows
                                  if group not in ("lined_up", "lockups") and row["filed"] >= week)},
+        # How many of each kind were filed in the last seven days: counts
+        # only, for the Sunday letter. Which stocks are on a screen is not
+        # among them.
+        "week_counts": _week_counts(rows, week),
         "lists": {key: {"total": len(found), "rows": found[:LIST_ROWS]}
                   for key, found in lists.items()},
         "labels": LISTS,

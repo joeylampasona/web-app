@@ -767,6 +767,28 @@ const GLYPHS: Record<string, { label: string; art: React.ReactNode }> = {
       </>
     ),
   },
+  "/stocks/levels": {
+    label: "A price that has been tested",
+    // A level, and a price coming down to it three times.
+    art: (
+      <>
+        <path d="M3 17 L21 17" strokeDasharray="2 1.8" opacity={0.6} />
+        <path d="M3 7 L7 17 L10 9 L13 17 L16 10 L19 16 L21 12" />
+      </>
+    ),
+  },
+  "/stocks/flows/analysts": {
+    label: "A rating raised",
+    // Two rungs and an arrow from the lower to the upper.
+    art: (
+      <>
+        <path d="M4 17 L11 17" />
+        <path d="M13 8 L20 8" />
+        <path d="M8 15 L16 10" />
+        <path d="M13 9.6 L16 10 L15.2 13" />
+      </>
+    ),
+  },
   "/stocks/flows/gap-fade": {
     label: "A gap that gives some back",
     // A close, a gap up to a higher open, and a line drifting back toward it.

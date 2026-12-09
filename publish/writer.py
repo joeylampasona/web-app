@@ -15,7 +15,8 @@ from data.market import Market
 from patterns import detectors, flags as flagsmod, params as param_module
 from publish import history as history_mod
 from patterns import avwap as avwap_mod
-from patterns import levels as levels_mod, scan, stages
+from publish import board as board_mod
+from patterns import gaps as gaps_mod, levels as levels_mod, rsline as rsline_mod, scan, stages
 from publish import gated as gatedmod
 from publish import schema
 from rankings import breadth, groups, indexes as index_rows
@@ -237,6 +238,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             reported_dates: dict[str, list] | None = None,
             buybacks: dict | None = None,
             filings: list[dict] | None = None,
+            rating_changes: dict | None = None,
             insider_window: dict[str, dict] | None = None,
             filing_record: dict | None = None,
             ipo_deals: list[dict] | None = None,
@@ -780,10 +782,29 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
         (filings_whole or {}).get("lists", {}).get("lockups", {}).get("rows", [])
         if filings is not None else [], as_of), as_of))
 
+    # ---- analyst rating changes -----------------------------------------
+    # Upgrades, downgrades, new coverage and targets moved, as lists for the
+    # Flows page and a block on each stock's own. Somebody else's opinion,
+    # attributed and dated (catalysts/analysts.py).
+    rating_blocks: dict[str, list] = {}
+    if rating_changes is not None:
+        from publish import analysts as analysts_page
+        ratings_whole, rating_blocks = analysts_page.build(
+            rating_changes.get("actions") or [], {s: r.name for s, r in market.refs.items()},
+            set(market.universe), as_of,
+            {s: market.last_close(s) for s in market.universe},
+            rating_changes.get("asked"))
+        if ratings_whole:
+            ratings_public, _ = gatedmod.split_board(ratings_whole)
+            written.append(_write(out / "market" / "analysts.json", ratings_public))
+            gated_documents.append(
+                gatedmod.Document(gatedmod.ANALYSTS_DOC, ratings_whole, as_of))
+
     # ---- stocks -------------------------------------------------------
     bar_limit = int(settings.get("publish.stocks_bars", 180))
     free_pages = gatedmod.free_page_symbols(market.caps)
     xray_bases: dict[str, list] = {}
+    whole_pages: list[dict] = []
     for symbol in market.universe:
         # Every name in the universe gets its price history, not only the ones
         # currently on a screen. Search reaches all of them, and a page reached
@@ -796,7 +817,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             xray_bases[symbol] = primary_setup.base_history
         # Levels and options leave the public file for all but a few pages
         # kept whole as the sample; a subscriber's page fetches them.
-        stock_public, stock_paid = gatedmod.split_stock(
+        stock_whole = (
                               _stock_payload(market, bundle, symbol, setups_by_symbol,
                                              calendar, limit, insiders, news, desk,
                                              gamma_public, forecast_public,
@@ -828,11 +849,21 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              eps_record=(eps_records or {}).get(symbol),
                                              buyback=buyback_blocks.get(symbol),
                                              filings=filing_blocks.get(symbol),
-                                             reported=(reported_dates or {}).get(symbol)),
-                              free_pages, as_of)
+                                             rating_changes=rating_blocks.get(symbol),
+                                             reported=(reported_dates or {}).get(symbol)))
+        whole_pages.append({key: stock_whole.get(key) for key in board_mod.READS})
+        stock_public, stock_paid = gatedmod.split_stock(stock_whole, free_pages, as_of)
         if stock_paid is not None:
             gated_documents.append(stock_paid)
         written.append(_write(out / "stocks" / f"{symbol}.json", stock_public))
+
+    # ---- at a level tonight -----------------------------------------------
+    # The universe read against its own levels, gaps and relative strength
+    # line. Sampled for the public tree; the lists whole are the subscriber's,
+    # since a stock's levels are.
+    board_public, board_whole = gatedmod.split_board(board_mod.build(whole_pages, as_of))
+    written.append(_write(out / "market" / "levels.json", board_public))
+    gated_documents.append(gatedmod.Document(gatedmod.BOARD_DOC, board_whole, as_of))
 
     # ---- early leaders and the screener ----------------------------------
     # The early signs (rankings/early.py) and the whole-universe table the
@@ -1627,6 +1658,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    congress: list | None = None,
                    buyback: dict | None = None,
                    filings: list | None = None,
+                   rating_changes: list | None = None,
                    short_interest: dict | None = None,
                    options_read: dict | None = None,
                    short_volume: dict | None = None,
@@ -1697,7 +1729,17 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         "range_52w": _range_52w(market, symbol),
         # Prices tested three or more times in the last 120 sessions, and the
         # nearest either side of the close. Where they sit, not a forecast.
-        "levels": levels_mod.summary(market.series.get(symbol) or []),
+        "levels": levels_mod.summary(market.series.get(symbol) or [], reported),
+        # The stock against the S&P 500, one value a bar above, set to 100 at
+        # the first; the sessions it closed at a year's high; and what the
+        # line is doing tonight (patterns/rsline.py).
+        "rs_line": rsline_mod.line(market.series.get(symbol) or [], market.bench_bars(), bar_limit),
+        "rs_line_highs": rsline_mod.new_high_marks(market.series.get(symbol) or [],
+                                                   market.bench_bars(), bar_limit),
+        "rs_line_read": rsline_mod.reading(market.series.get(symbol) or [], market.bench_bars()),
+        # The last report it gapped up on, and whether it has held the low of
+        # that day since (patterns/gaps.py). Null when it did not gap.
+        "earnings_gap": gaps_mod.earnings_gap(market.series.get(symbol) or [], reported),
         # The average price paid since the last report, since the breakout
         # and since the year began, from daily bars. One row an anchor the
         # stock has; the browser draws the line from the bars above.
@@ -1759,6 +1801,10 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # different things to tell a reader.
         "forecast": (forecasts or {}).get(symbol),
         "forecast_gated": symbol in (forecast_locked or set()),
+        # What analysts changed in the last three months: one firm's action
+        # a row, newest first. Null when none is on file. The subscriber's,
+        # as the targets are.
+        "rating_changes": rating_changes or None,
         # How far the stock has moved across its recent reports: the average
         # and the count, free. The dated reports are fetched by subscribers.
         "earnings_moves": (moves or {}).get(symbol),

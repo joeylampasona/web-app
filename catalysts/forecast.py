@@ -145,9 +145,13 @@ def fetch_one(symbol: str) -> dict | None:
         log.debug("revenue estimate failed for %s: %s", symbol, exc)
 
     ratings = _ratings(ticker, symbol)
+    # Rating changes ride along: the company is being asked anyway, and its
+    # own table keeps them (catalysts/analysts.py). None when unreadable.
+    from catalysts import analysts as analysts_mod  # noqa: PLC0415
+    changes = analysts_mod.read(ticker, symbol)
 
     has_target = any(v is not None for k, v in targets.items() if k != "current")
-    if not (has_target or eps or revenue or ratings):
+    if not (has_target or eps or revenue or ratings or changes):
         return None
 
     mean = targets.get("mean")
@@ -163,6 +167,7 @@ def fetch_one(symbol: str) -> dict | None:
         "revenue": revenue,
         "ratings": ratings,
         "analysts": _analyst_count(eps),
+        "rating_changes": changes,
     }
 
 
@@ -206,6 +211,13 @@ def store(conn, rows: dict[str, dict]) -> int:
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     written = 0
     for symbol, payload in rows.items():
+        changes = payload.pop("rating_changes", None)
+        if changes is not None:
+            from catalysts import analysts as analysts_mod  # noqa: PLC0415
+            try:
+                analysts_mod.store(conn, symbol, changes)
+            except Exception as exc:                  # noqa: BLE001
+                log.debug("rating changes not stored for %s: %s", symbol, exc)
         conn.execute(
             "INSERT OR REPLACE INTO forecasts(symbol, payload, fetched_at)"
             " VALUES (?,?,?)",

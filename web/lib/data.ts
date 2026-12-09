@@ -214,6 +214,16 @@ export function getFilings(): import("./types").FilingsFile | null {
   return read<import("./types").FilingsFile>("market/filings.json");
 }
 
+/** At a level tonight, for Stocks › Levels. Null before the first nightly that built it. */
+export function getBoard(): import("./types").BoardFile | null {
+  return read<import("./types").BoardFile>("market/levels.json");
+}
+
+/** Analyst rating changes, for Stocks › Flows › Analysts. */
+export function getAnalysts(): import("./types").BoardFile | null {
+  return read<import("./types").BoardFile>("market/analysts.json");
+}
+
 /** Treasury yields for the Macro page. Null before the first nightly that fetched them. */
 export function getRates(): import("./types").RatesFile | null {
   return read<import("./types").RatesFile>("market/rates.json");

@@ -408,6 +408,23 @@ twice = {"events": [
      "readthrough": None},
     {"ticker": "AAA", "type": "earnings", "date": "2026-11-23", "confirmed": "tentative",
      "readthrough": None}]}
+dated = discord.week_ahead_message(
+    week, {"SCR": "VCP", "AAA": "Flat base", "PEER": "VCP"}, {}, dt.date(2026, 11, 22),
+    also={"2026-11-24": ["Macro: CPI", "Lock-up: NEWCO: insiders' shares come free about now"],
+          "2026-12-25": ["Macro: outside the week"]})
+check("the week's other dates go under the earnings",
+      ("**Also dated this week**" in dated, "Tue 11/24: Macro: CPI · Lock-up: NEWCO" in dated,
+       "outside the week" in dated, dated.splitlines()[-1].startswith("<")), (True, True, False, True))
+check("with no reporters the other dates still make a post",
+      discord.week_ahead_message({"events": []}, {}, {}, dt.date(2026, 11, 22),
+                                 also={"2026-11-24": ["Macro: CPI"]}).splitlines()[:2],
+      ["**Also dated**: 11/23 to 11/27", "Tue 11/24: Macro: CPI"])
+crowded = discord.week_ahead_message(
+    week, {"SCR": "VCP"}, {}, dt.date(2026, 11, 22),
+    also={f"2026-11-{23 + i}": ["Macro: " + "x" * 700] for i in range(5)})
+check("and a crowded week keeps the link and stays inside one message",
+      (len(crowded) <= discord.LIMIT, crowded.splitlines()[-1].startswith("<")), (True, True))
+
 both = discord.week_ahead_message(twice, {"SCR": "VCP", "AAA": "Flat base"}, {},
                                   dt.date(2026, 11, 22)).splitlines()
 check("a company listed on two days is named once: the confirmed day, else the earliest",

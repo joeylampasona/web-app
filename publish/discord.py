@@ -695,9 +695,11 @@ def coming_week(today: dt.date) -> tuple[dt.date, dt.date]:
 
 def week_ahead_message(upcoming: dict, on_screen: dict[str, str],
                        implied: dict[str, float], today: dt.date,
-                       most: int = 14) -> str | None:
-    """Who on a screen reports each day of the week to come. None when nobody
-    in the universe reports at all."""
+                       most: int = 14, also: dict[str, list[str]] | None = None) -> str | None:
+    """Who on a screen reports each day of the week to come, and under that
+    whatever else is dated in the week (`also`: day to lines -- macro
+    releases, lock-ups ending, IPOs expected, buyback windows reopening).
+    None when nobody in the universe reports and nothing else is dated."""
     monday, friday = coming_week(today)
     # One day a company. The calendar can carry a confirmed date and an
     # older tentative one for the same report, and the first run of this
@@ -716,11 +718,13 @@ def week_ahead_message(upcoming: dict, on_screen: dict[str, str],
     by_day: dict[str, set[str]] = {}
     for ticker, (_, day) in chosen.items():
         by_day.setdefault(day, set()).add(ticker)
-    if not by_day:
+    also = {day: found for day, found in (also or {}).items()
+            if found and monday.isoformat() <= day <= friday.isoformat()}
+    if not by_day and not also:
         return None
 
     lines = [f"**The week's earnings**: {monday.month}/{monday.day} to "
-             f"{friday.month}/{friday.day}, the names on a screen"]
+             f"{friday.month}/{friday.day}, the names on a screen"] if by_day else []
     for offset in range(5):
         day = monday + dt.timedelta(days=offset)
         due = by_day.get(day.isoformat()) or set()
@@ -743,7 +747,22 @@ def week_ahead_message(upcoming: dict, on_screen: dict[str, str],
             lines.append(f"{label}: none on a screen · {others} in the universe")
     if any(s in implied for due in by_day.values() for s in due if s in on_screen):
         lines.append("_± is the move the options price for the report._")
-    lines.append(f"<{site()}/markets/calendar>")
+    link = f"<{site()}/markets/calendar>"
+    if also:
+        extra = [f"**Also dated**: {monday.month}/{monday.day} to {friday.month}/{friday.day}"
+                 if not by_day else "**Also dated this week**"]
+        for offset in range(5):
+            day = monday + dt.timedelta(days=offset)
+            found = also.get(day.isoformat())
+            if found:
+                extra.append(f"{day.strftime('%a')} {day.month}/{day.day}: " + " · ".join(found[:6]))
+        # The earnings are the post; the other dates go in only as far as the
+        # message has room, a day at a time, so the link is never cut off.
+        while len(extra) > 1 and len("\n".join(lines + extra + [link])) > LIMIT:
+            extra.pop()
+        if len(extra) > 1:
+            lines += extra
+    lines.append(link)
     return "\n".join(lines)
 
 

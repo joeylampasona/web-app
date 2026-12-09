@@ -1503,3 +1503,54 @@ whole files and show them whole.
   it was signed and never the day it was seen; a Pentagon award sorts a
   season back and is not sent to anyone as news. The figure is what has
   been obligated, which the page says, not the contract's ceiling.
+
+## Levels, the RS line, a calculator, analysts, and the Sunday letter (2026-12-09)
+
+- **A gap is what is left of it.** A session whose range sits clear of the
+  one before, by 1% and half an ordinary day's range; the part later lows
+  (or highs) have not reached is the gap, and one that has been reached to
+  the far side is gone. An open gap up is always under the price and a gap
+  down over it, so they are drawn on the levels switch as bands. Inside the
+  `levels` block, so they are the subscriber's with the levels.
+- **Volume by price is an approximation and says so.** One bar a session is
+  all the site holds, so each day's volume is spread evenly over that day's
+  range. The bands where a stock traded heavily for weeks stand out either
+  way; the detail of a true profile does not, and the page and the chart
+  key both say which this is. A shelf is a peak and at most two bins beside
+  it: a band half the chart wide tells a reader nothing.
+- **"At a level tonight" is not a screen.** Five lists read off each
+  stock's own chart: on support, testing resistance, into a gap, RS line
+  leading, earnings gaps holding. One reading a stock; a close through a
+  level is neither kind, and yesterday's close has to be on the same side.
+  No base, pivot or stage, and the page says none of it is a setup.
+  Sampled in the public tree like the other list pages.
+- **The RS line is the stock over the S&P 500, drawn under the candles**,
+  on by default, with one dot: the line's latest year-high, and only while
+  that is tonight's reading. A dot on every past high buried the line.
+  "Leading" is a line at a year's high inside three sessions with the price
+  at least 1% short of its own.
+- **An earnings gap is listed while it holds.** 4% at the open, a true gap,
+  one and a half times usual volume, the latest report only and within 40
+  sessions; held means no close under the low of that day.
+- **The position size box does a sum and offers no opinion.** Risk, entry
+  and stop are the reader's. The prices under each box are ones the page
+  already prints (pivot, last close, support, base low, a normal day under
+  the close); the stop starts empty. The site still publishes no trade
+  plan: it divides two of the reader's numbers.
+- **Analyst rating changes are somebody else's opinion, dated.** From
+  Yahoo, company by company, because there is no free feed of the whole
+  market: the 600 largest every night, the rest when their forecast is
+  refreshed, about weekly. Each row carries the day the firm acted and the
+  page says a small company's can be a week old when it appears. Grades
+  are printed as the firm wrote them; firms do not share a scale. Gated as
+  the price targets already were. Unproven until a real nightly: Yahoo
+  cannot be reached from the build machine.
+- **The Sunday letter was rebuilt around the week.** It now lays the coming
+  week out a day at a time (releases, who reports and the move priced,
+  lock-ups ending, IPOs expected, buyback windows reopening), then what is
+  set up, what companies filed in the week as counts with a few rows, and
+  where prices stood against their charts. Counts and first rows only: it
+  reads the public tree, since it goes to people who do not subscribe.
+  Tiles are two to a row and nothing is set four across; most of it is read
+  on a phone and a mail client cannot be asked its width. The Sunday
+  Discord post lists the same other dates under the week's earnings.

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from patterns import reclaim
+from patterns import gaps as gaps_mod, reclaim, shelves as shelves_mod
 
 LOOKBACK = 120
 TOL_PCT = 0.75
@@ -25,6 +25,11 @@ MIN_TOUCHES = 3
 # Levels further than this from the close are history, not context.
 SHOWN_WITHIN_PCT = 25.0
 MAX_SHOWN = 8
+# "At a level tonight": the session's range came within this much of an
+# ordinary day's range of the level, and the close is on the right side of
+# it and no further than AT_CLOSE_ATR away.
+AT_TOUCH_ATR = 0.25
+AT_CLOSE_ATR = 0.75
 
 
 def atr(highs: Sequence[float], lows: Sequence[float], closes: Sequence[float],
@@ -68,9 +73,47 @@ def levels(highs: Sequence[float], lows: Sequence[float], closes: Sequence[float
     return sorted(found, key=lambda x: x["price"])
 
 
-def summary(bars) -> dict | None:
+def tonight(found: list[dict], high: float, low: float, close: float,
+            a: float | None, prior: float | None = None) -> list[dict]:
+    """The level the last session came to, if any: [{kind, price, touches,
+    sessions_ago, away_pct}], one row at most.
+
+    On support: the low reached the level (or within a quarter of an ordinary
+    day's range of it) and the close is at or above it, no more than a day's
+    range away. Testing resistance is the mirror. A close through a level is
+    neither: a stock that closed above it yesterday and under it tonight has
+    lost the level, not tested it, so yesterday's close (`prior`) has to be
+    on the same side.
+    """
+    if not a:
+        return []
+    out = []
+    for level in found:
+        price = level["price"]
+        # The level's own count includes tonight's touch when tonight made a
+        # pivot there, which it cannot have yet: a pivot needs two later bars.
+        was = close if prior is None else prior
+        if (low <= price + AT_TOUCH_ATR * a and close >= price and was >= price
+                and close - price <= AT_CLOSE_ATR * a):
+            kind = "support"
+        elif (high >= price - AT_TOUCH_ATR * a and close <= price and was <= price
+              and price - close <= AT_CLOSE_ATR * a):
+            kind = "resistance"
+        else:
+            continue
+        out.append({"kind": kind, "price": price, "touches": level["touches"],
+                    "sessions_ago": level["sessions_ago"],
+                    "away_pct": round((price / close - 1) * 100, 2)})
+    # One reading a stock. A wide session can reach a level on each side; the
+    # one the close finished nearer is the one it is at.
+    out.sort(key=lambda row: abs(row["away_pct"]))
+    return out[:1]
+
+
+def summary(bars, reported=None) -> dict | None:
     """Support, resistance and the levels near the price, for one stock's bars."""
-    rows = [b for b in bars if b.close and b.close > 0][-LOOKBACK:]
+    history = [b for b in bars if b.close and b.close > 0]
+    rows = history[-LOOKBACK:]
     if len(rows) < 30:
         return None
     highs = [b.high or b.close for b in rows]
@@ -97,4 +140,14 @@ def summary(bars) -> dict | None:
         "resistance": above[0] if above else None,
         "levels": sorted(near[:MAX_SHOWN], key=lambda x: x["price"]),
         "lookback": LOOKBACK,
+        # Which of them the last session came to, if any.
+        "tonight": tonight(found, highs[-1], lows[-1], close, a,
+                           closes[-2] if len(closes) > 1 else None),
+        # Gaps the price has not been back to, over about a year, and the
+        # ones tonight's session traded into (patterns/gaps.py).
+        "gaps": gaps_mod.unfilled(history, reported),
+        "gaps_entered": gaps_mod.entered_today(history, reported),
+        # Where the volume changed hands by price, approximated from daily
+        # bars (patterns/shelves.py).
+        "volume_profile": shelves_mod.profile(history),
     }

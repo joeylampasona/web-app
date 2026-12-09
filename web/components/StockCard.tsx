@@ -15,8 +15,8 @@ import { CriteriaMeter } from "./CriteriaMeter";
 import { MetricTile } from "./MetricRow";
 import { PriceChange } from "./PriceChange";
 import { DelayedGap } from "./DelayedGap";
-import { type ChartLevel, type ChartRange, MIN_CHART_HEIGHT,
-         type ChartAnchored, SetupChart } from "./SetupChart";
+import { type ChartLevel, type ChartRange, MIN_CHART_HEIGHT, type ChartProfile,
+         type ChartRsLine, type ChartZone, type ChartAnchored, SetupChart } from "./SetupChart";
 import { ShareButton } from "./ShareButton";
 import { TickerLink } from "./StockDrawer";
 import { WatchStar } from "./WatchStar";
@@ -54,6 +54,10 @@ export function StockCard({
                cone?: ConePoint[] | null;
                /** What happened at the company, as letters at their bars. */
                events?: ChartEvent[] | null;
+               /** Open gaps, volume by price and the relative strength line. */
+               zones?: ChartZone[] | null;
+               profile?: ChartProfile | null;
+               rsLine?: ChartRsLine | null;
                /** The session under the crosshair, spelled out above the chart.
                 *  It takes the place of the card's own one-line bar. */
                readout?: boolean;
@@ -170,6 +174,9 @@ export function StockCard({
           levels={overlays?.levels}
           cone={overlays?.cone}
           events={overlays?.events}
+          zones={overlays?.zones}
+          profile={overlays?.profile}
+          rsLine={overlays?.rsLine}
           anchored={overlays?.anchored}
           readout={overlays?.readout}
           range={overlays?.range}

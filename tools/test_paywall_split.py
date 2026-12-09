@@ -134,7 +134,7 @@ caps = {"AAA": 5e12, "BBB": 4e12, "CCC": 3e12, "DDD": 2e12, "EEE": 1e12, "FFF": 
 free = gated.free_page_symbols(caps)
 check("the five largest companies keep their page whole", sorted(free), ["AAA", "BBB", "CCC", "DDD", "EEE"])
 page = {"symbol": "FFF", "name": "F", "levels": {"close": 1}, "avwap": [1], "options_read": {"iv30": 40},
-        "implied_cone": [1, 2], "buyback": {"spent_ttm": 1}, "filings": {"rows": [1]}, "history": {"months": [1]}, "bars": [1], "setups": []}
+        "implied_cone": [1, 2], "buyback": {"spent_ttm": 1}, "filings": {"rows": [1]}, "history": {"months": [1]}, "rating_changes": [{"firm": "X"}], "bars": [1], "setups": []}
 public, paid = gated.split_stock(page, free, DAY)
 check("a locked page publishes none of the four", [k for k in gated.STOCK_PAID_KEYS if k in public], [])
 check("and says both tabs are locked", (public["levels_gated"], public["options_gated"]), (True, True))
