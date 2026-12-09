@@ -1458,3 +1458,20 @@ whole files and show them whole.
   trading cannot tell an IPO from a spin-off or a move between exchanges,
   and only an IPO has a lock-up. Without the calendar the list falls back to
   first days of trading and says so.
+
+## Two shapes of fiscal year that left a hole (2026-12-09)
+
+- **A quarter can be sixteen weeks.** A company on a 52-week year with a
+  sixteen-week first quarter (Kroger) files one quarter of 111 days and three
+  of 84. Quarters were taken as 80 to 100 days, so the first was dropped, the
+  year had a hole, and with a hole there is no trailing four quarters: no
+  buyback spend and no fundamentals either. A quarter is now 77 to 120 days.
+  Kroger's spend comes to $3.77B and its revenue to $149B, as filed.
+- **A year with nothing bought has no fourth quarter to subtract.** The
+  fourth quarter is the year less the three before it, and a company that
+  bought nothing has no repurchase line in its annual report. When it starts
+  buying, the next 10-Qs show last year's three quarters as zeros and the
+  fourth is simply absent (CrowdStrike). Where the company has reported the
+  full year, its three filed quarters are all zero and the fourth is missing,
+  the fourth is zero. A year with any spend and a missing quarter stays a
+  gap: that is a missing filing, not a quiet quarter.

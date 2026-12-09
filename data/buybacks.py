@@ -97,12 +97,47 @@ def _stated(facts: dict, concepts: list[str]) -> dict | None:
     return {"amount": amount, "as_of": as_of.isoformat(), "first_stated": first.isoformat()}
 
 
+#: Lines every company files for every year, used only to learn which fiscal
+#: years it has reported in full.
+_YEARLY = ["NetIncomeLoss", "ProfitLoss"]
+
+
+def _quiet_fourth_quarters(quarters: list, doc_facts: dict) -> list:
+    """Fill in the fourth quarter of a year in which nothing was bought.
+
+    A fourth quarter is never filed on its own: it is the year less the three
+    quarters before it. But a company that bought nothing all year has no
+    repurchase line in its annual report, so there is no yearly figure to
+    subtract from, and the quarter is simply missing. The next year's 10-Qs
+    then show the three earlier quarters as zeros beside the new ones, which
+    leaves a hole exactly where the fourth should be and no way to add up
+    the last four.
+
+    So: where a company has reported a full fiscal year, its three filed
+    quarters of buybacks in that year are all zero, and the fourth is absent,
+    the fourth is zero too. Nothing else is assumed. A year with any spend in
+    it and a missing quarter stays a gap, because that is a missing filing.
+    """
+    from data import fundamentals                      # noqa: PLC0415 - avoids a cycle
+    week = dt.timedelta(days=7)
+    out = list(quarters)
+    for start, end, _ in fundamentals._durations(doc_facts, _YEARLY):
+        if not _YEAR_DAYS[0] <= (end - start).days <= _YEAR_DAYS[1]:
+            continue
+        if any(abs((e - end).days) <= 7 for _, e, _ in out):
+            continue
+        inside = [(s, e, v) for s, e, v in out if s >= start - week and e <= end + week]
+        if len(inside) == 3 and all(v == 0 for _, _, v in inside):
+            out.append((max(e for _, e, _ in inside) + dt.timedelta(days=1), end, 0.0))
+    return sorted(out, key=lambda q: q[1])
+
+
 #: The share count that earnings per share is worked out on. Diluted first:
 #: it counts the options and units that will become shares.
 SHARES = ["WeightedAverageNumberOfDilutedSharesOutstanding",
           "WeightedAverageNumberOfSharesOutstandingBasic"]
 #: A quarter is thirteen weeks, but a retailer's first can be sixteen.
-_QUARTER_DAYS = (77, 120)
+_QUARTER_DAYS = (77, 120)                              # as fundamentals.QUARTER_DAYS
 _YEAR_DAYS = (350, 380)
 #: A count older than this says nothing about now.
 SHARES_FRESH_DAYS = 250
@@ -156,7 +191,8 @@ def facts(doc_facts: dict, today: dt.date | None = None) -> dict | None:
     filed a share count to compare."""
     from data import fundamentals                      # noqa: PLC0415 - avoids a cycle
     today = today or dt.date.today()
-    quarters = fundamentals._quarters(fundamentals._durations(doc_facts, SPEND))
+    quarters = _quiet_fourth_quarters(
+        fundamentals._quarters(fundamentals._durations(doc_facts, SPEND)), doc_facts)
     recent = [(s, e, v) for s, e, v in quarters if (today - e).days <= SPEND_FRESH_DAYS]
     recent = recent[-QUARTERS_KEPT:]
     # A negative quarter is a restatement working its way through a

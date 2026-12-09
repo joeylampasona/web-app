@@ -268,6 +268,55 @@ check("the room is told once, with the size against the company",
             "through 2028-12-31 · filed 2026-12-08\n<https://thetape.cc/stocks/flows/buybacks>")
 check("nothing to say is nothing said", page.message([], names, caps, "x"), None)
 
+# ----------------------------------------- two shapes of year that left a hole
+# A 52-week year with a sixteen-week first quarter (a grocer). The first
+# quarter is 111 days, which used to be thrown out as "not a quarter".
+GROCER = {"us-gaap": {
+    "PaymentsForRepurchaseOfCommonStock": usd([
+        duration("2025-02-02", "2025-05-24", 181e6, "2025-06-27"),
+        duration("2025-02-02", "2025-08-16", 203e6, "2025-09-19"),
+        duration("2025-02-02", "2025-11-08", 941e6, "2025-12-12"),
+        duration("2025-02-02", "2026-01-31", 2699e6, "2026-03-31"),
+        duration("2026-02-01", "2026-05-23", 213e6, "2026-06-26"),
+        duration("2026-02-01", "2026-08-15", 1271e6, "2026-09-18"),
+    ])}}
+got = buybacks.facts(GROCER, TODAY)
+check("a sixteen-week first quarter is a quarter, so the year has no hole",
+      ([q["spent"] for q in got["quarters"]][-4:], got["spent_ttm"]),
+      ([738000000, 1758000000, 213000000, 1058000000], 3767000000))
+
+# A company that bought nothing last year and started this year. Last year's
+# annual report has no repurchase line, so there is no yearly figure and no
+# fourth quarter; this year's 10-Qs show last year's first three as zeros.
+STARTED = {"us-gaap": {
+    "NetIncomeLoss": usd([duration("2025-02-01", "2026-01-31", 5e8, "2026-03-05"),
+                          duration("2024-02-01", "2025-01-31", 4e8, "2025-03-05")]),
+    "PaymentsForRepurchaseOfCommonStock": usd([
+        duration("2025-02-01", "2025-04-30", 0, "2026-06-04"),
+        duration("2025-02-01", "2025-07-31", 0, "2026-08-27"),
+        duration("2025-02-01", "2025-10-31", 0, "2026-11-23"),
+        duration("2026-02-01", "2026-04-30", 175e6, "2026-06-04"),
+        duration("2026-02-01", "2026-07-31", 175e6, "2026-08-27"),
+        duration("2026-02-01", "2026-10-31", 175e6, "2026-11-23"),
+    ])}}
+got = buybacks.facts(STARTED, TODAY)
+check("a year with nothing bought has a fourth quarter of nothing, and the four add up",
+      ([(q["end"], q["spent"]) for q in got["quarters"]][-4:], got["spent_ttm"]),
+      ([("2026-01-31", 0), ("2026-04-30", 175000000), ("2026-07-31", 0), ("2026-10-31", 0)], 175000000))
+SPENT = {"us-gaap": dict(STARTED["us-gaap"], PaymentsForRepurchaseOfCommonStock=usd([
+    duration("2025-02-01", "2025-04-30", 50e6, "2026-06-04"),
+    duration("2025-02-01", "2025-07-31", 50e6, "2026-08-27"),
+    duration("2025-02-01", "2025-10-31", 50e6, "2026-11-23"),
+    duration("2026-02-01", "2026-04-30", 175e6, "2026-06-04"),
+    duration("2026-02-01", "2026-07-31", 175e6, "2026-08-27"),
+    duration("2026-02-01", "2026-10-31", 175e6, "2026-11-23"),
+]))}
+check("but a year with any spend in it and a missing quarter stays a gap",
+      buybacks.facts(SPENT, TODAY)["spent_ttm"], None)
+NO_YEAR = {"us-gaap": {"PaymentsForRepurchaseOfCommonStock": STARTED["us-gaap"]["PaymentsForRepurchaseOfCommonStock"]}}
+check("and nothing is filled in for a year the company has not reported in full",
+      buybacks.facts(NO_YEAR, TODAY)["spent_ttm"], None)
+
 # ------------------------------------------------- is the count actually falling
 def shares(rows):
     return {"units": {"shares": rows}}

@@ -199,7 +199,7 @@ def quarterly(facts: dict, keep: int = QUARTERS_KEPT) -> list[dict]:
     lines = {key: {e: v for _, e, v in _quarters(_durations(facts, concepts))}
              for key, concepts in {**FLOWS, **EXTRA_FLOWS}.items() if key != "revenue"}
     shares = {e: v for s, e, v in _durations(facts, SHARES, unit="shares")
-              if 80 <= (e - s).days <= 100}
+              if _is_quarter((e - s).days)}
     balances = {key: _instants(facts, concepts)
                 for key, concepts in QUARTER_INSTANTS.items()}
     out = []
@@ -218,6 +218,18 @@ def quarterly(facts: dict, keep: int = QUARTERS_KEPT) -> list[dict]:
     return out
 
 
+#: How long a fiscal quarter runs, in days. Thirteen weeks for most, but a
+#: company on a 52-week year with a sixteen-week first quarter (grocers and
+#: restaurant chains, mostly) files one of 111 or 112 days and three of 84.
+#: Taking only 80 to 100 dropped that first quarter, which left a hole in the
+#: year, and a year with a hole in it has no trailing four quarters at all.
+QUARTER_DAYS = (77, 120)
+
+
+def _is_quarter(days: int) -> bool:
+    return QUARTER_DAYS[0] <= days <= QUARTER_DAYS[1]
+
+
 def _quarters(durations) -> list[tuple[dt.date, dt.date, float]]:
     """Three-month periods in date order, with the fiscal fourth quarter filled
     in from the annual figure.
@@ -228,7 +240,7 @@ def _quarters(durations) -> list[tuple[dt.date, dt.date, float]]:
     version of this computes. Here the missing quarter is the annual total
     less the three quarters filed inside that year.
     """
-    quarters = {e: (s, v) for s, e, v in durations if 80 <= (e - s).days <= 100}
+    quarters = {e: (s, v) for s, e, v in durations if _is_quarter((e - s).days)}
     # Cash-flow statements are year-to-date in every 10-Q: six months, then
     # nine. Successive figures from the same fiscal-year start differ by one
     # quarter, so each quarter is the difference. Filed three-month figures
@@ -239,7 +251,7 @@ def _quarters(durations) -> list[tuple[dt.date, dt.date, float]]:
     for s, rows in by_start.items():
         rows.sort()
         for (prev_end, prev_val), (end, val) in zip(rows, rows[1:]):
-            if 80 <= (end - prev_end).days <= 100 and not any(
+            if _is_quarter((end - prev_end).days) and not any(
                     abs((qe - end).days) <= 7 for qe in quarters):
                 quarters[end] = (prev_end + dt.timedelta(days=1), val - prev_val)
     for s, e, v in durations:
