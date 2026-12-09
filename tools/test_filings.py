@@ -217,6 +217,20 @@ check("nor is a new chief operating officer",
 filings.mark_posted(conn, [(e["accession"], e["key"]) for e in waiting])
 check("told once", filings.unposted(conn, TODAY), [])
 
+# ------------------------------------------- what the first real night showed
+check("a retirement the filing calls previously announced is not tonight's news",
+      filings.sound("departure", {"role": "CEO"},
+                    "These increases reflect the expansion of duties in advance of the previously announced "
+                    "retirement of the Corporation's Chief Executive Officer, Mark K. Hardwick."), False)
+check("a resignation announced in this filing is",
+      filings.sound("departure", {"role": "President"},
+                    "In connection with this appointment, Joseph Dominguez will resign as President."), True)
+check("shares registered for some later exchange, with no size and no sale, are not an offering",
+      filings.sound("offering", {"how": "other", "amount": None, "shares": None, "preliminary": False}, "x"), False)
+check("a launch with no size yet still is, and so is a programme",
+      (filings.sound("offering", {"how": "underwritten", "preliminary": True}, "x"),
+       filings.sound("offering", {"how": "atm"}, "x")), (True, True))
+
 print()
 if FAILED:
     print(f"{len(FAILED)} failed: {', '.join(FAILED)}")

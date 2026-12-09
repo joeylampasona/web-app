@@ -77,6 +77,8 @@ SYSTEM = """You read the cover page of a prospectus supplement a company filed w
 - price: the public offering price per share in dollars, when stated, else null.
 - quote: the one sentence from the page that says what is being offered, copied exactly.
 
+A page that only registers shares that may be issued later, on the conversion or exchange of other securities or under a plan, with no sale now, is security "other".
+
 Use only what the page says."""
 
 _MONEY = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million)?", re.IGNORECASE)

@@ -229,7 +229,7 @@ check("a launch in words",
       "Launching a sale of stock, about $150M; not yet priced")
 check("an amended 13D in words",
       page.describe({"kind": "stake", "detail": {"form": "13D/A", "holders": ["Sharp Elbow Capital LP"], "percent": 9.9}}),
-      "Sharp Elbow Capital LP updated its stake: 9.9%")
+      "Sharp Elbow Capital LP updated their stake: 9.9%")
 check("a stake with no name read still says what was filed",
       page.describe({"kind": "stake", "detail": {"form": "13D", "holders": [], "percent": None}}),
       "A holder reported more than 5% and may seek to influence the company")

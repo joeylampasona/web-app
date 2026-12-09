@@ -452,7 +452,7 @@ EXEC_SYSTEM = """You read passages from a company's 8-K filing (Item 5.02) and r
 
 Report only a person leaving or taking up one of these offices at the company that filed: chief executive officer, chief financial officer, chief operating officer, president, or chair of the board. Use role "Other" for any other office or for a director, and those will be ignored, so you may simply leave them out.
 
-Do NOT report: pay, bonus, equity award or employment-agreement changes for someone who stays in their office; a director joining or leaving a committee; a director who is not the chair joining or leaving the board; an officer of a subsidiary.
+Do NOT report: a change the passages call "previously announced" or "previously disclosed", or mention only as background to something else; pay, bonus, equity award or employment-agreement changes for someone who stays in their office; a director joining or leaving a committee; a director who is not the chair joining or leaving the board; an officer of a subsidiary.
 
 For each change:
 - kind: "departure" when the person stops holding the office (resigns, retires, is removed, dies, or moves to a different role), "appointment" when the person takes it up, including on an interim basis. A person who moves from one listed office to another is one departure and one appointment.
@@ -662,6 +662,33 @@ def base_kind(kind: str) -> str:
     return kind.split(":", 1)[0]
 
 
+#: A filing that mentions a change in passing, months after it was news.
+_OLD_NEWS = re.compile(
+    r"\b(?:as\s+)?previously\s+(?:announced|disclosed|reported)\b|\bas\s+announced\s+on\b",
+    re.IGNORECASE)
+
+
+def sound(kind: str, detail: dict, quote: str) -> bool:
+    """Whether a kept event should be shown at all. Two things the first
+    night of real filings turned up, checked here so they also clear what
+    is already on file:
+
+    - a senior change the filing only mentions as "previously announced"
+      (a pay filing naming the retiring chief executive) is not tonight's
+      news;
+    - an "offering" with no size, no share count and no way of selling is a
+      registration of shares that might be issued one day (on the exchange
+      of somebody's notes, say), not a sale.
+    """
+    if kind in ("departure", "appointment") and _OLD_NEWS.search(quote or ""):
+        return False
+    if kind == "offering":
+        sized = detail.get("amount") or detail.get("shares")
+        if not sized and not detail.get("preliminary") and detail.get("how") not in ("atm", "resale"):
+            return False
+    return True
+
+
 def events(conn: sqlite3.Connection, universe: Iterable[str], today: dt.date,
            days: int = 120) -> list[dict]:
     """Events from the last `days` for names in the universe, newest first."""
@@ -678,6 +705,8 @@ def events(conn: sqlite3.Connection, universe: Iterable[str], today: dt.date,
             detail = json.loads(row["detail"] or "{}")
         except ValueError:
             detail = {}
+        if not sound(kind, detail if isinstance(detail, dict) else {}, row["quote"] or ""):
+            continue
         out.append({"symbol": row["symbol"], "filed": row["filed"], "accepted": row["accepted"],
                     "kind": kind, "group": GROUPS[kind], "detail": detail if isinstance(detail, dict) else {},
                     "quote": row["quote"] or "", "url": row["url"], "read_by": row["read_by"],
@@ -698,7 +727,8 @@ def unposted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS
         except ValueError:
             item["detail"] = {}
         item["key"], item["kind"] = row["kind"], base_kind(row["kind"])
-        out.append(item)
+        if sound(item["kind"], item["detail"], row["quote"] or ""):
+            out.append(item)
     return out
 
 
@@ -715,7 +745,8 @@ def unalerted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAY
         except ValueError:
             item["detail"] = {}
         item["key"], item["kind"] = row["kind"], base_kind(row["kind"])
-        out.append(item)
+        if sound(item["kind"], item["detail"], row["quote"] or ""):
+            out.append(item)
     return out
 
 

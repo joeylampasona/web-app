@@ -91,7 +91,7 @@ def _offering(detail: dict) -> str:
     stock = "convertible notes" if detail.get("security") == "convertible" else "stock"
     if detail.get("how") == "resale" or detail.get("seller") == "holders":
         return (f"Holders are selling {shares} shares" if shares else "Holders are selling shares") \
-            + "; the company gets none of the money"
+            + (f", about {size}" if size else "") + "; the company gets none of the money"
     if detail.get("how") == "atm":
         return (f"Can sell up to {size} of stock into the market over time" if size
                 else "Set up a programme to sell stock into the market over time")
@@ -113,7 +113,7 @@ def _stake(detail: dict) -> str:
     stake = f"{percent:.1f}%" if percent else "more than 5%"
     form = detail.get("form")
     if form == "13D/A":
-        return f"{who} updated its stake: {stake}" if percent else f"{who} updated its filing as a large holder"
+        return f"{who} updated their stake: {stake}" if percent else f"{who} updated their filing as a large holder"
     if form == "13D":
         return f"{who} reported {stake} and may seek to influence the company"
     return f"{who} reported a passive stake of {stake}"
