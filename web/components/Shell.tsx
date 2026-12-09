@@ -35,9 +35,6 @@ function dateline(tape: TapeData | null): string | null {
  * with a section down to five or six pages the list fits in a row, and
  * a tab can simply go to its first page.
  */
-/** How long the home-screen app can be out of sight and still be resumed
- *  where it was. Longer than this and it is a new visit. */
-const AWAY_MS = 10 * 60 * 1000;
 const LAUNCHED = "tape-launched";
 /** Where a reader is in the middle of something a restart would lose. */
 const MID_TASK = /^\/(auth|settings|api)(\/|$)/;
@@ -47,9 +44,10 @@ const MID_TASK = /^\/(auth|settings|api)(\/|$)/;
  *
  * A phone starts a home-screen app at the address it was installed with and
  * brings it back wherever it was left, so it would open on whichever page was
- * read last, or on the address an older install was given. This sends a fresh
- * start, and a return after a real absence, to Today. A glance at another app
- * and back is left alone. Nothing here runs in a browser tab.
+ * read last, or on the address an older install was given. This sends every
+ * start and every return to it, however short the absence, to Today. The one
+ * exception is a reader part-way through signing in or paying, who comes back
+ * to where that left off. Nothing here runs in a browser tab.
  */
 function useStartOnToday() {
   const router = useRouter();
@@ -69,11 +67,11 @@ function useStartOnToday() {
         today();
       }
     } catch { /* storage refused: the return rule below still applies */ }
-    let left = 0;
+    let left = false;
     const seen = () => {
-      if (document.visibilityState === "hidden") { left = Date.now(); return; }
-      if (left && Date.now() - left > AWAY_MS) today();
-      left = 0;
+      if (document.visibilityState === "hidden") { left = true; return; }
+      if (left) today();
+      left = false;
     };
     document.addEventListener("visibilitychange", seen);
     return () => document.removeEventListener("visibilitychange", seen);
