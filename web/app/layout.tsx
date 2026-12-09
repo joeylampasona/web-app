@@ -37,11 +37,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE_NAME,
              description: TAGLINE, images: ["/banner-pink-sheet.png"] },
   manifest: "/manifest.webmanifest",
-  // Without this the browser guesses at /favicon.ico, which does not exist,
-  // and every page load carries a 404 that hides real ones in the console.
-  // The version on the end is there for the phones: a home screen keeps the
-  // picture it was given, by address, so a new icon needs a new address.
-  icons: { icon: "/icon.png?v=2", apple: "/apple-touch-icon.png?v=2" },
+  // The version on the end of each address is there because a browser and a
+  // home screen keep the picture they were given, by address, so a new icon
+  // needs a new address.
+  // A tab wants a small icon and a search engine a multiple of 48, so each
+  // is given its own size instead of one large picture to shrink. The .ico is
+  // also at /favicon.ico, the address a browser tries without being told to,
+  // which answered 404 and left desktops showing whatever they had kept.
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=3", sizes: "48x48" },
+      { url: "/icon-32.png?v=3", type: "image/png", sizes: "32x32" },
+      { url: "/icon-48.png?v=3", type: "image/png", sizes: "48x48" },
+      { url: "/icon-192.png?v=3", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico?v=3",
+    apple: "/apple-touch-icon.png?v=2",
+  },
   appleWebApp: { capable: true, statusBarStyle: "default", title: SITE_NAME },
   other: { "apple-mobile-web-app-capable": "yes" },
 };

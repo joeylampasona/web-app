@@ -98,10 +98,14 @@ jobs:
         run: |
           mkdir -p note && cd note
           printf '{"as_of": "%s", "posted_at": "%s"}\n' "$WEEK" "$(date -u +%FT%TZ)" > wrap.json
+          # Vercel tries to build every branch that is pushed, and this one holds
+          # data, not the site: each push showed as a failed deployment there. This
+          # file is where Vercel looks for the site, and it says not to deploy.
+          mkdir -p web && printf '%s\n' '{"git":{"deploymentEnabled":false},"ignoreCommand":"exit 0"}' > web/vercel.json
           git init -q -b wrap
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wrap.json
+          git add wrap.json web/vercel.json
           git commit -q -m "Wrap for the week to $WEEK"
           git push -q --force \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" \

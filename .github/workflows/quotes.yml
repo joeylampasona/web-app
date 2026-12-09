@@ -148,6 +148,10 @@ jobs:
           print(f\"publishing {d['count']} quotes, fetched {d['fetched_at']}\")
           "
           fi
+          # Vercel tries to build every branch that is pushed, and this one holds
+          # data, not the site: each push showed as a failed deployment there. This
+          # file is where Vercel looks for the site, and it says not to deploy.
+          mkdir -p web && printf '%s\n' '{"git":{"deploymentEnabled":false},"ignoreCommand":"exit 0"}' > web/vercel.json
           git init -q -b quotes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
