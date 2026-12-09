@@ -1546,3 +1546,24 @@ export interface RatesFile {
   history?: [string, number | null, number | null, number | null, number | null][];
   source?: string;
 }
+
+/** Hedge funds (market/funds.json, publish/funds.py): the tracked funds'
+ *  13F holdings across stocks and fund by fund. The public file carries the
+ *  first rows of each list and each fund's counts; a subscriber's copy has
+ *  the full lists and each fund's positions. */
+export interface FundStockRow {
+  symbol: string; name: string; page: boolean;
+  n: number; new: number; added: number; trimmed: number; sold: number; value: number | null;
+}
+export interface FundPosition { symbol: string; name: string; page: boolean; change: string; pct: number }
+export interface TrackedFund {
+  name: string; positions: number; new: number; added: number; trimmed: number; sold: number;
+  top?: FundPosition[]; opened?: FundPosition[]; exited?: FundPosition[];
+}
+export interface FundsFile {
+  period: string | null; counted: number | null; tracked: number | null; stocks: number;
+  labels: Record<string, string>;
+  lists: Record<string, { total: number; rows: FundStockRow[] }>;
+  funds: TrackedFund[];
+  gated?: boolean; free_rows?: number;
+}

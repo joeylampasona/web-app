@@ -143,6 +143,13 @@ STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone")
 FUND_PAID_KEYS = ("levels", "avwap")
 FREE_FUND_PAGES = ("SPY", "QQQ")
 
+# The Hedge funds page: the first few rows of each cross-stock list, and each
+# fund's name with its counts. What each fund holds is the subscriber's, the
+# same line the stock pages draw between "how many hold it" and "which".
+FREE_FUND_ROWS = 5
+FUND_PAID_FIELDS = ("top", "opened", "exited")
+FUNDS_DOC = "market/funds.json"
+
 # Prefixes whose rows are dated by the session they describe rather than by
 # the night they were written, and for how many days they are kept. The
 # nightly sweep deletes everything older than tonight under a prefix it
@@ -654,6 +661,17 @@ def split_fund(payload: dict, as_of: dt.date) -> tuple[dict, Document | None]:
                                    f"etfs/paid/{symbol.lower()}.json", as_of)
     public.pop("options_gated", None)
     return public, document
+
+
+def split_funds(payload: dict) -> tuple[dict, dict]:
+    """(the counts and a first few rows, the whole thing) for the Hedge funds page."""
+    public = dict(payload)
+    public["lists"] = {key: {"total": entry["total"], "rows": entry["rows"][:FREE_FUND_ROWS]}
+                       for key, entry in (payload.get("lists") or {}).items()}
+    public["funds"] = [{k: v for k, v in fund.items() if k not in FUND_PAID_FIELDS}
+                       for fund in payload.get("funds") or []]
+    public.update({"gated": True, "free_rows": FREE_FUND_ROWS})
+    return public, payload
 
 
 def split_fund_screens(board: dict, as_of: dt.date) -> tuple[dict, Document]:

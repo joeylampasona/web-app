@@ -161,6 +161,36 @@ public, paid = gated.split_fund_screens(board, DAY)
 check("three fund setups are free", len(public["screens"]), 3)
 check("all of them go to subscribers", len(paid.payload["screens"]), 9)
 
+print("\nhedge funds")
+from publish import funds as funds_mod            # noqa: E402
+desk = {"period": "2026-09-30", "counted": 3, "tracked": 4, "by_ticker": {
+    "AAA": {"n": 3, "new": 2, "added": 1, "trimmed": 0, "sold": 0, "value": 9e9, "funds": [
+        {"name": "Alpha", "change": "new", "pct": 5.0}, {"name": "Beta", "change": "new", "pct": 1.0},
+        {"name": "Gamma", "change": "increased", "pct": 2.0}]},
+    "BBB": {"n": 1, "new": 0, "added": 0, "trimmed": 1, "sold": 2, "value": 1e9, "funds": [
+        {"name": "Alpha", "change": "decreased", "pct": 9.0}, {"name": "Beta", "change": "sold", "pct": 0.0},
+        {"name": "Gamma", "change": "sold", "pct": 0.0}]},
+    **{f"X{i}": {"n": 1, "new": 1, "added": 0, "trimmed": 0, "sold": 0, "value": 1e6 * (i + 1), "funds": [
+        {"name": "Alpha", "change": "new", "pct": 0.1}]} for i in range(8)}}}
+whole = funds_mod.build(desk, {"AAA": "Triple A", "BBB": "Triple B"}, {"AAA"})
+check("nothing before the desk sends a table", funds_mod.build(None, {}, set()), None)
+check("most widely held: most funds first, then the larger holding", [r["symbol"] for r in whole["lists"]["held"]["rows"]][:2], ["AAA", "BBB"])
+check("most new positions", whole["lists"]["new"]["rows"][0]["symbol"], "AAA")
+check("most sold out of", [(r["symbol"], r["sold"]) for r in whole["lists"]["sold"]["rows"]], [("BBB", 2)])
+check("a stock outside the universe has no page to link", [r["page"] for r in whole["lists"]["held"]["rows"]][:2], [True, False])
+alpha = next(f for f in whole["funds"] if f["name"] == "Alpha")
+check("a fund's counts", (alpha["positions"], alpha["new"], alpha["trimmed"], alpha["sold"]), (10, 9, 1, 0))
+check("its largest positions, by share of its book", [p["symbol"] for p in alpha["top"]][:2], ["BBB", "AAA"])
+check("what it opened", alpha["opened"][0]["symbol"], "AAA")
+beta = next(f for f in whole["funds"] if f["name"] == "Beta")
+check("what a fund sold out of is not a position", (beta["positions"], [p["symbol"] for p in beta["exited"]]), (1, ["BBB"]))
+public, kept = gated.split_funds(whole)
+check("free is five rows a list, with the true total",
+      (len(public["lists"]["new"]["rows"]), public["lists"]["new"]["total"]), (5, 9))
+check("and every fund's name and counts, with no holdings",
+      sorted(public["funds"][0]), ["added", "name", "new", "positions", "sold", "trimmed"])
+check("the subscriber's copy keeps them", len(kept["funds"][0]["top"]) > 0, True)
+
 print("\nthe sweep")
 check("past sessions' breakouts are kept, not swept nightly", gated.KEEP_DAYS.get("breakouts", 0) >= 30, True)
 

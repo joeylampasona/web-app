@@ -21,7 +21,7 @@ from rankings import breadth, groups, indexes as index_rows
 from rankings import spark
 from backtest.settings import OPTIONS, BacktestSettings
 from rankings import early as early_mod, etfs as etfs_mod, leadership as leadership_mod, radar as radar_mod
-from publish import screener as screener_mod
+from publish import funds as funds_mod, screener as screener_mod
 from rankings import rotation, rs, seasonals, treemap
 
 VERSION = 1
@@ -279,6 +279,14 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
          if s in set(market.universe)}, as_of))
     holders_public = {symbol: {**gatedmod.free_holders(payload), **holder_meta}
                       for symbol, payload in holder_rows.items()}
+    # The same table turned round, for Stocks › Flows › Hedge funds: across
+    # stocks and fund by fund. Sampled for the public tree like the rest.
+    funds_whole = funds_mod.build(
+        holders, {s: r.name for s, r in market.refs.items()}, set(market.universe))
+    if funds_whole:
+        funds_public, _ = gatedmod.split_funds(funds_whole)
+        written.append(_write(out / "market" / "funds.json", funds_public))
+        gated_documents.append(gatedmod.Document(gatedmod.FUNDS_DOC, funds_whole, as_of))
 
     # Priced moves: the latest read per name, upcoming first. A settled read
     # is kept beside it so a page can say whether the last priced move held.

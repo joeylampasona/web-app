@@ -1,3 +1,4 @@
+import { PageTabs } from "@/components/PageTabs";
 import { DeskBehind } from "@/components/CarriedOver";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { EarningsPricedTable } from "@/components/EarningsPricedTable";
@@ -28,11 +29,20 @@ export default function EarningsPage() {
       <h1>Earnings</h1>
       <DeskBehind meta={getMeta()} />
 
-      {/* Read in the browser from the reporters job's note; renders nothing
-          until there is something to show. */}
-      <EarningsReported />
+      {/* Three lists, a tab each. They ran one under another, and the reads
+          were a long scroll below the other two. */}
+      <PageTabs tabs={[{ key: "reported", label: "Reported" },
+                       { key: "priced", label: "Priced against realised" },
+                       { key: "reads", label: "Earnings reads" }]}>
+      {/* Read in the browser from the reporters job's note. */}
+      <EarningsReported empty={(
+        <p className="muted footnote" style={{ margin: 0 }}>
+          Nobody on the calendar has reported since the last read. The list fills before the open and
+          after the close on a day companies report.
+        </p>
+      )} />
 
-      <section className="stack" style={{ marginTop: "var(--pad-lg)" }}>
+      <section className="stack">
         <div className="section-head">
           <h2>Priced against realised</h2>
           <p className="footnote muted" style={{ margin: 0 }}>
@@ -52,7 +62,7 @@ export default function EarningsPage() {
         )}
       </section>
 
-      <section className="stack" style={{ marginTop: "var(--pad-xl)" }}>
+      <section className="stack">
         <div className="section-head">
           <h2>Earnings reads · the quarter as filed</h2>
           <p className="footnote muted" style={{ margin: 0 }}>
@@ -71,6 +81,7 @@ export default function EarningsPage() {
           </p>
         )}
       </section>
+      </PageTabs>
       <MarketCTA />
     </div>
   );

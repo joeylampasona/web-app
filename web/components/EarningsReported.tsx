@@ -191,7 +191,11 @@ function Settled({ rows }: { rows: SettledRow[] }) {
   );
 }
 
-export function EarningsReported() {
+export function EarningsReported({ empty }: {
+  /** What to say when nobody has reported: the list has a tab of its own
+   *  now, and an empty tab reads as broken. */
+  empty?: React.ReactNode;
+} = {}) {
   const [data, setData] = useState<ReportersPayload | null>(null);
 
   useEffect(() => {
@@ -205,10 +209,10 @@ export function EarningsReported() {
     return () => { alive = false; };
   }, []);
 
-  if (!data || (data.rows.length === 0 && data.settled.length === 0)) return null;
+  if (!data || (data.rows.length === 0 && data.settled.length === 0)) return <>{empty ?? null}</>;
 
   return (
-    <section className="stack" style={{ marginTop: "var(--pad-lg)" }}>
+    <section className="stack">
       <div className="section-head">
         <h2>Reported</h2>
         <p className="footnote muted" style={{ margin: 0 }}>

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { InsiderCalendar } from "@/components/InsiderCalendar";
 import { MarketCTA } from "@/components/MarketCTA";
-import { CongressRecent } from "@/components/CongressTrades";
-import { getCongress, getInsiderCalendar, getMeta, hasData } from "@/lib/data";
+import Link from "next/link";
+import { getInsiderCalendar, getMeta, hasData } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
 import { ViewSwitch } from "@/components/ViewSwitch";
 
@@ -38,7 +38,10 @@ export default function InsidersPage() {
 
       <p className="caption dim" style={{ marginTop: "var(--pad-lg)" }}>{file.copy.footer}</p>
 
-      <CongressRecent file={getCongress()} />
+      <p className="footnote" style={{ marginTop: "var(--pad-lg)" }}>
+        Trades by members of Congress have a view of their own:{" "}
+        <Link href="/stocks/flows/congress" className="more-link">Congress trades →</Link>
+      </p>
       <MarketCTA />
     </div>
   );

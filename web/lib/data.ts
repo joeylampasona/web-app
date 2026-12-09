@@ -198,6 +198,12 @@ export function getEarlyLeaders(): import("./types").EarlyLeadersFile | null {
 }
 
 /** The Indexes & ETFs board: the hand-picked funds and the index levels. */
+/** The tracked funds' 13F holdings, for Flows › Hedge funds. Null before the
+ *  first nightly that wrote it. */
+export function getFunds(): import("./types").FundsFile | null {
+  return read<import("./types").FundsFile>("market/funds.json");
+}
+
 /** Treasury yields for the Macro page. Null before the first nightly that fetched them. */
 export function getRates(): import("./types").RatesFile | null {
   return read<import("./types").RatesFile>("market/rates.json");

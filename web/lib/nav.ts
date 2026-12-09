@@ -82,8 +82,10 @@ export const TABS: NavTab[] = [
           { href: "/stocks/options/volume", label: "Options volume", blurb: "Where the day's option trading was large against what was open." },
         ] },
       { href: "/stocks/flows", label: "Flows",
-        blurb: "What officers and directors actually bought and sold.",
+        blurb: "Who is buying and selling: insiders, Congress, hedge funds, and unusual volume.",
         views: [
+          { href: "/stocks/flows/congress", label: "Congress trades", blurb: "Stock trades reported by members of the House." },
+          { href: "/stocks/flows/funds", label: "Hedge funds", blurb: "What the tracked funds held, opened and sold last quarter." },
           { href: "/stocks/flows/volume", label: "Relative volume", blurb: "Who traded unusually heavily today." },
           { href: "/stocks/flows/gap-fade", label: "Gap fade watch", blurb: "Liquid names that gapped with no news behind the move." },
         ] },
@@ -233,6 +235,8 @@ export const VIEWS: Record<string, { href: string; label: string; match?: string
   ],
   flows: [
     { href: "/stocks/flows", label: "Insiders" },
+    { href: "/stocks/flows/congress", label: "Congress" },
+    { href: "/stocks/flows/funds", label: "Hedge funds" },
     { href: "/stocks/flows/volume", label: "Unusual volume" },
     { href: "/stocks/flows/gap-fade", label: "Gap fades" },
   ],

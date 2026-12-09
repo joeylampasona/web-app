@@ -69,7 +69,7 @@ from publish.gated import (BACKTEST_GATED_KEYS,  # noqa: E402
                            FREE_XRAY_BASES, FREE_BREAKOUT_ROWS, FREE_EARLY_ROWS,
                            FREE_EARLY_THEMES, FREE_FUND_PAGES, FREE_FUND_SETUPS,
                            FREE_PAGE_SYMBOLS, FREE_SCREENER_ROWS, FUND_PAID_KEYS,
-                           STOCK_PAID_KEYS)
+                           STOCK_PAID_KEYS, FREE_FUND_ROWS, FUND_PAID_FIELDS)
 
 
 def _load(path: pathlib.Path):
@@ -371,6 +371,23 @@ def check(out: pathlib.Path) -> list[str]:
         if funds_on_screens > FREE_FUND_SETUPS:
             failures.append(
                 f"market/etfs.json publishes {funds_on_screens} fund setups; free is {FREE_FUND_SETUPS}.")
+
+    funds_path = out / "market" / "funds.json"
+    if funds_path.exists():
+        funds = _load(funds_path)
+        long_lists = [f"{key} ({len(entry.get('rows') or [])})"
+                      for key, entry in (funds.get("lists") or {}).items()
+                      if len(entry.get("rows") or []) > FREE_FUND_ROWS]
+        named = [f.get("name") for f in funds.get("funds") or []
+                 if any(f.get(field) for field in FUND_PAID_FIELDS)]
+        print(f"  market/funds.json   {len(funds.get('funds') or [])} fund(s), "
+              f"{len(named)} with holdings published")
+        if long_lists:
+            failures.append(f"market/funds.json lists run past {FREE_FUND_ROWS} rows: {', '.join(long_lists)}.")
+        if named:
+            failures.append(
+                f"market/funds.json publishes what {len(named)} fund(s) hold ({', '.join(named[:5])}...). "
+                "Which fund holds what is the subscriber's.")
 
     open_pages: list[str] = []
     stock_paths = sorted((out / "stocks").glob("*.json")) if (out / "stocks").is_dir() else []
