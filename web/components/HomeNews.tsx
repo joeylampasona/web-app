@@ -61,7 +61,10 @@ export function HomeNews({ articles: nightly }: { articles: MarketHeadline[] }) 
       <div className="ruled-list">
         {shown.map((article) => (
           <article key={article.url} className="news-row">
-            <span className="mono caption dim">{ago(article.published_at, now)}</span>
+            {/* The page is built after the close and read hours later, so
+                "2 hours ago" as built and as read are different strings. The
+                reader's clock is the right one; React is told not to object. */}
+            <span className="mono caption dim" suppressHydrationWarning>{ago(article.published_at, now)}</span>
             <div className="stack" style={{ gap: 4, minWidth: 0 }}>
               <a
                 href={article.url}
