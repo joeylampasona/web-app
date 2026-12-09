@@ -1397,3 +1397,26 @@ whole files and show them whole.
 - **Not seen against real filings**, as before: the Form 144 field names and
   SEC's header layout are from memory of the published formats. Each reader's
   line in the nightly log counts what it opened, kept and dropped.
+
+## The screens meet the filings (2026-12-09)
+
+- **A setup row carries what has been filed about the company.** The same
+  thirty-day signals the cross-reference uses, as small badges on every
+  screen row, card and Forming row: green for what leans with a long setup
+  (insiders buying, a buyback announced, a 13D holder, joining the index),
+  amber for what leans against it (a red flag, a senior departure, the
+  company or its insiders selling, a lock-up ending). A deal and a
+  restructuring are left untoned. Not shown on the screens that read
+  downward, where the tones would be backwards.
+- **A badge is a filing beside a shape.** It has a date and links to the
+  stock's filings. It does not change a rating, a stage or a screen.
+- **"On a screen" on the Filings page has no public sample.** It names
+  stocks that are forming or freshly broken out, which is the subscriber's.
+  The public file carries its count and no rows, and the leak check fails
+  the build if it ever carries one.
+- **Buyback windows join the alert emails**: once, when a starred stock's
+  window is estimated to open within five days, and called an estimate.
+- **From the first night of real filings**: a senior change a filing calls
+  "previously announced" is not listed, and an "offering" with no size, no
+  share count and no stated way of selling (a registration for some later
+  exchange) is not one.

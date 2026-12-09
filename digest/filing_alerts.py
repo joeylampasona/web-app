@@ -1,7 +1,8 @@
 """Watchlist alerts for what a company files: an email when a stock a
 subscriber starred has a red flag, a senior change, a sale of stock, a
 buyback, a holder who may push for change, a deal, a large notice of sale by
-an insider, an index change, or a lock-up about to end.
+an insider, an index change, a lock-up about to end, or a buyback window
+about to open.
 
 The pivot alerts (digest/alerts.py) run during the session on live prices.
 These run once, after the nightly has read the day's filings, and say what
@@ -43,6 +44,8 @@ from publish import filings as page
 LOCKUP_KEY = "alerts.lockups"
 #: A lock-up is mentioned once, when it is this many days off or fewer.
 LOCKUP_WITHIN = 7
+#: And a buyback window once, when it is estimated to open within this many.
+WINDOW_WITHIN = 5
 BUYBACK_WORDS = {"new": "a new programme", "increase": "more added to its programme",
                  "accelerated": "an accelerated repurchase", "tender": "a tender offer for its own shares"}
 
@@ -55,9 +58,13 @@ def _told_lockups(conn: sqlite3.Connection) -> set[str]:
 
 
 def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, str],
-           listed: dict[str, dt.date], today: dt.date) -> list[dict]:
+           listed: dict[str, dt.date], today: dt.date,
+           windows: list[dict] | None = None) -> list[dict]:
     """Everything not yet emailed about, as {"symbol", "line", "date", "url",
-    "mark"}; `mark` says how to record that it was sent."""
+    "mark"}; `mark` says how to record that it was sent.
+
+    `windows` are the Buybacks page's "window opening" rows: companies that
+    buy their own stock whose window is estimated to open soon."""
     keep = {s.upper() for s in universe}
     out = []
     for event in source.unalerted(conn, today):
@@ -83,6 +90,21 @@ def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, s
         if 0 <= row["days_left"] <= LOCKUP_WITHIN and key not in told:
             out.append({"symbol": row["symbol"], "line": row["what"], "date": today.isoformat(),
                         "url": "", "mark": ("lockup", key, "")})
+    for row in windows or []:
+        window = row.get("window") or {}
+        try:
+            opens = dt.date.fromisoformat(str(window.get("until")))
+        except ValueError:
+            continue
+        key = f"window:{row.get('symbol')}:{opens.isoformat()}"
+        if (row.get("symbol") in keep and window.get("state") == "closed"
+                and 0 <= (opens - today).days <= WINDOW_WITHIN and key not in told):
+            spent = page.dollars(row.get("spent_ttm"))
+            out.append({"symbol": row["symbol"],
+                        "line": (f"Its buyback window likely opens about {opens:%b} {opens.day}, an estimate "
+                                 "from its reporting dates" + (f"; it spent {spent} on its own stock "
+                                                               "in the last four quarters filed" if spent else "")),
+                        "date": today.isoformat(), "url": "", "mark": ("lockup", key, "")})
     return out
 
 

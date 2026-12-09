@@ -191,8 +191,10 @@ check("nothing outside the universe", page.build(events, {}, {"ZZZ"}, TODAY)[1],
 
 many = dict(whole, lists={k: {"total": 9, "rows": [{"symbol": f"S{i}"} for i in range(9)]} for k in whole["lists"]})
 public, kept_whole = gated.split_filings(many)
-check("the public file is the first rows of each list",
-      {k: len(v["rows"]) for k, v in public["lists"].items()}, {k: gated.FREE_FILING_ROWS for k in many["lists"]})
+check("the public file is the first rows of each list, and none of the one that names who is on a screen",
+      {k: len(v["rows"]) for k, v in public["lists"].items()},
+      {k: 0 if k == "setups" else gated.FREE_FILING_ROWS for k in many["lists"]})
+check("which still says how many there are", public["lists"]["setups"]["total"], 9)
 check("and is marked a sample", (public["gated"], public["lists"]["flags"]["total"]), (True, 9))
 pub, doc = gated.split_stock({"symbol": "BBB", "filings": blocks["BBB"]}, set(), TODAY)
 check("a stock's filings are in its paid half", ("filings" in pub, pub["filings_gated"], "filings" in doc.payload),

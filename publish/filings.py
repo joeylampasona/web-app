@@ -35,7 +35,8 @@ from data import filings as source
 LIST_ROWS = 60
 DAYS = 120
 
-LISTS = {"lined_up": "Lined up", "flags": "Red flags", "executives": "Executive changes",
+LISTS = {"lined_up": "Lined up", "setups": "On a screen", "flags": "Red flags",
+         "executives": "Executive changes",
          "restructuring": "Restructuring", "offerings": "Offerings", "stakes": "Large holders",
          "deals": "Deals", "planned": "Planned sales", "lockups": "Lock-ups", "index": "Index changes"}
 
@@ -240,6 +241,18 @@ FAMILY_LABEL = {
     "index_add": "Joined the index", "index_remove": "Left the index",
     "restructuring": "Restructuring",
 }
+#: Which way a signal leans for somebody looking at a long setup. A reading
+#: aid for the screens, not a score: insiders buying, the company buying and
+#: a holder pushing for change lean with the stock; supply, a flag and a
+#: departure lean against it. A deal and a restructuring can go either way.
+TONE = {
+    "insider_buying": "tailwind", "buyback": "tailwind", "activist": "tailwind", "index_add": "tailwind",
+    "flag": "warning", "exec_out": "warning", "company_selling": "warning", "holder_supply": "warning",
+    "insider_selling": "warning", "lockup": "warning", "index_remove": "warning",
+    "deal": "neutral", "restructuring": "neutral",
+}
+#: The stages of a screen a reader is still deciding about.
+SETUP_STAGES = {"forming": "Forming", "fresh_breakout": "Fresh breakout"}
 #: (families that must all be present, what that amounts to), first match wins.
 READINGS = [
     (("buyback", "insider_selling"), "The company is buying its stock while its insiders sell theirs"),
@@ -319,7 +332,8 @@ def cross(rows: list[dict], names: dict[str, str], as_of: dt.date,
         if event.get("filed", "") >= first:
             add(event["symbol"], "buyback", event["filed"])
 
-    signals = {symbol: sorted(({"family": f, "label": FAMILY_LABEL[f], "date": d}
+    signals = {symbol: sorted(({"family": f, "label": FAMILY_LABEL[f], "date": d,
+                                "tone": TONE.get(f, "neutral")}
                                for f, d in have.items()), key=lambda s: s["date"], reverse=True)
                for symbol, have in found.items()}
     lined = []
@@ -347,11 +361,57 @@ def cross(rows: list[dict], names: dict[str, str], as_of: dt.date,
     return lined, signals
 
 
+def signals_by_symbol(events: list[dict], names: dict[str, str], universe: set[str], as_of: dt.date,
+                      *, listed: dict[str, dt.date] | None = None,
+                      insiders: dict[str, dict] | None = None,
+                      buybacks: list[dict] | None = None) -> dict[str, list[dict]]:
+    """Each company's signals from the last thirty days, newest first, for
+    the screens to carry beside a setup: {"family", "label", "date", "tone"}.
+    The same signals the cross-reference lists, including for a company with
+    only one."""
+    first = (as_of - dt.timedelta(days=DAYS)).isoformat()
+    rows = [_row(e, names, {}) for e in events if e["symbol"] in universe and e["filed"] >= first]
+    rows += lockups(listed or {}, names, universe, as_of)
+    return cross(rows, names, as_of,
+                 {s: t for s, t in (insiders or {}).items() if s in universe},
+                 [e for e in buybacks or [] if e["symbol"] in universe])[1]
+
+
+def on_screens(setups: dict[str, list[dict]], signals: dict[str, list[dict]],
+               names: dict[str, str], as_of: dt.date) -> list[dict]:
+    """Stocks forming or freshly broken out on a long screen that have a
+    tailwind or a warning beside them. `setups` is {symbol: [{"screen",
+    "name", "stage"}]}. Tailwinds first, then mixed, then warnings; the most
+    signals first among each."""
+    order = {"tailwind": 0, "mixed": 1, "warning": 2}
+    out = []
+    for symbol, found in setups.items():
+        mine = [s for s in signals.get(symbol, []) if s["tone"] in ("tailwind", "warning")]
+        if not mine or not found:
+            continue
+        tones = {s["tone"] for s in mine}
+        tone = "mixed" if len(tones) > 1 else tones.pop()
+        stage = "fresh_breakout" if any(f["stage"] == "fresh_breakout" for f in found) else "forming"
+        screens = list(dict.fromkeys(f["name"] for f in found))
+        where = screens[0] if len(screens) == 1 else ", ".join(screens[:-1]) + " and " + screens[-1]
+        past = [s["date"] for s in mine if s["date"] <= as_of.isoformat()]
+        out.append({"symbol": symbol, "name": names.get(symbol, symbol),
+                    "filed": max(past or [as_of.isoformat()]), "kind": "setup",
+                    "what": f"{SETUP_STAGES[stage]} on {where}", "tone": tone, "signals": mine,
+                    "screens": [{"screen": f["screen"], "name": f["name"], "stage": f["stage"]} for f in found],
+                    "role": None, "person": None, "effective": None, "reason": None,
+                    "quote": "", "url": ""})
+    out.sort(key=lambda row: row["filed"], reverse=True)
+    out.sort(key=lambda row: (order[row["tone"]], -len(row["signals"])))
+    return out
+
+
 def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: dt.date,
           caps: dict[str, float | None] | None = None, *,
           listed: dict[str, dt.date] | None = None,
           insiders: dict[str, dict] | None = None,
           buybacks: list[dict] | None = None,
+          setups: dict[str, list[dict]] | None = None,
           ) -> tuple[dict[str, Any] | None, dict[str, list[dict]]]:
     """(the page's file, each stock's own recent events). The file is always
     built once the tracker has run, even with empty lists: "nothing was filed"
@@ -369,7 +429,13 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
                            {s: t for s, t in (insiders or {}).items() if s in universe},
                            [e for e in buybacks or [] if e["symbol"] in universe])
     rows = [(row, "lined_up") for row in lined] + rows
+    # Stocks on a screen with a tailwind or a warning beside them. Membership
+    # of a screen is the subscriber's, so this list has no public sample
+    # (publish/gated.py) and is not part of a stock's own block.
+    screened = on_screens({s: f for s, f in (setups or {}).items() if s in universe},
+                          signals, names, as_of)
     lists: dict[str, list[dict]] = {key: [] for key in LISTS}
+    lists["setups"] = screened
     by_symbol: dict[str, list[dict]] = {}
     planned_kept: dict[str, int] = {}
     for row, group in rows:
@@ -391,7 +457,7 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
     payload = {
         "as_of": as_of.isoformat(),
         "days": DAYS,
-        "counts": {key: len(found) for key, found in lists.items()}
+        "counts": {key: len(found) for key, found in lists.items() if key != "setups"}
                   | {"week": sum(1 for row, group in rows
                                  if group not in ("lined_up", "lockups") and row["filed"] >= week)},
         "lists": {key: {"total": len(found), "rows": found[:LIST_ROWS]}

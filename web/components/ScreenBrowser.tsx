@@ -7,7 +7,7 @@ import { copy } from "@/lib/copy";
 import { downloadCsv, toCsv } from "@/lib/exportCsv";
 import { compactMoney, isRanked, price, ratio, rsText, signed } from "@/lib/format";
 import type { Bar, LeadershipLayer, ScreenFile, Setup } from "@/lib/types";
-import { EarningsBadge, NightsBadge, STAGE_COLOURS, StageBadge } from "./Badges";
+import { EarningsBadge, NightsBadge, SignalBadges, STAGE_COLOURS, StageBadge } from "./Badges";
 import { LAYER_HELP } from "./Leadership";
 import { StockCard } from "./StockCard";
 import { PriceChange } from "./PriceChange";
@@ -280,6 +280,7 @@ export function ScreenBrowser({
                     {setup.nights && setup.nights.window >= 2 && (
                       <> <NightsBadge nights={setup.nights} /></>
                     )}
+                    {setup.direction !== "short" && setup.signals?.length ? <> <SignalBadges signals={setup.signals} /></> : null}
                   </td>
                   <td>{rsText(setup.rs_rating)}</td>
                   <td>{setup.market_cap ? compactMoney(setup.market_cap) : "—"}</td>

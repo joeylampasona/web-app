@@ -40,6 +40,35 @@ function ordinal(n: number): string {
 }
 
 /**
+ * What has been filed about a company lately, beside its setup: green for a
+ * tailwind (insiders buying, a buyback, a holder pushing for change), amber
+ * for a warning (a red flag, the company or its insiders selling). Each is a
+ * filing that exists, with its date, not a verdict on the setup.
+ */
+export function SignalBadges({ signals, symbol }: {
+  signals: { family: string; label: string; date: string; tone?: string }[] | null | undefined;
+  symbol?: string;
+}) {
+  const shown = (signals ?? []).filter((s) => s.tone === "tailwind" || s.tone === "warning");
+  if (!shown.length) return null;
+  return (
+    <>
+      {shown.map((s) => {
+        const badge = (
+          <span className={s.tone === "tailwind" ? "badge badge--gain" : "badge badge--warn"}
+                title={`${s.label}, ${s.date}. From SEC filings; see the stock's page.`}>
+            {s.label}
+          </span>
+        );
+        return symbol
+          ? <a key={s.family} href={`/stocks/${symbol}#news`} style={{ textDecoration: "none" }}>{badge}</a>
+          : <span key={s.family}>{badge}</span>;
+      })}
+    </>
+  );
+}
+
+/**
  * How long a name has been on this screen. Grey, not a colour: a name that
  * keeps qualifying is more of the same evidence, not a stronger signal.
  * Nothing on the first night counted, when every name would read as new.

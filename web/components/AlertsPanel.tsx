@@ -57,7 +57,8 @@ export function AlertsPanel() {
           Two kinds. During the session, when a starred stock reaches its pivot. And once a night,
           when something worth knowing has been filed about one: a red flag, a chief executive leaving,
           the company selling stock or announcing a buyback, a holder who may push for change, a deal,
-          a large notice of sale by an insider, an index change, or a lock-up about to end. One email
+          a large notice of sale by an insider, an index change, a lock-up about to end, or a buyback
+          window about to open. One email
           a night for those, and none on a night with nothing.
         </p>
       </section>

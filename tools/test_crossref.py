@@ -200,6 +200,39 @@ check("a stock's own block leads with what lines up",
       (blocks["AAA"][0]["group"], blocks["AAA"][0]["what"]),
       ("lined_up", "The company is buying its stock while its insiders sell theirs"))
 
+# ------------------------------------------------ beside a setup on a screen
+signals = page.signals_by_symbol(
+    events, NAMES, UNIVERSE, TODAY,
+    insiders={"CCC": {"bought": 250_000.0, "sold": 0, "last_buy": "2026-12-03", "last_sell": None},
+              "BBB": {"bought": 0, "sold": 9e6, "last_buy": None, "last_sell": "2026-12-02"}},
+    buybacks=[{"symbol": "NEW", "filed": "2026-12-07", "kind": "new"}])
+check("a company with one signal has it, toned for somebody looking at a long setup",
+      sorted((s["family"], s["tone"]) for s in signals["BBB"]),
+      [("deal", "neutral"), ("insider_selling", "warning")])
+check("a deal leans neither way", [s["tone"] for s in signals["CCC"] if s["family"] == "deal"], ["neutral"])
+on = page.on_screens(
+    {"NEW": [{"screen": "vcp", "name": "VCP", "stage": "forming"},
+             {"screen": "flat_base", "name": "Flat base", "stage": "fresh_breakout"}],
+     "BBB": [{"screen": "vcp", "name": "VCP", "stage": "forming"}],
+     "AAA": [{"screen": "blue_sky", "name": "Blue sky", "stage": "forming"}],
+     "OLD": [{"screen": "vcp", "name": "VCP", "stage": "forming"}],
+     "ZZZ": [{"screen": "vcp", "name": "VCP", "stage": "forming"}]},
+    dict(signals, AAA=[{"family": "buyback", "label": "Buyback announced", "date": "2026-12-07", "tone": "tailwind"},
+                       {"family": "flag", "label": "Red flag", "date": "2026-12-08", "tone": "warning"}]),
+    NAMES, TODAY)
+check("tailwinds first, then mixed, then warnings; a stock with no signal is not listed",
+      ([(r["symbol"], r["tone"]) for r in on[:2]], sorted((r["symbol"], r["tone"]) for r in on[2:])),
+      ([("NEW", "tailwind"), ("AAA", "mixed")], [("BBB", "warning"), ("OLD", "warning")]))
+check("where it is on a screen, in words", on[0]["what"], "Fresh breakout on VCP and Flat base")
+whole_s, _ = page.build(events, NAMES, UNIVERSE, TODAY,
+                        setups={"AAA": [{"screen": "vcp", "name": "VCP", "stage": "forming"}]},
+                        insiders={"AAA": {"bought": 0, "sold": 9e6, "last_buy": None, "last_sell": "2026-12-01"}})
+check("the page has the list", [r["symbol"] for r in whole_s["lists"]["setups"]["rows"]], ["AAA"])
+from publish import gated as gatedmod  # noqa: E402
+check("and the public file has its count and none of its names",
+      (gatedmod.split_filings(whole_s)[0]["lists"]["setups"]["rows"],
+       gatedmod.split_filings(whole_s)[0]["lists"]["setups"]["total"]), ([], 1))
+
 # ------------------------------------------------- who is told, and how
 waiting = [e for e in filings.unposted(conn, TODAY) if page.worth_posting(e)]
 check("the room hears the late report, the deals and the index, not a $6M notice",
@@ -229,6 +262,14 @@ check("gathered: the filing, the buyback and the lock-up five days off",
        ("AAA", "Announced a buyback: a new programme, $2.0B"),
        ("IPO", "A standard lock-up would end about Dec 14, 180 days after it began trading")} <= lines, True)
 check("a completed acquisition is not gathered", any("Completed buying" in line for _, line in lines), False)
+opening = [{"symbol": "CCC", "spent_ttm": 4.2e9, "window": {"state": "closed", "until": "2026-12-12"}},
+           {"symbol": "BBB", "spent_ttm": 1e9, "window": {"state": "closed", "until": "2027-01-20"}},
+           {"symbol": "NEW", "spent_ttm": 1e9, "window": {"state": "open", "until": "2027-02-01"}}]
+windowed = filing_alerts.gather(conn, UNIVERSE, NAMES, {}, TODAY, windows=opening)
+check("a buyback window three days off is gathered, called an estimate; one weeks off or open is not",
+      [(i["symbol"], i["line"]) for i in windowed if "window" in i["line"]],
+      [("CCC", "Its buyback window likely opens about Dec 12, an estimate from its reporting dates; "
+               "it spent $4.2B on its own stock in the last four quarters filed")])
 mine = [i for i in items if i["symbol"] == "AAA"]
 check("one stock, several things", filing_alerts.subject(mine).startswith("AAA: "), True)
 check("one thing is its own subject line",
@@ -255,6 +296,9 @@ check("only the person who starred it is written to, once", [to for to, _ in sen
 check("no address in the log", any("@" in line for line in said), False)
 check("and nothing is gathered again",
       filing_alerts.gather(conn, UNIVERSE, NAMES, {"IPO": TODAY - dt.timedelta(days=175)}, TODAY), [])
+filing_alerts.run(conn, windowed, send=True, notice=said.append, watchers=watchers)
+check("a window is mentioned once too",
+      [i for i in filing_alerts.gather(conn, UNIVERSE, NAMES, {}, TODAY, windows=opening) if "window" in i["line"]], [])
 
 print()
 if FAILED:

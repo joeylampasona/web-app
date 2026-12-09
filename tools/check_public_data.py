@@ -401,6 +401,12 @@ def check(out: pathlib.Path) -> list[str]:
         if long_lists:
             failures.append(
                 f"market/filings.json lists run past {FREE_FILING_ROWS} rows: {', '.join(long_lists)}.")
+        on_screen = ((filed.get("lists") or {}).get("setups") or {}).get("rows") or []
+        if on_screen:
+            failures.append(
+                f"market/filings.json names {len(on_screen)} stock(s) as on a screen "
+                f"({', '.join(str(r.get('symbol')) for r in on_screen[:5])}). Which stocks are on a "
+                "screen is the subscriber's.")
 
     buybacks_path = out / "market" / "buybacks.json"
     if buybacks_path.exists():

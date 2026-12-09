@@ -22,7 +22,7 @@ import type { FilingEvent, FilingRow, FilingsFile, StockFile } from "@/lib/types
  * kinds of thing in the same thirty days, each named with its date. It is a
  * coincidence in time set out plainly, not a call.
  */
-const ORDER = ["lined_up", "flags", "executives", "offerings", "stakes", "deals", "planned",
+const ORDER = ["lined_up", "setups", "flags", "executives", "offerings", "stakes", "deals", "planned",
                "lockups", "index", "restructuring"] as const;
 type ListKey = (typeof ORDER)[number];
 
@@ -36,7 +36,11 @@ const KIND: Record<string, string> = {
   acquisition: "Deal closed", control: "Control", issuer_tender: "Own tender", tender: "Tender offer",
   tender_response: "Tender offer", merger_vote: "Merger vote", proxy_fight: "Proxy fight",
   planned_sale: "Notice of sale", lockup: "Lock-up", index_add: "Index", index_remove: "Index",
-  lined_up: "Lined up",
+  lined_up: "Lined up", setup: "On a screen",
+};
+const TONE: Record<string, [string, string]> = {
+  tailwind: ["Tailwind", "badge badge--gain"], warning: ["Warning", "badge badge--warn"],
+  mixed: ["Mixed", "badge"],
 };
 
 /** "$120M", for the size of a sale. */
@@ -60,7 +64,7 @@ export function FilingBadge({ kind }: { kind: string }) {
  *  filings, so they do not say "filed". */
 function when(event: FilingEvent): string {
   if (event.kind === "lockup") return `Began trading ${longDate(event.filed)}`;
-  if (event.kind === "lined_up") return `Latest ${longDate(event.filed)}`;
+  if (event.kind === "lined_up" || event.kind === "setup") return `Latest ${longDate(event.filed)}`;
   if (event.kind === "index_add" || event.kind === "index_remove") return `Seen in the list ${longDate(event.filed)}`;
   return `Filed ${longDate(event.filed)}`;
 }
@@ -78,7 +82,8 @@ function Signals({ event }: { event: FilingEvent }) {
   return (
     <div className="fl-signals">
       {event.signals.map((s) => (
-        <span key={s.family} className="badge">
+        <span key={s.family} className={event.kind !== "setup" ? "badge"
+          : s.tone === "tailwind" ? "badge badge--gain" : "badge badge--warn"}>
           {s.label} <span className="dim">{longDate(s.date).replace(/, \d{4}$/, "")}</span>
         </span>
       ))}
@@ -182,6 +187,7 @@ function extraHead(list: ListKey) {
   if (list === "stakes") return <><th>Stake</th><th className="text fl-filed">As of</th></>;
   if (list === "planned") return <><th>Worth</th><th className="text fl-filed">Sale from about</th></>;
   if (list === "lockups") return <><th className="text">Ends about</th><th className="fl-filed">Days</th></>;
+  if (list === "setups") return <th className="text fl-filed">Screens</th>;
   return null;
 }
 
@@ -226,23 +232,39 @@ function extraCells(list: ListKey, r: FilingRow) {
       </>
     );
   }
+  if (list === "setups") {
+    return (
+      <td className="text fl-filed">
+        {(r.screens ?? []).map((s) => (
+          <div key={s.screen}><Link href={`/stocks/setups/${s.screen}`} style={{ textDecoration: "underline" }}>{s.name}</Link></div>
+        ))}
+      </td>
+    );
+  }
   return null;
 }
 
 /** "Filed" for most lists; the first day of trading for a lock-up. */
-const DATE_HEAD: Partial<Record<ListKey, string>> = { lockups: "Began trading", lined_up: "Latest", index: "Seen" };
+const DATE_HEAD: Partial<Record<ListKey, string>> = {
+  lockups: "Began trading", lined_up: "Latest", setups: "Latest", index: "Seen",
+};
 
-function Table({ rows, list, onPick }: { rows: FilingRow[]; list: ListKey; onPick: (s: string) => void }) {
+function Table({ rows, list, onPick, withheld }: {
+  rows: FilingRow[]; list: ListKey; onPick: (s: string) => void; withheld?: boolean;
+}) {
+  // A list with rows a reader may not see says so below, not "nothing here".
+  if (!rows.length && withheld) return null;
   if (!rows.length) {
     return (
       <div className="card muted footnote">
         {list === "lined_up" ? "No company has two different kinds of thing in the last thirty days."
+          : list === "setups" ? "No stock forming or breaking out on a screen has a tailwind or a warning beside it tonight."
           : list === "lockups" ? "No recent listing is near the end of a standard lock-up."
           : "Nothing of this kind in this window."}
       </div>
     );
   }
-  const linked = list !== "lined_up" && list !== "lockups" && list !== "index";
+  const linked = list !== "lined_up" && list !== "setups" && list !== "lockups" && list !== "index";
   return (
     <div className="scroll-x">
       <table className="data">
@@ -264,7 +286,10 @@ function Table({ rows, list, onPick }: { rows: FilingRow[]; list: ListKey; onPic
               </td>
               <td className="text fl-filed" style={{ whiteSpace: "nowrap" }}>{longDate(r.filed)}</td>
               <td className="text fl-what">
-                {list !== "lined_up" && <FilingBadge kind={r.kind} />} {list === "lined_up" ? <strong>{r.what}</strong> : r.what}
+                {list === "setups" && r.tone
+                  ? <span className={TONE[r.tone]?.[1] ?? "badge"}>{TONE[r.tone]?.[0] ?? r.tone}</span>
+                  : list !== "lined_up" && <FilingBadge kind={r.kind} />}{" "}
+                {list === "lined_up" ? <strong>{r.what}</strong> : r.what}
                 <Signals event={r} />
                 {/* On a phone the date columns give way to this line. */}
                 <div className="caption dim fl-filed-line">
@@ -292,6 +317,7 @@ function Table({ rows, list, onPick }: { rows: FilingRow[]; list: ListKey; onPic
 }
 
 const NOTE: Record<ListKey, string> = {
+  setups: "Stocks forming or freshly broken out on one of the screens that also have something filed about them in the last thirty days. Green leans with the stock (insiders buying, a buyback announced, a holder who may push for change, joining the index); amber leans against it (a red flag, a senior departure, the company or its insiders selling, a lock-up ending). A filing beside a shape, each with its date. Not a rating of the setup.",
   lined_up: "Companies with two or more different kinds of thing in the same thirty days: a buyback while insiders sell, a red flag and a departure, a new 13D and a deal. Each is named with its date. A coincidence in time, set out plainly; not a call.",
   flags: "Statements that can no longer be relied on, reports that will be late, auditor changes, listing notices, bankruptcies, debts called in and write-downs, by the item or form the company filed under.",
   executives: "A chief executive, chief financial officer, chief operating officer, president or chair leaving or arriving, read from the filing.",
@@ -324,7 +350,7 @@ export function Filings({ file: published }: { file: FilingsFile }) {
     return [...seen.entries()].map(([symbol, name]) => ({ symbol, name }));
   }, [file]);
   const latest = useMemo(() => {
-    const rows = ORDER.filter((key) => key !== "lined_up" && key !== "lockups")
+    const rows = ORDER.filter((key) => key !== "lined_up" && key !== "setups" && key !== "lockups")
       .flatMap((key) => file.lists[key]?.rows ?? [])
       .sort((a, b) => (a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0));
     const seen = new Set<string>();
@@ -379,13 +405,18 @@ export function Filings({ file: published }: { file: FilingsFile }) {
         <p className="caption muted" style={{ margin: 0, maxWidth: "96ch" }}>
           {NOTE[list]}{" "}
           {locked && current.total > current.rows.length
-            ? `The first ${current.rows.length} of ${current.total.toLocaleString("en-US")}.`
+            ? current.rows.length === 0
+              ? `${current.total.toLocaleString("en-US")} tonight.`
+              : `The first ${current.rows.length} of ${current.total.toLocaleString("en-US")}.`
             : `${current.total.toLocaleString("en-US")} in all.`}
         </p>
-        <Table rows={current.rows} list={list} onPick={setQuery} />
+        <Table rows={current.rows} list={list} onPick={setQuery}
+               withheld={locked && current.total > current.rows.length} />
         {locked && current.total > current.rows.length && (checking
           ? <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
-          : <Locked what="Each list in full, and any company's own filings," shown={current.rows.length} total={current.total} />)}
+          : current.rows.length === 0
+            ? <Locked what="Which stocks on the screens have a tailwind or a warning beside them" />
+            : <Locked what="Each list in full, and any company's own filings," shown={current.rows.length} total={current.total} />)}
       </section>
     </div>
   );

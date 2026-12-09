@@ -100,6 +100,9 @@ export interface Setup {
   base_weeks: number | null;
   base_depth_pct: number | null;
   flags: string[];
+  /** Screen rows only: what has been filed about the company lately
+   *  (insiders buying, a buyback, a red flag, the company selling stock). */
+  signals?: FilingSignal[];
   trend?: TrendAlignment | null;
   /** Last session's volume against the prior fifty. */
   rvol?: number | null;
@@ -165,6 +168,8 @@ export interface FormingRow {
   screen: string; pivot: number | null; now_vs_pivot_pct: number | null;
   base_weeks: number | null;
   screens: FormingReading[];
+  /** What has been filed about the company lately, beside its setup. */
+  signals?: FilingSignal[];
 }
 
 export interface FormingSummary {
@@ -1651,9 +1656,18 @@ export interface FilingEvent {
   /** A lock-up: days until its estimated end; negative once past. */
   days_left?: number;
   /** The cross-reference: what lined up at this company, each with its date. */
-  signals?: { family: string; label: string; date: string }[];
+  signals?: FilingSignal[];
+  /** A stock on a screen: which way its signals lean, and the screens. */
+  tone?: "tailwind" | "warning" | "mixed";
+  screens?: { screen: string; name: string; stage: string }[];
 }
-export type FilingList = "lined_up" | "flags" | "executives" | "restructuring" | "offerings"
+/** Something filed about a company in the last thirty days, as a short
+ *  signal. `tone` is how it leans for somebody looking at a long setup. */
+export interface FilingSignal {
+  family: string; label: string; date: string;
+  tone?: "tailwind" | "warning" | "neutral";
+}
+export type FilingList = "lined_up" | "setups" | "flags" | "executives" | "restructuring" | "offerings"
   | "stakes" | "deals" | "planned" | "lockups" | "index";
 /** `also`: what else is going on at the same company, beside this row. */
 export type FilingRow = FilingEvent & { symbol: string; name: string; also?: string[] };

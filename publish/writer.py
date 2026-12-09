@@ -118,6 +118,21 @@ READS_SHOWN = 60
 EARNINGS_RICH = 1.5
 
 
+def _setups_by_symbol(screens: dict, params) -> dict[str, list[dict]]:
+    """{symbol: [{"screen", "name", "stage"}]} for stocks forming or freshly
+    broken out on a screen that reads upward."""
+    from publish import filings as filings_mod
+    out: dict[str, list[dict]] = {}
+    for key, setups in screens.items():
+        if detectors.direction_of(key) != "long":
+            continue
+        for s in setups:
+            if s.stage in filings_mod.SETUP_STAGES:
+                out.setdefault(s.symbol, []).append(
+                    {"screen": key, "name": params.SCREENS[key].name, "stage": s.stage})
+    return out
+
+
 def _write(path: pathlib.Path, payload: Any) -> pathlib.Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, separators=(",", ":"), sort_keys=False,
@@ -483,6 +498,19 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                 gated_documents.append(fund_paid)
             written.append(_write(out / "etfs" / f"{symbol}.json", fund_public))
 
+    # What has been filed about each company lately, as short signals a setup
+    # row carries beside it: insiders buying, a buyback, a red flag, the
+    # company selling stock. Worked out before the screens so each row has its
+    # own; the Filings page below is built from the same events.
+    filing_signals: dict[str, list[dict]] = {}
+    if filings is not None:
+        from publish import filings as filings_signal_mod
+        filing_signals = filings_signal_mod.signals_by_symbol(
+            filings, {s: r.name for s, r in market.refs.items()}, set(market.universe), as_of,
+            listed={s: r.list_date for s, r in market.refs.items() if r.list_date},
+            insiders=insider_window,
+            buybacks=(buybacks or {}).get("events") if buybacks else None)
+
     # ---- screens ------------------------------------------------------
     screen_files: dict[str, dict] = {}
     for key, setups in result.screens.items():
@@ -499,7 +527,9 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                             **({"sp500": s.symbol in sp500_members}
                                if sp500_members else {}),
                             "layer": (layer_of.get(s.symbol) or {}).get("layer"),
-                            "nights": on_screen.get(s.symbol)}
+                            "nights": on_screen.get(s.symbol),
+                            **({"signals": filing_signals[s.symbol]}
+                               if filing_signals.get(s.symbol) else {})}
                            for s in setups if s.stage == stage]
                    for stage in stages.ORDER}
         screen_files[key] = {
@@ -692,7 +722,10 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             # last month, and the buybacks announced.
             listed={s: r.list_date for s, r in market.refs.items() if r.list_date},
             insiders=insider_window,
-            buybacks=(buybacks or {}).get("events") if buybacks else None)
+            buybacks=(buybacks or {}).get("events") if buybacks else None,
+            # Long screens only, and only the stages still being decided: a
+            # warning beside a breakdown reads the other way round.
+            setups=_setups_by_symbol(result.screens, param_module))
         if filings_whole:
             filings_public, _ = gatedmod.split_filings(filings_whole)
             written.append(_write(out / "market" / "filings.json", filings_public))

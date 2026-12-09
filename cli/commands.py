@@ -2150,9 +2150,21 @@ def cmd_filingalerts(args) -> int:
     from digest import filing_alerts
     conn = _conn()
     market = load(conn)
+    # Buyback windows about to open, from the whole Buybacks document publish
+    # staged in this same job. Not there (a run that published nothing): none.
+    windows = []
+    try:
+        from publish import gated as gatedmod
+        staged = gatedmod.gated_dir() / gatedmod.BUYBACKS_DOC
+        if staged.exists():
+            whole = json.loads(staged.read_text(encoding="utf-8"))
+            windows = ((whole.get("payload") or whole).get("lists") or {}).get("opening", {}).get("rows") or []
+    except Exception as exc:                          # noqa: BLE001 - never the nightly
+        print(f"  buyback windows not read: {type(exc).__name__}", flush=True)
     items = filing_alerts.gather(
         conn, market.universe, {s: r.name for s, r in market.refs.items()},
-        {s: r.list_date for s, r in market.refs.items() if r.list_date}, dt.date.today())
+        {s: r.list_date for s, r in market.refs.items() if r.list_date}, dt.date.today(),
+        windows=windows)
     _banner(f"Filing alerts — {len(items)} event(s) not yet emailed")
     for item in items[:40]:
         print(f"  {item['symbol']:6} {item['line'][:100]}")

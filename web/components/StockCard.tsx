@@ -9,7 +9,7 @@ import { copy } from "@/lib/copy";
 import {
   change, decimal, longDate, price, ratio, rsText, shortDate, signed, tone, volume,
 } from "@/lib/format";
-import { EarningsBadge, FlagBadge, NightsBadge, QuadrantBadge, StageBadge } from "./Badges";
+import { EarningsBadge, FlagBadge, NightsBadge, QuadrantBadge, SignalBadges, StageBadge } from "./Badges";
 import { CriteriaMeter } from "./CriteriaMeter";
 import { MetricTile } from "./MetricRow";
 import { PriceChange } from "./PriceChange";
@@ -191,6 +191,8 @@ export function StockCard({
           )}
         <StageBadge stage={setup.stage} />
         <NightsBadge nights={setup.nights} />
+        {/* A long setup only: the tones are written for one. */}
+        {setup.direction !== "short" && <SignalBadges signals={setup.signals} />}
         <CriteriaMeter criteria={setup.criteria} />
       </div>
 

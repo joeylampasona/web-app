@@ -449,6 +449,8 @@ def forming_rollup(screens: dict[str, dict], as_of: dt.date) -> dict:
                 "close": setup.get("close"),
                 "next_earnings_date": (setup.get("catalysts") or {}).get("next_earnings_date"),
                 "days_until_earnings": (setup.get("catalysts") or {}).get("days_until_earnings"),
+                # What has been filed about it lately, carried from the screen row.
+                **({"signals": setup["signals"]} if setup.get("signals") else {}),
                 "screens": [],
             })
             row["screens"].append(reading)
@@ -702,7 +704,10 @@ def split_filings(payload: dict) -> tuple[dict, dict]:
     """(the counts and a first few rows of each list, the whole thing) for the
     Filings page."""
     public = dict(payload)
-    public["lists"] = {key: {"total": entry["total"], "rows": entry["rows"][:FREE_FILING_ROWS]}
+    # Which stocks are on a screen is the subscriber's, so the list that joins
+    # the screens to the filings has no sample: its count, and no rows.
+    public["lists"] = {key: {"total": entry["total"],
+                             "rows": [] if key == "setups" else entry["rows"][:FREE_FILING_ROWS]}
                        for key, entry in (payload.get("lists") or {}).items()}
     public.update({"gated": True, "free_rows": FREE_FILING_ROWS})
     return public, payload

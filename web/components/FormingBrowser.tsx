@@ -9,6 +9,7 @@ import { useLazyBars } from "@/lib/useBars";
 import { useGated } from "@/lib/useGated";
 import { useQuotesMap, useQuotesMeta } from "@/lib/useQuotes";
 import type { Bar, FormingFile, FormingRow, FormingSummary } from "@/lib/types";
+import { SignalBadges } from "./Badges";
 import { WatchStar } from "./WatchStar";
 
 /**
@@ -185,6 +186,8 @@ function FormingCard({ row }: { row: Live }) {
           <span className="badge badge--brand">{row.screens.length} screens agree</span>
         )}
         <EarningsFlag row={row} />
+        {/* A long setup only: the tones are written for one. */}
+        {row.direction !== "short" && <SignalBadges signals={row.signals} />}
       </div>
     </article>
   );
@@ -406,7 +409,10 @@ export function FormingList({ file }: { file: FormingFile }) {
                     <td>{rsText(r.rs_rating)}</td>
                     <td>{r.market_cap ? compactMoney(r.market_cap) : "—"}</td>
                     <td>{r.base_weeks != null ? `${r.base_weeks.toFixed(1)}w` : "—"}</td>
-                    <td className="text"><EarningsFlag row={r} /></td>
+                    <td className="text">
+                      <EarningsFlag row={r} />
+                      {r.direction !== "short" && r.signals?.length ? <> <SignalBadges signals={r.signals} /></> : null}
+                    </td>
                   </tr>,
                   expanded ? (
                     <tr key={`${id}-chart`}>
