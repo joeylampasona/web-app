@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AskLauncher, openAsk } from "@/components/AskBox";
 import { useEffect, useRef } from "react";
 import { LEGAL, SITE_NAME, STRAPLINE } from "@/lib/copy";
 import { TABS, locate, searchDestinations } from "@/lib/nav";
@@ -13,6 +14,13 @@ import { ThemeToggle } from "./ThemeToggle";
 import type { TapeData } from "@/lib/tape";
 
 const PAGES = searchDestinations();
+
+/** "Dec 8, 2026", for the line under the Ask box. */
+function shortSession(asOf: string): string {
+  return new Date(`${asOf}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  });
+}
 
 function dateline(tape: TapeData | null): string | null {
   if (!tape?.asOf) return null;
@@ -127,7 +135,12 @@ export function Shell({ children, tape, ask }: {
               <kbd className="hide-on-touch">/</kbd>
             </button>
           )}
-          {ask && <Link href="/ask" className="masthead-ask" title="Ask a question, answered from tonight's pages">Ask</Link>}
+          {ask && (
+            <button type="button" className="masthead-ask" onClick={() => openAsk()}
+                    title="Ask a question, answered from tonight's pages" aria-haspopup="dialog">
+              <span aria-hidden className="masthead-ask-dot" />Ask
+            </button>
+          )}
           <AccountButton />
         </div>
       </header>
@@ -157,6 +170,7 @@ export function Shell({ children, tape, ask }: {
       </div>
 
       {tape && <Tape data={tape} />}
+      {ask && <AskLauncher session={tape?.asOf ? shortSession(tape.asOf) : null} />}
       <SearchPalette destinations={ask ? PAGES : PAGES.filter((page) => page.href !== "/ask")} ask={ask}
                      disabled={pathname === "/search"} />
 

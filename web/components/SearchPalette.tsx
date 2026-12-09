@@ -1,5 +1,6 @@
 "use client";
 
+import { openAsk } from "@/components/AskBox";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rsText } from "@/lib/format";
@@ -102,9 +103,10 @@ export function SearchPalette({ destinations, disabled, ask = false }: {
   const count = found + (askable ? 1 : 0);
 
   const go = (index: number) => {
+    // The question goes to the Ask panel, which opens where the reader is.
+    if (askable && index === found) { close(); openAsk(needle.slice(0, 400)); return; }
     const href = index < hits.length ? (hits[index].href ?? `/stocks/${hits[index].symbol}`)
-      : index < found ? pages[index - hits.length]?.href
-      : askable ? `/ask?q=${encodeURIComponent(needle.slice(0, 400))}` : undefined;
+      : pages[index - hits.length]?.href;
     if (!href) return;
     close();
     router.push(href);

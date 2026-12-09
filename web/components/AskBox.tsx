@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Locked } from "@/components/Locked";
 import { useAuth } from "@/lib/auth";
@@ -88,7 +89,21 @@ export function AskAnswer({ text }: { text: string }) {
   return <div className="ask-answer">{blocks}</div>;
 }
 
-export function AskBox({ session }: { session: string | null }) {
+/** Open the Ask panel from anywhere, with a question to ask or without. */
+export const OPEN_ASK = "tape:open-ask";
+export function openAsk(question = "") {
+  window.dispatchEvent(new CustomEvent<string>(OPEN_ASK, { detail: question }));
+}
+
+export function AskBox({ session, panel = false, handed: handedOver, focusKey = 0 }: {
+  session: string | null;
+  /** In the drop-down panel: the thread scrolls inside it and the form stays put. */
+  panel?: boolean;
+  /** A question passed in from elsewhere on the site, asked once per `n`. */
+  handed?: { text: string; n: number } | null;
+  /** Changes each time the panel opens, to put the cursor in the box. */
+  focusKey?: number;
+}) {
   const { ready: authReady } = useAuth();
   const { ready, active } = useSubscription();
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -155,6 +170,17 @@ export function AskBox({ session }: { session: string | null }) {
     if (turns.length) end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [turns]);
 
+  const asked = useRef(0);
+  useEffect(() => {
+    if (!handedOver || handedOver.n === asked.current || !authReady || !ready || !active) return;
+    asked.current = handedOver.n;
+    if (handedOver.text.trim()) void ask(handedOver.text);
+  }, [handedOver, authReady, ready, active, ask]);
+
+  useEffect(() => {
+    if (focusKey && active) input.current?.focus({ preventScroll: true });
+  }, [focusKey, active, ready]);
+
   if (!authReady || !ready) {
     return <p className="caption dim">Checking your subscription…</p>;
   }
@@ -174,7 +200,7 @@ export function AskBox({ session }: { session: string | null }) {
   }
 
   return (
-    <div className="ask stack" style={{ gap: "var(--gap-lg)" }}>
+    <div className={panel ? "ask ask--panel" : "ask stack"} style={panel ? undefined : { gap: "var(--gap-lg)" }}>
       {turns.length === 0 && (
         <div className="stack" style={{ gap: 6 }}>
           <div className="label-caps caption muted">Try one</div>
@@ -208,11 +234,11 @@ export function AskBox({ session }: { session: string | null }) {
         </div>
       ) : (
         <form className="ask-form" onSubmit={(event) => { event.preventDefault(); void ask(draft); }}>
-          <label htmlFor="ask-input" className="label-caps">
+          <label htmlFor={panel ? "ask-panel-input" : "ask-input"} className="label-caps">
             {turns.length ? "Ask a follow-up" : "Ask a question"}
           </label>
           <div className="ask-form-row">
-            <textarea id="ask-input" ref={input} rows={2} value={draft} maxLength={MAX_QUESTION}
+            <textarea id={panel ? "ask-panel-input" : "ask-input"} ref={input} rows={2} value={draft} maxLength={MAX_QUESTION}
                       placeholder="Top leading semis right now" enterKeyHint="send"
                       onChange={(event) => setDraft(event.target.value)}
                       onKeyDown={(event) => {
@@ -233,13 +259,13 @@ export function AskBox({ session }: { session: string | null }) {
   );
 }
 
-/** One line on Today that hands a question to the Ask page. */
+/** One line on Today that opens the Ask panel with the question in it. */
 export function AskStrip() {
   const [draft, setDraft] = useState("");
   const go = (event: React.FormEvent) => {
     event.preventDefault();
-    const q = draft.trim();
-    window.location.assign(q ? `/ask?q=${encodeURIComponent(q.slice(0, MAX_QUESTION))}` : "/ask");
+    openAsk(draft.trim().slice(0, MAX_QUESTION));
+    setDraft("");
   };
   return (
     <form className="ask-strip" onSubmit={go}>
@@ -248,5 +274,113 @@ export function AskStrip() {
              placeholder="Top leading semis right now" onChange={(event) => setDraft(event.target.value)} />
       <button type="submit" className="control">Ask</button>
     </form>
+  );
+}
+
+/**
+ * Ask, from anywhere.
+ *
+ * The panel drops down from the Ask button beside the search box. Once the
+ * masthead has scrolled out of sight a small bubble takes the button's place
+ * in the corner, so the question that occurs to a reader half-way down a page
+ * does not cost them their place on it.
+ *
+ * The conversation lives here, in the frame, and not on a page: it is still
+ * there after following a link in an answer, and after closing the panel.
+ */
+export function AskLauncher({ session }: { session: string | null }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [used, setUsed] = useState(false);
+  const [handed, setHanded] = useState<{ text: string; n: number } | null>(null);
+  const [focusKey, setFocusKey] = useState(0);
+  const [away, setAway] = useState(false);
+  const [spot, setSpot] = useState<{ top: number; right: number } | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const onAskPage = pathname === "/ask";
+
+  // Where the masthead's own button is, if it is on screen: the panel hangs
+  // from it. Off screen, the panel rises from the corner bubble instead.
+  const place = useCallback(() => {
+    const button = document.querySelector<HTMLElement>(".masthead-ask");
+    const box = button?.getBoundingClientRect();
+    if (box && box.width > 0 && box.bottom > 0 && box.top < window.innerHeight) {
+      setSpot({ top: Math.round(box.bottom + 10), right: Math.max(8, Math.round(window.innerWidth - box.right)) });
+    } else {
+      setSpot(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const question = (event as CustomEvent<string>).detail ?? "";
+      // The Ask page is the same thing at full size; there the question goes
+      // to the page and no panel opens over it.
+      if (window.location.pathname === "/ask") {
+        if (question) window.location.assign(`/ask?q=${encodeURIComponent(question)}`);
+        else document.getElementById("ask-input")?.focus();
+        return;
+      }
+      place();
+      setUsed(true);
+      // The button opens the panel and puts it away again; a question always opens it.
+      setOpen((was) => (question ? true : !was));
+      setFocusKey((n) => n + 1);
+      if (question) setHanded((last) => ({ text: question, n: (last?.n ?? 0) + 1 }));
+    };
+    window.addEventListener(OPEN_ASK, onOpen);
+    return () => window.removeEventListener(OPEN_ASK, onOpen);
+  }, [place]);
+
+  // Following a link out of an answer puts the panel away; the thread is kept.
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    const onDown = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (panel.current?.contains(target) || target?.closest(".masthead-ask, .ask-bubble")) return;
+      setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onDown);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("mousedown", onDown); };
+  }, [open]);
+
+  useEffect(() => {
+    const bar = document.querySelector(".masthead-bar");
+    if (!bar || typeof IntersectionObserver === "undefined") return;
+    const watch = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (entry) setAway(!entry.isIntersecting);
+    });
+    watch.observe(bar);
+    return () => watch.disconnect();
+  }, []);
+
+  return (
+    <>
+      {away && !open && !onAskPage && (
+        <button type="button" className="ask-bubble" onClick={() => openAsk()}
+                aria-label="Ask The Tape" title="Ask The Tape">
+          Ask
+        </button>
+      )}
+      {used && (
+        <div ref={panel} className="ask-panel" hidden={!open} role="dialog" aria-label="Ask The Tape"
+             data-at={spot ? "top" : "corner"}
+             style={spot ? { top: spot.top, right: spot.right } : undefined}>
+          <div className="ask-panel-head">
+            <span className="label-caps">Ask The Tape</span>
+            <span className="row" style={{ gap: 14 }}>
+              <Link href="/ask" className="caption dim" style={{ textDecoration: "underline" }}>Full page</Link>
+              <button type="button" className="ask-panel-close" onClick={() => setOpen(false)} aria-label="Close">×</button>
+            </span>
+          </div>
+          <AskBox session={session} panel handed={handed} focusKey={focusKey} />
+        </div>
+      )}
+    </>
   );
 }
