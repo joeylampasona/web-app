@@ -1311,3 +1311,41 @@ whole files and show them whole.
 - **Same caveat as buybacks.** The item-number flags need only the listing,
   which was checked against real data. The reader of 5.02 filings was tested
   on written examples and meets real filings on its first nightly.
+
+## Offerings and large holders, as two more lists of Filings (2026-12-09)
+
+- **Same page, same log.** Offerings and large holders are two more readers
+  of `filing_log` and two more lists on Stocks › Flows › Filings, not pages
+  of their own: the same paywall split, stock block, Today section and
+  Discord message.
+- **An offering is read from the prospectus cover.** Forms 424B5, 424B4 and
+  424B7 (`data/offerings.py`). The same forms are used for bonds, far more
+  often, so the cover is read and anything that is not common equity or
+  convertible into it is dropped. The quote must be on the cover and each
+  figure must be one the cover states. The size is shown against the
+  company's market value.
+- **Launch and pricing are two filings and two rows.** A deal is usually
+  filed once "subject to completion" and again priced. The first is the one
+  that moves the stock, so it is not held back to merge with the second.
+- **An at-the-market programme is permission, not a sale**, and the page
+  says "can sell up to". Holders reselling is supply, not dilution, and says
+  the company gets none of the money.
+- **A private sale is 8-K item 3.02**, taken by item number, unopened.
+- **A large holder is read from the filing's own fields.** Schedules 13D and
+  13G have been structured data since late 2024 (`data/stakes.py`); no model
+  is asked. A group's members each repeat the combined stake, so the largest
+  figure is the group's.
+- **A filing is kept only when it is about the company it was logged under.**
+  A Schedule 13G is listed under the holder as well as the issuer. An asset
+  manager this site follows files hundreds about other companies; those are
+  dropped by comparing the filing's issuer number with the company's. No
+  issuer number, no row.
+- **13G amendments are not logged.** An index fund's quarterly update of a
+  passive stake is not news. A new 13G, a 13D and a 13D's amendments are.
+- **The room hears** the company selling stock or convertibles and a new
+  13D. Holders reselling, private sales and passive stakes are on the page.
+- **Not seen against real filings.** SEC's archive refuses this sandbox, so
+  the cover reader was built on written covers and the 13D/13G field names
+  are matched loosely from the published schema. If the field names miss,
+  nothing is kept and the nightly's line shows every schedule as "about
+  another company"; that line is the first thing to read after a run.

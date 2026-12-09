@@ -369,7 +369,8 @@ def cmd_catalysts(args) -> int:
     # company's recent filings (the largest first, the longest-unasked before
     # them, stopped by the clock); the readers then work from that log, so a
     # company is asked about once however many things are looked for.
-    from data import buybacks as buybacks_mod, filings as filings_mod
+    from data import (buybacks as buybacks_mod, filings as filings_mod,
+                      offerings as offerings_mod, stakes as stakes_mod)
     say = lambda m: print(f"  → {m}", flush=True)      # noqa: E731
     by_size = sorted(market.universe, key=lambda s: -(market.caps.get(s) or 0.0))
     company_names = {s: r.name for s, r in market.refs.items()}
@@ -384,6 +385,15 @@ def cmd_catalysts(args) -> int:
     print(f"  → Filings: {flagged['events']:,} flagged by item; {senior['opened']:,} of "
           f"{senior['filings']:,} officer filings opened, {senior['events']:,} senior changes.",
           flush=True)
+    # The company selling stock, or its holders theirs: prospectus covers.
+    sold = offerings_mod.read_new(conn, company_names, dt.date.today(), notice=say)
+    print(f"  → Offerings: {sold['opened']:,} of {sold['filings']:,} prospectus supplements "
+          f"opened, {sold['events']:,} sell stock ({sold['status']}).", flush=True)
+    # Someone reporting more than 5% of a company.
+    held = stakes_mod.read_new(conn, dt.date.today(), notice=say)
+    print(f"  → Large holders: {held['opened']:,} of {held['filings']:,} schedules opened, "
+          f"{held['events']:,} stakes kept, {held['elsewhere']:,} about another company "
+          f"({held['status']}).", flush=True)
     # A buyback newly authorised or enlarged.
     got = buybacks_mod.read_new(conn, company_names, dt.date.today(), notice=say)
     buybacks_mod.record(conn, market.as_of, got)
@@ -1044,7 +1054,7 @@ def cmd_publish(args) -> int:
           f"{len(buyback_data['events']):,} announcements on file.", flush=True)
     from data import filings as filings_mod
     filing_events = filings_mod.events(conn, market.universe, market.as_of)
-    print(f"  → Filings: {len(filing_events):,} flags and senior changes on file.", flush=True)
+    print(f"  → Filings: {len(filing_events):,} events on file.", flush=True)
     from data import dividends as dividends_mod
     paying = dividends_mod.load(conn, market.as_of)
 

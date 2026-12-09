@@ -7,7 +7,7 @@ import { getFilings, getMeta, hasData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: `Filings worth knowing — ${SITE_NAME}`,
-  description: "Red flags, executive changes and restructurings from the 8-K filings of the companies this site follows: restatements, auditor changes, listing notices, a chief executive leaving.",
+  description: "Red flags, executive changes, stock offerings and new large holders, from the SEC filings of the companies this site follows: restatements, auditor changes, a chief executive leaving, a company selling stock, an activist stake.",
 };
 
 /**

@@ -171,7 +171,8 @@ events = filings.events(conn, ["AAA", "BBB"], TODAY)
 check("events carry their list", sorted({(e["kind"], e["group"]) for e in events}),
       [("appointment", "executives"), ("departure", "executives"), ("restatement", "flags")])
 whole, blocks = page.build(events, {"AAA": "A Co", "BBB": "B Co"}, {"AAA", "BBB"}, TODAY)
-check("three lists, counted", whole["counts"], {"flags": 1, "executives": 2, "restructuring": 0, "week": 3})
+check("every list, counted", whole["counts"],
+      {"flags": 1, "executives": 2, "restructuring": 0, "offerings": 0, "stakes": 0, "week": 3})
 check("a flag in words", whole["lists"]["flags"]["rows"][0]["what"],
       "Says financial statements it has filed can no longer be relied on")
 check("a change by rule has no name, and says so plainly",

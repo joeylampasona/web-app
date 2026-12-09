@@ -176,7 +176,10 @@ export default function Home() {
   // Red flags and senior changes filed in the same three days, newest first.
   const filed = getFilings();
   const newFilings = filed
-    ? [...filed.lists.flags.rows, ...filed.lists.executives.rows]
+    ? [...filed.lists.flags.rows, ...filed.lists.executives.rows,
+       // The company selling stock, and a holder who may push for change.
+       ...(filed.lists.offerings?.rows ?? []).filter((f) => f.kind === "offering" && f.how !== "resale"),
+       ...(filed.lists.stakes?.rows ?? []).filter((f) => f.form === "13D")]
         .filter((f) => sinceDay && f.filed >= sinceDay)
         .sort((a, b) => (a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0))
         .slice(0, 6)

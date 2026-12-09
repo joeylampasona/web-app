@@ -1639,14 +1639,22 @@ export interface FilingEvent {
   /** The filing's own sentence, where the event was read from its text. */
   quote: string;
   url: string;
-  group?: "flags" | "executives" | "restructuring";
+  group?: "flags" | "executives" | "restructuring" | "offerings" | "stakes";
+  /** The form filed, where it is not an 8-K: 424B5, 13D and so on. */
+  form?: string | null;
+  /** An offering: how it is sold, its gross size and that against market value. */
+  how?: string | null; amount?: number | null; pct_cap?: number | null;
+  /** A large holder: per cent of the class, as of `effective`. */
+  percent?: number | null;
 }
 export type FilingRow = FilingEvent & { symbol: string; name: string };
 export interface FilingsFile {
   as_of: string;
   days: number;
-  counts: { flags: number; executives: number; restructuring: number; week: number };
-  lists: Record<"flags" | "executives" | "restructuring", { total: number; rows: FilingRow[] }>;
+  counts: { flags: number; executives: number; restructuring: number; week: number;
+            offerings?: number; stakes?: number };
+  lists: Record<"flags" | "executives" | "restructuring", { total: number; rows: FilingRow[] }>
+    & Partial<Record<"offerings" | "stakes", { total: number; rows: FilingRow[] }>>;
   labels: Record<string, string>;
   copy: { header: string; footer: string };
   gated?: boolean;

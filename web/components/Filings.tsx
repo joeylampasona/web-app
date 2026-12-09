@@ -17,7 +17,7 @@ import type { FilingEvent, FilingRow, FilingsFile, StockFile } from "@/lib/types
  * date, the sentence it came from is quoted, so nothing on the page rests on
  * the reading alone.
  */
-const ORDER = ["flags", "executives", "restructuring"] as const;
+const ORDER = ["flags", "executives", "restructuring", "offerings", "stakes"] as const;
 type ListKey = (typeof ORDER)[number];
 
 /** A short name for the kind, for the badge beside the sentence. */
@@ -25,13 +25,21 @@ const KIND: Record<string, string> = {
   restatement: "Restatement", auditor: "Auditor change", delisting: "Listing notice",
   bankruptcy: "Bankruptcy", default: "Debt called in", impairment: "Write-down",
   restructuring: "Restructuring", departure: "Leaving", appointment: "Named",
+  offering: "Offering", private_sale: "Private sale", stake: "Stake",
 };
+
+/** "$120M", for the size of a sale. */
+function dollars(amount: number): string {
+  if (amount >= 1e9) return `$${(amount / 1e9).toFixed(1)}B`;
+  return amount >= 1e7 ? `$${Math.round(amount / 1e6)}M` : `$${(amount / 1e6).toFixed(1)}M`;
+}
 /** The ones a holder would want to hear the night they are filed. */
 const SERIOUS = new Set(["restatement", "delisting", "bankruptcy", "default"]);
 
 export function FilingBadge({ kind }: { kind: string }) {
   const tone = SERIOUS.has(kind) ? "badge badge--loss"
-    : kind === "auditor" || kind === "impairment" || kind === "departure" ? "badge badge--warn" : "badge";
+    : kind === "auditor" || kind === "impairment" || kind === "departure" || kind === "offering"
+      ? "badge badge--warn" : "badge";
   return <span className={tone}>{KIND[kind] ?? kind}</span>;
 }
 
@@ -44,7 +52,9 @@ function EventLines({ event }: { event: FilingEvent }) {
       </div>
       <div className="caption dim">
         Filed {longDate(event.filed)}
-        {event.effective ? <> · effective {longDate(event.effective)}</> : null}
+        {event.pct_cap != null ? <> · {event.pct_cap.toFixed(1)}% of its market value</> : null}
+        {event.effective
+          ? <> · {event.kind === "stake" ? "stake as of" : "effective"} {longDate(event.effective)}</> : null}
         {event.url && <> · <a href={event.url} target="_blank" rel="noopener noreferrer"
                                 style={{ textDecoration: "underline" }}>the filing</a></>}
       </div>
@@ -114,7 +124,8 @@ function OneStock({ symbol, days }: { symbol: string; days: number }) {
     <section className="card stack tk-one" style={{ gap: "var(--gap-sm)" }}>
       {head}
       <p className="muted footnote" style={{ margin: 0 }}>
-        Nothing of this kind from {symbol} in the last {days} days: no red flag, no senior change, no restructuring.
+        Nothing of this kind from {symbol} in the last {days} days: no red flag, senior change,
+        restructuring, offering or new large holder.
       </p>
     </section>
   );
@@ -132,6 +143,8 @@ function Table({ rows, list, onPick }: { rows: FilingRow[]; list: ListKey; onPic
             <th className="text">Stock</th><th className="text fl-filed">Filed</th>
             <th className="text">What</th>
             {list === "executives" && <th className="text fl-filed">Effective</th>}
+            {list === "offerings" && <><th>Size</th><th className="fl-filed">Of its value</th></>}
+            {list === "stakes" && <><th>Stake</th><th className="text fl-filed">As of</th></>}
             <th className="text">Filing</th>
           </tr>
         </thead>
@@ -147,7 +160,9 @@ function Table({ rows, list, onPick }: { rows: FilingRow[]; list: ListKey; onPic
                 <FilingBadge kind={r.kind} /> {r.what}
                 {/* On a phone the Filed column gives way to this line. */}
                 <div className="caption dim fl-filed-line">
-                  Filed {longDate(r.filed)}{r.effective ? ` · effective ${longDate(r.effective)}` : ""}
+                  Filed {longDate(r.filed)}
+                  {r.pct_cap != null ? ` · ${r.pct_cap.toFixed(1)}% of its value` : ""}
+                  {r.effective ? ` · ${list === "stakes" ? "as of" : "effective"} ${longDate(r.effective)}` : ""}
                 </div>
                 {r.quote && <div className="caption dim fl-quote">&ldquo;{r.quote}&rdquo;</div>}
               </td>
@@ -156,8 +171,22 @@ function Table({ rows, list, onPick }: { rows: FilingRow[]; list: ListKey; onPic
                   {r.effective ? longDate(r.effective) : <span className="dim">Not stated</span>}
                 </td>
               )}
+              {list === "offerings" && (
+                <>
+                  <td style={{ fontWeight: 700 }}>{r.amount ? dollars(r.amount) : "—"}</td>
+                  <td className="fl-filed">{r.pct_cap != null ? `${r.pct_cap.toFixed(1)}%` : "—"}</td>
+                </>
+              )}
+              {list === "stakes" && (
+                <>
+                  <td style={{ fontWeight: 700 }}>{r.percent ? `${r.percent.toFixed(1)}%` : "—"}</td>
+                  <td className="text fl-filed" style={{ whiteSpace: "nowrap" }}>
+                    {r.effective ? longDate(r.effective) : <span className="dim">Not stated</span>}
+                  </td>
+                </>
+              )}
               <td className="text">
-                {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>8-K</a> : "—"}
+                {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>{r.form || "8-K"}</a> : "—"}
               </td>
             </tr>
           ))}
@@ -171,6 +200,8 @@ const NOTE: Record<ListKey, string> = {
   flags: "Statements that can no longer be relied on, auditor changes, listing notices, bankruptcies, debts called in and write-downs, by the item number the company filed under.",
   executives: "A chief executive, chief financial officer, chief operating officer, president or chair leaving or arriving, read from the filing.",
   restructuring: "Closures and layoffs a company expects to cost it, by the item number it filed under.",
+  offerings: "A company selling stock or convertibles, setting up a programme to sell into the market over time, or its holders registering theirs for sale. Read from the prospectus cover; a private sale is taken from its 8-K.",
+  stakes: "Someone reporting more than 5% of a company: on Schedule 13D when they may push for change, 13G when passive. The stake is as of the date shown, not the day it was filed.",
 };
 
 export function Filings({ file: published }: { file: FilingsFile }) {
@@ -181,6 +212,8 @@ export function Filings({ file: published }: { file: FilingsFile }) {
   const [list, setList] = useState<ListKey>("flags");
   const [query, setQuery] = useFlowTicker();
   const current = file.lists[list] ?? { total: 0, rows: [] };
+  // A file from before a list existed does not carry it.
+  const shown = ORDER.filter((key) => file.lists[key]);
 
   const options = useMemo(() => {
     const seen = new Map<string, string>();
@@ -207,16 +240,17 @@ export function Filings({ file: published }: { file: FilingsFile }) {
   return (
     <div className="stack" style={{ gap: "var(--pad-xl)" }}>
       <div className="macro-stats" style={{ marginTop: "var(--pad-md)" }}>
-        <div><b>{c.week}</b><span>filed this week<br /><i>across the three lists</i></span></div>
+        <div><b>{c.week}</b><span>filed this week<br /><i>across the lists</i></span></div>
         <div><b>{c.flags}</b><span>red flags<br /><i>in the last {file.days} days</i></span></div>
         <div><b>{c.executives}</b><span>executive changes</span></div>
-        <div><b>{c.restructuring}</b><span>restructurings</span></div>
+        {c.offerings != null && <div><b>{c.offerings}</b><span>offerings</span></div>}
+        {c.stakes != null && <div><b>{c.stakes}</b><span>large holders reporting</span></div>}
       </div>
 
       <div className="stack" style={{ gap: "var(--gap-md)" }}>
         <TickerSearch value={query} onChange={setQuery} options={options}
                       placeholder="A ticker, such as AAPL"
-                      hint="One company: every red flag, senior change and restructuring it has filed lately." />
+                      hint="One company: every red flag, senior change, offering and new large holder filed lately." />
         {!typed && (
           <TickerPicks title="Latest" onPick={setQuery}
                        rows={latest.map((r) => ({ symbol: r.symbol, note: <span>{KIND[r.kind] ?? r.kind}</span> }))} />
@@ -229,7 +263,7 @@ export function Filings({ file: published }: { file: FilingsFile }) {
         <div className="ruled-head">
           <h2>{file.labels[list] ?? list}</h2>
           <span className="view-switch" role="group" aria-label="Which list">
-            {ORDER.map((k) => (
+            {shown.map((k) => (
               <a key={k} role="button" tabIndex={0} aria-current={list === k ? "page" : undefined}
                  onClick={() => setList(k)}
                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setList(k); }}>
@@ -267,11 +301,11 @@ export function StockFilings({ symbol, rows, locked, checking }: {
       ) : checking ? (
         <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
       ) : (
-        <Locked what={`A red flag, senior change or restructuring ${symbol} has filed lately`} />
+        <Locked what={`A red flag, senior change, offering or new large holder filed for ${symbol} lately`} />
       )}
       {rows?.length ? (
         <p className="caption dim" style={{ margin: "var(--gap-sm) 0 0", maxWidth: "78ch" }}>
-          From {symbol}&rsquo;s own 8-K filings. A flag says the filing exists, not what to make of it.
+          From filings made by or about {symbol}. A flag says the filing exists, not what to make of it.
           More on <Link href="/stocks/flows/filings" style={{ textDecoration: "underline" }}>Filings</Link>.
         </p>
       ) : null}

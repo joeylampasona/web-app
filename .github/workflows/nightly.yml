@@ -511,8 +511,9 @@ jobs:
         run: python -m cli sectorcross --send
 
       # Red flags (a restatement, an auditor change, a delisting notice, a
-      # bankruptcy) and a chief executive or chief financial officer leaving,
-      # from the 8-Ks the catalysts step logged. One message; quiet on a night
+      # bankruptcy), a chief executive or chief financial officer leaving, a
+      # company selling stock and a new 13D, from the filings the catalysts
+      # step logged and read. One message; quiet on a night
       # with none. Its own room when DISCORD_WEBHOOK_FILINGS is set, else the
       # edition room. Each is sent once.
       - name: Filings worth knowing to Discord

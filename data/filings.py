@@ -253,6 +253,7 @@ ITEM_EVENTS = {
     "2.04": ("default", "An event that accelerates a debt or other obligation"),
     "2.06": ("impairment", "A material write-down of an asset"),
     "2.05": ("restructuring", "Exit or restructuring costs: a closure or layoffs"),
+    "3.02": ("private_sale", "Sold stock or convertibles privately, without registering the sale"),
 }
 #: Which list on the page each kind belongs to.
 GROUPS = {
@@ -260,6 +261,9 @@ GROUPS = {
     "default": "flags", "impairment": "flags",
     "restructuring": "restructuring",
     "departure": "executives", "appointment": "executives",
+    # Read by data/offerings.py and data/stakes.py from the same log.
+    "private_sale": "offerings", "offering": "offerings",
+    "stake": "stakes",
 }
 LABELS = {kind: label for kind, label in ITEM_EVENTS.values()}
 #: The flags a room should hear about the night they are filed.
