@@ -45,7 +45,7 @@ function gap(traded: string | null, filed: string | null): number | null {
   return Math.round((b - a) / 86_400_000);
 }
 
-function Verb({ type }: { type: string }) {
+export function Verb({ type }: { type: string }) {
   const tone = type === "buy" ? "gain" : type === "exchange" ? "" : "loss";
   return <span className={tone} style={{ fontWeight: 600 }}>{VERB[type] ?? type}</span>;
 }
@@ -61,7 +61,7 @@ function Lag({ traded, filed }: { traded: string | null; filed: string | null })
   );
 }
 
-function Rows({ trades, withSymbol }: {
+export function CongressRows({ trades, withSymbol }: {
   trades: (CongressTrade & { symbol?: string; name?: string })[];
   withSymbol: boolean;
 }) {
@@ -123,7 +123,7 @@ function Rows({ trades, withSymbol }: {
   );
 }
 
-const FOOTNOTE = "From periodic transaction reports filed with the Clerk of the House. "
+export const FOOTNOTE = "From periodic transaction reports filed with the Clerk of the House. "
   + "Members have up to 45 days to report a trade. Amounts are the bands the form "
   + "offers, not figures. Senators are not covered, and reports filed on paper are "
   + "not read. Not a signal.";
@@ -193,7 +193,7 @@ export function CongressRecent({ file }: { file: CongressFile | null }) {
           No report filed in the last {file.days} days names a stock this site follows.
         </div>
       ) : (
-        <Rows trades={rows} withSymbol />
+        <CongressRows trades={rows} withSymbol />
       )}
       <p className="caption dim" style={{ margin: 0, maxWidth: "78ch" }}>
         {file.copy?.footer ?? FOOTNOTE}

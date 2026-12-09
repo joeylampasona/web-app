@@ -1672,3 +1672,62 @@ table.data td .fund-name, table.data td.text { font-family: var(--font-sans); }
 .fund-pos { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline;
             padding: 4px 0; border-top: 1px solid var(--border); }
 .fund-pos-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- the ticker box on Flows --------------------------------------------- */
+.tk-search { display: flex; flex-direction: column; gap: 6px; margin-top: var(--gap-md); }
+.tk-search-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tk-search-box input { flex: 1 1 220px; max-width: 360px; min-height: 44px; padding: 0 12px; font: inherit;
+                       font-family: var(--font-mono); font-size: 16px; text-transform: uppercase;
+                       color: var(--text-primary); background: var(--surface-3);
+                       border: 1px solid var(--rule); border-radius: 0; }
+.tk-search-box input::placeholder { text-transform: none; font-family: var(--font-prose); font-style: italic; }
+.tk-search-box input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.tk-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tk-picks > .label-caps { margin-right: 4px; }
+.tk-pick { cursor: pointer; font: inherit; font-family: var(--font-label); font-size: 12px; min-height: 28px; }
+.tk-pick:hover { border-color: var(--link); }
+.tk-pick .dim { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+.tk-sym { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-family: var(--font-mono);
+          font-weight: 700; color: var(--text-primary); text-decoration: underline;
+          text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.tk-sym:hover { color: var(--brand-ink); }
+.tk-day-names { color: var(--text-secondary); letter-spacing: 0.01em; }
+/* The ticker, the side and the value keep to their own width; the name takes
+   what is left, so a row reads ticker, sold, who without a gap between. */
+table.tk-table th:not(:nth-child(3)), table.tk-table td:not(:nth-child(3)) { width: 1%; white-space: nowrap; }
+table.tk-table th, table.tk-table td { padding-right: var(--pad-md); }
+table.tk-table th:first-child, table.tk-table td:first-child { padding-left: 0; }
+table.tk-table th:last-child, table.tk-table td:last-child { padding-right: 0; }
+table.tk-table--edge th:first-child, table.tk-table--edge td:first-child { padding-left: var(--pad-lg); }
+table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding-right: var(--pad-lg); }
+/* A phone has room for when, which side, who and how much. The share count
+   and the price are the same figure twice over, and wait for a wider screen. */
+@media (max-width: 640px) { .tk-wide { display: none; } table.tk-table th, table.tk-table td { padding-right: 10px; } }
+.tk-one h2 { font-size: 22px; }
+.tk-one-name { font-family: var(--font-sans); font-weight: 400; letter-spacing: 0; }
+.tk-split { display: flex; flex-direction: column; gap: 6px; }
+.tk-split-bar { display: flex; height: 12px; gap: 2px; background: var(--surface-2); }
+.tk-split-buy, .tk-part--buy { background: var(--gain); }
+.tk-split-sell, .tk-part--sell { background: var(--loss); }
+.tk-part--flat { background: var(--text-muted); }
+.tk-part[data-part="added"], .tk-part[data-part="trimmed"] { opacity: 0.55; }
+.tk-who { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 16px; align-items: center;
+          padding: 8px 0; border-top: 1px solid var(--border); font-size: var(--size-footnote); }
+.tk-who-bars { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tk-bar { display: block; height: 8px; }
+.tk-bar--buy { background: var(--gain); }
+.tk-bar--sell { background: var(--loss); }
+.tk-bar--flat { background: var(--text-muted); }
+.tk-who-sum { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+.tk-trades { display: flex; flex-direction: column; gap: 2px; }
+.tk-fund { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(40px, 1fr) 48px; gap: 10px;
+           align-items: center; padding: 5px 0; border-top: 1px solid var(--border);
+           font-size: var(--size-footnote); }
+.tk-fund > .mono { text-align: right; }
+.tk-fund-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 760px) {
+  .tk-who { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr); }
+  .tk-who--trades { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; }
+  .tk-who-sum { justify-content: flex-end; }
+}
+@media (min-width: 900px) { .tk-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { LEGAL, SITE_NAME, STRAPLINE } from "@/lib/copy";
 import { TABS, locate, searchDestinations } from "@/lib/nav";
@@ -35,8 +35,54 @@ function dateline(tape: TapeData | null): string | null {
  * with a section down to five or six pages the list fits in a row, and
  * a tab can simply go to its first page.
  */
+/** How long the home-screen app can be out of sight and still be resumed
+ *  where it was. Longer than this and it is a new visit. */
+const AWAY_MS = 10 * 60 * 1000;
+const LAUNCHED = "tape-launched";
+/** Where a reader is in the middle of something a restart would lose. */
+const MID_TASK = /^\/(auth|settings|api)(\/|$)/;
+
+/**
+ * From the home screen, The Tape opens on Today.
+ *
+ * A phone starts a home-screen app at the address it was installed with and
+ * brings it back wherever it was left, so it would open on whichever page was
+ * read last, or on the address an older install was given. This sends a fresh
+ * start, and a return after a real absence, to Today. A glance at another app
+ * and back is left alone. Nothing here runs in a browser tab.
+ */
+function useStartOnToday() {
+  const router = useRouter();
+  useEffect(() => {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches
+      || (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (!standalone) return;
+    const today = () => {
+      const here = window.location.pathname;
+      if (here === "/" || MID_TASK.test(here)) return;
+      router.replace("/");
+      window.scrollTo(0, 0);
+    };
+    try {
+      if (!window.sessionStorage.getItem(LAUNCHED)) {
+        window.sessionStorage.setItem(LAUNCHED, "1");
+        today();
+      }
+    } catch { /* storage refused: the return rule below still applies */ }
+    let left = 0;
+    const seen = () => {
+      if (document.visibilityState === "hidden") { left = Date.now(); return; }
+      if (left && Date.now() - left > AWAY_MS) today();
+      left = 0;
+    };
+    document.addEventListener("visibilitychange", seen);
+    return () => document.removeEventListener("visibilitychange", seen);
+  }, [router]);
+}
+
 export function Shell({ children, tape }: { children: React.ReactNode; tape: TapeData | null }) {
   const pathname = usePathname();
+  useStartOnToday();
   const { tab: active, page: current } = locate(pathname);
   const date = dateline(tape);
   // On a phone a section's pages run off the edge. The row is moved so the
