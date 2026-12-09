@@ -134,12 +134,12 @@ caps = {"AAA": 5e12, "BBB": 4e12, "CCC": 3e12, "DDD": 2e12, "EEE": 1e12, "FFF": 
 free = gated.free_page_symbols(caps)
 check("the five largest companies keep their page whole", sorted(free), ["AAA", "BBB", "CCC", "DDD", "EEE"])
 page = {"symbol": "FFF", "name": "F", "levels": {"close": 1}, "avwap": [1], "options_read": {"iv30": 40},
-        "implied_cone": [1, 2], "bars": [1], "setups": []}
+        "implied_cone": [1, 2], "buyback": {"spent_ttm": 1}, "bars": [1], "setups": []}
 public, paid = gated.split_stock(page, free, DAY)
 check("a locked page publishes none of the four", [k for k in gated.STOCK_PAID_KEYS if k in public], [])
 check("and says both tabs are locked", (public["levels_gated"], public["options_gated"]), (True, True))
 check("the rest of the page is untouched", (public["bars"], public["name"]), ([1], "F"))
-check("the subscriber's row holds the four", sorted(paid.payload), sorted(gated.STOCK_PAID_KEYS))
+check("the subscriber's row holds them all", sorted(paid.payload), sorted(gated.STOCK_PAID_KEYS))
 check("at a path the gate's route accepts", paid.path, "stocks/paid/fff.json")
 public, paid = gated.split_stock(dict(page, symbol="AAA"), free, DAY)
 check("a sample page keeps everything", (public["levels"], paid, public["levels_gated"]), ({"close": 1}, None, False))

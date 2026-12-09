@@ -69,7 +69,8 @@ from publish.gated import (BACKTEST_GATED_KEYS,  # noqa: E402
                            FREE_XRAY_BASES, FREE_BREAKOUT_ROWS, FREE_EARLY_ROWS,
                            FREE_EARLY_THEMES, FREE_FUND_PAGES, FREE_FUND_SETUPS,
                            FREE_PAGE_SYMBOLS, FREE_SCREENER_ROWS, FUND_PAID_KEYS,
-                           STOCK_PAID_KEYS, FREE_FUND_ROWS, FUND_PAID_FIELDS)
+                           STOCK_PAID_KEYS, FREE_FUND_ROWS, FUND_PAID_FIELDS,
+                           FREE_BUYBACK_ROWS)
 
 
 def _load(path: pathlib.Path):
@@ -388,6 +389,18 @@ def check(out: pathlib.Path) -> list[str]:
             failures.append(
                 f"market/funds.json publishes what {len(named)} fund(s) hold ({', '.join(named[:5])}...). "
                 "Which fund holds what is the subscriber's.")
+
+    buybacks_path = out / "market" / "buybacks.json"
+    if buybacks_path.exists():
+        buybacks = _load(buybacks_path)
+        long_lists = [f"{key} ({len(entry.get('rows') or [])})"
+                      for key, entry in (buybacks.get("lists") or {}).items()
+                      if len(entry.get("rows") or []) > FREE_BUYBACK_ROWS]
+        print(f"  market/buybacks.json   {len(buybacks.get('lists') or {})} list(s), "
+              f"{len(long_lists)} past the free rows")
+        if long_lists:
+            failures.append(
+                f"market/buybacks.json lists run past {FREE_BUYBACK_ROWS} rows: {', '.join(long_lists)}.")
 
     open_pages: list[str] = []
     stock_paths = sorted((out / "stocks").glob("*.json")) if (out / "stocks").is_dir() else []

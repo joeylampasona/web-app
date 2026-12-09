@@ -1232,3 +1232,48 @@ whole files and show them whole.
 - **Not verified against the real model.** The route was tested end to end
   against stand-ins for the database and the model. The first real question,
   with a real key, is the test of the model's own behaviour.
+
+## Buybacks: announced, spent, and the window (2026-12-09)
+
+- **Three facts, kept apart.** What a company announced (permission), what it
+  spent (action) and when it can buy (timing) are different things known to
+  different degrees, and the page shows them as three lists rather than one
+  score. A programme is not a purchase, and many are never completed.
+- **Spent and authorised come from XBRL, in the fundamentals pass.** The same
+  companyfacts document, the same request: cash paid to repurchase stock by
+  quarter, and the programme and what is left of it where the company tags
+  them. Stored in `buyback_facts`, apart from the fundamentals row, because a
+  bank has no revenue line that module reads and buys back all the same.
+- **Every figure carries its date.** A programme is often stated once and not
+  restated for years (Micron's $10B is tagged as of 2018; Apple's last tagged
+  total is from 2021). Shown with "last stated", never as if current. What is
+  left is dropped once it is older than about eighteen months.
+- **A new programme is found by opening 8-Ks.** A buyback has no item number.
+  Each company's recent filings are listed from data.sec.gov (one request a
+  company a night, the longest-unasked first, stopped by the clock), and each
+  8-K under items 1.01, 2.02, 7.01 or 8.01 not seen before is opened. Only the
+  passages that mention a repurchase are read.
+- **Read by the small model, checked against the text.** The model says
+  whether it is a new or enlarged programme and how large. Its quote must be
+  in the passages and its dollar figure must be one the passages contain, or
+  the reading is dropped. Without a key a deliberately narrow rule reads them
+  instead: a missed announcement costs a day, a false one is an alert about
+  nothing.
+- **"We bought 2 million shares last quarter" is not news.** Every results
+  release says it. Only a decision of the board counts.
+- **The window is an estimate and says so.** No filing states it. By common
+  practice a company stops buying about two weeks before a quarter ends and
+  starts again two trading days after it reports; that is worked out from the
+  company's own reporting dates and labelled "likely" and "about" wherever it
+  appears, with what the date rests on. A 10b5-1 plan is not bound by it.
+- **Paid, with a sample.** The first five rows of each list are public. The
+  lists in full and each stock's own block are the subscriber's
+  (`STOCK_PAID_KEYS`, `split_buybacks`).
+- **The room is told once.** One Discord message a night for programmes not
+  yet posted, largest first, with the size against the company's market
+  value. Same evening, not same minute: this is not a news wire.
+- **Not verified against live filings from here.** The figures were checked
+  against real companyfacts for six companies. The 8-K reader was tested on
+  written examples, because this sandbox cannot reach the archive the filings
+  are served from. The first nightly is the test.
+

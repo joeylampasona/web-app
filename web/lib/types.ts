@@ -480,6 +480,10 @@ export interface StockFile {
    *  behind the paywall when `holders_gated` is set. */
   holders?: HolderCounts | null;
   holders_gated?: boolean;
+  /** What it has spent on its own stock, the programmes it has announced and
+   *  its buyback window. Behind the paywall when `buyback_gated` is set. */
+  buyback?: BuybackBlock | null;
+  buyback_gated?: boolean;
   /** Trailing twelve months from the company's own XBRL filings. */
   fundamentals?: Fundamentals | null;
   /** Prices tested three or more times in the last 120 sessions. */
@@ -1565,5 +1569,56 @@ export interface FundsFile {
   labels: Record<string, string>;
   lists: Record<string, { total: number; rows: FundStockRow[] }>;
   funds: TrackedFund[];
+  gated?: boolean; free_rows?: number;
+}
+
+/** Buybacks, from each company's own filings (data/buybacks.py). Every figure
+ *  carries the date it is for. */
+export interface BuybackStated { amount: number; as_of: string; first_stated?: string }
+/** Whether its window to buy is, by common practice, open. An estimate. */
+export interface BuybackWindow {
+  state: "open" | "closed";
+  since: string | null;
+  until: string;
+  basis: "reported" | "expected" | "typical";
+}
+export interface BuybackAnnouncement {
+  filed: string;
+  kind: "new" | "increase" | "accelerated" | "tender" | string;
+  amount: number | null; total: number | null; shares: number | null;
+  expires: string | null; pct_cap: number | null;
+  quote: string; url: string;
+}
+/** One company's buybacks, on its own page. */
+export interface BuybackBlock {
+  quarters: { end: string; spent: number }[];
+  spent_ttm: number | null; spent_prior_ttm: number | null;
+  pct_cap: number | null;
+  authorized: BuybackStated | null;
+  remaining: BuybackStated | null;
+  window: BuybackWindow | null;
+  announced: BuybackAnnouncement[];
+}
+export interface BuybackRow {
+  symbol: string; name: string;
+  spent_ttm: number | null; spent_prior_ttm: number | null; pct_cap: number | null;
+  last_quarter: { end: string; spent: number } | null;
+  authorized: BuybackStated | null; remaining: BuybackStated | null;
+  window: BuybackWindow | null;
+}
+export type BuybackAnnouncedRow = BuybackAnnouncement & { symbol: string; name: string };
+export interface BuybacksFile {
+  as_of: string;
+  counts: { companies: number; buying: number; announced: number; announced_days: number;
+            opening: number; opened: number; spent_ttm: number };
+  lists: {
+    announced: { total: number; rows: BuybackAnnouncedRow[] };
+    spenders: { total: number; rows: BuybackRow[] };
+    by_size: { total: number; rows: BuybackRow[] };
+    opening: { total: number; rows: BuybackRow[] };
+    opened: { total: number; rows: BuybackRow[] };
+  };
+  labels: Record<string, string>;
+  copy: { header: string; footer: string };
   gated?: boolean; free_rows?: number;
 }

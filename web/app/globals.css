@@ -1840,3 +1840,17 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
                    font-family: var(--font-prose); font-size: 16px; color: var(--text-primary);
                    background: var(--surface-3); border: 1px solid var(--rule); border-radius: 0; }
 .ask-strip input::placeholder, .ask-form textarea::placeholder { font-style: italic; }
+
+/* ---- buybacks ------------------------------------------------------------ */
+.bb-bars { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.bb-bars-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px;
+               align-items: end; height: 150px; border-bottom: 1px solid var(--rule); }
+.bb-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px;
+          height: 100%; min-width: 0; position: relative; padding-bottom: 18px; }
+.bb-bar > .caption:first-child { white-space: nowrap; font-size: 11px; }
+.bb-bar > .caption:last-child { position: absolute; bottom: 2px; white-space: nowrap; font-size: 11px; }
+.bb-bar-fill { display: block; width: 100%; max-width: 46px; background: var(--brand); min-height: 0; }
+.bb-news { padding: 8px 0; border-top: 1px solid var(--border); font-size: var(--size-footnote); }
+.bb-quote { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--border-strong);
+            font-family: var(--font-prose); font-size: 15px; line-height: 1.4; color: var(--text-secondary); }
+@media (max-width: 520px) { .bb-bar > .caption:first-child { font-size: 9.5px; letter-spacing: -0.02em; } }

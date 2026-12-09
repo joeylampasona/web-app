@@ -26,6 +26,7 @@ import { GatedGammaPanel } from "./GatedGammaPanel";
 import { GatedOptionsVolume } from "./GatedOptionsVolume";
 import { InsiderPanel } from "./InsiderPanel";
 import { CongressCard } from "./CongressTrades";
+import { StockBuybacks } from "./Buybacks";
 import { MovingAverageKey } from "./MovingAverageKey";
 import { NewsPanel } from "./NewsPanel";
 import { PeerBars } from "./PeerBars";
@@ -110,7 +111,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   // does not carry them. A subscriber's page fetches the four fields and lays
   // them over the published file, so everything below reads one `stock`.
   const paid = useGated<Partial<StockFile>>(
-    published.levels_gated || published.options_gated
+    published.levels_gated || published.options_gated || published.buyback_gated
       ? `stocks/paid/${published.symbol.toLowerCase()}.json` : null);
   const stock = useMemo(
     () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
@@ -560,6 +561,10 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
 
 
       <CongressCard trades={stock.congress} />
+
+      <StockBuybacks symbol={stock.symbol} block={stock.buyback}
+                     locked={Boolean(published.buyback_gated) && paid.state !== "ready"}
+                     checking={checking} />
 
       <section>
         <div className="eyebrow">Short interest</div>

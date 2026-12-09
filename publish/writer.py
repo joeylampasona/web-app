@@ -186,6 +186,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             earnings_reads: list[dict] | None = None,
             eps_records: dict[str, dict] | None = None,
             reported_dates: dict[str, list] | None = None,
+            buybacks: dict | None = None,
             index_levels: dict | None = None,
             rates: dict | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
@@ -652,6 +653,28 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                               _group_payload(row, setups_by_symbol, market, bundle,
                                              screen_free_symbols)))
 
+    # ---- buybacks -----------------------------------------------------
+    # What each company spent on its own stock, the programmes announced and
+    # an estimate of when its window to buy is open. The page's lists are
+    # sampled for the public tree; each stock's own block goes with its paid
+    # half below.
+    buyback_blocks: dict[str, dict] = {}
+    if buybacks is not None:
+        from publish import buybacks as buybacks_mod
+        coming = {}
+        for symbol in market.universe:
+            nxt = calendar.next_earnings(symbol)
+            coming[symbol] = nxt.date.isoformat() if nxt else None
+        buybacks_whole, buyback_blocks = buybacks_mod.build(
+            buybacks.get("facts") or {}, buybacks.get("events") or [], market.caps,
+            {s: r.name for s, r in market.refs.items()}, set(market.universe),
+            reported_dates or {}, coming, as_of)
+        if buybacks_whole:
+            buybacks_public, _ = gatedmod.split_buybacks(buybacks_whole)
+            written.append(_write(out / "market" / "buybacks.json", buybacks_public))
+            gated_documents.append(
+                gatedmod.Document(gatedmod.BUYBACKS_DOC, buybacks_whole, as_of))
+
     # ---- stocks -------------------------------------------------------
     bar_limit = int(settings.get("publish.stocks_bars", 180))
     free_pages = gatedmod.free_page_symbols(market.caps)
@@ -698,6 +721,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              leadership=layer_of.get(symbol),
                                              earnings_read=reads_by_symbol.get(symbol),
                                              eps_record=(eps_records or {}).get(symbol),
+                                             buyback=buyback_blocks.get(symbol),
                                              reported=(reported_dates or {}).get(symbol)),
                               free_pages, as_of)
         if stock_paid is not None:
@@ -1495,6 +1519,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    priced: tuple[dict | None, dict | None] = (None, None),
                    sp500: bool | None = None,
                    congress: list | None = None,
+                   buyback: dict | None = None,
                    short_interest: dict | None = None,
                    options_read: dict | None = None,
                    short_volume: dict | None = None,
@@ -1591,6 +1616,10 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # newest first. Null before the reports have ever been read, which
         # is not the same as an empty list.
         "congress": congress,
+        # What it has spent on its own stock, the programmes it has announced
+        # and whether its window to buy is likely open. Null when its filings
+        # show none of that.
+        "buyback": buyback,
         # Where open interest concentrates gamma. Absent for any name with
         # no listed options, which is most of the universe, and absent
         # rather than zeroed so the page can tell the two apart.

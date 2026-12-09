@@ -284,6 +284,11 @@ jobs:
       - name: Catalysts and implied volatility
         id: catalysts
         if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
+        env:
+          # For the buyback check, which reads the passage of an 8-K that
+          # mentions a repurchase and says whether it is a new programme.
+          # Without the key it falls back to a narrower rule and still runs.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -m cli catalysts
 
       # Context on the stock page, never part of a screen, so a bad night at
@@ -503,6 +508,18 @@ jobs:
         env:
           DISCORD_WEBHOOK_SECTORS: ${{ secrets.DISCORD_WEBHOOK_SECTORS }}
         run: python -m cli sectorcross --send
+
+      # Buybacks newly announced by the companies this site follows, read from
+      # their 8-Ks by the catalysts step. One message, largest first; quiet on
+      # a night with none. Its own room when DISCORD_WEBHOOK_BUYBACKS is set,
+      # else the edition room. Each announcement is sent once.
+      - name: Buybacks announced to Discord
+        id: buybacks
+        continue-on-error: true
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_EDITION != '' && github.event.inputs.post != 'false'
+        env:
+          DISCORD_WEBHOOK_BUYBACKS: ${{ secrets.DISCORD_WEBHOOK_BUYBACKS }}
+        run: python -m cli buybacks --send
 
       # The X post, as a draft, to Discord. After the summary so it is the
       # last message there and the easiest to find and copy.

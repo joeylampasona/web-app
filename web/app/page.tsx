@@ -20,7 +20,8 @@ import { shortDate } from "@/lib/format";
 import { readMarket } from "@/lib/marketRead";
 import { MarketContext } from "@/components/MarketContext";
 import { RecordLine } from "@/components/ScreenRecord";
-import { getScreenRecord } from "@/lib/data";
+import { getBuybacks, getScreenRecord } from "@/lib/data";
+import { buybackDollars } from "@/lib/buybackFormat";
 import { ScreensScale } from "@/components/ScreensScale";
 import { WeekAhead } from "@/components/WeekAhead";
 import { SITE_NAME } from "@/lib/copy";
@@ -166,6 +167,12 @@ export default function Home() {
   };
   const priced = context?.earnings_priced;
   const short = sourcesShort(meta);
+  // Programmes announced in the last three days, from the public sample.
+  const sinceDay = meta?.as_of
+    ? new Date(new Date(`${meta.as_of}T12:00:00Z`).getTime() - 3 * 86_400_000).toISOString().slice(0, 10)
+    : "";
+  const newBuybacks = (getBuybacks()?.lists.announced.rows ?? [])
+    .filter((b) => sinceDay && b.filed >= sinceDay);
 
   return (
     <div className="page stack" style={{ gap: "var(--pad-xl)" }}>
@@ -233,6 +240,30 @@ export default function Home() {
             <Movers rows={losers} />
           </section>
         </div>
+      )}
+
+      {/* Only on a day a followed company announced one: a programme newly
+          authorised or enlarged, read from its 8-K. */}
+      {newBuybacks.length > 0 && (
+        <section className="ruled stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
+          <div className="ruled-head">
+            <h2>Buybacks announced<span className="tag-new">{newBuybacks.length}</span></h2>
+            <Link href="/stocks/flows/buybacks" className="more-link">Buybacks →</Link>
+          </div>
+          <div className="today-rows">
+            {newBuybacks.map((b) => (
+              <div key={`${b.symbol}-${b.filed}`} className="today-row">
+                <TickerLink symbol={b.symbol} className="mono mover-sym">{b.symbol}</TickerLink>
+                <span className="mover-name">{b.name}</span>
+                <span className="num">
+                  {b.amount != null ? buybackDollars(b.amount) : "size in shares"}
+                  {b.pct_cap != null ? <span className="dim"> · {b.pct_cap.toFixed(1)}% of its value</span> : null}
+                </span>
+                <span className="caption dim">filed {shortDate(b.filed)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <div className="today-three">

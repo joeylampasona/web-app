@@ -329,12 +329,15 @@ def stale(conn: sqlite3.Connection, symbols: Iterable[str],
     """The symbols with no row, or a row older than the refresh window, in order.
 
     A row stored before the quarter-by-quarter figures existed counts as stale
-    too, so the universe picks them up over the nights after they ship
-    without waiting a month for each company to age out.
+    too, and so does a company with no row yet for its buyback figures, which
+    are read from the same document in the same request. So the universe
+    picks both up over the nights after they ship without waiting a month for
+    each company to age out.
     """
     fresh = {row["symbol"] for row in conn.execute(
         "SELECT symbol FROM fundamentals_xbrl WHERE fetched_at > datetime('now', ?)"
-        " AND (payload = 'null' OR payload LIKE '%\"quarters\"%')",
+        " AND (payload = 'null' OR payload LIKE '%\"quarters\"%')"
+        " AND symbol IN (SELECT symbol FROM buyback_facts)",
         (f"-{int(max_age_days)} days",))}
     return [s for s in symbols if s not in fresh]
 
@@ -390,6 +393,7 @@ def refresh(conn: sqlite3.Connection, symbols: Iterable[str], budget: int = BUDG
     ahead = [s.upper() for s in first if s.upper() in set(symbols)]
     wanted = list(dict.fromkeys(ahead + stale(conn, symbols)))
     ask = wanted[:budget]
+    from data import buybacks                          # noqa: PLC0415 - avoids a cycle
     session = requests.Session()
     cik_map = edgar._ticker_to_cik(session)
     base = (settings.get("edgar.base_url") or "https://data.sec.gov").rstrip("/")
@@ -398,7 +402,7 @@ def refresh(conn: sqlite3.Connection, symbols: Iterable[str], budget: int = BUDG
         if notice and index % 100 == 0:
             notice(f"  fundamentals {index}/{len(ask)}")
         cik = next((cik_map[n] for n in edgar._cik_candidates(symbol) if n in cik_map), None)
-        payload = None
+        payload = bought = None
         if cik:
             try:
                 resp = session.get(f"{base}/api/xbrl/companyfacts/{cik}.json",
@@ -411,13 +415,21 @@ def refresh(conn: sqlite3.Connection, symbols: Iterable[str], budget: int = BUDG
                     time.sleep(edgar.THROTTLE_PAUSE)
                     continue
                 if resp.status_code == 200:
-                    payload = parse(resp.json())
+                    doc = resp.json()
+                    payload = parse(doc)
+                    # The same document says what the company spent buying its
+                    # own stock. Kept in its own table: a bank has no revenue
+                    # line this module can read and buys back all the same.
+                    bought = buybacks.facts(doc.get("facts") or {})
             except Exception as exc:                   # noqa: BLE001
                 log.debug("fundamentals failed for %s: %s", symbol, exc)
                 continue
         conn.execute(
             "INSERT OR REPLACE INTO fundamentals_xbrl(symbol, fetched_at, payload)"
             " VALUES (?, datetime('now'), ?)", (symbol, json.dumps(payload)))
+        conn.execute(
+            "INSERT OR REPLACE INTO buyback_facts(symbol, fetched_at, payload)"
+            " VALUES (?, datetime('now'), ?)", (symbol, json.dumps(bought)))
         if payload:
             stored += 1
         else:

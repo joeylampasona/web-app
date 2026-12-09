@@ -139,7 +139,7 @@ FREE_FUND_SETUPS = 3
 # so the sample is the same from night to night and is the pages most readers
 # already know.
 FREE_PAGE_SYMBOLS = 5
-STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone")
+STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone", "buyback")
 FUND_PAID_KEYS = ("levels", "avwap")
 FREE_FUND_PAGES = ("SPY", "QQQ")
 
@@ -149,6 +149,11 @@ FREE_FUND_PAGES = ("SPY", "QQQ")
 FREE_FUND_ROWS = 5
 FUND_PAID_FIELDS = ("top", "opened", "exited")
 FUNDS_DOC = "market/funds.json"
+
+# The Buybacks page: the first few rows of each list and the counts. The lists
+# in full, and each stock's own block (STOCK_PAID_KEYS), are the subscriber's.
+FREE_BUYBACK_ROWS = 5
+BUYBACKS_DOC = "market/buybacks.json"
 
 # Prefixes whose rows are dated by the session they describe rather than by
 # the night they were written, and for how many days they are kept. The
@@ -639,6 +644,8 @@ def _split_page(payload: dict, keys: tuple, path: str,
     # "this stock has no option chain".
     public["levels_gated"] = any(k in held for k in ("levels", "avwap"))
     public["options_gated"] = any(k in held for k in ("options_read", "implied_cone"))
+    if "buyback" in keys:
+        public["buyback_gated"] = "buyback" in held
     if not held:
         return public, None
     return public, Document(path, held, as_of)
@@ -648,7 +655,7 @@ def split_stock(payload: dict, free: set[str], as_of: dt.date) -> tuple[dict, Do
     """(the public page, what its Levels and Options tabs need) for one stock."""
     symbol = payload["symbol"]
     if symbol in free:
-        return dict(payload, levels_gated=False, options_gated=False), None
+        return dict(payload, levels_gated=False, options_gated=False, buyback_gated=False), None
     return _split_page(payload, STOCK_PAID_KEYS, f"stocks/paid/{symbol.lower()}.json", as_of)
 
 
@@ -671,6 +678,16 @@ def split_funds(payload: dict) -> tuple[dict, dict]:
     public["funds"] = [{k: v for k, v in fund.items() if k not in FUND_PAID_FIELDS}
                        for fund in payload.get("funds") or []]
     public.update({"gated": True, "free_rows": FREE_FUND_ROWS})
+    return public, payload
+
+
+def split_buybacks(payload: dict) -> tuple[dict, dict]:
+    """(the counts and a first few rows of each list, the whole thing) for the
+    Buybacks page."""
+    public = dict(payload)
+    public["lists"] = {key: {"total": entry["total"], "rows": entry["rows"][:FREE_BUYBACK_ROWS]}
+                       for key, entry in (payload.get("lists") or {}).items()}
+    public.update({"gated": True, "free_rows": FREE_BUYBACK_ROWS})
     return public, payload
 
 

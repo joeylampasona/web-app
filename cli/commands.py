@@ -365,6 +365,19 @@ def cmd_catalysts(args) -> int:
     congress_mod.record(conn, market.as_of, congress_mod.refresh(
         conn, dt.date.today(), notice=lambda m: print(f"  → {m}", flush=True)))
 
+    # Buybacks announced: each company's 8-Ks of the last few days, opened
+    # and read for a newly authorised or enlarged programme. The largest
+    # companies first, the longest-unasked before them, and stopped by the
+    # clock.
+    from data import buybacks as buybacks_mod
+    by_size = sorted(market.universe, key=lambda s: -(market.caps.get(s) or 0.0))
+    got = buybacks_mod.refresh(
+        conn, by_size, {s: r.name for s, r in market.refs.items()}, dt.date.today(),
+        notice=lambda m: print(f"  → {m}", flush=True))
+    buybacks_mod.record(conn, market.as_of, got)
+    print(f"  → Buybacks: {got['asked']:,} companies' 8-Ks listed, {got['filings']:,} opened, "
+          f"{got['events']:,} newly announced, {got['remaining']:,} not reached.", flush=True)
+
     from catalysts import forecast as forecastmod
     asked_forecasts, kept_forecasts = forecastmod.fetch(
         conn, market.universe, limit=400,
@@ -1010,6 +1023,13 @@ def cmd_publish(args) -> int:
     # Filed figures, from the fundamentals step's cache. Never fetched here.
     from data import fundamentals as fundamentals_mod
     filed = fundamentals_mod.load(conn)
+    # Buybacks: the spend read with those figures, and the programmes the
+    # catalysts step found announced.
+    from data import buybacks as buybacks_mod
+    buyback_data = {"facts": buybacks_mod.load_facts(conn),
+                    "events": buybacks_mod.events(conn, market.universe, market.as_of)}
+    print(f"  → Buybacks: figures for {len(buyback_data['facts']):,} companies, "
+          f"{len(buyback_data['events']):,} announcements on file.", flush=True)
     from data import dividends as dividends_mod
     paying = dividends_mod.load(conn, market.as_of)
 
@@ -1093,6 +1113,7 @@ def cmd_publish(args) -> int:
                              dividends=paying,
                              earnings_reads=earnings_reads,
                              reported_dates=reported,
+                             buybacks=buyback_data,
                              eps_records=eps_records,
                              index_levels=index_levels,
                              rates=rates,
@@ -2055,6 +2076,30 @@ def cmd_sectorcross(args) -> int:
         room = "sectors" if os.environ.get("DISCORD_WEBHOOK_SECTORS") else "edition"
         posted = discord.post(room, text)
         print(f"  posted to {room}" if posted else "  no webhook set; not posted")
+    return 0
+
+
+def cmd_buybacks(args) -> int:
+    """Buybacks announced and not yet sent to the room, as one message."""
+    from data import buybacks as buybacks_mod
+    from data.market import load
+    from publish import buybacks as page, discord
+    conn = _conn()
+    market = load(conn)
+    waiting = [e for e in buybacks_mod.unposted(conn, dt.date.today())
+               if e["symbol"] in set(market.universe) and e["kind"] in buybacks_mod.NEWS]
+    text = page.message(waiting, {s: r.name for s, r in market.refs.items()},
+                        market.caps, discord.site())
+    _banner(f"Buybacks announced — {len(waiting)} not yet posted")
+    print(text or "  Nothing new; nothing to post.")
+    if text and getattr(args, "send", False):
+        # Its own room when one is set, otherwise the edition room.
+        room = "buybacks" if os.environ.get("DISCORD_WEBHOOK_BUYBACKS") else "edition"
+        if discord.post(room, text):
+            buybacks_mod.mark_posted(conn, [e["accession"] for e in waiting])
+            print(f"  posted to {room}")
+        else:
+            print("  no webhook set; not posted")
     return 0
 
 
