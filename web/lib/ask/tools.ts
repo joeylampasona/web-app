@@ -1,6 +1,6 @@
 import "server-only";
 import {
-  getBuybacks, getDealerGamma, getBreadth, getEarnings, getEdition, getEditions, getFilings,
+  getAnalysts, getBoard, getBuybacks, getDealerGamma, getBreadth, getEarnings, getEdition, getEditions, getFilings,
   getIndexes, getMarketContext, getMeta, getRadar, getScreen, getSearchIndex, getStock,
 } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
@@ -807,6 +807,57 @@ const getBuybacksTool: Tool = {
 };
 
 /** Every lookup the Ask box has. */
+// ------------------------------------------------- levels and analyst changes
+
+const LEVEL_LISTS = ["support", "resistance", "gaps", "rs_lead", "earnings"];
+const ANALYST_LISTS = ["upgrades", "downgrades", "initiations", "targets"];
+
+const getLevelsTool: Tool = {
+  name: "get_levels_and_ratings",
+  title: "At a level, and analyst changes",
+  description:
+    "Two families of lists. From each stock's own chart on the last close: support (closed on "
+    + "a price tested three or more times in 120 sessions), resistance (closed just under "
+    + "one), gaps (traded into a gap that had been open), rs_lead (the relative strength line, "
+    + "price over the S&P 500, is at a year's high while the price is not), earnings (gapped "
+    + "up on its last report and has not closed under the low of that day). From analysts over "
+    + "the last fortnight: upgrades, downgrades, initiations (new coverage), targets (price "
+    + "target moved a tenth or more). Give a list. None of the chart lists is a setup or a "
+    + "screen; an analyst row is that firm's opinion on that day, not this site's.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      list: { type: "string", enum: [...LEVEL_LISTS, ...ANALYST_LISTS], description: "Which list." },
+    },
+    required: ["list"],
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const key = String(args.list);
+    const chart = LEVEL_LISTS.includes(key);
+    const published = chart ? getBoard() : getAnalysts();
+    const page = chart ? "/stocks/levels" : "/stocks/flows/analysts";
+    if (!published) return failed("These lists have not been built yet; they arrive with the next nightly run.");
+    const whole = published.gated
+      ? obj(await context.gated(chart ? "market/levels.json" : "market/analysts.json")) : {};
+    const full = Boolean(whole.lists);
+    const entry = obj(obj(full ? whole.lists : published.lists)[key]);
+    const rows = arr(entry.rows);
+    return say({
+      as_of: published.as_of, list: entry.title ?? key, what_it_is: entry.note,
+      notes: chart
+        ? ["Where the price is against prices that have mattered. Not a setup, a forecast or advice."]
+        : ["Each row is one firm's action on one day, in its own words for its grades.",
+           "The largest companies are asked nightly and the rest weekly, so a small company's row can be days old."],
+      total: entry.total ?? rows.length, shown: Math.min(rows.length, FILING_ROWS),
+      sample_only: full ? undefined : "These are the first few rows; the whole list is for subscribers.",
+      rows: rows.slice(0, FILING_ROWS).map((row) => ({ ...row, page: `/stocks/${row.symbol}` })),
+      page,
+    });
+  },
+};
+
 export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, getStockTool,
                               getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool,
-                              getFilingsTool, getBuybacksTool];
+                              getFilingsTool, getBuybacksTool, getLevelsTool];
