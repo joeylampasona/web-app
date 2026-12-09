@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { LEGAL, SITE_NAME, STRAPLINE } from "@/lib/copy";
 import { TABS, locate, searchDestinations } from "@/lib/nav";
 import { AccountButton } from "./AccountButton";
@@ -38,6 +39,18 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
   const pathname = usePathname();
   const { tab: active, page: current } = locate(pathname);
   const date = dateline(tape);
+  // On a phone a section's pages run off the edge. The row is moved so the
+  // page you are on is in view when you arrive, rather than left where the
+  // last page had it with the current one out of sight. Set directly on the
+  // row, sideways only, so the page itself is never scrolled by it.
+  const pagesRow = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = pagesRow.current;
+    const here = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!row || !here) return;
+    const centre = here.offsetLeft + here.offsetWidth / 2 - row.clientWidth / 2;
+    row.scrollLeft = Math.max(0, centre);
+  }, [pathname]);
 
   return (
     <div className="shell">
@@ -80,7 +93,7 @@ export function Shell({ children, tape }: { children: React.ReactNode; tape: Tap
           ))}
         </nav>
         {active.pages.length > 0 && (
-          <nav className="section-pages" aria-label={active.label}>
+          <nav className="section-pages" aria-label={active.label} ref={pagesRow}>
             <div className="shell-width">
               {active.pages.map((page) => (
                 <Link key={page.href} href={page.href} title={page.blurb}

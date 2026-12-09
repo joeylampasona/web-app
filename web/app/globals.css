@@ -593,7 +593,7 @@ table.data thead th {
 
 /* ---- masthead and tape ------------------------------------------------- */
 .tape {
-  display: flex; gap: 28px; overflow-x: auto; white-space: nowrap;
+  display: flex; gap: 28px; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
   padding: 8px calc(var(--pad-lg) + env(safe-area-inset-right)) 8px calc(var(--pad-lg) + env(safe-area-inset-left)); scrollbar-width: none;
   background: var(--tape-bg); color: var(--tape-ink);
   font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.02em;
@@ -1424,12 +1424,19 @@ a.ix-card:hover { border-color: var(--text-primary); }
 /* A section's pages run off the edge on a phone and scroll sideways; the
    negative margin lets them reach the screen edge so the cut-off word is the
    hint that there is more. */
-.section-pages { overflow-x: auto; scrollbar-width: none;
+/* Sideways only. An element that scrolls on one axis scrolls on the other
+   too unless told not to, and the links' underline used to hang a pixel below
+   the row, so on a phone the whole row could be dragged up and down under a
+   thumb and came to rest half cut off. */
+.section-pages { overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none;
                  margin: 0 calc(-1 * var(--pad-lg)); padding: 0 var(--pad-lg); }
 .section-pages::-webkit-scrollbar { display: none; }
-.section-pages > div { display: flex; gap: 22px; white-space: nowrap; }
+/* As wide as its links, with room after the last: a scroller drops its own
+   end padding, and the last page's name would otherwise stop at the glass. */
+.section-pages > div { display: flex; gap: 22px; white-space: nowrap; width: max-content; min-width: 100%;
+                       padding-right: var(--pad-lg); }
 .section-pages a {
-  padding: 10px 0 8px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: 10px 0 8px; border-bottom: 2px solid transparent;
   font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.09em;
   text-transform: uppercase; color: var(--text-muted);
 }
@@ -1493,7 +1500,7 @@ a.ix-card:hover { border-color: var(--text-primary); }
 @media (min-width: 1024px) {
   .section-tabs { display: flex; }
   .section-pages { margin: 0; padding: 0; }
-  .section-pages > div { border-top: 1px solid var(--border); }
+  .section-pages > div { border-top: 1px solid var(--border); width: auto; padding-right: 0; }
 }
 
 /* The thirteen screens, on the Setups pages. */
@@ -1599,11 +1606,12 @@ a.ix-card:hover { background: var(--surface-2); }
 
 /* The stock page's six tabs: a ruled row of words, the open one underlined
    in claret. It scrolls sideways on a phone. */
-.hub-tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+.hub-tabs { display: flex; gap: 22px; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain;
+            scrollbar-width: none; white-space: nowrap;
             border-top: 1px solid var(--rule); border-bottom: 1px solid var(--border); }
 .hub-tabs::-webkit-scrollbar { display: none; }
 .hub-tabs button { background: none; border: 0; cursor: pointer; padding: 12px 0 10px;
-  border-bottom: 3px solid transparent; margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
   font-family: var(--font-label); font-size: 12.5px; font-weight: 800; letter-spacing: 0.09em;
   text-transform: uppercase; color: var(--text-muted); }
 .hub-tabs button:hover { color: var(--text-primary); }
