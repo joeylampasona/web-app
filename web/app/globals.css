@@ -1583,6 +1583,7 @@ a.ix-card:hover { border-color: var(--text-primary); }
 .mover { grid-template-columns: 62px minmax(0, 1fr) auto 84px 76px; }
 .today-row { grid-template-columns: 62px minmax(0, 1fr) auto auto; }
 .today-row--group { grid-template-columns: minmax(0, 1fr) auto auto; }
+.today-row--filing { grid-template-columns: 62px minmax(0, 1fr) auto; align-items: start; }
 .today-row--group:hover, .mover:hover, .today-row:hover { background: var(--surface-2);
   box-shadow: -8px 0 0 var(--surface-2), 8px 0 0 var(--surface-2); }
 .mover-sym { font-weight: 800; text-align: left; cursor: pointer; }
@@ -1853,4 +1854,15 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
 .bb-news { padding: 8px 0; border-top: 1px solid var(--border); font-size: var(--size-footnote); }
 .bb-quote { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--border-strong);
             font-family: var(--font-prose); font-size: 15px; line-height: 1.4; color: var(--text-secondary); }
+/* ---- filings ------------------------------------------------------------- */
+.fl-what { min-width: 260px; max-width: 520px; white-space: normal; }
+.fl-what .badge { margin-right: 4px; }
+.fl-quote { margin-top: 4px; font-family: var(--font-prose); font-size: 14px; line-height: 1.4; }
+.fl-filed-line { display: none; }
+@media (max-width: 600px) {
+  .fl-filed { display: none; }
+  .fl-filed-line { display: block; margin-top: 2px; }
+  .fl-what { min-width: 0; }
+  .fl-what .badge { display: table; margin: 0 0 3px; }
+}
 @media (max-width: 520px) { .bb-bar > .caption:first-child { font-size: 9.5px; letter-spacing: -0.02em; } }

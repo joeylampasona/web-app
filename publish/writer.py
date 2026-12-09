@@ -187,6 +187,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             eps_records: dict[str, dict] | None = None,
             reported_dates: dict[str, list] | None = None,
             buybacks: dict | None = None,
+            filings: list[dict] | None = None,
             index_levels: dict | None = None,
             rates: dict | None = None,
             out: pathlib.Path | None = None) -> list[pathlib.Path]:
@@ -675,6 +676,21 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             gated_documents.append(
                 gatedmod.Document(gatedmod.BUYBACKS_DOC, buybacks_whole, as_of))
 
+    # ---- filings ------------------------------------------------------
+    # Red flags, senior changes and restructurings from the last few days'
+    # 8-Ks. Sampled for the public tree; each stock's own goes with its paid
+    # half below.
+    filing_blocks: dict[str, list[dict]] = {}
+    if filings is not None:
+        from publish import filings as filings_mod
+        filings_whole, filing_blocks = filings_mod.build(
+            filings, {s: r.name for s, r in market.refs.items()}, set(market.universe), as_of)
+        if filings_whole:
+            filings_public, _ = gatedmod.split_filings(filings_whole)
+            written.append(_write(out / "market" / "filings.json", filings_public))
+            gated_documents.append(
+                gatedmod.Document(gatedmod.FILINGS_DOC, filings_whole, as_of))
+
     # ---- stocks -------------------------------------------------------
     bar_limit = int(settings.get("publish.stocks_bars", 180))
     free_pages = gatedmod.free_page_symbols(market.caps)
@@ -722,6 +738,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              earnings_read=reads_by_symbol.get(symbol),
                                              eps_record=(eps_records or {}).get(symbol),
                                              buyback=buyback_blocks.get(symbol),
+                                             filings=filing_blocks.get(symbol),
                                              reported=(reported_dates or {}).get(symbol)),
                               free_pages, as_of)
         if stock_paid is not None:
@@ -1520,6 +1537,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    sp500: bool | None = None,
                    congress: list | None = None,
                    buyback: dict | None = None,
+                   filings: list | None = None,
                    short_interest: dict | None = None,
                    options_read: dict | None = None,
                    short_volume: dict | None = None,
@@ -1620,6 +1638,9 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # and whether its window to buy is likely open. Null when its filings
         # show none of that.
         "buyback": buyback,
+        # Red flags and senior changes it has filed in the last few months,
+        # newest first. Null when there are none.
+        "filings": filings,
         # Where open interest concentrates gamma. Absent for any name with
         # no listed options, which is most of the universe, and absent
         # rather than zeroed so the page can tell the two apart.

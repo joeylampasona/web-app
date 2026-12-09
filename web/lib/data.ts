@@ -209,6 +209,11 @@ export function getBuybacks(): import("./types").BuybacksFile | null {
   return read<import("./types").BuybacksFile>("market/buybacks.json");
 }
 
+/** Filings worth knowing for Stocks › Flows › Filings. Null before the first nightly that built it. */
+export function getFilings(): import("./types").FilingsFile | null {
+  return read<import("./types").FilingsFile>("market/filings.json");
+}
+
 /** Treasury yields for the Macro page. Null before the first nightly that fetched them. */
 export function getRates(): import("./types").RatesFile | null {
   return read<import("./types").RatesFile>("market/rates.json");

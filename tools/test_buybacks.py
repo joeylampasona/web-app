@@ -137,25 +137,65 @@ check("a real date is kept",
 check("the model saying none is none",
       buybacks.checked({"kind": "none", "quote": "", "amount_usd": None}, ROUTINE)["kind"], "none")
 
-recent = {"form": ["8-K", "10-Q", "8-K", "8-K", "8-K"],
-          "filingDate": ["2026-12-08", "2026-12-07", "2026-12-07", "2026-11-20", "2026-12-08"],
-          "items": ["8.01,9.01", "", "5.02", "8.01", "2.02,9.01"],
-          "accessionNumber": ["a-1", "a-2", "a-3", "a-4", "a-5"],
-          "acceptanceDateTime": ["2026-12-08T12:00:00.000Z", "", "", "", "2026-12-08T21:05:00.000Z"],
-          "primaryDocument": ["one.htm", "q.htm", "cfo.htm", "old.htm", "results.htm"]}
-check("the 8-Ks that could carry one, newest first, and no older than the lookback",
-      [f["accession"] for f in buybacks.candidates(recent, TODAY)], ["a-5", "a-1"])
-
-files = [{"name": "one.htm", "size": "30000"}, {"name": "ex99-1.htm", "size": "60000"},
-         {"name": "ex99-2.htm", "size": "9000000"}, {"name": "0001-index.htm", "size": "100"},
-         {"name": "pic.jpg", "size": "5"}, {"name": "ex10-1.htm", "size": "100"}]
-check("the 8-K and its release, not the deck or the contract",
-      buybacks.pick_documents(files, "one.htm"), ["one.htm", "ex99-1.htm"])
+check("an 8-K under other events could carry one",
+      buybacks.wanted({"form": "8-K", "items": "8.01,9.01"}), True)
+check("one about a director could not",
+      buybacks.wanted({"form": "8-K", "items": "5.02"}), False)
+check("and a prospectus is not an 8-K",
+      buybacks.wanted({"form": "424B5", "items": ""}), False)
 
 # ------------------------------------------------------------------- the store
 conn = sqlite3.connect(":memory:")
 conn.row_factory = sqlite3.Row
 conn.executescript((ROOT / "data" / "migrations" / "020_buybacks.sql").read_text())
+conn.executescript((ROOT / "data" / "migrations" / "021_filings.sql").read_text())
+
+
+class Reply:
+    def __init__(self, status, body):
+        self.status_code, self._body = status, body
+        self.text = body if isinstance(body, str) else ""
+
+    def json(self):
+        return self._body
+
+
+class Session:
+    """SEC's archive, for one filing: its folder listing and its two files."""
+    def __init__(self):
+        self.asked = []
+
+    def get(self, url, headers=None, timeout=None):
+        self.asked.append(url)
+        if url.endswith("/index.json"):
+            return Reply(200, {"directory": {"item": [
+                {"name": "one.htm", "size": "3000"}, {"name": "ex99-1.htm", "size": "9000"}]}})
+        if url.endswith("/one.htm"):
+            return Reply(200, "<html><body><p>Item 8.01 Other Events.</p></body></html>")
+        if url.endswith("/ex99-1.htm"):
+            return Reply(200, f"<html><body><p>{NEW}</p></body></html>")
+        return Reply(404, "")
+
+
+conn.execute("INSERT INTO filing_log(accession, symbol, cik, form, filed, accepted, items, primary_doc)"
+             " VALUES ('0001-26-000001', 'MU', 'CIK0000723125', '8-K', '2026-12-08',"
+             " '2026-12-08T12:00:00.000Z', '8.01,9.01', 'one.htm')")
+conn.execute("INSERT INTO filing_log(accession, symbol, cik, form, filed, accepted, items, primary_doc)"
+             " VALUES ('0001-26-000002', 'MU', 'CIK0000723125', '8-K', '2026-12-08',"
+             " '2026-12-08T13:00:00.000Z', '5.02', 'cfo.htm')")
+web = Session()
+got = buybacks.read_new(conn, {"MU": "Micron"}, TODAY, session=web, sleep=lambda s: None)
+check("the logged 8-K that could carry one is opened, read and kept",
+      (got["filings"], got["mentions"], got["events"], got["status"]), (1, 1, 1, "ok"))
+row = conn.execute("SELECT * FROM buyback_events WHERE accession = '0001-26-000001'").fetchone()
+check("with its size, and the filing's own page to link",
+      (row["kind"], row["amount"], row["read_by"], row["url"]),
+      ("new", 2.5e9, "pattern",
+       "https://www.sec.gov/Archives/edgar/data/723125/000126000001/0001-26-000001-index.htm"))
+web = Session()
+again = buybacks.read_new(conn, {"MU": "Micron"}, TODAY, session=web, sleep=lambda s: None)
+check("and not opened a second time", (again["filings"], web.asked), (0, []))
+conn.execute("DELETE FROM buyback_events")
 conn.execute("INSERT INTO buyback_events(accession, symbol, filed, accepted, kind, amount, quote, url, read_by)"
              " VALUES ('a-1', 'MU', '2026-12-08', '2026-12-08T12:00:00.000Z', 'new', 2.5e9, 'q', 'u', 'model')")
 conn.execute("INSERT INTO buyback_events(accession, symbol, filed, accepted, kind, amount)"

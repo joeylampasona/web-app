@@ -200,4 +200,5 @@ def message(events: list[dict], names: dict[str, str], caps: dict[str, float | N
         lines.append(f"- **{symbol}** {names.get(symbol, '')}: {words.get(e['kind'], e['kind'])}"
                      + (f", {detail}" if detail else "") + f" · filed {e['filed']}")
     head = "**Buybacks announced**" if len(lines) > 1 else "**Buyback announced**"
-    return "\n".join([head, *lines, f"<{site}/stocks/flows/buybacks>"])
+    from publish.filings import fit                  # a busy night keeps its link
+    return "\n".join([head, *fit(lines), f"<{site}/stocks/flows/buybacks>"])

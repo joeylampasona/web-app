@@ -19,7 +19,8 @@ known to different degrees.
    pre-arranged plan is not bound by it at all.
 
 3. **A new programme, the day it is announced.** From the 8-Ks each company
-   has filed in the last few days. A buyback has no item number of its own:
+   has filed in the last few days, as the filings sweep has logged them
+   (data/filings.py). A buyback has no item number of its own:
    it arrives under "other events", inside a results release, or beside a
    financing. So every recent 8-K that could carry one is opened and read for
    the language, and only a programme the board has newly approved or
@@ -221,18 +222,13 @@ def window(period_end: str | dt.date | None, reports: Iterable[dt.date] = (),
 
 # --------------------------------------------------- 3. a new programme, by 8-K
 
-ARCHIVES = "https://www.sec.gov/Archives/edgar/data"
 #: The 8-K items a buyback is announced under: a material agreement (an
 #: accelerated repurchase), results, Regulation FD, and other events.
 ITEMS = ("1.01", "2.02", "7.01", "8.01")
 #: How far back a filing is still worth opening. The job runs nightly; the
 #: slack is for a weekend and a night that did not run.
 LOOKBACK_DAYS = 5
-TIME_BUDGET_SECONDS = 600
-#: Exhibits opened per filing, and the size past which one is skipped: a
-#: release is tens of kilobytes, and megabytes is a slide deck or a contract.
-MAX_DOCUMENTS = 3
-MAX_DOCUMENT_BYTES = 3_000_000
+TIME_BUDGET_SECONDS = 420
 PASSAGE_CHARS = 700
 MAX_PASSAGES_CHARS = 7000
 
@@ -423,192 +419,79 @@ def checked(found: dict, text: str) -> dict:
     return out
 
 
-def candidates(recent: dict, today: dt.date, days: int = LOOKBACK_DAYS) -> list[dict]:
-    """The 8-Ks in a company's recent filings that could carry a buyback and
-    were filed in the last `days`, newest first."""
-    out = []
-    forms = recent.get("form") or []
-
-    def cell(key: str, index: int) -> str:
-        column = recent.get(key) or []
-        return str(column[index]) if index < len(column) else ""
-    for index, form in enumerate(forms):
-        if form not in ("8-K", "8-K/A"):
-            continue
-        try:
-            filed = dt.date.fromisoformat(cell("filingDate", index))
-        except ValueError:
-            continue
-        if not 0 <= (today - filed).days <= days:
-            continue
-        items = cell("items", index)
-        if not any(item in items for item in ITEMS):
-            continue
-        out.append({"accession": cell("accessionNumber", index), "filed": filed.isoformat(),
-                    "accepted": cell("acceptanceDateTime", index), "items": items,
-                    "primary": cell("primaryDocument", index)})
-    return sorted(out, key=lambda f: f["accepted"], reverse=True)
+def wanted(filing: dict) -> bool:
+    """Whether a logged filing is an 8-K that could carry a buyback."""
+    items = str(filing.get("items") or "")
+    return filing.get("form") in ("8-K", "8-K/A") and any(item in items for item in ITEMS)
 
 
-def pick_documents(items: list[dict], primary: str) -> list[str]:
-    """The files of a filing worth reading: the 8-K itself and its press
-    releases (exhibit 99), smallest first so a release is read before a deck."""
-    wanted = []
-    for item in items:
-        name = str(item.get("name") or "")
-        low = name.lower()
-        if not low.endswith((".htm", ".html")) or "index" in low:
-            continue
-        try:
-            size = int(item.get("size") or 0)
-        except (TypeError, ValueError):
-            size = 0
-        if size > MAX_DOCUMENT_BYTES:
-            continue
-        is_primary = name == primary
-        is_release = bool(re.search(r"ex[-_.]?(?:hibit)?[-_.]?99", low))
-        if is_primary or is_release:
-            wanted.append((0 if is_primary else 1, size, name))
-    return [name for _, _, name in sorted(wanted)[:MAX_DOCUMENTS]]
+def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
+             budget_seconds: float = TIME_BUDGET_SECONDS, notice=None,
+             sleep=time.sleep, clock=time.monotonic,
+             session: requests.Session | None = None) -> dict:
+    """Open the 8-Ks the filings sweep has logged and not yet read here, and
+    look in each for a newly announced buyback.
 
-
-def filing_text(session: requests.Session, cik: str, filing: dict, agent: str,
-                sleep=time.sleep) -> tuple[str, str] | None:
-    """(the filing's readable text, the address of its index page), or None
-    when SEC did not hand it over."""
-    from data import press_release                     # noqa: PLC0415
-    number = int(cik.upper().replace("CIK", ""))
-    folder = f"{ARCHIVES}/{number}/{filing['accession'].replace('-', '')}"
-    headers = {"User-Agent": agent}
-    reply = session.get(f"{folder}/index.json", headers=headers, timeout=30)
-    sleep(edgar.REQUEST_PAUSE)
-    if reply.status_code != 200:
-        return None
-    names = pick_documents(((reply.json().get("directory") or {}).get("item")) or [],
-                           filing.get("primary") or "")
-    parts = []
-    for name in names:
-        page = session.get(f"{folder}/{name}", headers=headers, timeout=60)
-        sleep(edgar.REQUEST_PAUSE)
-        if page.status_code == 200:
-            parts.append(press_release.as_text(page.text))
-    if not parts:
-        return None
-    return "\n\n".join(parts), f"{folder}/{filing['accession']}-index.htm"
-
-
-def refresh(conn: sqlite3.Connection, symbols: Iterable[str], names: dict[str, str],
-            today: dt.date, *, budget_seconds: float = TIME_BUDGET_SECONDS,
-            notice=None, sleep=time.sleep, clock=time.monotonic,
-            session: requests.Session | None = None) -> dict:
-    """Look for newly announced buybacks among `symbols`, in the order given.
-
-    Each company's recent 8-Ks are listed (one request), and those not seen
-    before are opened and read. A company is asked once a day at most, the
-    longest-unasked first, and the whole thing stops at the clock, so what is
-    not reached tonight is first in line tomorrow.
-
-    Never raises. Returns {"asked", "filings", "mentions", "events",
-    "refused", "remaining", "status"}.
+    Never raises. Returns {"filings", "mentions", "events", "status"}.
     """
-    out = {"asked": 0, "filings": 0, "mentions": 0, "events": 0, "refused": 0,
-           "remaining": 0, "status": "ok"}
-    if settings.get("data.provider") == "synthetic":
-        return out
+    from data import filings                           # noqa: PLC0415
+    out = {"filings": 0, "mentions": 0, "events": 0, "status": "ok"}
     try:
-        return _refresh(conn, [s.upper() for s in symbols], names, today, out,
-                        budget_seconds, notice, sleep, clock, session or requests.Session())
+        session = session or requests.Session()
+        agent = edgar._user_agent()
+        use_model = enabled()
+        seen = {row["accession"] for row in conn.execute("SELECT accession FROM buyback_filings")}
+        first = (today - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
+        started = clock()
+        for row in conn.execute(
+                "SELECT * FROM filing_log WHERE form IN ('8-K', '8-K/A') AND filed >= ?"
+                " ORDER BY accepted DESC", (first,)).fetchall():
+            filing = dict(row)
+            if filing["accession"] in seen or not wanted(filing):
+                continue
+            if clock() - started > budget_seconds:
+                break
+            out["filings"] += 1
+            got = filings.filing_text(session, filing["cik"], filing, agent, sleep)
+            if got is None:
+                # Not recorded, so it is opened again tomorrow.
+                continue
+            text, url = got
+            symbol = filing["symbol"]
+            excerpt = passages(text)
+            found = None
+            if excerpt:
+                out["mentions"] += 1
+                reading = (read_by_model(excerpt, symbol, names.get(symbol, "")) if use_model
+                           else None) or read_by_pattern(excerpt)
+                found = checked(reading, excerpt)
+            conn.execute(
+                "INSERT OR REPLACE INTO buyback_filings(accession, symbol, filed, accepted,"
+                " items, mention, read_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))",
+                (filing["accession"], symbol, filing["filed"], filing["accepted"],
+                 filing["items"], 1 if excerpt else 0))
+            seen.add(filing["accession"])
+            if found and found["kind"] in NEWS:
+                out["events"] += 1
+                conn.execute(
+                    "INSERT OR REPLACE INTO buyback_events(accession, symbol, filed, accepted,"
+                    " kind, amount, total, shares, expires, quote, url, read_by)"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (filing["accession"], symbol, filing["filed"], filing["accepted"],
+                     found["kind"], found["amount_usd"], found["total_usd"], found["shares"],
+                     found["expires"], found["quote"], url, found["read_by"]))
+                if notice:
+                    notice(f"buybacks: {symbol} {found['kind']}"
+                           + (f" ${found['amount_usd'] / 1e9:.2f}B" if found["amount_usd"] else ""))
+            conn.commit()
+        conn.commit()
+        return out
     except Exception as exc:                          # noqa: BLE001 - never the nightly
         conn.rollback()
         out["status"] = "down"
         if notice:
             notice(f"buybacks: {type(exc).__name__}: {str(exc)[:160]}; stopped there.")
         return out
-
-
-def _refresh(conn, symbols, names, today, out, budget_seconds, notice, sleep, clock,
-             session) -> dict:
-    asked_at = {row["symbol"]: row["checked_at"] for row in conn.execute(
-        "SELECT symbol, checked_at FROM buyback_checked")}
-    stamp = today.isoformat()
-    # Not yet asked today, the longest-unasked first; the caller's order (most
-    # traded first) breaks ties, which is the whole order on the first night.
-    order = {s: i for i, s in enumerate(symbols)}
-    waiting = sorted((s for s in symbols if str(asked_at.get(s) or "")[:10] < stamp),
-                     key=lambda s: (str(asked_at.get(s) or ""), order[s]))
-    seen = {row["accession"] for row in conn.execute("SELECT accession FROM buyback_filings")}
-    cik_map = edgar._ticker_to_cik(session)
-    base = (settings.get("edgar.base_url") or "https://data.sec.gov").rstrip("/")
-    agent = edgar._user_agent()
-    use_model = enabled()
-    started = clock()
-    done = 0
-    for symbol in waiting:
-        if clock() - started > budget_seconds:
-            break
-        done += 1
-        cik = next((cik_map[n] for n in edgar._cik_candidates(symbol) if n in cik_map), None)
-        if not cik:
-            conn.execute("INSERT OR REPLACE INTO buyback_checked(symbol, checked_at) VALUES (?, ?)",
-                         (symbol, stamp))
-            continue
-        reply = session.get(f"{base}/submissions/{cik}.json",
-                            headers={"User-Agent": agent}, timeout=30)
-        sleep(edgar.REQUEST_PAUSE)
-        if reply.status_code in edgar.THROTTLE_STATUSES:
-            # About us, not the company: ask again tomorrow, and ease off.
-            out["refused"] += 1
-            sleep(edgar.THROTTLE_PAUSE)
-            if out["refused"] >= 20 and out["refused"] == done:
-                out["status"] = "down"
-                break
-            continue
-        out["asked"] += 1
-        if reply.status_code == 200:
-            recent = (reply.json().get("filings") or {}).get("recent") or {}
-            for filing in candidates(recent, today):
-                if filing["accession"] in seen:
-                    continue
-                out["filings"] += 1
-                got = filing_text(session, cik, filing, agent, sleep)
-                if got is None:
-                    # Not recorded, so it is opened again tomorrow.
-                    continue
-                text, url = got
-                excerpt = passages(text)
-                found = None
-                if excerpt:
-                    out["mentions"] += 1
-                    reading = (read_by_model(excerpt, symbol, names.get(symbol, "")) if use_model
-                               else None) or read_by_pattern(excerpt)
-                    found = checked(reading, excerpt)
-                conn.execute(
-                    "INSERT OR REPLACE INTO buyback_filings(accession, symbol, filed, accepted,"
-                    " items, mention, read_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))",
-                    (filing["accession"], symbol, filing["filed"], filing["accepted"],
-                     filing["items"], 1 if excerpt else 0))
-                seen.add(filing["accession"])
-                if found and found["kind"] in NEWS:
-                    out["events"] += 1
-                    conn.execute(
-                        "INSERT OR REPLACE INTO buyback_events(accession, symbol, filed, accepted,"
-                        " kind, amount, total, shares, expires, quote, url, read_by)"
-                        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        (filing["accession"], symbol, filing["filed"], filing["accepted"],
-                         found["kind"], found["amount_usd"], found["total_usd"], found["shares"],
-                         found["expires"], found["quote"], url, found["read_by"]))
-                    if notice:
-                        notice(f"buybacks: {symbol} {found['kind']}"
-                               + (f" ${found['amount_usd'] / 1e9:.2f}B" if found["amount_usd"] else ""))
-        conn.execute("INSERT OR REPLACE INTO buyback_checked(symbol, checked_at) VALUES (?, ?)",
-                     (symbol, stamp))
-        if done % 50 == 0:
-            conn.commit()
-            if notice and done % 500 == 0:
-                notice(f"  buybacks {done}/{len(waiting)}")
-    conn.commit()
-    out["remaining"] = max(0, len(waiting) - done)
-    return out
 
 
 def events(conn: sqlite3.Connection, universe: Iterable[str], today: dt.date,
@@ -651,8 +534,7 @@ def record(conn: sqlite3.Connection, session_day: dt.date, got: dict) -> None:
     if got.get("status") == "down":
         detail = "SEC did not answer for the buyback check; nothing new read tonight."
     else:
-        detail = (f"{got.get('asked', 0):,} companies' recent 8-Ks listed, "
-                  f"{got.get('filings', 0):,} opened, {got.get('mentions', 0):,} mention a buyback, "
-                  f"{got.get('events', 0):,} newly announced; "
-                  f"{got.get('remaining', 0):,} companies not reached tonight.")
+        detail = (f"{got.get('filings', 0):,} 8-Ks opened, "
+                  f"{got.get('mentions', 0):,} mention a buyback, "
+                  f"{got.get('events', 0):,} newly announced.")
     health.record(conn, "buybacks", session_day, detail, status=got.get("status") or "ok")

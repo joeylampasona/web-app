@@ -20,7 +20,7 @@ import { shortDate } from "@/lib/format";
 import { readMarket } from "@/lib/marketRead";
 import { MarketContext } from "@/components/MarketContext";
 import { RecordLine } from "@/components/ScreenRecord";
-import { getBuybacks, getScreenRecord } from "@/lib/data";
+import { getBuybacks, getFilings, getScreenRecord } from "@/lib/data";
 import { buybackDollars } from "@/lib/buybackFormat";
 import { ScreensScale } from "@/components/ScreensScale";
 import { WeekAhead } from "@/components/WeekAhead";
@@ -173,6 +173,14 @@ export default function Home() {
     : "";
   const newBuybacks = (getBuybacks()?.lists.announced.rows ?? [])
     .filter((b) => sinceDay && b.filed >= sinceDay);
+  // Red flags and senior changes filed in the same three days, newest first.
+  const filed = getFilings();
+  const newFilings = filed
+    ? [...filed.lists.flags.rows, ...filed.lists.executives.rows]
+        .filter((f) => sinceDay && f.filed >= sinceDay)
+        .sort((a, b) => (a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0))
+        .slice(0, 6)
+    : [];
 
   return (
     <div className="page stack" style={{ gap: "var(--pad-xl)" }}>
@@ -260,6 +268,29 @@ export default function Home() {
                   {b.pct_cap != null ? <span className="dim"> · {b.pct_cap.toFixed(1)}% of its value</span> : null}
                 </span>
                 <span className="caption dim">filed {shortDate(b.filed)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Only when a followed company has just filed one: a restatement, an
+          auditor gone, a chief executive leaving. From the public sample. */}
+      {newFilings.length > 0 && (
+        <section className="ruled stack" style={{ gap: "var(--gap-sm)", paddingTop: "var(--pad-md)" }}>
+          <div className="ruled-head">
+            <h2>Filings worth knowing<span className="tag-new">{newFilings.length}</span></h2>
+            <Link href="/stocks/flows/filings" className="more-link">Filings →</Link>
+          </div>
+          <div className="today-rows">
+            {newFilings.map((f, i) => (
+              <div key={`${f.symbol}-${f.filed}-${f.kind}-${i}`} className="today-row today-row--filing">
+                <TickerLink symbol={f.symbol} className="mono mover-sym">{f.symbol}</TickerLink>
+                <span>
+                  {f.what}
+                  <span className="caption dim" style={{ display: "block" }}>{f.name}</span>
+                </span>
+                <span className="caption dim">filed {shortDate(f.filed)}</span>
               </div>
             ))}
           </div>

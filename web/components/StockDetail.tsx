@@ -27,6 +27,7 @@ import { GatedOptionsVolume } from "./GatedOptionsVolume";
 import { InsiderPanel } from "./InsiderPanel";
 import { CongressCard } from "./CongressTrades";
 import { StockBuybacks } from "./Buybacks";
+import { StockFilings } from "./Filings";
 import { MovingAverageKey } from "./MovingAverageKey";
 import { NewsPanel } from "./NewsPanel";
 import { PeerBars } from "./PeerBars";
@@ -112,6 +113,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   // them over the published file, so everything below reads one `stock`.
   const paid = useGated<Partial<StockFile>>(
     published.levels_gated || published.options_gated || published.buyback_gated
+      || published.filings_gated
       ? `stocks/paid/${published.symbol.toLowerCase()}.json` : null);
   const stock = useMemo(
     () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
@@ -576,6 +578,10 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
 
       {tab === "news" && (
       <div className="detail-sections" role="tabpanel">
+      <StockFilings symbol={stock.symbol} rows={stock.filings}
+                    locked={Boolean(published.filings_gated) && paid.state !== "ready"}
+                    checking={checking} />
+
       <section>
         <div className="eyebrow">In the news</div>
         <NewsPanel news={stock.news} symbol={stock.symbol} />

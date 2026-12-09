@@ -365,18 +365,30 @@ def cmd_catalysts(args) -> int:
     congress_mod.record(conn, market.as_of, congress_mod.refresh(
         conn, dt.date.today(), notice=lambda m: print(f"  → {m}", flush=True)))
 
-    # Buybacks announced: each company's 8-Ks of the last few days, opened
-    # and read for a newly authorised or enlarged programme. The largest
-    # companies first, the longest-unasked before them, and stopped by the
-    # clock.
-    from data import buybacks as buybacks_mod
+    # What companies filed in the last few days. One sweep lists each
+    # company's recent filings (the largest first, the longest-unasked before
+    # them, stopped by the clock); the readers then work from that log, so a
+    # company is asked about once however many things are looked for.
+    from data import buybacks as buybacks_mod, filings as filings_mod
+    say = lambda m: print(f"  → {m}", flush=True)      # noqa: E731
     by_size = sorted(market.universe, key=lambda s: -(market.caps.get(s) or 0.0))
-    got = buybacks_mod.refresh(
-        conn, by_size, {s: r.name for s, r in market.refs.items()}, dt.date.today(),
-        notice=lambda m: print(f"  → {m}", flush=True))
+    company_names = {s: r.name for s, r in market.refs.items()}
+    swept = filings_mod.sweep(conn, by_size, dt.date.today(), notice=say)
+    print(f"  → Filings: {swept['asked']:,} companies listed, {swept['logged']:,} new filings "
+          f"logged, {swept['remaining']:,} not reached.", flush=True)
+    # Flags an 8-K's item number is enough for: no request is made.
+    flagged = filings_mod.flag_new(conn, dt.date.today())
+    # A chief executive or chief financial officer leaving or arriving.
+    senior = filings_mod.read_executives(conn, company_names, dt.date.today(), notice=say)
+    filings_mod.record(conn, market.as_of, swept, flagged, senior)
+    print(f"  → Filings: {flagged['events']:,} flagged by item; {senior['opened']:,} of "
+          f"{senior['filings']:,} officer filings opened, {senior['events']:,} senior changes.",
+          flush=True)
+    # A buyback newly authorised or enlarged.
+    got = buybacks_mod.read_new(conn, company_names, dt.date.today(), notice=say)
     buybacks_mod.record(conn, market.as_of, got)
-    print(f"  → Buybacks: {got['asked']:,} companies' 8-Ks listed, {got['filings']:,} opened, "
-          f"{got['events']:,} newly announced, {got['remaining']:,} not reached.", flush=True)
+    print(f"  → Buybacks: {got['filings']:,} 8-Ks opened, {got['mentions']:,} mention one, "
+          f"{got['events']:,} newly announced.", flush=True)
 
     from catalysts import forecast as forecastmod
     asked_forecasts, kept_forecasts = forecastmod.fetch(
@@ -1030,6 +1042,9 @@ def cmd_publish(args) -> int:
                     "events": buybacks_mod.events(conn, market.universe, market.as_of)}
     print(f"  → Buybacks: figures for {len(buyback_data['facts']):,} companies, "
           f"{len(buyback_data['events']):,} announcements on file.", flush=True)
+    from data import filings as filings_mod
+    filing_events = filings_mod.events(conn, market.universe, market.as_of)
+    print(f"  → Filings: {len(filing_events):,} flags and senior changes on file.", flush=True)
     from data import dividends as dividends_mod
     paying = dividends_mod.load(conn, market.as_of)
 
@@ -1114,6 +1129,7 @@ def cmd_publish(args) -> int:
                              earnings_reads=earnings_reads,
                              reported_dates=reported,
                              buybacks=buyback_data,
+                             filings=filing_events,
                              eps_records=eps_records,
                              index_levels=index_levels,
                              rates=rates,
@@ -2097,6 +2113,30 @@ def cmd_buybacks(args) -> int:
         room = "buybacks" if os.environ.get("DISCORD_WEBHOOK_BUYBACKS") else "edition"
         if discord.post(room, text):
             buybacks_mod.mark_posted(conn, [e["accession"] for e in waiting])
+            print(f"  posted to {room}")
+        else:
+            print("  no webhook set; not posted")
+    return 0
+
+
+def cmd_filings(args) -> int:
+    """Flags and senior changes filed and not yet sent to the room, as one message."""
+    from data import filings as filings_mod
+    from data.market import load
+    from publish import discord, filings as page
+    conn = _conn()
+    market = load(conn)
+    universe = set(market.universe)
+    waiting = [e for e in filings_mod.unposted(conn, dt.date.today())
+               if e["symbol"] in universe and page.worth_posting(e)]
+    text = page.message(waiting, {s: r.name for s, r in market.refs.items()}, discord.site())
+    _banner(f"Filings worth knowing — {len(waiting)} not yet posted")
+    print(text or "  Nothing new; nothing to post.")
+    if text and getattr(args, "send", False):
+        # Its own room when one is set, otherwise the edition room.
+        room = "filings" if os.environ.get("DISCORD_WEBHOOK_FILINGS") else "edition"
+        if discord.post(room, text):
+            filings_mod.mark_posted(conn, [(e["accession"], e["key"]) for e in waiting])
             print(f"  posted to {room}")
         else:
             print("  no webhook set; not posted")

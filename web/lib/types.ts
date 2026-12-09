@@ -484,6 +484,10 @@ export interface StockFile {
    *  its buyback window. Behind the paywall when `buyback_gated` is set. */
   buyback?: BuybackBlock | null;
   buyback_gated?: boolean;
+  /** Red flags, senior changes and restructurings it has filed lately, newest
+   *  first. Behind the paywall when `filings_gated` is set. */
+  filings?: FilingEvent[] | null;
+  filings_gated?: boolean;
   /** Trailing twelve months from the company's own XBRL filings. */
   fundamentals?: Fundamentals | null;
   /** Prices tested three or more times in the last 120 sessions. */
@@ -1621,4 +1625,30 @@ export interface BuybacksFile {
   labels: Record<string, string>;
   copy: { header: string; footer: string };
   gated?: boolean; free_rows?: number;
+}
+
+/** Filings worth knowing, from 8-Ks (data/filings.py). One event is one thing
+ *  a filing said: a flag by its item number, or a senior change read from it. */
+export interface FilingEvent {
+  filed: string;
+  kind: string;
+  /** The event in a line of plain words. */
+  what: string;
+  role?: string | null; person?: string | null;
+  effective?: string | null; reason?: string | null;
+  /** The filing's own sentence, where the event was read from its text. */
+  quote: string;
+  url: string;
+  group?: "flags" | "executives" | "restructuring";
+}
+export type FilingRow = FilingEvent & { symbol: string; name: string };
+export interface FilingsFile {
+  as_of: string;
+  days: number;
+  counts: { flags: number; executives: number; restructuring: number; week: number };
+  lists: Record<"flags" | "executives" | "restructuring", { total: number; rows: FilingRow[] }>;
+  labels: Record<string, string>;
+  copy: { header: string; footer: string };
+  gated?: boolean;
+  free_rows?: number;
 }

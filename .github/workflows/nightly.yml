@@ -285,9 +285,10 @@ jobs:
         id: catalysts
         if: steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false'
         env:
-          # For the buyback check, which reads the passage of an 8-K that
-          # mentions a repurchase and says whether it is a new programme.
-          # Without the key it falls back to a narrower rule and still runs.
+          # For the filings readers: the passages of an 8-K that mention a
+          # repurchase, or that name the chief executive or chief financial
+          # officer, are read by the small model. Without the key each falls
+          # back to a narrower rule and still runs.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -m cli catalysts
 
@@ -508,6 +509,19 @@ jobs:
         env:
           DISCORD_WEBHOOK_SECTORS: ${{ secrets.DISCORD_WEBHOOK_SECTORS }}
         run: python -m cli sectorcross --send
+
+      # Red flags (a restatement, an auditor change, a delisting notice, a
+      # bankruptcy) and a chief executive or chief financial officer leaving,
+      # from the 8-Ks the catalysts step logged. One message; quiet on a night
+      # with none. Its own room when DISCORD_WEBHOOK_FILINGS is set, else the
+      # edition room. Each is sent once.
+      - name: Filings worth knowing to Discord
+        id: filings
+        continue-on-error: true
+        if: success() && steps.gate.outputs.run == 'true' && steps.arrived.outputs.ok != 'false' && env.DISCORD_WEBHOOK_EDITION != '' && github.event.inputs.post != 'false'
+        env:
+          DISCORD_WEBHOOK_FILINGS: ${{ secrets.DISCORD_WEBHOOK_FILINGS }}
+        run: python -m cli filings --send
 
       # Buybacks newly announced by the companies this site follows, read from
       # their 8-Ks by the catalysts step. One message, largest first; quiet on

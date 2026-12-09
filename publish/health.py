@@ -43,6 +43,7 @@ SOURCES = (
     ("desk", "Market Desk", "Market Desk nightly"),
     ("desk_options", "Market Desk options reads", "Market Desk nightly"),
     ("congress", "Congressional trades", "House Clerk"),
+    ("filing_log", "New filings", "SEC"),
     ("buybacks", "Buybacks announced", "SEC"),
     ("news", "Headlines", "Polygon"),
 )

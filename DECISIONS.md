@@ -1277,3 +1277,37 @@ whole files and show them whole.
   written examples, because this sandbox cannot reach the archive the filings
   are served from. The first nightly is the test.
 
+
+## Filings worth knowing: red flags, senior changes, restructuring (2026-12-09)
+
+- **One sweep, several readers.** Each company's recent filings are listed
+  once a night from data.sec.gov into `filing_log` (`data/filings.py`), and
+  everything that reads filings reads from that log: the flags, the senior
+  changes, and the buyback reader, which used to keep its own list. The next
+  trackers (offerings, large stakes) are more readers of the same log, not
+  more requests.
+- **A red flag is the company's own item number.** An 8-K under 4.02 is a
+  company saying its filed statements cannot be relied on; 4.01 an auditor
+  change; 3.01 a listing notice; 1.03 bankruptcy; 2.04 a debt called in; 2.06
+  a write-down; 2.05 a restructuring. No document is opened and nothing is
+  interpreted. The page says the filing exists and links it.
+- **Senior changes are read, and quoted.** Item 5.02 covers everything from a
+  chief executive resigning to a director joining a committee, so those
+  filings are opened. The small model says who, which office, leaving or
+  arriving, and when; the office must be one of five (chief executive, chief
+  financial officer, chief operating officer, president, chair), the quote
+  must be in the filing, and a name the filing does not contain is dropped.
+  Without a key a narrow rule reads them and gives no name.
+- **Three lists, not a score.** Red flags, executive changes, restructuring.
+  An auditor change is often routine and a write-down often overdue; ranking
+  them against each other would be an opinion.
+- **The room hears the serious ones.** Restatements, listing notices,
+  bankruptcies, debts called in, auditor changes, and a chief executive or
+  chief financial officer leaving or arriving. Write-downs, restructurings and
+  the other offices are on the page only.
+- **Paid, with a sample**, on the same terms as buybacks: five rows of each
+  list are public, the lists in full and each stock's own are the
+  subscriber's (`split_filings`, `STOCK_PAID_KEYS`).
+- **Same caveat as buybacks.** The item-number flags need only the listing,
+  which was checked against real data. The reader of 5.02 filings was tested
+  on written examples and meets real filings on its first nightly.

@@ -63,6 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     p_cross = sub.add_parser("sectorcross",
                              help="sector-map names that crossed their 50-day tonight")
     p_cross.add_argument("--send", action="store_true", help="post it to Discord")
+    p_fil = sub.add_parser("filings",
+                           help="red flags and senior changes filed and not yet sent to Discord")
+    p_fil.add_argument("--send", action="store_true", help="post it to Discord")
     p_buy = sub.add_parser("buybacks",
                            help="buybacks announced and not yet sent to Discord")
     p_buy.add_argument("--send", action="store_true", help="post it to Discord")
