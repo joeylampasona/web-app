@@ -114,46 +114,88 @@ _PRELIMINARY = re.compile(r"subject\s+to\s+completion", re.IGNORECASE)
 # prospectus supplement", is also how the underwriters' option to buy more
 # shares is described, and that one is not a lock-up.
 _LOCKUP_TERM = re.compile(
-    r"(?:period\s+of|for|until|ending|ends?|expir\w+)\s+(?:the\s+date\s+(?:that\s+is\s+)?)?"
     r"(?:[a-z-]+\s+)?\(?(\d{2,3})\)?[\s-]*days?\s+"
-    r"(?:after|from|following)\s+the\s+date\s+of\s+(?:this|the)\s+(?:final\s+)?prospectus",
+    r"(?:after|from|following)\s+(?:and\s+including\s+)?the\s+date\s+of\s+(?:this|the)\s+"
+    r"(?:final\s+)?(?:prospectus|underwriting\s+agreement|offering)",
     re.IGNORECASE)
-_LOCKUP_ABOUT = re.compile(
-    r"lock[- ]?up|not\s+to\s+(?:offer|sell|dispose|pledge|transfer)"
-    r"|(?:will|may)\s+not[^.]{0,120}\b(?:offer|sell|dispose|pledge|transfer)"
-    r"|agreed[^.]{0,160}\bnot\b[^.]{0,80}\b(?:offer|sell|dispose|pledge|transfer)", re.IGNORECASE)
-_NOT_A_LOCKUP = re.compile(
-    r"option\s+to\s+purchase|additional\s+shares|over-?allotment|exercis", re.IGNORECASE)
+#: "the 90-day lock-up period", "a 60-day restricted period".
+_LOCKUP_NAMED = re.compile(
+    r"\b(\d{2,3})[\s-]+day\s+(?:\W?lock[- ]?up\W?|restricted)\s+period", re.IGNORECASE)
+_RESTRICTS = re.compile(
+    r"lock[- ]?up|restricted\s+period|no\s+sales\s+of\s+similar\s+securities"
+    r"|not\s+to\s+(?:offer|sell|dispose|pledge|transfer)"
+    r"|(?:will|shall|may)\s+not\b.{0,220}?\b(?:offer|sell|dispose|pledge|transfer|hedge|issue)"
+    r"|agreed\s+(?:that|not)\b"
+    r"|without\s+the\s+prior\s+written\s+consent", re.IGNORECASE)
+_OPTION = re.compile(
+    r"option\s+to\s+purchase|option\s+(?:is\s+)?exercisable|additional\s+(?:shares|ADSs|securities)"
+    r"|over-?allotment|exercis(?:e|able)\s+(?:this|the|their)\s+option", re.IGNORECASE)
 LOCKUP_MIN_DAYS, LOCKUP_MAX_DAYS = 30, 365
+LOCKUP_LOOKBACK_DAYS = 380
+#: How far either side of the term its meaning is looked for.
+_BEFORE, _AFTER = 420, 260
+
+
+def _is_restriction(flat: str, start: int, end: int) -> bool:
+    """Whether a term of days found at `start` is a promise not to sell.
+
+    The first rule read a sentence at a time, and real prospectuses broke
+    it: the sentence that carries the term also names the underwriters,
+    "Goldman Sachs & Co. LLC", and a full stop inside a name ended the
+    sentence before the words that said what was promised. So the text
+    around the term is read instead, and the term belongs to whichever is
+    nearer before it: words of restriction, or the underwriters' option to
+    buy more shares, which is described with the same phrase.
+    """
+    before, after = flat[max(0, start - _BEFORE):start], flat[end:end + _AFTER]
+    held = [m.end() for m in _RESTRICTS.finditer(before)]
+    option = [m.end() for m in _OPTION.finditer(before)]
+    if option and (not held or option[-1] > held[-1]):
+        return False
+    return bool(held) or bool(_RESTRICTS.search(after))
 
 
 def lockup(text: str) -> dict | None:
     """{"days", "quote"}: how long the sellers agreed not to sell more, and
-    the sentence that says so. The longest term stated, since a company and
+    the passage that says so. The longest term stated, since a company and
     its insiders are sometimes held for different lengths and the last
     shares to come free are the ones a holder is waiting on. None when the
     document states none in a form this can be sure of."""
-    best: tuple[int, str] | None = None
-    for sentence in filings._SENTENCE.split(" ".join((text or "").split())):
-        found = _LOCKUP_TERM.search(sentence)
-        if not found or not _LOCKUP_ABOUT.search(sentence) or _NOT_A_LOCKUP.search(sentence):
-            continue
-        days = max(int(m.group(1)) for m in _LOCKUP_TERM.finditer(sentence))
+    flat = " ".join((text or "").split())
+    best: tuple[int, int, int] | None = None
+    for found in list(_LOCKUP_TERM.finditer(flat)) + list(_LOCKUP_NAMED.finditer(flat)):
+        days = int(found.group(1))
         if not LOCKUP_MIN_DAYS <= days <= LOCKUP_MAX_DAYS:
             continue
+        named = found.re is _LOCKUP_NAMED
+        if not named and not _is_restriction(flat, found.start(), found.end()):
+            continue
         if best is None or days > best[0]:
-            best = (days, sentence[:400])
-    return {"days": best[0], "quote": best[1]} if best else None
+            best = (days, found.start(), found.end())
+    if not best:
+        return None
+    days, start, end = best
+    return {"days": days, "quote": _passage(flat, start, end)}
+
+
+def _passage(flat: str, start: int, end: int, either: int = 180) -> str:
+    """The words around a match, cut at spaces, for the quote."""
+    left = flat.rfind(" ", 0, max(0, start - either)) + 1
+    right = flat.find(" ", min(len(flat), end + either))
+    piece = flat[left:right if right != -1 else len(flat)].strip()
+    return ("… " if left > 0 else "") + piece[:400] + (" …" if right != -1 else "")
 
 
 def lockup_miss(text: str) -> str:
-    """For the log, when no term was read: the first sentence that speaks of
-    a lock-up and of days, so a wording the rule does not know can be seen
-    and learnt. Empty when the document has none."""
-    for sentence in filings._SENTENCE.split(" ".join((text or "").split())):
-        if re.search(r"lock[- ]?up", sentence, re.IGNORECASE) and re.search(r"\bdays?\b", sentence):
-            return sentence[:320]
-    return ""
+    """For the log, when no term was read: the passage that looks most like
+    one, so a wording the rule does not know can be seen and learnt. A term
+    of days counted from the prospectus first, then any mention of a
+    lock-up. Empty when the document has neither."""
+    flat = " ".join((text or "").split())
+    found = (_LOCKUP_TERM.search(flat)
+             or re.search(r"\bdays?\s+(?:after|from|following)\s+the\s+date\s+of\s+(?:this|the)", flat, re.IGNORECASE)
+             or re.search(r"lock[- ]?up", flat, re.IGNORECASE))
+    return _passage(flat, found.start(), found.end(), 150)[:340] if found else ""
 
 
 def cover(text: str) -> str:
@@ -344,7 +386,7 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today, *,
 #: The mark a filing gets once its lock-up has been looked for. The number
 #: goes up when the rule learns a wording, so the ones it missed are looked
 #: at again with the new rule and the rest are not.
-LOCKUP_READER = "offering_lockups_2"
+LOCKUP_READER = "offering_lockups_3"
 
 
 def read_lockups(conn: sqlite3.Connection, today, *,
@@ -362,7 +404,10 @@ def read_lockups(conn: sqlite3.Connection, today, *,
         session = session or requests.Session()
         agent = edgar._user_agent()
         started = clock()
-        for filing in filings.unread(conn, LOCKUP_READER, FORMS, today):
+        # As far back as a lock-up can still be running, on any night: this
+        # only reopens offerings already kept that have no term, so it is a
+        # handful of filings and then none.
+        for filing in filings.unread(conn, LOCKUP_READER, FORMS, today, days=LOCKUP_LOOKBACK_DAYS):
             row = conn.execute(
                 "SELECT rowid, detail FROM filing_events WHERE accession = ? AND kind = 'offering'",
                 (filing["accession"],)).fetchone()

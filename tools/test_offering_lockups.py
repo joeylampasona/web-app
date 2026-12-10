@@ -62,9 +62,45 @@ check("a term too short or too long to be one",
       (days("We agreed not to sell shares for 10 days after the date of this prospectus."),
        days("We agreed not to sell shares for 900 days after the date of this prospectus.")), (None, None))
 check("no term, no reading", days("We are offering 5,000,000 shares of our common stock."), None)
-check("the sentence is kept as the quote",
-      offerings.lockup("Intro. We have agreed not to sell any shares for 60 days after the date of this "
-                       "prospectus supplement. Outro.")["quote"].startswith("We have agreed"), True)
+
+# The shapes real prospectuses use, which the first rule could not read: the
+# sentence names the underwriters, and a full stop inside a name cut it short.
+REAL = ("We, our executive officers and directors and the selling stockholders have agreed that, for a "
+        "period of 60 days from the date of this prospectus supplement, we and they will not, without the "
+        "prior written consent of Goldman Sachs & Co. LLC and J.P. Morgan Securities LLC, dispose of or "
+        "hedge any shares or any securities convertible into or exchangeable for our common stock.")
+check("a term in a sentence that names the underwriters", days(REAL), 60)
+check("and with the option described just before it",
+      days("The underwriters have an option to purchase up to 435,000 additional shares from us, exercisable "
+           "for 30 days from the date of this prospectus supplement. No Sales of Similar Securities. " + REAL), 60)
+check("the restricted period, named",
+      days("Each of our directors and officers has entered into a lock-up agreement with Morgan Stanley & Co. "
+           "LLC. The restrictions apply during the period ending 45 days after the date of this prospectus "
+           "supplement (the \"restricted period\")."), 45)
+check("a named lock-up period with no prospectus date in the sentence",
+      days("BofA Securities, Inc. may release any of the securities subject to these agreements at any time "
+           "during the 90-day lock-up period."), 90)
+check("counted from the underwriting agreement",
+      days("The Company has agreed with Jefferies LLC that it will not issue or sell any Common Shares for a "
+           "period of 75 days from the date of the underwriting agreement."), 75)
+check("an option alone, in the same real shape, is still not one",
+      days("We have granted the underwriters an option, exercisable for 30 days from the date of this "
+           "prospectus supplement, to purchase up to 1,125,000 additional shares from us at the public "
+           "offering price, less the underwriting discount. Goldman Sachs & Co. LLC is acting as the "
+           "representative."), None)
+check("a refusal that is not about selling is not a lock-up",
+      days("We will not receive any proceeds from the sale. Settlement is expected within 30 days from the "
+           "date of this prospectus supplement."), None)
+check("the quote is the passage around the term",
+      "60 days from the date of this prospectus supplement" in offerings.lockup(REAL)["quote"], True)
+check("a miss shows the passage that looked most like a term",
+      "30 days" in offerings.lockup_miss("Delivery of the shares is expected within 30 days after the date "
+                                         "of this prospectus supplement."), True)
+check("and nothing when the document has none", offerings.lockup_miss("We are offering shares."), "")
+check("the passage is kept as the quote",
+      "agreed not to sell any shares for 60 days" in offerings.lockup(
+          "Intro. We have agreed not to sell any shares for 60 days after the date of this "
+          "prospectus supplement. Outro.")["quote"], True)
 
 
 def offering(symbol, filed, lockup_days=None, **more):

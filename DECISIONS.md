@@ -1665,3 +1665,13 @@ whole files and show them whole.
   for it and a wrong preference can be changed without losing a date. The
   night's log now counts the reports Finnhub itself carried twice and the
   guesses it replaced, because which of those caused it is not yet known.
+- **The lock-up rule reads around the term, not the sentence.** Real
+  prospectuses broke the first rule on all six offerings it was shown: the
+  sentence that carries the term also names the underwriters ("Goldman
+  Sachs & Co. LLC"), and a full stop inside a name ended the sentence
+  before the words that said what was promised. The text either side of
+  the term is read instead, and the term belongs to whichever is nearer
+  before it, a restriction or the underwriters' option. A lock-up period
+  named outright ("the 90-day lock-up period") counts on its own. Offerings
+  kept without a term are reopened as far back as one could still be
+  running, on any night, not only on a catch-up.
