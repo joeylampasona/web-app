@@ -408,6 +408,19 @@ def check(out: pathlib.Path) -> list[str]:
                 f"({', '.join(str(r.get('symbol')) for r in on_screen[:5])}). Which stocks are on a "
                 "screen is the subscriber's.")
 
+    calendar_path = out / "catalysts" / "upcoming.json"
+    if calendar_path.exists():
+        calendar = _load(calendar_path)
+        supply = calendar.get("supply") or {}
+        kinds = set((supply.get("type_labels") or {}))
+        loose = [e for e in calendar.get("events") or [] if e.get("type") in kinds]
+        print(f"  catalysts/upcoming.json  {len(supply.get('events') or [])} of "
+              f"{supply.get('count', 0)} supply date(s) published")
+        if len(supply.get("events") or []) > FREE_BOARD_ROWS or loose:
+            failures.append(
+                f"catalysts/upcoming.json publishes {len(supply.get('events') or []) + len(loose)} "
+                "lock-up and buyback dates; the free calendar carries a first few.")
+
     for board_name in ("levels.json", "analysts.json"):
         board_path = out / "market" / board_name
         if not board_path.exists():

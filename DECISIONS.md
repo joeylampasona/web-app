@@ -1592,3 +1592,24 @@ whole files and show them whole.
 - **A catch-up tells nobody.** Posting and emailing look at the last five
   days by the day a filing was made, whatever the run read, and a catch-up
   is run with posting off as well.
+
+## Share-supply dates on the calendar (2026-12-10)
+
+- **Three kinds of date, as far ahead as they go.** A lock-up ending (180
+  days after an IPO), a buying company's window opening and shutting for
+  about the next two quarters, and a buyback programme's own end date.
+  They sit on the Calendar with earnings and on each stock's roadmap.
+- **Worked out each night, not remembered.** They come from what is kept:
+  listing dates, the IPO calendar, reported quarters, and announcements read
+  from 8-Ks, which are no longer dropped. A date a year off is here when it
+  comes without anything having to carry it.
+- **Each says what it rests on.** A lock-up is the usual term and not the
+  company's own; a window is common practice from reporting dates; only a
+  programme's end is the company's words, and only that one is drawn as
+  confirmed.
+- **Sampled like the lists they come from.** The public calendar carries
+  the counts and a first few; the rest is the subscriber's, on the calendar
+  and on the stock's page.
+- The heads-up already existed and is unchanged: a starred stock's holder
+  is emailed a week before a lock-up ends and five days before a window
+  opens, and the Sunday letter and Discord post carry the week's.

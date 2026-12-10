@@ -119,6 +119,7 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   const paid = useGated<Partial<StockFile>>(
     published.levels_gated || published.options_gated || published.buyback_gated
       || published.filings_gated || published.history_gated || published.rating_changes_gated
+      || published.supply_gated
       ? `stocks/paid/${published.symbol.toLowerCase()}.json` : null);
   const stock = useMemo(
     () => (paid.state === "ready" && paid.data ? { ...published, ...paid.data } : published),
@@ -130,6 +131,15 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
   const historyLocked = Boolean(published.history_gated) && paid.state !== "ready";
   const ratingsLocked = Boolean(published.rating_changes_gated) && paid.state !== "ready";
   const setup = stock.primary_setup;
+  // The roadmap with the days its share supply is expected to change set
+  // among the rest, by date: a lock-up ending, a buyback window, a
+  // programme running out.
+  const roadmap = useMemo(
+    () => (stock.supply_dates?.length
+      ? [...stock.catalyst_roadmap, ...stock.supply_dates]
+        .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+      : stock.catalyst_roadmap),
+    [stock.catalyst_roadmap, stock.supply_dates]);
   const [tab, setTab] = useState<HubTab>("overview");
   useEffect(() => {
     if (!hub) return;
@@ -589,7 +599,12 @@ export function StockDetail({ stock: published, run, deskNote, hub = false }: {
         <div className="eyebrow">Catalyst roadmap</div>
         <div className="stack" style={{ gap: "var(--gap-sm)" }}>
           <CatalystCountdown events={stock.catalyst_roadmap} />
-          <CatalystTimeline events={stock.catalyst_roadmap} />
+          <CatalystTimeline events={roadmap} />
+          {Boolean(published.supply_gated) && paid.state !== "ready" && !checking && (
+            <p className="caption dim" style={{ margin: 0 }}>
+              {stock.symbol} also has lock-up or buyback dates ahead. Those are part of a subscription.
+            </p>
+          )}
         </div>
       </section>
 

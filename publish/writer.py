@@ -730,9 +730,9 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     # sampled for the public tree; each stock's own block goes with its paid
     # half below.
     buyback_blocks: dict[str, dict] = {}
+    coming: dict[str, str | None] = {}
     if buybacks is not None:
         from publish import buybacks as buybacks_mod
-        coming = {}
         for symbol in market.universe:
             nxt = calendar.next_earnings(symbol)
             coming[symbol] = nxt.date.isoformat() if nxt else None
@@ -775,6 +775,20 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             written.append(_write(out / "market" / "filings.json", filings_public))
             gated_documents.append(
                 gatedmod.Document(gatedmod.FILINGS_DOC, filings_whole, as_of))
+
+    # ---- dates the share supply is expected to change ---------------------
+    # Lock-ups ending, buyback windows opening and shutting, programmes
+    # running out: for the Calendar and each stock's roadmap, as far ahead
+    # as they go. Worked out each night from what is kept, so a date a year
+    # off needs nothing remembered. The lists they come from are sampled
+    # for the public tree, so these are too.
+    from publish import supply as supply_mod
+    supply_whole, supply_blocks = supply_mod.build(
+        (buybacks or {}).get("facts") or {}, buyback_blocks, reported_dates or {}, coming,
+        {s: r.list_date for s, r in market.refs.items() if r.list_date}, ipo_deals,
+        set(market.universe), as_of)
+    supply_public, _ = supply_mod.split(supply_whole)
+    gated_documents.append(gatedmod.Document(gatedmod.SUPPLY_DOC, supply_whole, as_of))
 
     # ---- the watchlist's reading -----------------------------------------
     gated_documents.append(gatedmod.Document(gatedmod.WATCH_DOC, _watch_rows(
@@ -850,6 +864,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
                                              buyback=buyback_blocks.get(symbol),
                                              filings=filing_blocks.get(symbol),
                                              rating_changes=rating_blocks.get(symbol),
+                                             supply_dates=supply_blocks.get(symbol),
                                              reported=(reported_dates or {}).get(symbol)))
         whole_pages.append({key: stock_whole.get(key) for key in board_mod.READS})
         stock_public, stock_paid = gatedmod.split_stock(stock_whole, free_pages, as_of)
@@ -922,6 +937,9 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
         "readthrough": sum(1 for e in upcoming if e.readthrough),
         "events": [_with_priced(e.to_json(as_of), priced_next) for e in upcoming],
         "type_labels": ev.TYPE_LABELS,
+        # Lock-ups and buyback dates: the counts and a first few. The rest
+        # is the subscriber's (catalysts/supply.json behind the wall).
+        "supply": supply_public,
     }))
     # Handed in from the cache the catalysts stage fills, like news and insiders:
     # publish never reaches the network. The file is written either way, so the
@@ -1659,6 +1677,7 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
                    buyback: dict | None = None,
                    filings: list | None = None,
                    rating_changes: list | None = None,
+                   supply_dates: list | None = None,
                    short_interest: dict | None = None,
                    options_read: dict | None = None,
                    short_volume: dict | None = None,
@@ -1805,6 +1824,10 @@ def _stock_payload(market: Market, bundle: rs.Bundle, symbol: str,
         # a row, newest first. Null when none is on file. The subscriber's,
         # as the targets are.
         "rating_changes": rating_changes or None,
+        # The days its share supply is expected to change: a lock-up ending,
+        # its buyback window opening or shutting, a programme running out
+        # (publish/supply.py). Null when none is ahead. The subscriber's.
+        "supply_dates": supply_dates or None,
         # How far the stock has moved across its recent reports: the average
         # and the count, free. The dated reports are fetched by subscribers.
         "earnings_moves": (moves or {}).get(symbol),

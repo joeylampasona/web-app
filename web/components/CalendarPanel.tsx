@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { useWatchlist } from "@/lib/useWatchlist";
 import { CarriedOver, shortDay } from "./CarriedOver";
 import { TickerLink } from "./StockDrawer";
+import { Locked } from "./Locked";
+import { useGated } from "@/lib/useGated";
 import type { CatalystEvent, DataRelease, FomcMeeting, FomcStatus } from "@/lib/types";
 
 /**
@@ -86,11 +88,20 @@ function groupEvents(events: CatalystEvent[], labels: Record<string, string>) {
  *  because a data release has no ticker and everything in `events` does. */
 const RELEASES = "data_releases";
 
-export function CalendarPanel({ file, releases, names }: {
+/** Lock-ups ending and buyback dates: the counts and a first few in the
+ *  public file, the whole of them behind the wall (publish/supply.py). */
+type Supply = {
+  count: number; counts?: Record<string, number>;
+  events: CatalystEvent[]; type_labels: Record<string, string>;
+  gated?: boolean; free_rows?: number;
+};
+
+export function CalendarPanel({ file: published, releases, names }: {
   file: {
     as_of: string; count: number;
     events: CatalystEvent[];
     type_labels: Record<string, string>;
+    supply?: Supply | null;
   };
   releases?: {
     as_of: string; configured: boolean; count: number; source: string;
@@ -99,6 +110,19 @@ export function CalendarPanel({ file, releases, names }: {
   } | null;
   names?: CalendarNames;
 }) {
+  // The dates a company's share supply is expected to change ride on the
+  // same grid. A subscriber's page fetches them all; everyone else sees the
+  // first few and is told how many there are.
+  const supply = published.supply ?? null;
+  const whole = useGated<Supply>(supply?.gated ? "catalysts/supply.json" : null);
+  const file = useMemo(() => {
+    if (!supply) return published;
+    const extra = whole.state === "ready" && whole.data ? whole.data.events : supply.events;
+    return { ...published, events: [...published.events, ...extra],
+             type_labels: { ...published.type_labels, ...supply.type_labels } };
+  }, [published, supply, whole.state, whole.data]);
+  const supplyLocked = Boolean(supply?.gated) && whole.state !== "ready"
+    && (supply?.count ?? 0) > (supply?.events.length ?? 0);
   // Priced moves the desk read on an earlier night than it should have.
   const staleReads = file.events.filter((e) => e.priced_stale && e.priced_move_pct != null);
   const staleNights = [...new Set(staleReads.map((e) => e.priced_read_on).filter(Boolean))];
@@ -388,6 +412,20 @@ export function CalendarPanel({ file, releases, names }: {
               + "is usually the calendar rather than a gap in it. Try Later."}
         </div>
       )}
+
+      {supply && supply.count > 0 && (
+        <p className="caption dim" style={{ margin: 0, maxWidth: "88ch" }}>
+          Lock-up and buyback dates are estimates: a lock-up is the usual 180 days
+          after an IPO, not the company&rsquo;s own terms, and a buyback window is
+          common practice worked out from reporting dates. Only a programme&rsquo;s
+          end date is the company&rsquo;s own. They run as far ahead as they go, so
+          use Later or the date box.
+        </p>
+      )}
+      {supplyLocked && supply && (whole.state === "loading"
+        ? <p className="caption dim" style={{ margin: 0 }}>Checking your subscription…</p>
+        : <Locked what="Every lock-up ending and every buyback window and programme date on this calendar"
+                  shown={supply.events.length} total={supply.count} />)}
     </div>
   );
 }

@@ -140,7 +140,7 @@ FREE_FUND_SETUPS = 3
 # already know.
 FREE_PAGE_SYMBOLS = 5
 STOCK_PAID_KEYS = ("levels", "avwap", "options_read", "implied_cone", "buyback", "filings",
-                   "history", "rating_changes")
+                   "history", "rating_changes", "supply_dates")
 FUND_PAID_KEYS = ("levels", "avwap")
 FREE_FUND_PAGES = ("SPY", "QQQ")
 
@@ -665,6 +665,8 @@ def _split_page(payload: dict, keys: tuple, path: str,
         public["history_gated"] = "history" in held
     if "rating_changes" in keys:
         public["rating_changes_gated"] = "rating_changes" in held
+    if "supply_dates" in keys:
+        public["supply_gated"] = "supply_dates" in held
     if not held:
         return public, None
     return public, Document(path, held, as_of)
@@ -676,7 +678,7 @@ def split_stock(payload: dict, free: set[str], as_of: dt.date) -> tuple[dict, Do
     if symbol in free:
         return dict(payload, levels_gated=False, options_gated=False, buyback_gated=False,
                     filings_gated=False, history_gated=False,
-                    rating_changes_gated=False), None
+                    rating_changes_gated=False, supply_gated=False), None
     return _split_page(payload, STOCK_PAID_KEYS, f"stocks/paid/{symbol.lower()}.json", as_of)
 
 
@@ -728,6 +730,7 @@ def split_filings(payload: dict) -> tuple[dict, dict]:
 FREE_BOARD_ROWS = 5
 BOARD_DOC = "market/levels.json"
 ANALYSTS_DOC = "market/analysts.json"
+SUPPLY_DOC = "catalysts/supply.json"
 
 
 def split_board(payload: dict) -> tuple[dict, dict]:

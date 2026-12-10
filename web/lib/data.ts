@@ -133,6 +133,11 @@ export function getUpcoming() {
     as_of: string; count: number; owned: number; readthrough: number;
     events: import("./types").CatalystEvent[];
     type_labels: Record<string, string>;
+    supply?: {
+      count: number; counts?: Record<string, number>;
+      events: import("./types").CatalystEvent[]; type_labels: Record<string, string>;
+      gated?: boolean; free_rows?: number;
+    } | null;
   }>("catalysts/upcoming.json");
 }
 

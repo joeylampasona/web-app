@@ -506,6 +506,11 @@ export interface StockFile {
    *  the paywall when `rating_changes_gated` is set. */
   rating_changes?: RatingChange[] | null;
   rating_changes_gated?: boolean;
+  /** The days its share supply is expected to change: a lock-up ending, its
+   *  buyback window opening or shutting, a programme running out. Behind the
+   *  paywall when `supply_gated` is set. */
+  supply_dates?: CatalystEvent[] | null;
+  supply_gated?: boolean;
   /** Red flags, senior changes and restructurings it has filed lately, newest
    *  first. Behind the paywall when `filings_gated` is set. */
   filings?: FilingEvent[] | null;
