@@ -13,7 +13,8 @@ form says which, and the page does.
 
 Filed as structured data, so the fields are read and no model is asked. Only
 notices of `MIN_VALUE` or more are kept: there are hundreds a night and a
-notice for a few thousand dollars is nobody's news.
+notice for a few thousand dollars is nobody's news. Of those, the ones
+shown are `filings.PLANNED_SHOWN_VALUE` or more; the rest stay on file.
 
 The sandbox this was written in cannot fetch a filing from SEC, so the field
 names are matched loosely and were not seen against a real file.

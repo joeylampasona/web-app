@@ -197,7 +197,7 @@ check("the low came to support and the close held",
       [(t["kind"], t["price"]) for t in levels.tonight(found, 103.0, 100.2, 101.0, 4.0)],
       [("support", 100.0)])
 check("the high came to resistance and the close stayed under",
-      [(t["kind"], t["price"]) for t in levels.tonight(found, 109.5, 107.0, 108.5, 4.0)],
+      [(t["kind"], t["price"]) for t in levels.tonight(found, 109.7, 107.0, 108.5, 4.0)],
       [("resistance", 110.0)])
 check("between the two, at neither", levels.tonight(found, 106.0, 104.0, 105.0, 4.0), [])
 check("a close through the level is not holding it",
@@ -207,7 +207,26 @@ check("but one that was already under it is testing it from below",
 check("a low at the level but a close a long way off is not at it",
       levels.tonight(found, 106.0, 100.0, 105.5, 4.0), [])
 check("one reading a stock, the nearer one",
-      [(t["kind"]) for t in levels.tonight(found, 110.0, 100.0, 108.0, 12.0)], ["resistance"])
+      [(t["kind"]) for t in levels.tonight(found, 110.0, 100.0, 108.0, 20.0)], ["resistance"])
+check("a low that only came near the level did not come to it",
+      levels.tonight(found, 103.0, 100.8, 101.0, 4.0), [])
+check("a close more than half a day's range off has left it",
+      levels.tonight(found, 104.0, 100.2, 102.5, 4.0), [])
+# Arriving: (high, low, close) for the sessions before, oldest first.
+fell_to_it = [(108.0, 106.0, 107.0), (107.0, 104.0, 104.5), (105.0, 102.0, 102.5)]
+check("a stock that fell to support from a day's range above has arrived",
+      [(t["kind"]) for t in levels.tonight(found, 103.0, 100.2, 101.0, 4.0, before=fell_to_it)],
+      ["support"])
+sat_on_it = [(102.0, 100.1, 101.0), (102.5, 100.3, 101.5), (102.0, 100.2, 101.2)]
+check("one that has sat on it all week has not",
+      levels.tonight(found, 103.0, 100.2, 101.0, 4.0, before=sat_on_it), [])
+there_yesterday = [(108.0, 106.0, 107.0), (107.0, 104.0, 104.5), (103.0, 100.3, 102.5)]
+check("and one that was already at it yesterday is yesterday's news",
+      levels.tonight(found, 103.0, 100.2, 101.0, 4.0, before=there_yesterday), [])
+rose_to_it = [(103.0, 101.0, 102.0), (106.0, 103.0, 105.5), (108.0, 105.0, 107.5)]
+check("resistance is the mirror: up to it from a day's range below",
+      [(t["kind"]) for t in levels.tonight(found, 109.8, 107.0, 108.5, 4.0, before=rose_to_it)],
+      ["resistance"])
 summary = levels.summary(up)
 check("the summary carries the gaps and the profile",
       (len(summary["gaps"]), summary["volume_profile"] is not None, summary["gaps_entered"]),

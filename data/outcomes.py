@@ -39,7 +39,7 @@ BENCHMARK = "SPY"
 KINDS = {
     "buyback": "Buyback announced",
     "activist": "New 13D holder",
-    "insider_notice": "Insider notice of sale ($1M+)",
+    "insider_notice": "Insider notice of sale ($5M+)",
     "offering": "Company selling stock",
     "resale": "Holders registering stock for sale",
     "exec_out": "Chief executive or CFO leaving",

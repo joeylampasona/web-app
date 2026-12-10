@@ -1694,3 +1694,17 @@ whole files and show them whole.
   sentence and the reader that found nothing may be right. It is marked
   as told only when the message has gone, so a rerun that posts nothing
   uses nothing up. `python -m cli newscheck` shows the whole list by hand.
+- **At a level means arrived at it today.** The first night on real prices
+  listed 819 of 2,608 stocks as on support or testing resistance: a stock
+  has five three-touch levels on average, so most are near one most
+  nights. The reading now needs a real touch (within a tenth of an
+  ordinary day's range, not a quarter), a close within half a day's range
+  (not three quarters), a close at least a day's range clear of the level
+  within the last five sessions, and no touch of it yesterday. On the same
+  night that lists 157. A stock sitting on a level all week is at it every
+  night and news on none of them.
+- **Planned insider sales are shown from $5M.** At $1M, 120 days of Form
+  144 notices came to 2,026, most of them an executive selling a routine
+  lot. The reader still keeps every notice from $1M; the floor is applied
+  when the events are read for a page, a message or the record, so it can
+  be moved without rereading a filing.

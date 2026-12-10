@@ -232,6 +232,10 @@ check("shares registered for some later exchange, with no size and no sale, are 
 check("a launch with no size yet still is, and so is a programme",
       (filings.sound("offering", {"how": "underwritten", "preliminary": True}, "x"),
        filings.sound("offering", {"how": "atm"}, "x")), (True, True))
+check("a notice of an insider sale under $5M is kept on file and not shown",
+      (filings.sound("planned_sale", {"value": 3_000_000}, ""),
+       filings.sound("planned_sale", {"value": 5_000_000}, ""),
+       filings.sound("planned_sale", {}, "")), (False, True, False))
 
 print()
 if FAILED:

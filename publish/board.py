@@ -42,10 +42,14 @@ TITLES = {
 }
 
 NOTES = {
-    "support": ("Tonight's low came to a price the stock has turned at three or more times "
-                "in the last 120 sessions, and the close held at or above it. Most-tested first."),
-    "resistance": ("Tonight's high came to a price the stock has turned at three or more times "
-                   "in the last 120 sessions, and the close stayed at or under it. Most-tested first."),
+    "support": ("Tonight's low came down to a price the stock has turned at three or more times "
+                "in the last 120 sessions, and the close held at or above it. Only stocks that "
+                "arrived there today: clear of it within the last week, not at it yesterday. "
+                "Most-tested first."),
+    "resistance": ("Tonight's high came up to a price the stock has turned at three or more times "
+                   "in the last 120 sessions, and the close stayed at or under it. Only stocks that "
+                   "arrived there today: clear of it within the last week, not at it yesterday. "
+                   "Most-tested first."),
     "gaps": ("Tonight's session traded into a gap that had been open: a range the price jumped "
              "over and had not been back to. Filled means it reached the far side today."),
     "rs_lead": ("The stock's price divided by the S&P 500's is at its highest in a year, within "

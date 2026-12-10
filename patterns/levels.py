@@ -27,9 +27,17 @@ SHOWN_WITHIN_PCT = 25.0
 MAX_SHOWN = 8
 # "At a level tonight": the session's range came within this much of an
 # ordinary day's range of the level, and the close is on the right side of
-# it and no further than AT_CLOSE_ATR away.
-AT_TOUCH_ATR = 0.25
-AT_CLOSE_ATR = 0.75
+# it and no further than AT_CLOSE_ATR away. The first night on real prices
+# listed 819 of 2,608 stocks under looser numbers (0.25 and 0.75): a stock
+# has five such levels on average, so most are near one most nights.
+AT_TOUCH_ATR = 0.10
+AT_CLOSE_ATR = 0.5
+# And it has to have come to the level: a close at least ARRIVED_ATR of an
+# ordinary day's range away from it, on the same side, within the last
+# ARRIVED_SESSIONS, and no touch of it yesterday. A stock sitting on a level
+# for a week is at it every night and news on none of them.
+ARRIVED_SESSIONS = 5
+ARRIVED_ATR = 1.0
 
 
 def atr(highs: Sequence[float], lows: Sequence[float], closes: Sequence[float],
@@ -74,19 +82,26 @@ def levels(highs: Sequence[float], lows: Sequence[float], closes: Sequence[float
 
 
 def tonight(found: list[dict], high: float, low: float, close: float,
-            a: float | None, prior: float | None = None) -> list[dict]:
+            a: float | None, prior: float | None = None,
+            before: Sequence[tuple[float, float, float]] | None = None) -> list[dict]:
     """The level the last session came to, if any: [{kind, price, touches,
     sessions_ago, away_pct}], one row at most.
 
-    On support: the low reached the level (or within a quarter of an ordinary
-    day's range of it) and the close is at or above it, no more than a day's
-    range away. Testing resistance is the mirror. A close through a level is
-    neither: a stock that closed above it yesterday and under it tonight has
-    lost the level, not tested it, so yesterday's close (`prior`) has to be
-    on the same side.
+    On support: the low reached the level (or within a tenth of an ordinary
+    day's range of it) and the close is at or above it, no more than half a
+    day's range away. Testing resistance is the mirror. A close through a
+    level is neither: a stock that closed above it yesterday and under it
+    tonight has lost the level, not tested it, so yesterday's close (`prior`)
+    has to be on the same side.
+
+    `before` is the sessions before tonight as (high, low, close), oldest
+    first. With it, the stock must also have arrived: it closed a day's
+    range clear of the level within the last few sessions, and was not
+    already touching it yesterday.
     """
     if not a:
         return []
+    recent = list(before or [])[-ARRIVED_SESSIONS:]
     out = []
     for level in found:
         price = level["price"]
@@ -101,6 +116,16 @@ def tonight(found: list[dict], high: float, low: float, close: float,
             kind = "resistance"
         else:
             continue
+        if recent:
+            day_high, day_low, _ = recent[-1]
+            if kind == "support":
+                there = day_low <= price + AT_TOUCH_ATR * a
+                came = any(c - price >= ARRIVED_ATR * a for _, _, c in recent)
+            else:
+                there = day_high >= price - AT_TOUCH_ATR * a
+                came = any(price - c >= ARRIVED_ATR * a for _, _, c in recent)
+            if there or not came:
+                continue
         out.append({"kind": kind, "price": price, "touches": level["touches"],
                     "sessions_ago": level["sessions_ago"],
                     "away_pct": round((price / close - 1) * 100, 2)})
@@ -142,7 +167,8 @@ def summary(bars, reported=None) -> dict | None:
         "lookback": LOOKBACK,
         # Which of them the last session came to, if any.
         "tonight": tonight(found, highs[-1], lows[-1], close, a,
-                           closes[-2] if len(closes) > 1 else None),
+                           closes[-2] if len(closes) > 1 else None,
+                           before=list(zip(highs[:-1], lows[:-1], closes[:-1]))),
         # Gaps the price has not been back to, over about a year, and the
         # ones tonight's session traded into (patterns/gaps.py).
         "gaps": gaps_mod.unfilled(history, reported),

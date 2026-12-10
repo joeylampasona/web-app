@@ -709,6 +709,12 @@ def base_kind(kind: str) -> str:
 
 
 #: A filing that mentions a change in passing, months after it was news.
+#: A notice of an insider sale smaller than this is kept on file and not
+#: shown. data/planned.py keeps every notice from $1M up; at that size a
+#: hundred and twenty days of them came to 2,026, most of them an executive
+#: selling a routine lot.
+PLANNED_SHOWN_VALUE = 5_000_000.0
+
 _OLD_NEWS = re.compile(
     r"\b(?:as\s+)?previously\s+(?:announced|disclosed|reported)\b|\bas\s+announced\s+on\b",
     re.IGNORECASE)
@@ -725,7 +731,12 @@ def sound(kind: str, detail: dict, quote: str) -> bool:
     - an "offering" with no size, no share count and no way of selling is a
       registration of shares that might be issued one day (on the exchange
       of somebody's notes, say), not a sale.
+
+    And one choice made here so it can be changed without rereading a
+    filing: a notice of an insider sale under PLANNED_SHOWN_VALUE.
     """
+    if kind == "planned_sale" and (detail.get("value") or 0) < PLANNED_SHOWN_VALUE:
+        return False
     if kind in ("departure", "appointment") and _OLD_NEWS.search(quote or ""):
         return False
     if kind == "offering":

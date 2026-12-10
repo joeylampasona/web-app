@@ -667,7 +667,7 @@ const getFilingsTool: Tool = {
     + "(a CEO, CFO, COO, president or chair leaving or arriving), offerings (the company selling "
     + "stock, at-the-market programmes, holders reselling), stakes (13D and 13G holders over "
     + "5%), deals (tender offers, merger votes, proxy fights), planned (Form 144 notices of "
-    + "insider sales of $1M or more), lockups (estimated lock-up expiries for recent listings), "
+    + "insider sales of $5M or more), lockups (estimated lock-up expiries for recent listings), "
     + "index (S&P 500 additions and removals), dividends (raised, cut or first declared), ipos "
     + "(expected, just priced and newly filed IPOs), contracts (new federal contract awards; "
     + "Defense Department awards appear about 90 days late), setups (stocks forming or breaking out on a "
