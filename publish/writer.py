@@ -786,7 +786,7 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     supply_whole, supply_blocks = supply_mod.build(
         (buybacks or {}).get("facts") or {}, buyback_blocks, reported_dates or {}, coming,
         {s: r.list_date for s, r in market.refs.items() if r.list_date}, ipo_deals,
-        set(market.universe), as_of)
+        set(market.universe), as_of, filed=filings or [])
     supply_public, _ = supply_mod.split(supply_whole)
     gated_documents.append(gatedmod.Document(gatedmod.SUPPLY_DOC, supply_whole, as_of))
 

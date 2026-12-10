@@ -49,6 +49,9 @@ IPO_DAYS = 30
 LOCKUP_DAYS = 180
 #: Shown from this many days before the estimated end to this many after.
 LOCKUP_AHEAD, LOCKUP_BEHIND = 60, 14
+#: The longest lock-up an offering's filing is read for, in days: how far
+#: back an offering can still have one running.
+LOCKUP_MAX_TERM = 380
 #: How far back two things count as happening together.
 CROSS_DAYS = 30
 #: A stock's own block keeps this many planned-sale notices; a large company
@@ -277,6 +280,10 @@ def _row(event: dict, names: dict[str, str], caps: dict[str, float | None]) -> d
         row.update({"form": detail.get("form"), "how": detail.get("how"), "amount": amount,
                     # Past the company's own value is a misreading, not a deal.
                     "pct_cap": round(share, 1) if share is not None and share <= 100 else None})
+        ends = _offering_lockup_ends(event)
+        if ends:
+            # How long the sellers agreed not to sell more, from the filing.
+            row.update({"lockup_days": detail["lockup_days"], "lockup_ends": ends.isoformat()})
     elif event["kind"] == "stake":
         row.update({"form": detail.get("form"), "percent": detail.get("percent"),
                     "effective": detail.get("event_date")})
@@ -308,6 +315,63 @@ def lockup_dates(listed: dict[str, dt.date], ipos: list[dict] | None) -> tuple[d
             except (TypeError, ValueError):
                 continue
     return (priced, True) if priced else (dict(listed or {}), False)
+
+
+def _offering_lockup_ends(event: dict) -> dt.date | None:
+    """The day the lock-up that came with an offering ends: the stated days
+    after the day it was filed, which is the prospectus's date or the day
+    after."""
+    days = (event.get("detail") or {}).get("lockup_days")
+    try:
+        return dt.date.fromisoformat(event["filed"]) + dt.timedelta(days=int(days))
+    except (TypeError, ValueError, KeyError):
+        return None
+
+
+def offering_lockups(events: list[dict], names: dict[str, str], universe: set[str],
+                     as_of: dt.date, ahead: int | None = None) -> list[dict]:
+    """The lock-ups that came with offerings read from filings, in the
+    lock-up list's rows. Unlike an IPO's, the term is the filing's own. A
+    sale is often filed twice, a day or two apart, so end dates within a
+    week of each other at one company are one lock-up, the later filing's."""
+    ahead = LOCKUP_AHEAD if ahead is None else ahead
+    out: list[dict] = []
+    seen: dict[str, list[dt.date]] = {}
+    for event in sorted(events, key=lambda e: e.get("filed") or "", reverse=True):
+        if event.get("kind") != "offering" or event["symbol"] not in universe:
+            continue
+        ends = _offering_lockup_ends(event)
+        if not ends or not -LOCKUP_BEHIND <= (ends - as_of).days <= ahead:
+            continue
+        if any(abs((ends - other).days) <= 7 for other in seen.get(event["symbol"], [])):
+            continue
+        seen.setdefault(event["symbol"], []).append(ends)
+        days = event["detail"]["lockup_days"]
+        filed = dt.date.fromisoformat(event["filed"])
+        out.append({
+            "symbol": event["symbol"], "name": names.get(event["symbol"], event["symbol"]),
+            "filed": event["filed"], "kind": "lockup",
+            "what": (f"The lock-up from its {filed:%b} {filed.day} offering "
+                     f"{'ended' if ends <= as_of else 'ends'} about {ends:%b} {ends.day}, "
+                     f"{days} days after it, by the filing's own terms"),
+            "priced": False, "after": "offering",
+            "effective": ends.isoformat(), "days_left": (ends - as_of).days,
+            "role": None, "person": None, "reason": None,
+            "quote": (event.get("detail") or {}).get("lockup_quote") or "",
+            "url": event.get("url") or ""})
+    return out
+
+
+def lockup_rows(events: list[dict], listed: dict[str, dt.date], ipos: list[dict] | None,
+                names: dict[str, str], universe: set[str], as_of: dt.date) -> list[dict]:
+    """Every lock-up near its end, an IPO's and an offering's together:
+    still ahead first, soonest first; then the ones just past, newest first."""
+    started, from_ipo = lockup_dates(listed or {}, ipos)
+    rows = (lockups(started, names, universe, as_of, priced=from_ipo)
+            + offering_lockups(events, names, universe, as_of))
+    ahead = sorted((r for r in rows if r["days_left"] >= 0), key=lambda row: row["effective"])
+    past = sorted((r for r in rows if r["days_left"] < 0), key=lambda row: row["effective"], reverse=True)
+    return ahead + past
 
 
 def lockups(listed: dict[str, dt.date], names: dict[str, str], universe: set[str],
@@ -489,8 +553,7 @@ def signals_by_symbol(events: list[dict], names: dict[str, str], universe: set[s
     only one."""
     first = (as_of - dt.timedelta(days=DAYS)).isoformat()
     rows = [_row(e, names, {}) for e in events if e["symbol"] in universe and e["filed"] >= first]
-    started, from_ipo = lockup_dates(listed or {}, ipos)
-    rows += lockups(started, names, universe, as_of, priced=from_ipo)
+    rows += lockup_rows(events, listed or {}, ipos, names, universe, as_of)
     return cross(rows, names, as_of,
                  {s: t for s, t in (insiders or {}).items() if s in universe},
                  [e for e in buybacks or [] if e["symbol"] in universe])[1]
@@ -544,8 +607,8 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
     first = (as_of - dt.timedelta(days=DAYS)).isoformat()
     rows = [(_row(e, names, caps or {}), e["group"]) for e in events
             if e["symbol"] in universe and e["filed"] >= first]
-    started, from_ipo = lockup_dates(listed or {}, ipos)
-    rows += [(row, "lockups") for row in lockups(started, names, universe, as_of, priced=from_ipo)]
+    rows += [(row, "lockups")
+             for row in lockup_rows(events, listed or {}, ipos, names, universe, as_of)]
     lined, signals = cross([row for row, _ in rows], names, as_of,
                            {s: t for s, t in (insiders or {}).items() if s in universe},
                            [e for e in buybacks or [] if e["symbol"] in universe])

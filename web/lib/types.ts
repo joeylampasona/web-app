@@ -1764,6 +1764,10 @@ export interface FilingEvent {
   form?: string | null;
   /** An offering: how it is sold, its gross size and that against market value. */
   how?: string | null; amount?: number | null; pct_cap?: number | null;
+  /** An offering whose filing states a lock-up: its length and the day it ends. */
+  lockup_days?: number | null; lockup_ends?: string | null;
+  /** A lock-up row: "offering" when it came with an offering and not an IPO. */
+  after?: string | null;
   /** A large holder: per cent of the class, as of `effective`. */
   percent?: number | null;
   /** A notice of sale made under a plan set in advance. */

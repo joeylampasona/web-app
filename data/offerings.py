@@ -103,6 +103,49 @@ _NO_PROCEEDS = re.compile(r"will\s+not\s+receive\s+any\s+(?:of\s+the\s+)?proceed
 _PRELIMINARY = re.compile(r"subject\s+to\s+completion", re.IGNORECASE)
 
 
+# ---- the lock-up that comes with a sale
+#
+# When a company sells stock through underwriters, it and its directors,
+# officers and often its large holders agree not to sell more for a stated
+# number of days, usually 30 to 180, counted from the prospectus. The term is
+# in the body of the document, not on the cover, in a sentence of a settled
+# shape. It is taken by rule and only when the sentence is plainly about a
+# restriction on selling: the same phrase, "N days from the date of this
+# prospectus supplement", is also how the underwriters' option to buy more
+# shares is described, and that one is not a lock-up.
+_LOCKUP_TERM = re.compile(
+    r"(?:period\s+of|for|until|ending|ends?|expir\w+)\s+(?:the\s+date\s+(?:that\s+is\s+)?)?"
+    r"(?:[a-z-]+\s+)?\(?(\d{2,3})\)?[\s-]*days?\s+"
+    r"(?:after|from|following)\s+the\s+date\s+of\s+(?:this|the)\s+(?:final\s+)?prospectus",
+    re.IGNORECASE)
+_LOCKUP_ABOUT = re.compile(
+    r"lock[- ]?up|not\s+to\s+(?:offer|sell|dispose|pledge|transfer)"
+    r"|(?:will|may)\s+not[^.]{0,120}\b(?:offer|sell|dispose|pledge|transfer)"
+    r"|agreed[^.]{0,160}\bnot\b[^.]{0,80}\b(?:offer|sell|dispose|pledge|transfer)", re.IGNORECASE)
+_NOT_A_LOCKUP = re.compile(
+    r"option\s+to\s+purchase|additional\s+shares|over-?allotment|exercis", re.IGNORECASE)
+LOCKUP_MIN_DAYS, LOCKUP_MAX_DAYS = 30, 365
+
+
+def lockup(text: str) -> dict | None:
+    """{"days", "quote"}: how long the sellers agreed not to sell more, and
+    the sentence that says so. The longest term stated, since a company and
+    its insiders are sometimes held for different lengths and the last
+    shares to come free are the ones a holder is waiting on. None when the
+    document states none in a form this can be sure of."""
+    best: tuple[int, str] | None = None
+    for sentence in filings._SENTENCE.split(" ".join((text or "").split())):
+        found = _LOCKUP_TERM.search(sentence)
+        if not found or not _LOCKUP_ABOUT.search(sentence) or _NOT_A_LOCKUP.search(sentence):
+            continue
+        days = max(int(m.group(1)) for m in _LOCKUP_TERM.finditer(sentence))
+        if not LOCKUP_MIN_DAYS <= days <= LOCKUP_MAX_DAYS:
+            continue
+        if best is None or days > best[0]:
+            best = (days, sentence[:400])
+    return {"days": best[0], "quote": best[1]} if best else None
+
+
 def cover(text: str) -> str:
     """The cover page: the start of the document, cut at a line's end."""
     head = (text or "")[:COVER_CHARS]
@@ -259,11 +302,22 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today, *,
                 detail = {k: kept[k] for k in ("security", "how", "seller", "preliminary",
                                                 "amount", "shares", "price")}
                 detail["form"] = filing["form"]
+                # A priced sale through underwriters, or holders selling
+                # through them: how long the sellers are held from selling
+                # more. Not a programme that sells over time, and not a
+                # launch, whose clock has not started.
+                held = (lockup(got[0]) if kept["how"] != "atm" and not kept["preliminary"]
+                        else None)
+                if held:
+                    detail["lockup_days"] = held["days"]
+                    detail["lockup_quote"] = held["quote"]
                 if filings._store_event(conn, filing, "offering", detail, kept["quote"], kept["read_by"]):
                     out["events"] += 1
                     if notice:
                         notice(f"offerings: {symbol} {kept['how']} {kept['security']}")
             filings.mark_read(conn, "offerings", filing["accession"])
+            # Its lock-up was looked for just now, in the same reading.
+            filings.mark_read(conn, LOCKUP_READER, filing["accession"])
             conn.commit()
         conn.commit()
         return out
@@ -272,4 +326,61 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today, *,
         out["status"] = "down"
         if notice:
             notice(f"offerings: {type(exc).__name__}: {str(exc)[:160]}; stopped there.")
+        return out
+
+
+LOCKUP_READER = "offering_lockups"
+
+
+def read_lockups(conn: sqlite3.Connection, today, *,
+                 budget_seconds: float = READ_BUDGET_SECONDS, notice=None,
+                 sleep=time.sleep, clock=time.monotonic,
+                 session: requests.Session | None = None) -> dict:
+    """Go back to the offerings kept before the lock-up was looked for, and
+    look for it. A filing is opened once for this and marked; a filing read
+    by `read_new` from now on is marked there and never reaches here.
+
+    Never raises. Returns {"filings", "opened", "found", "status"}.
+    """
+    out = {"filings": 0, "opened": 0, "found": 0, "status": "ok"}
+    try:
+        session = session or requests.Session()
+        agent = edgar._user_agent()
+        started = clock()
+        for filing in filings.unread(conn, LOCKUP_READER, FORMS, today):
+            row = conn.execute(
+                "SELECT rowid, detail FROM filing_events WHERE accession = ? AND kind = 'offering'",
+                (filing["accession"],)).fetchone()
+            try:
+                detail = json.loads(row["detail"] or "{}") if row else None
+            except ValueError:
+                detail = None
+            if (not isinstance(detail, dict) or detail.get("lockup_days")
+                    or detail.get("how") == "atm" or detail.get("preliminary")):
+                # Not an offering that was kept, or one with nothing to find.
+                filings.mark_read(conn, LOCKUP_READER, filing["accession"])
+                continue
+            if clock() - started > filings.budget(budget_seconds):
+                break
+            out["filings"] += 1
+            got = filings.filing_text(session, filing["cik"], filing, agent, sleep, exhibits=False)
+            if got is None:
+                continue                               # opened again tomorrow
+            out["opened"] += 1
+            held = lockup(got[0])
+            if held:
+                detail["lockup_days"] = held["days"]
+                detail["lockup_quote"] = held["quote"]
+                conn.execute("UPDATE filing_events SET detail = ? WHERE rowid = ?",
+                             (json.dumps(detail, separators=(",", ":")), row["rowid"]))
+                out["found"] += 1
+            filings.mark_read(conn, LOCKUP_READER, filing["accession"])
+            conn.commit()
+        conn.commit()
+        return out
+    except Exception as exc:                          # noqa: BLE001 - never the nightly
+        conn.rollback()
+        out["status"] = "down"
+        if notice:
+            notice(f"offering lock-ups: {type(exc).__name__}: {str(exc)[:160]}; stopped there.")
         return out

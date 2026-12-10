@@ -85,8 +85,9 @@ def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, s
                     "date": row["filed"], "url": row["url"] or "",
                     "mark": ("buyback", row["accession"], "")})
     told = _told_lockups(conn)
-    started, from_ipo = page.lockup_dates(listed, ipos)
-    for row in page.lockups(started, names, keep, today, priced=from_ipo):
+    # An IPO's lock-up and the one that came with an offering, alike.
+    filed = source.events(conn, keep, today, days=page.LOCKUP_MAX_TERM)
+    for row in page.lockup_rows(filed, listed, ipos, names, keep, today):
         key = f"{row['symbol']}:{row['effective']}"
         if 0 <= row["days_left"] <= LOCKUP_WITHIN and key not in told:
             out.append({"symbol": row["symbol"], "line": row["what"], "date": today.isoformat(),

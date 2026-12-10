@@ -401,6 +401,12 @@ def cmd_catalysts(args) -> int:
     sold = offerings_mod.read_new(conn, company_names, dt.date.today(), notice=say)
     print(f"  → Offerings: {sold['opened']:,} of {sold['filings']:,} prospectus supplements "
           f"opened, {sold['events']:,} sell stock ({sold['status']}).", flush=True)
+    # The lock-up that came with each, for the ones read before it was looked for.
+    locked = offerings_mod.read_lockups(conn, dt.date.today(), notice=say)
+    if locked["filings"] or locked["status"] != "ok":
+        print(f"  → Offering lock-ups: {locked['opened']:,} of {locked['filings']:,} earlier "
+              f"offerings reopened, {locked['found']:,} state a lock-up ({locked['status']}).",
+              flush=True)
     # Someone reporting more than 5% of a company.
     held = stakes_mod.read_new(conn, dt.date.today(), notice=say)
     print(f"  → Large holders: {held['opened']:,} of {held['filings']:,} schedules opened, "

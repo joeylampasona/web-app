@@ -47,9 +47,22 @@ def _event(symbol: str, kind: str, day: dt.date, title: str, details: str,
 
 
 def lockup_events(listed: dict[str, dt.date], ipos: list[dict] | None,
-                  universe: set[str], as_of: dt.date) -> list[dict]:
+                  universe: set[str], as_of: dt.date,
+                  filed: list[dict] | None = None) -> list[dict]:
     started, priced = filings_page.lockup_dates(listed, ipos)
     out = []
+    # The lock-up that came with an offering: the filing's own term, so it
+    # is drawn as a date and not a guess. Underwriters can still let holders
+    # out early, and the row says so.
+    for row in filings_page.offering_lockups(filed or [], {}, universe, as_of,
+                                             ahead=filings_page.LOCKUP_MAX_TERM):
+        if row["days_left"] < 0:
+            continue
+        day = dt.date.fromisoformat(row["effective"])
+        out.append(_event(
+            row["symbol"], LOCKUP, day, "The lock-up from its offering ends about now",
+            row["what"] + ". The underwriters can release holders sooner.", as_of,
+            confirmed="confirmed"))
     for symbol, first in started.items():
         if symbol not in universe or not first:
             continue
@@ -117,9 +130,11 @@ def expiry_events(announced: list[dict], symbol: str, as_of: dt.date) -> list[di
 def build(buyback_facts: dict[str, dict], buyback_blocks: dict[str, dict],
           reported: dict[str, list], next_reports: dict[str, Any],
           listed: dict[str, dt.date], ipos: list[dict] | None,
-          universe: set[str], as_of: dt.date) -> tuple[dict, dict[str, list[dict]]]:
-    """(the whole file, each stock's own dates)."""
-    events = lockup_events(listed, ipos, universe, as_of)
+          universe: set[str], as_of: dt.date,
+          filed: list[dict] | None = None) -> tuple[dict, dict[str, list[dict]]]:
+    """(the whole file, each stock's own dates). `filed` is the filing
+    events on file, for the lock-ups that came with offerings."""
+    events = lockup_events(listed, ipos, universe, as_of, filed)
     for symbol in sorted(universe):
         block = buyback_blocks.get(symbol)
         if not block:

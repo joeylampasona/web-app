@@ -65,6 +65,7 @@ export function FilingBadge({ kind }: { kind: string }) {
 /** The date line under a row. A lock-up and a cross-reference are not
  *  filings, so they do not say "filed". */
 function when(event: FilingEvent): string {
+  if (event.kind === "lockup" && event.after === "offering") return `Offering filed ${longDate(event.filed)}`;
   if (event.kind === "lockup") return `${event.priced ? "IPO priced" : "Began trading"} ${longDate(event.filed)}`;
   if (event.kind === "lined_up" || event.kind === "setup") return `Latest ${longDate(event.filed)}`;
   if (event.kind === "index_add" || event.kind === "index_remove") return `Seen in the list ${longDate(event.filed)}`;
@@ -110,6 +111,8 @@ function EventLines({ event }: { event: FilingEvent }) {
         {when(event)}
         {event.kind === "planned_sale" && event.planned ? <> · under a plan set in advance</> : null}
         {event.pct_cap != null ? <> · {event.pct_cap.toFixed(1)}% of its market value</> : null}
+        {event.lockup_days && event.lockup_ends
+          ? <> · sellers locked up {event.lockup_days} days, to about {longDate(event.lockup_ends)}</> : null}
         {event.effective ? <> · {effectiveLabel(event.kind)} {longDate(event.effective)}</> : null}
         {event.url && <> · <a href={event.url} target="_blank" rel="noopener noreferrer"
                                 style={{ textDecoration: "underline" }}>the filing</a></>}

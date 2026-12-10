@@ -1613,3 +1613,26 @@ whole files and show them whole.
 - The heads-up already existed and is unchanged: a starred stock's holder
   is emailed a week before a lock-up ends and five days before a window
   opens, and the Sunday letter and Discord post carry the week's.
+
+## The lock-up that comes with an offering (2026-12-10)
+
+- **Read from the filing, by rule.** When a company or its holders sell
+  through underwriters, the sellers agree not to sell more for a stated
+  number of days after the prospectus. The sentence has a settled shape and
+  is in the body of the document the offerings reader already opens, so no
+  model is asked. It is taken only when the sentence is plainly about a
+  restriction on selling: the same phrase also describes the underwriters'
+  option to buy more shares, which is not a lock-up and is excluded by name.
+- **The longest term stated**, 30 to 365 days. A company and its insiders
+  are sometimes held for different lengths, and the last shares to come
+  free are the ones a holder is waiting on.
+- **Not for a programme that sells over time, and not for a launch**, whose
+  clock has not started. A sale filed twice a few days apart is one lock-up.
+- **It goes where the IPO lock-ups go**: the Lock-ups list, the calendar and
+  a stock's roadmap, the cross-reference, the Sunday letter and the email a
+  week before. Unlike an IPO's it is the filing's own term, so it is drawn
+  as a date and not an estimate, with a note that underwriters can release
+  holders early.
+- Offerings kept before this was looked for are reopened once for it.
+- Unproven on real filings until a nightly: SEC documents cannot be fetched
+  from the build machine, so the rule was written against the usual wordings.
