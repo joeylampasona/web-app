@@ -72,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     p_buy = sub.add_parser("buybacks",
                            help="buybacks announced and not yet sent to Discord")
     p_buy.add_argument("--send", action="store_true", help="post it to Discord")
+    sub.add_parser("newscheck",
+                   help="headlines that say something no filing reader has, by hand")
     sub.add_parser("dividends",
                    help="refresh each company's latest regular dividend, and new listings' dates")
     p_brief = sub.add_parser("briefing",

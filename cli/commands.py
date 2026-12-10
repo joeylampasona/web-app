@@ -422,6 +422,12 @@ def cmd_catalysts(args) -> int:
     buybacks_mod.record(conn, market.as_of, got)
     print(f"  → Buybacks: {got['filings']:,} 8-Ks opened, {got['mentions']:,} mention one, "
           f"{got['events']:,} newly announced.", flush=True)
+    # The headlines as a second witness: what they say happened that no
+    # reader has. For operations; nothing here is published.
+    from data import newscheck as newscheck_mod
+    followed = set(market.universe)
+    newscheck_mod.run(conn, {s: n for s, n in company_names.items() if s in followed},
+                      dt.date.today(), session=market.as_of, notice=say)
 
     from catalysts import forecast as forecastmod
     asked_forecasts, kept_forecasts = forecastmod.fetch(
@@ -1367,6 +1373,17 @@ def cmd_edition(args) -> int:
         meta, edition, behind=int(getattr(args, "behind", 0) or 0),
         picture=picture or not send)
     ops = discord.ops_lines(meta)
+    # What the headlines said that no filing reader has, kept by the catalysts
+    # step in the database and nowhere in the published tree. Its own message,
+    # and only to a room that is operations' own.
+    from data import newscheck
+    check_conn, unanswered = None, None
+    try:
+        check_conn = _conn()
+        unanswered = newscheck.latest(check_conn, meta["as_of"])
+    except Exception as exc:                      # noqa: BLE001 - never the edition
+        print(f"  headline check not read: {type(exc).__name__}: {str(exc)[:120]}")
+    check_lines = newscheck.lines(unanswered)
 
     _banner(f"Discord — the edition for {meta['as_of']}")
     print(content)
@@ -1374,6 +1391,8 @@ def cmd_edition(args) -> int:
         print(f"  [card] {embed['title']}  {embed.get('image', {}).get('url', 'no picture')}")
     if ops:
         print("\n".join(ops))
+    if check_lines:
+        print("\n".join(check_lines))
     if not send:
         _edition_extras(out, meta, send=False)
         return 0
@@ -1387,6 +1406,13 @@ def cmd_edition(args) -> int:
         return 1
     if ops and not together:
         discord.post("ops", f"**{meta['as_of']}**\n" + "\n".join(ops))
+    if check_lines and not together:
+        try:
+            if discord.post("ops", f"**{meta['as_of']}**\n" + "\n".join(check_lines)):
+                # Told once: these are not listed again for a month.
+                newscheck.told(check_conn, unanswered["new"], dt.date.today())
+        except Exception as exc:                  # noqa: BLE001 - never the edition
+            print(f"  headline check not sent: {type(exc).__name__}: {str(exc)[:120]}")
     print("\nSent to Discord.")
     _edition_extras(out, meta, send=True)
     return 0
@@ -2271,6 +2297,25 @@ def cmd_filings(args) -> int:
             print(f"  posted to {room}")
         else:
             print("  no webhook set; not posted")
+    return 0
+
+
+def cmd_newscheck(args) -> int:
+    """The headline check by hand: everything unanswered in the window, with
+    nothing remembered and nothing sent."""
+    from data import newscheck
+    from data.market import load
+    conn = _conn()
+    market = load(conn)
+    followed = set(market.universe)
+    names = {s: r.name for s, r in market.refs.items() if s in followed}
+    found = newscheck.find(conn, names, dt.date.today())
+    _banner(f"Headline check — {found['headlines']:,} headlines, {found['stated']:,} state "
+            f"something a reader looks for, {found['answered']:,} on file")
+    for item in found["open"]:
+        print(f"  {newscheck.line(item)}")
+    if not found["open"]:
+        print("  Nothing unanswered.")
     return 0
 
 

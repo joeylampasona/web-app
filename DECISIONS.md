@@ -1675,3 +1675,22 @@ whole files and show them whole.
   named outright ("the 90-day lock-up period") counts on its own. Offerings
   kept without a term are reopened as far back as one could still be
   running, on any night, not only on a catch-up.
+- **The headlines are a second witness, for operations only.** The filing
+  readers work by rule, and a rule that is wrong is silent: the night
+  Micron announced a buyback and nothing appeared, nothing said so. The
+  headline feed is already fetched with tickers on it, so each night the
+  headlines that plainly state something a reader looks for (a buyback, a
+  stock offering, a chief executive or finance chief changing, a company
+  agreeing to be bought, a dividend cut, a red flag, a move into the S&P
+  500) are set against what the readers have for that company. One with
+  nothing beside it goes to the operations room once, with what the
+  filings log had around then, which says where it was lost: no filing, or
+  a filing opened and read as nothing. Two rules keep it honest. A
+  headline counts for a company only when it names that company before
+  the thing it says, because an article is tagged with the underwriter,
+  the buyer and three peers as well. And it waits two days, so a filing
+  that is merely not in yet is not called missed. Nothing from it is
+  published or sent to a subscriber: a headline is somebody else's
+  sentence and the reader that found nothing may be right. It is marked
+  as told only when the message has gone, so a rerun that posts nothing
+  uses nothing up. `python -m cli newscheck` shows the whole list by hand.
