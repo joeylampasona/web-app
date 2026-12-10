@@ -387,7 +387,10 @@ check("and after it has lapsed",
       (marketdesk.token_warning(expires, dt.datetime(2027, 3, 7, tzinfo=UTC)) or "")
       .startswith("The Market Desk token expired on Mar 5"), True)
 check("no header, no warning", marketdesk.token_warning(None), None)
-store.set_kv(conn, marketdesk.TOKEN_EXPIRY_KEY, "2026-12-10 00:00:00 UTC")
+# Five days from whenever this runs: a fixed date here passed, and the test
+# began reading "expired" where it was written to read "expires".
+store.set_kv(conn, marketdesk.TOKEN_EXPIRY_KEY,
+             (dt.datetime.now(UTC) + dt.timedelta(days=5)).strftime("%Y-%m-%d %H:%M:%S UTC"))
 desk_row = next(r for r in health.report(conn, dt.date(2026, 12, 4),
                                          {"as_of": "2026-12-04", "stage_status": {}})
                 if r["key"] == "desk")

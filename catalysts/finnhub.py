@@ -219,3 +219,139 @@ def merged(yahoo: dict | None, finnhub: dict | None) -> dict | None:
         "revenue_estimate": finnhub.get("revenue_estimate"),
         "revenue_surprise_pct": finnhub.get("revenue_surprise_pct"),
     }
+
+
+# ------------------------------------------------- the dates, market-wide
+#
+# Yahoo gives a company's report dates one request a company, and stops
+# answering well before two thousand of them. This calendar gives every
+# company reporting in a span of days in one request, so a quarter ahead is
+# a dozen requests and the nightly needs Yahoo only for what is not here.
+
+#: How many days one request covers. The calendar caps what it returns, and a
+#: week in the middle of earnings season is already about a thousand rows.
+SPAN_DAYS = 7
+#: A quarter's report by another source this close to the calendar's date is
+#: the same report with a different guess at the day.
+SAME_REPORT_DAYS = 45
+#: Seconds between requests: a dozen of them, well inside sixty a minute.
+PAUSE = 1.1
+
+
+def parse_range(payload: dict, start: dt.date, end: dt.date, today: dt.date
+                ) -> dict[str, list[dict]]:
+    """The calendar's rows from `start` to `end`, by ticker:
+    [{date, reported, eps, estimate}]. Pure, so it can be tested.
+
+    `reported` is a figure actually in the row for a day that has come. A
+    date ahead is the calendar's expectation, and is called nothing more.
+    """
+    out: dict[str, list[dict]] = {}
+    for row in (payload or {}).get("earningsCalendar") or []:
+        symbol = str(row.get("symbol") or "").upper()
+        try:
+            day = dt.date.fromisoformat(str(row.get("date") or ""))
+        except ValueError:
+            continue
+        if not symbol or not start <= day <= end:
+            continue
+        eps = _number(row.get("epsActual"))
+        out.setdefault(symbol, []).append({
+            "date": day, "reported": eps is not None and day <= today,
+            "eps": eps if day <= today else None,
+            "estimate": _number(row.get("epsEstimate")),
+        })
+    return out
+
+
+def dates_between(start: dt.date, end: dt.date, today: dt.date, *, sleep=None,
+                  notice=None) -> tuple[dict[str, list[dict]], dict]:
+    """Every report the calendar has from `start` to `end`, a week a request.
+
+    ({symbol: rows}, {requests, answered, rows, status}). Empty without a key.
+    The first refusal ends it and the status says so: what came before is
+    kept, and the caller asks Yahoo about the rest as it always did.
+    """
+    import time                                    # noqa: PLC0415
+    sleep = sleep or time.sleep
+    found: dict[str, list[dict]] = {}
+    tally = {"requests": 0, "answered": 0, "rows": 0, "status": "ok"}
+    token = key()
+    if not token:
+        tally["status"] = "no key"
+        return found, tally
+    cursor = start
+    while cursor <= end:
+        last = min(cursor + dt.timedelta(days=SPAN_DAYS - 1), end)
+        tally["requests"] += 1
+        try:
+            response = requests.get(
+                URL, params={"from": cursor.isoformat(), "to": last.isoformat()},
+                headers={"X-Finnhub-Token": token, "User-Agent": AGENT}, timeout=TIMEOUT)
+            if response.status_code != 200:
+                OUTCOMES[f"http_{response.status_code}"] += 1
+                tally["status"] = f"stopped at {cursor.isoformat()}: HTTP {response.status_code}"
+                break
+            rows = parse_range(response.json(), cursor, last, today)
+        except (requests.RequestException, ValueError) as exc:
+            OUTCOMES["error"] += 1
+            tally["status"] = f"stopped at {cursor.isoformat()}: {type(exc).__name__}"
+            break
+        OUTCOMES["ok"] += 1
+        tally["answered"] += 1
+        for symbol, got in rows.items():
+            found.setdefault(symbol, []).extend(got)
+            tally["rows"] += len(got)
+        cursor = last + dt.timedelta(days=1)
+        if cursor <= end:
+            sleep(PAUSE)
+    if notice:
+        notice(f"earnings: Finnhub's calendar answered {tally['answered']} of "
+               f"{tally['requests']} requests with {tally['rows']:,} report dates "
+               f"({tally['status']}).")
+    return found, tally
+
+
+def keep_dates(conn, found: dict[str, list[dict]], symbols, today: dt.date) -> dict[str, list]:
+    """Write the calendar's dates for the companies followed, and return them
+    as the events the rest of the calendar is built from.
+
+    A date ahead replaces any other unreported date for the same report: the
+    table can hold Yahoo's older guess at the day beside this one, and the
+    page would then show the company reporting twice. Dates that carry a
+    reported figure are never touched.
+    """
+    from catalysts import yf as yfmod               # noqa: PLC0415
+    from data.types import EarningsEvent            # noqa: PLC0415
+    wanted = {s.upper() for s in symbols}
+    events: dict[str, list] = {}
+    for symbol, rows in found.items():
+        if symbol not in wanted:
+            continue
+        for row in rows:
+            # A day gone by with no figure in the calendar yet says nothing:
+            # written, it would mark a report Yahoo already gave as unreported.
+            if row["date"] < today and not row["reported"]:
+                continue
+            events.setdefault(symbol, []).append(EarningsEvent(
+                symbol, row["date"], "confirmed" if row["reported"] else "tentative",
+                eps=row["eps"], estimate=row["estimate"]))
+            if row["date"] >= today:
+                conn.execute(
+                    "DELETE FROM earnings_dates WHERE symbol = ? AND date <> ? AND date >= ?"
+                    " AND eps IS NULL AND confirmed <> 'confirmed'"
+                    " AND ABS(julianday(date) - julianday(?)) <= ?",
+                    (symbol, row["date"].isoformat(), today.isoformat(),
+                     row["date"].isoformat(), SAME_REPORT_DAYS))
+    yfmod.store_dates(conn, events)
+    return events
+
+
+def without_history(conn, symbols, today: dt.date) -> list[str]:
+    """The companies with no report on file from before this month. Their
+    past quarters -- what the earnings moves, the anchored VWAP and the EPS
+    record are measured from -- are Yahoo's to give, once."""
+    floor = (today - dt.timedelta(days=30)).isoformat()
+    have = {r[0] for r in conn.execute(
+        "SELECT DISTINCT symbol FROM earnings_dates WHERE date < ?", (floor,))}
+    return [s for s in symbols if s.upper() not in have]

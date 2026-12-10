@@ -176,6 +176,12 @@ _HOUR_NOTE = {
 }
 
 
+#: Companies asked of Yahoo in one night for past reports they have none of.
+#: A new listing has none to give and is asked again; the cap keeps that from
+#: becoming the old load by another name.
+_BACKFILL_A_NIGHT = 120
+
+
 def build(market: Market, symbols: Sequence[str],
           adapter: DataAdapter | None = None,
           desk_earnings: dict[str, tuple[dt.date, str]] | None = None,
@@ -192,14 +198,33 @@ def build(market: Market, symbols: Sequence[str],
     # arrives is kept. A throttled night then costs the names it missed rather
     # than every name, which is what used to happen — 62% of pages published an
     # empty roadmap for companies that certainly report inside the window.
-    from catalysts import yf as yfmod
+    #
+    # Finnhub's calendar goes first where there is a key (2026-12): a quarter
+    # ahead for the whole market in about a dozen requests. Whatever it dates
+    # is marked fresh, so Yahoo is asked only about the companies it did not
+    # cover, and, once each, about companies with no past reports on file.
+    from catalysts import finnhub, yf as yfmod
     ask_for = list(symbols)
     if conn is not None:
+        backfill: list[str] = []
         try:
-            ask_for = yfmod.stale_symbols(conn, symbols)
+            if finnhub.enabled() and adapter.name != "synthetic":
+                found, _ = finnhub.dates_between(as_of - dt.timedelta(days=10), horizon,
+                                                 as_of, notice=notice)
+                kept = finnhub.keep_dates(conn, found, symbols, as_of)
+                if kept:
+                    backfill = finnhub.without_history(conn, symbols, as_of)[:_BACKFILL_A_NIGHT]
+                if notice:
+                    notice(f"earnings: Finnhub dated {len(kept):,} of {len(symbols):,} "
+                           f"followed companies.")
+        except Exception as exc:                  # noqa: BLE001
+            log.warning("finnhub earnings calendar unusable, Yahoo alone tonight: %s", exc)
+        try:
+            ask_for = sorted(set(yfmod.stale_symbols(conn, symbols)) | set(backfill))
             if notice:
                 notice(f"earnings: {len(symbols) - len(ask_for):,} names already "
-                       f"have a recent date, asking about {len(ask_for):,}.")
+                       f"have a recent date, asking Yahoo about {len(ask_for):,}"
+                       + (f" ({len(backfill):,} for their past reports)." if backfill else "."))
         except Exception as exc:                  # noqa: BLE001
             log.warning("earnings cache unreadable, asking about everything: %s", exc)
 

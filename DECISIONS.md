@@ -1554,3 +1554,22 @@ whole files and show them whole.
   Tiles are two to a row and nothing is set four across; most of it is read
   on a phone and a mail client cannot be asked its width. The Sunday
   Discord post lists the same other dates under the week's earnings.
+
+## Earnings dates from Finnhub's calendar first (2026-12-10)
+
+- **Why.** Yahoo gives a company's report dates one request a company and
+  stops answering before two thousand are through. Finnhub's calendar gives
+  everyone reporting in a week in one request, on the free key already held,
+  so a quarter ahead is about a dozen requests.
+- **Precedence.** Finnhub goes first and what it dates is marked fresh, so
+  Yahoo is asked only about companies Finnhub did not cover. A date ahead
+  from Finnhub replaces another unreported date within 45 days of it: the
+  same report by a different guess, which the page would otherwise show
+  twice. A row with a reported figure is never removed or downgraded.
+- **What Yahoo still does.** A company's past quarters, which the earnings
+  moves, the anchored VWAP and the EPS record are measured from, once for
+  each company that has none on file, capped at 120 a night. And the
+  forecasts and rating changes, which Finnhub's free plan does not carry.
+- **A date ahead is "tentative"** whichever source gave it. Only a day that
+  has come with a figure in the row is a report.
+- Without the key, or on a refusal, the night falls back to Yahoo as before.

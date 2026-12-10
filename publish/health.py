@@ -37,7 +37,7 @@ OPTIONS_READS_MAY_LAG = 2
 SOURCES = (
     ("prices", "Prices", "Polygon"),
     ("options", "Option chains", "Cboe, then OCC with Yahoo"),
-    ("earnings_dates", "Earnings dates", "Yahoo"),
+    ("earnings_dates", "Earnings dates", "Finnhub, then Yahoo"),
     ("forecasts", "Analyst forecasts", "Yahoo"),
     ("rating_changes", "Analyst rating changes", "Yahoo"),
     ("filings", "Company filings", "SEC"),
