@@ -1636,3 +1636,23 @@ whole files and show them whole.
 - Offerings kept before this was looked for are reopened once for it.
 - Unproven on real filings until a nightly: SEC documents cannot be fetched
   from the build machine, so the rule was written against the usual wordings.
+
+## What the first full night got wrong (2026-12-10)
+
+- **A filing that recounts a change since reversed is not that change.**
+  Nvidia's pay filing says its chief executive resigned in November and was
+  then reinstated. The reader quoted it correctly and the site said he was
+  leaving. A filing is now set aside whole, for its officer changes, when
+  it speaks of a reinstatement or has one person both leaving and arriving.
+  The page, the room and the watchlist email all use the same rule.
+- **A pinned stock is not at a level.** A stock being bought out trades in a
+  band a few cents wide and led the list with a level "tested 27 times".
+  Under 1% a day of ordinary range, it is left off the board.
+- **Yahoo's record of rating changes was four weeks behind** for the largest
+  companies on the first night, so the fortnight's lists were empty with
+  6,581 actions on file. The page now says how new the newest action is.
+  The reader works; the source is late, and a list of the day's changes
+  needs a source that is not.
+- **The offering lock-up rule found one term in nine.** It logs the sentence
+  it could not read, so the wording can be learnt from real filings, and
+  the mark it leaves is numbered so those are looked at again when it has.

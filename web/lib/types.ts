@@ -1249,6 +1249,8 @@ export interface BoardFile {
   gated?: boolean; free_rows?: number;
   days?: number;
   asked?: { companies?: number; last?: string | null };
+  /** The newest analyst action on file, for the analysts page. */
+  latest?: string | null;
 }
 
 export interface MarketContextFile {

@@ -26,6 +26,9 @@ import datetime as dt
 from typing import Iterable
 
 LISTS = ("support", "resistance", "gaps", "rs_lead", "earnings")
+#: An ordinary day's range, as a share of the price, under which a stock is
+#: pinned and its levels are noise.
+PINNED_ATR_PCT = 1.0
 # What a row is built from; the writer keeps only these of each stock's page.
 READS = ("symbol", "name", "industry", "bars", "rs_rating", "market_cap", "levels",
          "rs_line_read", "earnings_gap")
@@ -84,7 +87,12 @@ def build(payloads: Iterable[dict], as_of: dt.date) -> dict:
     for payload in payloads:
         base = None
         levels = payload.get("levels") or {}
-        for touch in levels.get("tonight") or []:
+        # A stock that barely moves is always "at a level": one being bought
+        # out trades in a band a few cents wide, every pivot in it clusters,
+        # and the first real night led the list with a level "tested 27
+        # times". Under PINNED_ATR_PCT a day it is pinned, not testing.
+        pinned = (levels.get("atr_pct") or 0) < PINNED_ATR_PCT
+        for touch in ([] if pinned else levels.get("tonight") or []):
             base = base or _base(payload)
             lists[touch["kind"]].append(dict(
                 base, level=touch["price"], touches=touch["touches"],

@@ -96,6 +96,9 @@ def build(actions: Iterable[dict], names: dict[str, str], universe: set[str],
                         "total": len(found), "rows": found}
                   for key, found in lists.items()},
         "asked": asked or {},
+        # The newest action on file for any company followed. Yahoo's record
+        # can run weeks behind, and a page of empty lists should say why.
+        "latest": max(row["day"] for row in rows),
         "copy": COPY,
     }
     return page, by_symbol

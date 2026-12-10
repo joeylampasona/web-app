@@ -4,6 +4,7 @@ import { DataBanner, NoData } from "@/components/DataBanner";
 import { ViewSwitch } from "@/components/ViewSwitch";
 import { SITE_NAME } from "@/lib/copy";
 import { getAnalysts, getMeta, hasData } from "@/lib/data";
+import { longDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: `Analyst rating changes — ${SITE_NAME}`,
@@ -36,6 +37,13 @@ export default function AnalystsPage() {
       ) : (
         <>
           <p className="muted footnote" style={{ maxWidth: "74ch" }}>{file.copy.header}</p>
+          {file.latest && (
+            <p className="caption dim" style={{ maxWidth: "74ch" }}>
+              The newest action in Yahoo&rsquo;s record for the companies followed is from{" "}
+              {longDate(file.latest)}. When that is more than a few days back, the record
+              itself is behind and the lists below are short because of it.
+            </p>
+          )}
           <Board file={file} path="market/analysts.json" first="upgrades"
                  what="Every upgrade, downgrade, new coverage and target change of the fortnight," />
           <p className="caption dim" style={{ marginTop: "var(--pad-lg)", maxWidth: "88ch" }}>{file.copy.footer}</p>

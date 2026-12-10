@@ -119,6 +119,7 @@ check("each action lands in its list",
 row = built["lists"]["upgrades"]["rows"][0]
 check("the target against the close, and how far it moved",
       (row["target_vs_close_pct"], row["target_move_pct"], row["name"]), (16.7, 42.9, "Micron"))
+check("the page says how new the newest action on file is", built["latest"], "2026-12-08")
 check("a small target move with no rating change is not listed",
       [r for r in built["lists"]["targets"]["rows"] if r["firm"] == "Wedbush"], [])
 check("the stock's own block has all of its actions", len(blocks["MU"]), 5)

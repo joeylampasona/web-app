@@ -119,6 +119,41 @@ check("the Announced list is the recent one",
 check("the company's own page has the programme from two years back too",
       [a["filed"] for a in stock["MU"]["announced"]], ["2026-12-09", "2024-11-20"])
 
+# ---------------------------------------------- a story already over
+import json  # noqa: E402
+
+
+def officer(accession, symbol, key, person, quote, role="CEO"):
+    conn.execute("INSERT INTO filing_events(accession, kind, symbol, filed, accepted, detail, quote, url, read_by)"
+                 " VALUES (?, ?, ?, '2026-12-09', '2026-12-09T16:05:00', ?, ?, 'u', 'model')",
+                 (accession, key, symbol, json.dumps({"role": role, "person": person}), quote))
+
+
+# The filing the first real night misread: a pay filing recounting November.
+officer("nv", "NVDA", "departure", "Jen-Hsun Huang",
+        "Jen-Hsun Huang, the Company's President and Chief Executive Officer, resigned on November 11, 2026.")
+officer("nv", "NVDA", "appointment:1", "Colette M. Kress",
+        "during her tenure as the Company's Interim Chief Executive Officer in November 2026")
+officer("nv", "NVDA", "appointment:2", "Jen-Hsun Huang",
+        "After Mr. Huang's reinstatement as the Company's President and Chief Executive Officer, the Committee determined", "President")
+# An ordinary handover: one out, another in.
+officer("co", "CORT", "departure", "Atabak Mokari", "Mr. Mokari will step down as Chief Financial Officer.", "CFO")
+officer("co", "CORT", "appointment", "Joshua M. Murray", "The Board appointed Mr. Murray as Chief Financial Officer.", "CFO")
+# The same person out and back in one filing, with no such word used.
+officer("bk", "BACK", "departure", "Pat Lee", "Pat Lee stepped down as Chief Executive Officer on October 1.")
+officer("bk", "BACK", "appointment", "pat  lee", "The Board has appointed Pat Lee as Chief Executive Officer.")
+check("a filing that recounts a change since reversed is set aside, and a handover is not",
+      filings.undone(conn), {"nv", "bk"})
+names = {"NVDA", "CORT", "BACK", "AAA"}
+check("so the page says nothing of a chief executive leaving who has not",
+      sorted({e["symbol"] for e in filings.events(conn, names, TODAY) if e["group"] == "executives"}), ["CORT"])
+check("nor does the room hear it",
+      sorted({e["symbol"] for e in filings.unposted(conn, TODAY) if e["kind"] in ("departure", "appointment")}),
+      ["CORT"])
+check("nor anyone who starred the stock",
+      sorted({e["symbol"] for e in filings.unalerted(conn, TODAY) if e["kind"] in ("departure", "appointment")}),
+      ["CORT"])
+
 print()
 if FAILED:
     print(f"{len(FAILED)} failed: {', '.join(FAILED)}")

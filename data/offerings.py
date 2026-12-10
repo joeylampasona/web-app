@@ -146,6 +146,16 @@ def lockup(text: str) -> dict | None:
     return {"days": best[0], "quote": best[1]} if best else None
 
 
+def lockup_miss(text: str) -> str:
+    """For the log, when no term was read: the first sentence that speaks of
+    a lock-up and of days, so a wording the rule does not know can be seen
+    and learnt. Empty when the document has none."""
+    for sentence in filings._SENTENCE.split(" ".join((text or "").split())):
+        if re.search(r"lock[- ]?up", sentence, re.IGNORECASE) and re.search(r"\bdays?\b", sentence):
+            return sentence[:320]
+    return ""
+
+
 def cover(text: str) -> str:
     """The cover page: the start of the document, cut at a line's end."""
     head = (text or "")[:COVER_CHARS]
@@ -311,6 +321,8 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today, *,
                 if held:
                     detail["lockup_days"] = held["days"]
                     detail["lockup_quote"] = held["quote"]
+                elif notice and kept["how"] != "atm" and not kept["preliminary"]:
+                    notice(f"offerings: {symbol} no lock-up read: {lockup_miss(got[0]) or 'no such sentence'}")
                 if filings._store_event(conn, filing, "offering", detail, kept["quote"], kept["read_by"]):
                     out["events"] += 1
                     if notice:
@@ -329,7 +341,10 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today, *,
         return out
 
 
-LOCKUP_READER = "offering_lockups"
+#: The mark a filing gets once its lock-up has been looked for. The number
+#: goes up when the rule learns a wording, so the ones it missed are looked
+#: at again with the new rule and the rest are not.
+LOCKUP_READER = "offering_lockups_2"
 
 
 def read_lockups(conn: sqlite3.Connection, today, *,
@@ -374,6 +389,9 @@ def read_lockups(conn: sqlite3.Connection, today, *,
                 conn.execute("UPDATE filing_events SET detail = ? WHERE rowid = ?",
                              (json.dumps(detail, separators=(",", ":")), row["rowid"]))
                 out["found"] += 1
+            elif notice and out["opened"] <= 40:
+                notice(f"offering lock-ups: {filing['symbol']} none read: "
+                       f"{lockup_miss(got[0]) or 'no such sentence'}")
             filings.mark_read(conn, LOCKUP_READER, filing["accession"])
             conn.commit()
         conn.commit()

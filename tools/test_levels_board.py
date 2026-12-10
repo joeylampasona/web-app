@@ -263,6 +263,11 @@ check("a row carries the close, the day's change and the level",
 check("every list says what it is",
       all(entry["title"] and entry["note"] for entry in built["lists"].values()), True)
 
+still = touch("support", 101.0, 27)
+still["atr_pct"] = 0.6
+check("a stock that barely moves is pinned, not at a level",
+      board.build([page("PIN", 5e9, levels=still)], dt.date(2026, 12, 9))["lists"]["support"]["total"], 0)
+
 many = [page(f"S{i:02d}", 1e9 + i, levels=touch("support", 101.0, 3)) for i in range(12)]
 public, whole = gated.split_board(board.build(many, dt.date(2026, 12, 9)))
 check("the public file keeps the count and a first few rows",

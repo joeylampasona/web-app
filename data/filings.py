@@ -735,17 +735,57 @@ def sound(kind: str, detail: dict, quote: str) -> bool:
     return True
 
 
+_REINSTATED = re.compile(r"\breinstat", re.IGNORECASE)
+_OFFICER_KINDS = ("departure", "appointment")
+
+
+def undone(conn: sqlite3.Connection) -> set[str]:
+    """The filings whose officer changes are a story already over.
+
+    An 8-K can recount a change that has since been reversed: the first real
+    night read Nvidia's pay filing, which says its chief executive resigned
+    in November and was then reinstated, as the chief executive leaving. The
+    sentence was the filing's own and the reading of it was right; what it
+    said about today was wrong. So a filing is set aside whole, for its
+    officer changes, when it speaks of a reinstatement, or when it has the
+    same person both leaving and arriving. A person who really leaves and
+    really returns will have been reported at the time, by the filings that
+    said so then.
+    """
+    by_filing: dict[str, list] = {}
+    for row in conn.execute("SELECT accession, kind, detail, quote FROM filing_events"):
+        kind = base_kind(row["kind"])
+        if kind not in _OFFICER_KINDS:
+            continue
+        try:
+            person = str((json.loads(row["detail"] or "{}") or {}).get("person") or "")
+        except ValueError:
+            person = ""
+        by_filing.setdefault(row["accession"], []).append(
+            (kind, " ".join(person.lower().split()), row["quote"] or ""))
+    out = set()
+    for accession, found in by_filing.items():
+        left = {person for kind, person, _ in found if kind == "departure" and person}
+        came = {person for kind, person, _ in found if kind == "appointment" and person}
+        if left & came or any(_REINSTATED.search(quote) for _, _, quote in found):
+            out.add(accession)
+    return out
+
+
 def events(conn: sqlite3.Connection, universe: Iterable[str], today: dt.date,
            days: int = 120) -> list[dict]:
     """Events from the last `days` for names in the universe, newest first."""
     keep = {s.upper() for s in universe}
     first = (today - dt.timedelta(days=days)).isoformat()
+    over = undone(conn)
     out = []
     for row in conn.execute(
             "SELECT * FROM filing_events WHERE filed >= ? ORDER BY filed DESC, accepted DESC",
             (first,)):
         kind = base_kind(row["kind"])
         if row["symbol"] not in keep or kind not in GROUPS:
+            continue
+        if kind in _OFFICER_KINDS and row["accession"] in over:
             continue
         try:
             detail = json.loads(row["detail"] or "{}")
@@ -763,6 +803,7 @@ def events(conn: sqlite3.Connection, universe: Iterable[str], today: dt.date,
 def unposted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS) -> list[dict]:
     """Events not yet sent to the room, oldest first."""
     first = (today - dt.timedelta(days=days)).isoformat()
+    over = undone(conn)
     out = []
     for row in conn.execute(
             "SELECT * FROM filing_events WHERE posted_at IS NULL AND filed >= ?"
@@ -773,6 +814,8 @@ def unposted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS
         except ValueError:
             item["detail"] = {}
         item["key"], item["kind"] = row["kind"], base_kind(row["kind"])
+        if item["kind"] in _OFFICER_KINDS and row["accession"] in over:
+            continue
         if sound(item["kind"], item["detail"], row["quote"] or ""):
             out.append(item)
     return out
@@ -781,6 +824,7 @@ def unposted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS
 def unalerted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS) -> list[dict]:
     """Events nobody who starred the stock has been emailed about, oldest first."""
     first = (today - dt.timedelta(days=days)).isoformat()
+    over = undone(conn)
     out = []
     for row in conn.execute(
             "SELECT * FROM filing_events WHERE emailed_at IS NULL AND filed >= ?"
@@ -791,6 +835,8 @@ def unalerted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAY
         except ValueError:
             item["detail"] = {}
         item["key"], item["kind"] = row["kind"], base_kind(row["kind"])
+        if item["kind"] in _OFFICER_KINDS and row["accession"] in over:
+            continue
         if sound(item["kind"], item["detail"], row["quote"] or ""):
             out.append(item)
     return out
