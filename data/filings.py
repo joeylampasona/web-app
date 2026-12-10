@@ -50,6 +50,43 @@ LOOKBACK_DAYS = 5
 SWEEP_BUDGET_SECONDS = 600
 READ_BUDGET_SECONDS = 240
 
+# ---- catching up
+#
+# A night reads the last few days. A catch-up run reads further back, once,
+# so the lists and each stock's history do not start empty on the day a
+# reader was written: FILINGS_BACKFILL_DAYS says how far, and is set only on
+# a run started by hand. Every reader marks what it has read, so a catch-up
+# that runs out of time is finished by the next one, and nothing is read
+# twice. Posting and emailing look only at the last few days whatever this
+# says (unposted, unalerted), so a catch-up tells nobody anything.
+BACKFILL_MAX_DAYS = 400
+#: A catch-up stops asking this long after it began, whatever is left: the
+#: job has a limit, and a job killed at it saves nothing.
+BACKFILL_MINUTES = 250
+_STARTED = time.time()
+
+
+def window() -> int:
+    """How many days back a filing is logged and read on this run."""
+    try:
+        asked = int(os.environ.get("FILINGS_BACKFILL_DAYS") or 0)
+    except ValueError:
+        asked = 0
+    return max(LOOKBACK_DAYS, min(asked, BACKFILL_MAX_DAYS))
+
+
+def catching_up() -> bool:
+    return window() > LOOKBACK_DAYS
+
+
+def budget(seconds: float, catch_up: float = 6.0) -> float:
+    """The seconds a reader may spend: its own on a night, `catch_up` times
+    that on a catch-up run, and never past the run's own deadline."""
+    if not catching_up():
+        return seconds
+    left = _STARTED + BACKFILL_MINUTES * 60 - time.time()
+    return max(0.0, min(seconds * catch_up, left))
+
 #: The forms the readers work from. Logged whether or not tonight's code has a
 #: reader for each: a filing not logged the week it was filed is not seen again.
 FORMS = frozenset({
@@ -69,9 +106,10 @@ MAX_DOCUMENT_BYTES = 3_000_000
 # ------------------------------------------------------------------ the sweep
 
 
-def listed(recent: dict, today: dt.date, days: int = LOOKBACK_DAYS) -> list[dict]:
+def listed(recent: dict, today: dt.date, days: int | None = None) -> list[dict]:
     """The filings in a company's recent list that a reader could want and
     that were filed in the last `days`, newest first."""
+    days = window() if days is None else days
     out = []
     forms = recent.get("form") or []
 
@@ -124,7 +162,10 @@ def _sweep(conn, symbols, today, out, budget_seconds, notice, sleep, clock, sess
         "SELECT symbol, checked_at FROM filings_checked")}
     stamp = today.isoformat()
     order = {s: i for i, s in enumerate(symbols)}
-    waiting = sorted((s for s in symbols if str(asked_at.get(s) or "")[:10] < stamp),
+    # A catch-up asks everyone again, asked today or not: tonight's asking
+    # looked five days back and this one looks further.
+    waiting = sorted((s for s in symbols
+                      if catching_up() or str(asked_at.get(s) or "")[:10] < stamp),
                      key=lambda s: (str(asked_at.get(s) or ""), order[s]))
     cik_map = edgar._ticker_to_cik(session)
     base = (settings.get("edgar.base_url") or "https://data.sec.gov").rstrip("/")
@@ -132,7 +173,7 @@ def _sweep(conn, symbols, today, out, budget_seconds, notice, sleep, clock, sess
     started = clock()
     done = 0
     for symbol in waiting:
-        if clock() - started > budget_seconds:
+        if clock() - started > budget(budget_seconds):
             break
         done += 1
         cik = next((cik_map[n] for n in edgar._cik_candidates(symbol) if n in cik_map), None)
@@ -170,9 +211,10 @@ def _sweep(conn, symbols, today, out, budget_seconds, notice, sleep, clock, sess
 
 
 def unread(conn: sqlite3.Connection, reader: str, forms: Iterable[str], today: dt.date,
-           days: int = LOOKBACK_DAYS) -> list[dict]:
+           days: int | None = None) -> list[dict]:
     """Logged filings of `forms` from the last `days` that `reader` has not
     dealt with, newest first."""
+    days = window() if days is None else days
     wanted = list(forms)
     marks = ",".join("?" for _ in wanted)
     first = (today - dt.timedelta(days=days)).isoformat()
@@ -391,7 +433,7 @@ def flag_forms(conn: sqlite3.Connection, today: dt.date, *,
             kind, _ = FORM_EVENTS[filing["form"]]
             detail = {"form": filing["form"]}
             if filing["form"] in THIRD_PARTY_FORMS:
-                if clock() - started > budget_seconds:
+                if clock() - started > budget(budget_seconds):
                     break
                 reply = session.get(
                     f"{folder_of(filing['cik'], filing['accession'])}/{filing['accession']}-index-headers.html",
@@ -623,7 +665,7 @@ def read_executives(conn: sqlite3.Connection, names: dict[str, str], today: dt.d
             if "5.02" not in str(filing["items"] or ""):
                 mark_read(conn, "executives", filing["accession"])
                 continue
-            if clock() - started > budget_seconds:
+            if clock() - started > budget(budget_seconds):
                 break
             out["filings"] += 1
             got = filing_text(session, filing["cik"], filing, agent, sleep, exhibits=False)

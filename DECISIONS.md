@@ -1573,3 +1573,22 @@ whole files and show them whole.
 - **A date ahead is "tentative"** whichever source gave it. Only a day that
   has come with a figure in the row is a report.
 - Without the key, or on a refusal, the night falls back to Yahoo as before.
+
+## A filing's history is kept, and a catch-up run fills it (2026-12-10)
+
+- **Nothing read is ever dropped.** The 120 days was only how far back the
+  lists show. A company's own page now carries everything on file about
+  it, newest first, up to sixty rows: a buyback announced two years ago is
+  still the programme the company is buying under, and a reader looking at
+  the stock should see it. The lists, the counts, the cross-reference and
+  the alerts keep their own short windows.
+- **A catch-up run reads further back, once.** The readers look five days
+  back each night, so on the day a reader is written the lists start empty.
+  A run started by hand with `backfill_days` set lists and reads filings
+  that far back (400 days at most). Each reader marks what it has read, so
+  a catch-up that runs out of time is finished by the next and nothing is
+  read twice. It has a deadline well inside the job's limit, because a job
+  killed at its limit saves nothing.
+- **A catch-up tells nobody.** Posting and emailing look at the last five
+  days by the day a filing was made, whatever the run read, and a catch-up
+  is run with posting off as well.

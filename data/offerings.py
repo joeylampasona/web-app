@@ -241,7 +241,7 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today, *,
         use_model = filings.enabled()
         started = clock()
         for filing in filings.unread(conn, "offerings", FORMS, today):
-            if clock() - started > budget_seconds:
+            if clock() - started > filings.budget(budget_seconds):
                 break
             out["filings"] += 1
             got = filings.filing_text(session, filing["cik"], filing, agent, sleep, exhibits=False)

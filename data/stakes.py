@@ -144,7 +144,7 @@ def read_new(conn: sqlite3.Connection, today: dt.date, *,
             if address is None:
                 filings.mark_read(conn, "stakes", filing["accession"])
                 continue
-            if clock() - started > budget_seconds:
+            if clock() - started > filings.budget(budget_seconds):
                 break
             out["filings"] += 1
             reply = session.get(address, headers={"User-Agent": agent}, timeout=30)

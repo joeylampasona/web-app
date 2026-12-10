@@ -54,6 +54,12 @@ CROSS_DAYS = 30
 #: A stock's own block keeps this many planned-sale notices; a large company
 #: has dozens a quarter.
 BLOCK_PLANNED = 5
+#: How far back the loaders reach for a stock's own history, and how many
+#: rows of it a stock's page carries. The lists are the last DAYS; a
+#: company's page keeps what was filed, because a buyback announced two
+#: years ago is still the programme it is buying under.
+HISTORY_DAYS = 3650
+BLOCK_ROWS = 60
 
 ROLE = {"CEO": "chief executive", "CFO": "chief financial officer",
         "COO": "chief operating officer", "President": "president", "Chair": "chair"}
@@ -568,6 +574,18 @@ def build(events: list[dict], names: dict[str, str], universe: set[str], as_of: 
                 continue
         by_symbol.setdefault(row["symbol"], []).append(
             {k: v for k, v in row.items() if k not in ("symbol", "name", "also")} | {"group": group})
+    # Older than the lists reach, and still the company's history: on its own
+    # page, under the recent rows, and on no list.
+    for event in events:
+        if event["symbol"] not in universe or event["filed"] >= first:
+            continue
+        held = by_symbol.setdefault(event["symbol"], [])
+        if len(held) >= BLOCK_ROWS or (event["group"] == "planned" and sum(
+                1 for r in held if r["group"] == "planned") >= BLOCK_PLANNED):
+            continue
+        row = _row(event, names, caps or {})
+        held.append({k: v for k, v in row.items() if k not in ("symbol", "name", "also")}
+                    | {"group": event["group"]})
     # Holders who may push for change before the passive ones, each newest
     # first: index funds crossing 5% are many and would bury them.
     lists["stakes"].sort(key=lambda row: row.get("form") == "13G")

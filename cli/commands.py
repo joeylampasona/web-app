@@ -1079,12 +1079,17 @@ def cmd_publish(args) -> int:
     # Buybacks: the spend read with those figures, and the programmes the
     # catalysts step found announced.
     from data import buybacks as buybacks_mod
+    from publish import filings as filings_page
+    # Everything on file, not the lists' 120 days: a company's own page keeps
+    # its history, and each list takes its own window from it.
     buyback_data = {"facts": buybacks_mod.load_facts(conn),
-                    "events": buybacks_mod.events(conn, market.universe, market.as_of)}
+                    "events": buybacks_mod.events(conn, market.universe, market.as_of,
+                                                    days=filings_page.HISTORY_DAYS)}
     print(f"  → Buybacks: figures for {len(buyback_data['facts']):,} companies, "
           f"{len(buyback_data['events']):,} announcements on file.", flush=True)
     from data import filings as filings_mod
-    filing_events = filings_mod.events(conn, market.universe, market.as_of)
+    filing_events = filings_mod.events(conn, market.universe, market.as_of,
+                                       days=filings_page.HISTORY_DAYS)
     # What insiders did on the open market in the last month, for the
     # cross-reference on the Filings page.
     from data import insiders as insiders_window_mod

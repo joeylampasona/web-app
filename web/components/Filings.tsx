@@ -528,7 +528,8 @@ export function StockFilings({ symbol, rows, locked, checking }: {
       )}
       {rows?.length ? (
         <p className="caption dim" style={{ margin: "var(--gap-sm) 0 0", maxWidth: "78ch" }}>
-          From filings made by or about {symbol}. A flag says the filing exists, not what to make of it.
+          Everything on file from filings made by or about {symbol}, newest first; it is kept, not dropped
+          after a few months. A flag says the filing exists, not what to make of it.
           More on <Link href="/stocks/flows/filings" style={{ textDecoration: "underline" }}>Filings</Link>.
         </p>
       ) : null}

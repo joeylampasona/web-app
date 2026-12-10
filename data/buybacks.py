@@ -533,7 +533,7 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
         agent = edgar._user_agent()
         use_model = enabled()
         seen = {row["accession"] for row in conn.execute("SELECT accession FROM buyback_filings")}
-        first = (today - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
+        first = (today - dt.timedelta(days=filings.window())).isoformat()
         started = clock()
         for row in conn.execute(
                 "SELECT * FROM filing_log WHERE form IN ('8-K', '8-K/A') AND filed >= ?"
@@ -541,7 +541,8 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
             filing = dict(row)
             if filing["accession"] in seen or not wanted(filing):
                 continue
-            if clock() - started > budget_seconds:
+            # The reader with the most to open on a catch-up, so the longest leash.
+            if clock() - started > filings.budget(budget_seconds, catch_up=20.0):
                 break
             out["filings"] += 1
             got = filings.filing_text(session, filing["cik"], filing, agent, sleep)

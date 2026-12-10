@@ -39,6 +39,10 @@ on:
         description: "Post the edition and the X draft to Discord (off for a rerun of a night already posted)"
         type: boolean
         default: true
+      backfill_days:
+        description: "Catch-up: read SEC filings this many days back instead of the usual 5 (blank for a normal run; 120 for the lists' full window). Run with post off."
+        type: string
+        default: ""
 
 concurrency:
   group: nightly-scan
@@ -294,6 +298,9 @@ jobs:
           # week a request. Without the key the dates come from Yahoo alone,
           # one request a company, as before.
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          # Set only on a run started by hand: how far back the filing
+          # readers reach on this one run (data/filings.py, "catching up").
+          FILINGS_BACKFILL_DAYS: ${{ inputs.backfill_days }}
         run: python -m cli catalysts
 
       # Context on the stock page, never part of a screen, so a bad night at
