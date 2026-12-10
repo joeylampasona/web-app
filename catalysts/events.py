@@ -216,7 +216,8 @@ def build(market: Market, symbols: Sequence[str],
                     backfill = finnhub.without_history(conn, symbols, as_of)[:_BACKFILL_A_NIGHT]
                 if notice:
                     notice(f"earnings: Finnhub dated {len(kept):,} of {len(symbols):,} "
-                           f"followed companies.")
+                           f"followed companies ({finnhub.KEPT['doubled']:,} reports it carried "
+                           f"twice, {finnhub.KEPT['replaced']:,} other guesses replaced).")
         except Exception as exc:                  # noqa: BLE001
             log.warning("finnhub earnings calendar unusable, Yahoo alone tonight: %s", exc)
         try:

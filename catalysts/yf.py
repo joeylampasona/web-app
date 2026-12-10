@@ -351,8 +351,8 @@ def _contracts(frame, expiry: dt.date, side: str) -> list[OptionContract]:
 FRESH_DAYS = 7
 
 
-def store_dates(conn, by_symbol: dict[str, list]) -> int:
-    """Keep what was fetched. Returns rows written."""
+def store_dates(conn, by_symbol: dict[str, list], source: str = "yahoo") -> int:
+    """Keep what was fetched, and whose it is. Returns rows written."""
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     written = 0
     for symbol, events in by_symbol.items():
@@ -360,13 +360,14 @@ def store_dates(conn, by_symbol: dict[str, list]) -> int:
             # A figure once had is kept if a later answer leaves it out.
             conn.execute(
                 "INSERT INTO earnings_dates"
-                "(symbol, date, confirmed, fetched_at, eps, estimate) VALUES (?,?,?,?,?,?)"
+                "(symbol, date, confirmed, fetched_at, eps, estimate, source)"
+                " VALUES (?,?,?,?,?,?,?)"
                 " ON CONFLICT(symbol, date) DO UPDATE SET confirmed=excluded.confirmed,"
-                " fetched_at=excluded.fetched_at,"
+                " fetched_at=excluded.fetched_at, source=excluded.source,"
                 " eps=COALESCE(excluded.eps, earnings_dates.eps),"
                 " estimate=COALESCE(excluded.estimate, earnings_dates.estimate)",
                 (symbol.upper(), event.date.isoformat(), event.confirmed, now,
-                 getattr(event, "eps", None), getattr(event, "estimate", None)))
+                 getattr(event, "eps", None), getattr(event, "estimate", None), source))
             written += 1
     conn.commit()
     return written
@@ -388,12 +389,26 @@ def stale_symbols(conn, symbols, fresh_days: int = FRESH_DAYS) -> list[str]:
     return [s for s in symbols if s.upper() not in fresh]
 
 
+#: Dates this close together at one company are one report dated twice.
+SAME_REPORT_DAYS = 45
+
+
 def load_dates(conn, symbols, as_of: dt.date) -> dict[str, list[EarningsEvent]]:
-    """Everything stored for these names that has not already happened."""
+    """Everything stored for these names that has not already happened, one
+    date a report.
+
+    The table can hold two dates for one report: two sources that differ by
+    a day, or one source that moved its guess and left the old one behind.
+    The first night with both sources showed most companies reporting on two
+    consecutive days. So dates within SAME_REPORT_DAYS of each other are one
+    report, and one is kept: a reported one first, then Finnhub's calendar
+    over Yahoo's projection, then the one fetched last, then the earlier day.
+    Nothing is deleted for this; the choice is made on the way out.
+    """
     wanted = {s.upper() for s in symbols}
-    out: dict[str, list[EarningsEvent]] = {}
+    found: dict[str, list[tuple]] = {}
     for row in conn.execute(
-            "SELECT symbol, date, confirmed FROM earnings_dates"
+            "SELECT symbol, date, confirmed, fetched_at, source FROM earnings_dates"
             " WHERE date >= ? ORDER BY date", (as_of.isoformat(),)):
         symbol = row[0]
         if symbol not in wanted:
@@ -402,7 +417,19 @@ def load_dates(conn, symbols, as_of: dt.date) -> dict[str, list[EarningsEvent]]:
             day = dt.date.fromisoformat(row[1])
         except (TypeError, ValueError):
             continue
-        out.setdefault(symbol, []).append(EarningsEvent(symbol, day, row[2]))
+        found.setdefault(symbol, []).append((day, row[2], row[3] or "", row[4] or "yahoo"))
+    out: dict[str, list[EarningsEvent]] = {}
+    for symbol, rows in found.items():
+        groups: list[list[tuple]] = []
+        for row in rows:                                  # already by date
+            if groups and (row[0] - groups[-1][-1][0]).days <= SAME_REPORT_DAYS:
+                groups[-1].append(row)
+            else:
+                groups.append([row])
+        for group in groups:
+            day, status, _, _ = max(group, key=lambda r: (
+                r[1] == "confirmed", r[3] == "finnhub", r[2], -r[0].toordinal()))
+            out.setdefault(symbol, []).append(EarningsEvent(symbol, day, status))
     return out
 
 

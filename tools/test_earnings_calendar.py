@@ -95,7 +95,7 @@ check("so does a dropped connection",
 
 conn = sqlite3.connect(":memory:")
 conn.row_factory = sqlite3.Row
-for name in ("008_earnings_cache.sql", "018_eps_record.sql"):
+for name in ("008_earnings_cache.sql", "018_eps_record.sql", "024_earnings_source.sql"):
     conn.executescript((ROOT / "data" / "migrations" / name).read_text())
 old = "2026-11-01T00:00:00+00:00"
 conn.executemany(
@@ -132,6 +132,40 @@ check("the dates ahead read back for the calendar",
 check("and the reported ones for everything measured from a report day",
       [d.isoformat() for d in yf.reported_dates(conn, ["ORCL"], TODAY)["ORCL"]],
       ["2026-12-08", "2026-09-10"])
+
+# ------------------------------------------- one date a report, on the way out
+# What the first night with both sources left in the table.
+two = sqlite3.connect(":memory:")
+two.row_factory = sqlite3.Row
+for name in ("008_earnings_cache.sql", "018_eps_record.sql", "024_earnings_source.sql"):
+    two.executescript((ROOT / "data" / "migrations" / name).read_text())
+two.executemany(
+    "INSERT INTO earnings_dates(symbol, date, confirmed, fetched_at, eps, estimate, source) VALUES (?,?,?,?,?,?,?)",
+    [("CBRL", "2027-03-02", "tentative", "2026-12-10T07:00:00+00:00", None, None, "finnhub"),
+     ("CBRL", "2027-03-03", "tentative", "2026-12-10T07:05:00+00:00", None, None, "yahoo"),   # a day off, fetched later
+     ("CBRL", "2027-06-02", "tentative", "2026-12-01T07:00:00+00:00", None, None, None),      # the quarter after
+     ("DRFT", "2027-02-02", "tentative", "2026-11-20T07:00:00+00:00", None, None, None),      # Yahoo's old guess
+     ("DRFT", "2027-02-08", "tentative", "2026-12-05T07:00:00+00:00", None, None, None),      # and its newer one
+     ("SAME", "2027-01-20", "tentative", "2026-12-10T07:00:00+00:00", None, None, "finnhub"),
+     ("SAME", "2027-01-21", "tentative", "2026-12-10T07:00:00+00:00", None, None, "finnhub"),
+     ("DONE", "2026-12-09", "confirmed", "2026-12-10T07:00:00+00:00", 1.0, 0.9, "yahoo"),
+     ("DONE", "2026-12-10", "tentative", "2026-12-10T07:00:00+00:00", None, None, "finnhub")])
+out = {s: [(e.date.isoformat(), e.confirmed) for e in rows]
+       for s, rows in yf.load_dates(two, ["CBRL", "DRFT", "SAME", "DONE"], TODAY).items()}
+check("Finnhub's date over Yahoo's a day off, and the next quarter untouched",
+      out["CBRL"], [("2027-03-02", "tentative"), ("2027-06-02", "tentative")])
+check("one source's newer guess over its older one", out["DRFT"], [("2027-02-08", "tentative")])
+check("the earlier day when nothing else tells them apart", out["SAME"], [("2027-01-20", "tentative")])
+check("a report that has happened over a guess beside it", out["DONE"], [("2026-12-09", "confirmed")])
+check("nothing was deleted to do it",
+      two.execute("SELECT COUNT(*) FROM earnings_dates").fetchone()[0], 9)
+twice = {"DUPE": [{"date": dt.date(2027, 3, 2), "reported": False, "eps": None, "estimate": None},
+                  {"date": dt.date(2027, 3, 3), "reported": False, "eps": None, "estimate": None}]}
+kept2 = finnhub.keep_dates(two, twice, ["DUPE"], TODAY)
+check("a report the calendar itself carries twice is written once",
+      [e.date.isoformat() for e in kept2["DUPE"]], ["2027-03-02"])
+check("and marked as Finnhub's",
+      two.execute("SELECT source FROM earnings_dates WHERE symbol='DUPE'").fetchone()[0], "finnhub")
 
 print()
 if FAILED:

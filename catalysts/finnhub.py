@@ -312,6 +312,11 @@ def dates_between(start: dt.date, end: dt.date, today: dt.date, *, sleep=None,
     return found, tally
 
 
+#: What the last keep_dates did, for the night's log: reports the calendar
+#: itself carried twice, and other guesses at a report it replaced.
+KEPT: "collections.Counter[str]" = collections.Counter()
+
+
 def keep_dates(conn, found: dict[str, list[dict]], symbols, today: dt.date) -> dict[str, list]:
     """Write the calendar's dates for the companies followed, and return them
     as the events the rest of the calendar is built from.
@@ -328,7 +333,17 @@ def keep_dates(conn, found: dict[str, list[dict]], symbols, today: dt.date) -> d
     for symbol, rows in found.items():
         if symbol not in wanted:
             continue
-        for row in rows:
+        # The calendar itself can carry one report twice, a day apart. Of
+        # dates ahead that close together, the earliest is kept.
+        ahead = sorted((r for r in rows if r["date"] >= today), key=lambda r: r["date"])
+        once = [r for r in rows if r["date"] < today]
+        for row in ahead:
+            if not any(abs((row["date"] - kept["date"]).days) <= SAME_REPORT_DAYS
+                       and kept["date"] >= today for kept in once):
+                once.append(row)
+            else:
+                KEPT["doubled"] += 1
+        for row in once:
             # A day gone by with no figure in the calendar yet says nothing:
             # written, it would mark a report Yahoo already gave as unreported.
             if row["date"] < today and not row["reported"]:
@@ -337,13 +352,13 @@ def keep_dates(conn, found: dict[str, list[dict]], symbols, today: dt.date) -> d
                 symbol, row["date"], "confirmed" if row["reported"] else "tentative",
                 eps=row["eps"], estimate=row["estimate"]))
             if row["date"] >= today:
-                conn.execute(
+                KEPT["replaced"] += conn.execute(
                     "DELETE FROM earnings_dates WHERE symbol = ? AND date <> ? AND date >= ?"
                     " AND eps IS NULL AND confirmed <> 'confirmed'"
                     " AND ABS(julianday(date) - julianday(?)) <= ?",
                     (symbol, row["date"].isoformat(), today.isoformat(),
-                     row["date"].isoformat(), SAME_REPORT_DAYS))
-    yfmod.store_dates(conn, events)
+                     row["date"].isoformat(), SAME_REPORT_DAYS)).rowcount or 0
+    yfmod.store_dates(conn, events, source="finnhub")
     return events
 
 

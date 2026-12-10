@@ -1656,3 +1656,12 @@ whole files and show them whole.
 - **The offering lock-up rule found one term in nine.** It logs the sentence
   it could not read, so the wording can be learnt from real filings, and
   the mark it leaves is numbered so those are looked at again when it has.
+- **One date a report, whoever gave it.** The first night with Finnhub's
+  calendar beside Yahoo's showed 1,778 companies reporting on two days a
+  day apart. The table now records whose each date is, and the calendar
+  takes one date for dates within 45 days of each other at a company: a
+  reported one, then Finnhub's, then the last fetched, then the earlier
+  day. The choice is made when the dates are read, so nothing is deleted
+  for it and a wrong preference can be changed without losing a date. The
+  night's log now counts the reports Finnhub itself carried twice and the
+  guesses it replaced, because which of those caused it is not yet known.
