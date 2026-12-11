@@ -36,8 +36,10 @@ LOOKBACK_DAYS = 10
 #: be in yet, and the readers have not had a night with it.
 GRACE_DAYS = 2
 #: A reader's event counts as the same news when it was filed no earlier
-#: than this before the headline. Commentary trails the filing by days.
-MATCH_BACK_DAYS = 21
+#: than this before the headline. Commentary trails the filing by weeks: the
+#: first night listed a buyback as unread that had been read from a filing
+#: a month before a columnist wrote about it.
+MATCH_BACK_DAYS = 60
 #: Once listed, a company and subject are not listed again for this long.
 QUIET_DAYS = 30
 #: How many lines the message carries; the log carries all of them.
@@ -257,18 +259,32 @@ def near(conn: sqlite3.Connection, symbol: str, day: dt.date, topic: str) -> str
     if not wanted:
         kind = "prospectus" if topic == "offering" else "8-K"
         return f"No {kind} on the filings log within a week of it."
-    row = wanted[0]
+    row, opened = wanted[0], None
+    if topic == "buyback":
+        # The one the buyback reader made most of: a mention, then any it
+        # opened, then the newest. An 8-K about a director is not the one.
+        seen = {}
+        try:
+            for r in wanted:
+                got = conn.execute("SELECT mention FROM buyback_filings WHERE accession = ?",
+                                   (r["accession"],)).fetchone()
+                if got is not None:
+                    seen[r["accession"]] = got
+        except sqlite3.Error:
+            seen = {}
+        best = sorted((r for r in wanted if r["accession"] in seen),
+                      key=lambda r: -int(seen[r["accession"]]["mention"] or 0))
+        if best:
+            row, opened = best[0], seen[best[0]["accession"]]
     said = f"{row['form']} filed {_day(row['filed'])}"
     if row["items"] and row["form"].startswith("8-K"):
         said += f" (items {row['items']})"
     if topic == "buyback":
-        try:
-            opened = conn.execute("SELECT mention FROM buyback_filings WHERE accession = ?",
-                                  (row["accession"],)).fetchone()
-        except sqlite3.Error:
-            opened = None
         if opened is None:
-            return f"{said} was not opened by the buyback reader."
+            count = ("The one 8-K on the log near it was not" if len(wanted) == 1
+                     else f"None of the {len(wanted)} 8-Ks on the log near it was")
+            return (f"{count} of a kind the buyback reader opens "
+                    f"(newest: {said}).")
         return (f"{said} was opened and mentions a buyback, but no programme was read from it."
                 if opened["mention"] else f"{said} was opened and read as not mentioning one.")
     more = f", and {len(wanted) - 1} more" if len(wanted) > 1 else ""

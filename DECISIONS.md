@@ -1708,3 +1708,13 @@ whole files and show them whole.
   lot. The reader still keeps every notice from $1M; the floor is applied
   when the events are read for a page, a message or the record, so it can
   be moved without rereading a filing.
+- **First night of the headline check: eight listed, one of them wrongly.**
+  It read 3,244 headlines, found 13 stating something a reader looks for,
+  5 on file. Of the 8 listed, one (Heritage's buyback) had been read a
+  month earlier, from the filing itself; the columnist wrote later. An
+  event now answers a headline when it was filed up to 60 days before it,
+  not 21. The note about the filings log now names the 8-K the buyback
+  reader opened rather than the newest, which for that company was about
+  a director. The same night the provider answered the first page of
+  headlines with a 502 and a night of them was lost; a server error is
+  now asked about three more times before the fetch gives up.

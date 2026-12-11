@@ -33,14 +33,36 @@ MAX_PAGES = 8
 PAGE_SIZE = 1000
 
 
+#: A server error is asked about again this many times, this far apart. One
+#: 502 on the first page cost a whole night's headlines.
+RETRIES = 3
+RETRY_PAUSE_SECONDS = 8
+
+
+def _asked(adapter, path: str, params: dict | None, sleep) -> dict:
+    """One page, asked again when the provider's own servers fail."""
+    for attempt in range(RETRIES + 1):
+        try:
+            return adapter._get(path, params)
+        except Exception as exc:                   # noqa: BLE001
+            status = getattr(exc, "status", None)
+            if attempt == RETRIES or status is None or status < 500:
+                raise
+            sleep(RETRY_PAUSE_SECONDS * (attempt + 1))
+    raise RuntimeError("unreachable")
+
+
 def fetch(conn: sqlite3.Connection, since_days: int = 14,
-          notice=None) -> int:
+          notice=None, sleep=None) -> int:
     """Pull recent market-wide articles into the cache. Returns rows written."""
     if settings.get("data.provider") == "synthetic":
         return _synthetic(conn, notice)
 
+    import time                                    # noqa: PLC0415
+
     from data.adapters.polygon import PolygonError, PolygonGroupedAdapter
     adapter = PolygonGroupedAdapter()
+    sleep = sleep or time.sleep
     cutoff = (dt.datetime.now(dt.timezone.utc)
               - dt.timedelta(days=since_days)).isoformat()
 
@@ -52,7 +74,7 @@ def fetch(conn: sqlite3.Connection, since_days: int = 14,
     path = "/v2/reference/news"
     for page in range(MAX_PAGES):
         try:
-            payload = adapter._get(path, params if page == 0 else None)
+            payload = _asked(adapter, path, params if page == 0 else None, sleep)
         except PolygonError as exc:
             # News is not on every plan. A site without headlines is a site
             # without one section, not a broken nightly.

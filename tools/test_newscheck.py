@@ -141,6 +141,19 @@ check("a headline with nothing beside it is open, and one with something is not"
 check("the buyer is not asked about being bought", ("CLRT", "acquired") in open_now, False)
 check("yesterday's headline waits a night", ("MU", "buyback") in open_now, False)
 check("a headline older than the window is not looked at", ("DAKT", "executive") in open_now, False)
+
+# Commentary a month after the filing is still that filing's news.
+conn.execute("INSERT INTO buyback_events(accession, symbol, filed, kind, amount) VALUES (?,?,?,?,?)",
+             ("0009-26-1", "RKT", "2026-10-30", "new", 5e7))
+headline(10, ["RKT"], "2026-12-01", "Rocket Companies Sets $50 Million Buyback for 2027",
+         "Zacks Investment Research")
+conn.commit()
+check("a buyback read a month before a columnist wrote about it is on file",
+      ("RKT", "buyback") in {(f["symbol"], f["topic"]) for f in newscheck.find(conn, NAMES, TODAY)["open"]},
+      False)
+conn.execute("DELETE FROM news WHERE article_id = 'a10'")
+conn.execute("DELETE FROM buyback_events WHERE accession = '0009-26-1'")
+conn.commit()
 check("the count is of company and subject, once each",
       (found["stated"], found["answered"]), (6, 3))
 by_key = {(f["symbol"], f["topic"]): f for f in found["open"]}
@@ -150,6 +163,22 @@ check("no filing at all says that instead", by_key[("HSAI", "buyback")]["near"],
       "No 8-K on the filings log within a week of it.")
 check("a filing on the log for another subject is named", by_key[("ASH", "acquired")]["near"],
       "8-K filed Dec 1 (items 1.01,8.01): on the log, nothing read from it on this.")
+
+# An 8-K about something else is not the buyback reader's to open.
+conn.execute("INSERT INTO filing_log(accession, symbol, cik, form, filed, items) VALUES (?,?,?,?,?,?)",
+             ("0005-26-1", "MU", "3", "8-K", "2026-12-08", "5.02"))
+check("an 8-K of another kind is said to be that",
+      newscheck.near(conn, "MU", dt.date(2026, 12, 9), "buyback"),
+      "The one 8-K on the log near it was of a kind the buyback reader opens "
+      "(newest: 8-K filed Dec 8 (items 5.02)).".replace("was of", "was not of"))
+# And of two, the one it opened is the one that is named.
+conn.execute("INSERT INTO filing_log(accession, symbol, cik, form, filed, items) VALUES (?,?,?,?,?,?)",
+             ("0006-26-1", "KOP", "1", "8-K", "2026-12-09", "5.02"))
+check("of two 8-Ks, the one the reader opened is the one named",
+      newscheck.near(conn, "KOP", dt.date(2026, 12, 8), "buyback"),
+      "8-K filed Dec 7 (items 8.01,9.01) was opened and read as not mentioning one.")
+conn.execute("DELETE FROM filing_log WHERE accession IN ('0005-26-1', '0006-26-1')")
+conn.commit()
 
 # A filing that mentions a buyback with no programme read from it.
 conn.execute("UPDATE buyback_filings SET mention = 1 WHERE accession = '0003-26-1'")
@@ -193,6 +222,46 @@ check("a look by hand remembers nothing",
       newscheck.latest(conn)["session"], (TODAY + dt.timedelta(days=1)).isoformat())
 check("long lists are cut, with the rest left to the log", len(newscheck.lines(
     {"answered": 0, "stated": 9, "new": [by_key[("KOP", "buyback")]] * 9})), 7)
+
+# ---------------------------------------------------------- the feed itself
+from catalysts import news  # noqa: E402
+
+
+class Failed(RuntimeError):
+    def __init__(self, status):
+        super().__init__(str(status))
+        self.status = status
+
+
+class Feed:
+    def __init__(self, failures):
+        self.failures, self.calls = list(failures), 0
+
+    def _get(self, path, params):
+        self.calls += 1
+        if self.failures:
+            raise Failed(self.failures.pop(0))
+        return {"results": []}
+
+
+waits: list[int] = []
+feed = Feed([502, 503])
+check("a server error is asked about again, a little later each time",
+      (news._asked(feed, "/x", None, waits.append), feed.calls, waits), ({"results": []}, 3, [8, 16]))
+feed = Feed([401])
+try:
+    news._asked(feed, "/x", None, waits.append)
+    refused = "answered"
+except Failed:
+    refused = "raised"
+check("a refusal is not asked about again", (refused, feed.calls), ("raised", 1))
+feed = Feed([502] * 9)
+try:
+    news._asked(feed, "/x", None, lambda s: None)
+    gave_up = "answered"
+except Failed:
+    gave_up = "raised"
+check("and a server that stays down is given up on", (gave_up, feed.calls), ("raised", 4))
 
 # A database with no news table at all must not cost the night.
 bare = store.connect(pathlib.Path(tempfile.mkdtemp()) / "bare.db")
