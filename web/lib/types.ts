@@ -1692,6 +1692,8 @@ export interface BuybackAnnouncement {
   amount: number | null; total: number | null; shares: number | null;
   expires: string | null; pct_cap: number | null;
   quote: string; url: string;
+  /** Set when it was taken from a press report, not a filing: who reported it. */
+  reported_by?: string;
 }
 /** A stock's own calendar (publish/history.py). */
 export interface StockHistoryBlock {

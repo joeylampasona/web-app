@@ -93,7 +93,7 @@ def block(facts: dict | None, events: list[dict], cap: float | None,
                    if facts.get("quarters") else None),
         "announced": [{k: e.get(k) for k in ("filed", "kind", "amount", "total", "shares",
                                              "expires", "quote", "url")}
-                      | {"pct_cap": _pct(e.get("amount"), cap)} for e in events],
+                      | {"pct_cap": _pct(e.get("amount"), cap)} | _reported(e) for e in events],
     }
     return out
 
@@ -182,7 +182,7 @@ def build(facts: dict[str, dict], events: list[dict], caps: dict[str, float | No
             "filed": event["filed"], "kind": event["kind"], "amount": event["amount"],
             "total": event["total"], "shares": event["shares"], "expires": event["expires"],
             "pct_cap": _pct(event["amount"], caps.get(symbol)),
-            "quote": event["quote"], "url": event["url"]})
+            "quote": event["quote"], "url": event["url"]} | _reported(event))
 
     lists = {
         "announced": announced,
@@ -221,6 +221,14 @@ def build(facts: dict[str, dict], events: list[dict], caps: dict[str, float | No
     return payload, blocks
 
 
+def _reported(event: dict) -> dict:
+    """For a programme taken from a press report: who reported it. Nothing
+    for one read from a filing."""
+    from data import pressbuybacks                    # noqa: PLC0415
+    by = pressbuybacks.publisher(event.get("read_by"))
+    return {"reported_by": by} if by else {}
+
+
 def message(events: list[dict], names: dict[str, str], caps: dict[str, float | None],
             site: str) -> str | None:
     """The line for the room: one bullet a programme, largest first. None
@@ -242,8 +250,11 @@ def message(events: list[dict], names: dict[str, str], caps: dict[str, float | N
         detail = " ".join(part for part in (
             size, f"({share:.1f}% of its market value)" if share else "",
             f"through {e['expires']}" if e.get("expires") else "") if part)
+        by = _reported(e).get("reported_by")
+        when = (f" · reported {e['filed']} by {by}; no SEC filing for it" if by
+                else f" · filed {e['filed']}")
         lines.append(f"- **{symbol}** {names.get(symbol, '')}: {words.get(e['kind'], e['kind'])}"
-                     + (f", {detail}" if detail else "") + f" · filed {e['filed']}")
+                     + (f", {detail}" if detail else "") + when)
     head = "**Buybacks announced**" if len(lines) > 1 else "**Buyback announced**"
     from publish.filings import fit                  # a busy night keeps its link
     return "\n".join([head, *fit(lines), f"<{site}/stocks/flows/buybacks>"])

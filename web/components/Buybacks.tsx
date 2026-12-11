@@ -78,11 +78,13 @@ function Announcement({ item }: { item: BuybackAnnouncement }) {
         )}
       </div>
       <div className="caption dim">
-        Filed {longDate(item.filed)}
+        {item.reported_by
+          ? <>Reported {longDate(item.filed)} by {item.reported_by}; no SEC filing for it</>
+          : <>Filed {longDate(item.filed)}</>}
         {item.total != null && <> · programme now {dollars(item.total)}</>}
         {item.expires ? <> · runs to {longDate(item.expires)}</> : null}
         {item.url && <> · <a href={item.url} target="_blank" rel="noopener noreferrer"
-                               style={{ textDecoration: "underline" }}>the filing</a></>}
+                               style={{ textDecoration: "underline" }}>{item.reported_by ? "the report" : "the filing"}</a></>}
       </div>
       {item.quote && <p className="bb-quote">&ldquo;{item.quote}&rdquo;</p>}
     </div>
@@ -283,7 +285,9 @@ function AnnouncedTable({ rows, onPick }: { rows: BuybackAnnouncedRow[]; onPick:
               <td>{r.pct_cap != null ? `${r.pct_cap.toFixed(1)}%` : "—"}</td>
               <td className="text" style={{ whiteSpace: "nowrap" }}>{r.expires ? longDate(r.expires) : <span className="dim">No end date given</span>}</td>
               <td className="text">
-                {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>8-K</a> : "—"}
+                {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}
+                            title={r.reported_by ? `Reported by ${r.reported_by}; the company filed no 8-K for it` : undefined}>
+                           {r.reported_by ? "Press report" : "8-K"}</a> : "—"}
               </td>
             </tr>
           ))}
@@ -375,7 +379,7 @@ function SpendTable({ rows, lead, onPick }: { rows: BuybackRow[]; lead: ListKey;
 }
 
 const NOTE: Record<ListKey, string> = {
-  announced: "Programmes newly authorised or enlarged, read from each company's 8-K the night it is filed.",
+  announced: "Programmes newly authorised or enlarged, read from each company's 8-K the night it is filed. A company that announced one by press release and filed nothing is taken from the press report two days later, and marked so.",
   spenders: "Cash paid to repurchase stock over the last four quarters each company has filed.",
   by_size: "The same spend as a share of the company's market value.",
   opening: "Companies that buy, whose window is expected to open in the next ten days, soonest first. An estimate.",

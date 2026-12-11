@@ -79,9 +79,12 @@ def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, s
         if row["symbol"] not in keep or row["kind"] not in buybacks_source.NEWS:
             continue
         size = page.dollars(row["amount"])
+        from data import pressbuybacks               # noqa: PLC0415
+        by = pressbuybacks.publisher(row["read_by"])
         out.append({"symbol": row["symbol"],
                     "line": f"Announced a buyback: {BUYBACK_WORDS.get(row['kind'], row['kind'])}"
-                            + (f", {size}" if size else ""),
+                            + (f", {size}" if size else "")
+                            + (f" (reported by {by}; no SEC filing for it)" if by else ""),
                     "date": row["filed"], "url": row["url"] or "",
                     "mark": ("buyback", row["accession"], "")})
     told = _told_lockups(conn)

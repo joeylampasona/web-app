@@ -604,15 +604,26 @@ def events(conn: sqlite3.Connection, universe: Iterable[str], today: dt.date,
                     "shares": row["shares"], "expires": row["expires"], "quote": row["quote"],
                     "url": row["url"], "read_by": row["read_by"],
                     "accession": row["accession"]})
-    return out
+    # A press report a filing has since covered is the filing's.
+    from data import pressbuybacks                    # noqa: PLC0415
+    over = pressbuybacks.superseded(out)
+    return [e for e in out if e["accession"] not in over]
 
 
 def unposted(conn: sqlite3.Connection, today: dt.date, days: int = LOOKBACK_DAYS) -> list[dict]:
-    """Announcements not yet sent to the room, oldest first."""
+    """Announcements not yet sent to the room, oldest first. One taken from
+    a press report waits two days for a filing before it is kept at all, so
+    it is up to a week old when it is first seen here: its window runs from
+    when it was kept, not when it was reported."""
     first = (today - dt.timedelta(days=days)).isoformat()
-    return [dict(row) for row in conn.execute(
-        "SELECT * FROM buyback_events WHERE posted_at IS NULL AND filed >= ?"
-        " ORDER BY filed, accepted", (first,))]
+    from data import pressbuybacks                    # noqa: PLC0415
+    rows = [dict(row) for row in conn.execute(
+        "SELECT * FROM buyback_events WHERE posted_at IS NULL AND (filed >= ?"
+        " OR (read_by LIKE ? AND filed >= ?)) ORDER BY filed, accepted",
+        (first, pressbuybacks.READ_BY + "%",
+         (today - dt.timedelta(days=days + pressbuybacks.LOOKBACK_DAYS)).isoformat()))]
+    over = pressbuybacks.superseded(rows)
+    return [e for e in rows if e["accession"] not in over]
 
 
 def mark_posted(conn: sqlite3.Connection, accessions: Iterable[str]) -> None:

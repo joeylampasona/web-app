@@ -330,6 +330,8 @@ GROUPS = {
     "late_filing": "flags",
     "acquisition": "deals", "control": "deals", "issuer_tender": "deals", "tender": "deals",
     "tender_response": "deals", "merger_vote": "deals", "proxy_fight": "deals",
+    # Read by data/takeovers.py: the company agreeing to be bought.
+    "to_be_acquired": "deals",
     # Read by data/planned.py; written by data/indexes.py.
     "planned_sale": "planned",
     "index_add": "index", "index_remove": "index",

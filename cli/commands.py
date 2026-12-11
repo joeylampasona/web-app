@@ -397,6 +397,12 @@ def cmd_catalysts(args) -> int:
     formed = filings_mod.flag_forms(conn, dt.date.today())
     print(f"  → Filings by form: {formed['events']:,} late reports and deals kept, "
           f"{formed['elsewhere']:,} about another company ({formed['status']}).", flush=True)
+    # The company agreeing to be bought: the merger agreement on its own 8-K.
+    from data import takeovers as takeovers_mod
+    bought = takeovers_mod.read_new(conn, company_names, dt.date.today(), notice=say)
+    print(f"  → Takeovers: {bought['opened']:,} of {bought['filings']:,} agreements filed under "
+          f"item 1.01 opened, {bought['agreements']:,} name a merger, {bought['events']:,} "
+          f"agreeing to be bought ({bought['status']}).", flush=True)
     # The company selling stock, or its holders theirs: prospectus covers.
     sold = offerings_mod.read_new(conn, company_names, dt.date.today(), notice=say)
     print(f"  → Offerings: {sold['opened']:,} of {sold['filings']:,} prospectus supplements "
@@ -422,6 +428,14 @@ def cmd_catalysts(args) -> int:
     buybacks_mod.record(conn, market.as_of, got)
     print(f"  → Buybacks: {got['filings']:,} 8-Ks opened, {got['mentions']:,} mention one, "
           f"{got['events']:,} newly announced.", flush=True)
+    # A programme announced by press release with no 8-K: from the headlines,
+    # two days on, when no filing has one.
+    from data import pressbuybacks as press_mod
+    pressed = press_mod.read_new(conn, {s: n for s, n in company_names.items()
+                                        if s in set(market.universe)},
+                                 dt.date.today(), notice=say)
+    print(f"  → Buybacks from the press: {pressed['stated']:,} headlines announce one with a size, "
+          f"{pressed['kept']:,} kept with no filing beside them ({pressed['status']}).", flush=True)
     # The headlines as a second witness: what they say happened that no
     # reader has. For operations; nothing here is published.
     from data import newscheck as newscheck_mod

@@ -58,7 +58,7 @@ function filingMark(kind: string, form?: string | null):
     case "planned_sale": return { letter: "N", tone: "warn", above: true };
     case "stake": return { letter: "H", tone: form === "13G" ? "plain" : "gain", above: false };
     case "tender": case "tender_response": case "merger_vote": case "proxy_fight":
-    case "issuer_tender": case "control": case "acquisition":
+    case "issuer_tender": case "control": case "acquisition": case "to_be_acquired":
       return { letter: "D", tone: "plain", above: false };
     case "dividend_cut": return { letter: "$", tone: "loss", above: true };
     case "dividend_raise": case "dividend_start": return { letter: "$", tone: "gain", above: false };

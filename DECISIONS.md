@@ -1718,3 +1718,28 @@ whole files and show them whole.
   a director. The same night the provider answered the first page of
   headlines with a 502 and a night of them was lost; a server error is
   now asked about three more times before the fetch gives up.
+- **A company agreeing to be bought is read from its own merger
+  agreement.** The headline check's first night found Ashland agreeing to
+  be bought by Clariant with no row anywhere: the deal readers took a
+  merger vote, a tender offer and a closing from the form, but not the day
+  the deal was struck. Each 8-K filed under item 1.01 is now opened, and
+  where it carries a merger agreement the passages are read for which
+  party is being bought. The buyer files the same agreement under the same
+  item with the same defined terms, and in a buyer's filing "the Company"
+  is often the business being bought, so it is decided by the filing
+  company's own name, not the term: the model is told who filed it, and
+  the rule without a key needs the party the agreement merges into to be
+  defined under the filer's name. Kept with the buyer, the price a share
+  and in what, and a sentence that is in the filing; a price or buyer the
+  filing does not contain is dropped. It is a deal on the Filings page,
+  goes to the room and to holders who starred the stock, and has its own
+  row in the record ("Agreed to be bought").
+- **Buybacks announced only by press release are taken from the headlines,
+  and say so.** Koppers' $100M programme and Mastercard's $16B were in the
+  headlines with no 8-K near either. A headline counts when it states a
+  programme, names the company before saying so, and gives a size in
+  dollars; it waits two days so a same-day 8-K is read first, and is not
+  kept when a filing has a programme for the company within 60 days either
+  side. Each is shown as "Reported by <publisher>; no SEC filing for it",
+  linking the article, on the page, in the room and in alerts. If a filing
+  turns up later, the filing is the record and the report is dropped.

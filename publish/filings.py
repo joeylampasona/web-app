@@ -245,6 +245,9 @@ def describe(event: dict) -> str:
         return line + (f": {detail['what']}" if detail.get("what") else "")
     if kind == "offering":
         return _offering(detail)
+    if kind == "to_be_acquired":
+        from data import takeovers                    # noqa: PLC0415
+        return takeovers.describe(detail)
     if kind == "stake":
         return _stake(detail)
     if kind == "planned_sale":
@@ -295,6 +298,9 @@ def _row(event: dict, names: dict[str, str], caps: dict[str, float | None]) -> d
     elif event["kind"] == "contract":
         row.update({"amount": detail.get("amount"), "form": "Award",
                     "agency": detail.get("agency")})
+    elif event["kind"] == "to_be_acquired":
+        row.update({"form": "8-K", "buyer": detail.get("buyer") or None,
+                    "price": detail.get("price_per_share"), "amount": detail.get("value_usd")})
     elif detail.get("form"):
         row["form"] = detail["form"]
     return row
@@ -469,7 +475,8 @@ def family_of(row: dict) -> str | None:
         return "holder_supply" if row.get("how") == "resale" else "company_selling"
     if kind == "stake":
         return "activist" if row.get("form") in ("13D", "13D/A") else None
-    if kind in ("tender", "tender_response", "merger_vote", "proxy_fight", "issuer_tender", "control"):
+    if kind in ("tender", "tender_response", "merger_vote", "proxy_fight", "issuer_tender", "control",
+                "to_be_acquired"):
         return "buyback" if kind == "issuer_tender" else "deal"
     if kind == "planned_sale":
         return "insider_selling"
@@ -706,7 +713,7 @@ def worth_posting(event: dict) -> bool:
     if event["kind"] == "stake":
         return detail.get("form") == "13D"
     if event["kind"] in ("tender", "merger_vote", "proxy_fight", "issuer_tender",
-                         "index_add", "index_remove", "dividend_cut"):
+                         "index_add", "index_remove", "dividend_cut", "to_be_acquired"):
         return True
     if event["kind"] == "planned_sale":
         return (detail.get("value") or 0) >= ROOM_PLANNED_VALUE

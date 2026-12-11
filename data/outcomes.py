@@ -45,6 +45,7 @@ KINDS = {
     "exec_out": "Chief executive or CFO leaving",
     "flag": "Red flag",
     "deal": "Tender offer, merger vote or proxy fight",
+    "acquired": "Agreed to be bought",
     "index_add": "Added to the S&P 500",
     "dividend_cut": "Dividend cut",
 }
@@ -65,6 +66,8 @@ def record_key(kind: str, detail: dict) -> str | None:
         return "activist" if detail.get("form") == "13D" else None
     if kind in ("tender", "merger_vote", "proxy_fight"):
         return "deal"
+    if kind == "to_be_acquired":
+        return "acquired"
     if kind == "planned_sale":
         return "insider_notice"
     return kind if kind in ("index_add", "dividend_cut") else None
