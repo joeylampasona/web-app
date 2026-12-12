@@ -303,6 +303,7 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
                                       if found["price_per_share"] else ""))
             filings.mark_read(conn, READER, filing["accession"])
             conn.commit()
+        out["buyers_dropped"] = reconcile(conn, names, notice)
         conn.commit()
         return out
     except Exception as exc:                          # noqa: BLE001 - never the nightly
@@ -311,6 +312,50 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
         if notice:
             notice(f"takeovers: {type(exc).__name__}: {str(exc)[:160]}; stopped there.")
         return out
+
+
+#: A company kept as bought is set aside when another row this close in
+#: time names it as the buyer.
+SAME_DEAL_DAYS = 60
+
+
+def reconcile(conn: sqlite3.Connection, names: dict[str, str], notice=None) -> int:
+    """Set aside a company kept as bought when another company's row names
+    it as the buyer.
+
+    The catch-up found Texas Pacific Land "agreeing to be bought" from its
+    own 8-K on the same agreement that has it buying EagleRock: the buyer
+    filed the agreement under the same item with the same terms, and one
+    reading took the filer for the target. The target's row names its buyer,
+    so the buyer's row is the one in the wrong. Run every night over what is
+    on file, so a row from an earlier night is cleared too. Returns how many
+    were set aside."""
+    rows = [dict(r) for r in conn.execute(
+        "SELECT accession, symbol, filed, detail FROM filing_events WHERE kind = ?", (KIND,))]
+    buyers = []
+    for row in rows:
+        try:
+            buyer = str((json.loads(row["detail"] or "{}") or {}).get("buyer") or "")
+        except ValueError:
+            buyer = ""
+        if buyer:
+            buyers.append((row["symbol"], buyer, dt.date.fromisoformat(row["filed"][:10])))
+    gone = 0
+    for row in rows:
+        name = names.get(row["symbol"], "")
+        if not name:
+            continue
+        day = dt.date.fromisoformat(row["filed"][:10])
+        named_by = next((symbol for symbol, buyer, filed in buyers
+                         if symbol != row["symbol"] and abs((filed - day).days) <= SAME_DEAL_DAYS
+                         and _is(buyer, name)), None)
+        if named_by:
+            conn.execute("DELETE FROM filing_events WHERE accession = ? AND kind = ?",
+                         (row["accession"], KIND))
+            gone += 1
+            if notice:
+                notice(f"takeovers: {row['symbol']} set aside, it is the buyer in {named_by}'s row")
+    return gone
 
 
 def describe(detail: dict) -> str:

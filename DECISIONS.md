@@ -1779,3 +1779,12 @@ whole files and show them whole.
   when the reader switches, and on a phone it uses the one-line layout.
   The first script from another company to run in a reader's browser here;
   its mark at the right end of the strip is the credit.
+- **The 30-day takeover catch-up found ten, one of them backwards.** It
+  opened 243 item 1.01 filings, found 26 merger agreements and ten
+  companies agreeing to be bought (Ashland by Clariant at $74.00, Insmed by
+  Sanofi at $175.00, Kinetik by Targa, Zscaler by CrowdStrike, Bill by its
+  private-equity buyers, among them). One was the buyer: Texas Pacific Land
+  read as agreeing to be bought from its own 8-K on the agreement that has
+  it buying EagleRock. Each night the rows are now checked against each
+  other, and a company that another row names as its buyer within 60 days
+  is set aside; the target's row, which names the buyer, is the one kept.

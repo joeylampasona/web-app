@@ -243,6 +243,26 @@ client = Client(dict(answer, role="buyer"))
 got = takeovers.read_new(conn, names, TODAY, session=Sec(pages), sleep=lambda s: None, client=client)
 check("a model that says the filer is the buyer keeps nothing", got["events"], 0)
 
+# ---------------------------------------------------------- the buyer's own filing
+conn.execute("DELETE FROM filing_events")
+conn.commit()
+filings.note_event(conn, "0000000010-26-000010", "to_be_acquired", "EROK", dt.date(2026, 12, 1),
+                   {"buyer": "Texas Pacific Land Corporation", "price_per_share": None,
+                    "paid_in": "stock", "value_usd": 3e9})
+filings.note_event(conn, "0000000011-26-000011", "to_be_acquired", "TPL", dt.date(2026, 12, 1),
+                   {"buyer": "", "price_per_share": None, "paid_in": None, "value_usd": None})
+filings.note_event(conn, "0000000012-26-000012", "to_be_acquired", "ASH", dt.date(2026, 11, 30),
+                   {"buyer": "Clariant AG", "price_per_share": 74.0, "paid_in": "cash", "value_usd": None})
+conn.commit()
+heard: list[str] = []
+gone = takeovers.reconcile(conn, {"EROK": "EagleRock Land, LLC", "TPL": "Texas Pacific Land Corporation",
+                                  "ASH": "Ashland Inc."}, heard.append)
+check("the company another row names as its buyer is set aside, the rest kept",
+      (gone, sorted(r[0] for r in conn.execute(
+          "SELECT symbol FROM filing_events WHERE kind = 'to_be_acquired'"))), (1, ["ASH", "EROK"]))
+check("and the night's log says why", heard,
+      ["takeovers: TPL set aside, it is the buyer in EROK's row"])
+
 print()
 if FAILED:
     print(f"{len(FAILED)} failed: {', '.join(FAILED)}")
