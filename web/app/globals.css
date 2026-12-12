@@ -592,6 +592,16 @@ table.data thead th {
               justify-content: space-between; gap: 6px 24px; }
 
 /* ---- masthead and tape ------------------------------------------------- */
+/* TradingView's ticker tape, above the site's own strip. Its frame sets
+   its own height; the box only keeps the page from jumping while it loads.
+   TradingView's own mark at its right end is the credit. */
+.market-tape {
+  position: relative;
+  min-height: 46px;
+  border-bottom: 1px solid var(--border);
+}
+.market-tape .tradingview-widget-container { min-height: 46px; }
+
 .tape {
   display: flex; gap: 28px; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
   padding: 8px calc(var(--pad-lg) + env(safe-area-inset-right)) 8px calc(var(--pad-lg) + env(safe-area-inset-left)); scrollbar-width: none;

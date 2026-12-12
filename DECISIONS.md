@@ -1771,3 +1771,11 @@ whole files and show them whole.
   starts with "Co." or "Ltd." is dropped rather than shown. The reader is
   numbered again so those filings are read once more, and a new reading
   replaces the old one while keeping that the room was already told.
+- **A TradingView ticker tape under the sections.** Free, and TradingView
+  holds the licence to show its prices, which no free feed of our own does
+  for a paid site. Nine funds (SPY, QQQ, IWM, DIA, SMH, XLF, XLE, TLT,
+  GLD), above the site's own strip, which keeps the edition's breadth.
+  Its script loads after the page, it is drawn again in the night colours
+  when the reader switches, and on a phone it uses the one-line layout.
+  The first script from another company to run in a reader's browser here;
+  its mark at the right end of the strip is the credit.

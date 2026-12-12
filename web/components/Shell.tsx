@@ -9,6 +9,7 @@ import { TABS, locate, searchDestinations } from "@/lib/nav";
 import { AccountButton } from "./AccountButton";
 import { NavIcon } from "./NavIcon";
 import { OPEN_SEARCH, SearchPalette } from "./SearchPalette";
+import { MarketTape } from "./MarketTape";
 import { Tape } from "./Tape";
 import { ThemeToggle } from "./ThemeToggle";
 import type { TapeData } from "@/lib/tape";
@@ -169,6 +170,7 @@ export function Shell({ children, tape, ask }: {
         )}
       </div>
 
+      <MarketTape />
       {tape && <Tape data={tape} />}
       {ask && <AskLauncher session={tape?.asOf ? shortSession(tape.asOf) : null} />}
       <SearchPalette destinations={ask ? PAGES : PAGES.filter((page) => page.href !== "/ask")} ask={ask}
