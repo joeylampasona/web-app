@@ -1821,3 +1821,16 @@ whole files and show them whole.
   asker's document did not come back. Ask is given a map of which lookup
   holds what and told to check the angles that bear on a question rather
   than stop at the first, and may take eight rounds of lookups, not six.
+- **Every company a research series names is in the nightly universe.** Of
+  the 974 tickers the 32 series name, 71 had no rating or page: under the
+  $5, $300M or $5M-a-day floors (Denison, Ur-Energy, several drone and
+  quantum names) or without a share count (Marathon Digital, NIO, Plug,
+  Lucid and SoundHound among them). Those floors are the screens', not the
+  site's. A series name now needs only a price over $0.50 and $250K a day
+  of trading, and one with no share count is kept with no market cap, as
+  the most-traded names already are. The names that are in only because a
+  series lists them are remembered (universe.series_only) and the screens
+  pass over them, so nothing under the floors appears as a setup; they are
+  rated, ranked, given pages and read by Ask. Names on foreign or
+  over-the-counter markets only (Physical uranium's SRUUF and YCA, for
+  example) have no US price and stay out.

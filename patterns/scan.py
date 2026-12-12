@@ -75,6 +75,9 @@ def run(market: Market, bundle: Bundle,
         detector = DETECTORS[key]
         found: list[Setup] = []
         for symbol in market.universe:
+            # Under the price, size or trading floor, in for a research series.
+            if symbol in market.series_only:
+                continue
             setup = detector(_series_for(market, bundle, symbol), params)
             if setup is None:
                 continue

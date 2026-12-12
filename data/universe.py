@@ -4,6 +4,8 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import pathlib
+import re
 import sqlite3
 from dataclasses import dataclass, field
 from zoneinfo import ZoneInfo
@@ -404,6 +406,38 @@ def _is_common_stock(row: sqlite3.Row, allowed: list[str], fragments: list[str])
     return not any(frag.upper() in name for frag in fragments)
 
 
+#: The research series' companies (web/content/sectors), let in under the
+#: price, size and trading floors, which are the screens' floors, not the
+#: site's: Ask was asked for uranium stocks and could rate one. They still
+#: need a price on the session and this much trading a day, so a listing
+#: nobody trades is not a page.
+SERIES_SECTORS_DIR = pathlib.Path(__file__).resolve().parent.parent / "web" / "content" / "sectors"
+SERIES_MIN_PRICE = 0.5
+SERIES_MIN_ADV = 250_000.0
+#: The ones that are in only for the series, kept so the screens leave them
+#: out (data/market.py, patterns/scan.py).
+SERIES_ONLY_KEY = "universe.series_only"
+
+
+def series_symbols(directory: pathlib.Path = SERIES_SECTORS_DIR) -> set[str]:
+    """Every ticker the research series name. Empty when there are none."""
+    out: set[str] = set()
+    for path in sorted(directory.glob("*.json")):
+        if path.name == "index.json":
+            continue
+        try:
+            sector = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        for layer in sector.get("layers") or []:
+            for tier in ("solid", "speculative"):
+                for name in layer.get(tier) or []:
+                    symbol = str((name or {}).get("symbol") or "")
+                    if re.fullmatch(r"[A-Z.]{1,6}", symbol):
+                        out.add(symbol)
+    return out
+
+
 def build(conn: sqlite3.Connection, adapter: DataAdapter | None = None,
           notice=None) -> Funnel:
     cfg = settings.get("universe", {}) or {}
@@ -443,10 +477,12 @@ def build(conn: sqlite3.Connection, adapter: DataAdapter | None = None,
             quoted.append((r, bars))
     funnel.add(f"has a bar on {as_of}", len(quoted), len(commons))
 
+    curated = series_symbols()
     priced: list[tuple[sqlite3.Row, float, float]] = []
     for r, bars in quoted:
         close = bars[-1].close
-        if close <= min_price:
+        floor = SERIES_MIN_PRICE if r["symbol"] in curated else min_price
+        if close <= floor:
             continue
         window = bars[-lookback:]
         adv = sum(b.close * b.volume for b in window) / max(1, len(window))
@@ -579,8 +615,8 @@ def build(conn: sqlite3.Connection, adapter: DataAdapter | None = None,
         for symbol in funnel.lost_leaders:
             notice(f"      {symbol} — {funnel.lost_leader_reasons[symbol]}")
 
-    capped = [row for row in known if row[3] * row[1] > min_cap]
-    funnel.add(f"market cap > ${min_cap/1e6:,.0f}M", len(capped), len(known))
+    capped = [row for row in known if row[3] * row[1] > min_cap or row[0]["symbol"] in curated]
+    funnel.add(f"market cap > ${min_cap/1e6:,.0f}M (series names at any size)", len(capped), len(known))
 
     capped = [(r, close, adv, sh * close) for r, close, adv, sh in capped]
 
@@ -595,19 +631,36 @@ def build(conn: sqlite3.Connection, adapter: DataAdapter | None = None,
     # rescues those two. They carry a null market cap and everything else
     # they have. A page with no market cap on it is a smaller loss than no
     # page.
+    # And a series name with no share count, for the same reason: no page
+    # is a bigger loss than a page with no market cap on it.
+    kept_symbols = {row[0]["symbol"] for row in capped}
     rescued = [(r, close, adv, None) for r, close, adv in priced
-               if r["symbol"] in set(funnel.lost_leaders)]
+               if (r["symbol"] in set(funnel.lost_leaders) or r["symbol"] in curated)
+               and r["symbol"] not in kept_symbols]
     if rescued:
         capped.extend(rescued)
-        funnel.add(f"kept anyway: top-{LEADER_RANK} by dollar volume",
+        funnel.add(f"kept anyway: top-{LEADER_RANK} by dollar volume, or a series name",
                    len(capped), len(capped))
         if notice:
             notice(f"      kept {len(rescued)} of them anyway, with no market "
                    "cap, because how much they trade already answers the "
                    "question the market-cap gate asks.")
-    liquid = [row for row in capped if row[2] > min_adv]
-    funnel.add(f"{lookback}-day avg $ volume > ${min_adv/1e6:,.0f}M", len(liquid), len(capped))
+    liquid = [row for row in capped
+              if row[2] > (SERIES_MIN_ADV if row[0]["symbol"] in curated else min_adv)]
+    funnel.add(f"{lookback}-day avg $ volume > ${min_adv/1e6:,.0f}M (series names > "
+               f"${SERIES_MIN_ADV/1e3:,.0f}K)", len(liquid), len(capped))
     funnel.final = len(liquid)
+    # The names in only because a series lists them: under a floor the
+    # screens were built around. Rated and given pages; not screened.
+    series_only = sorted(
+        r["symbol"] for r, close, adv, cap in liquid
+        if r["symbol"] in curated and (close <= min_price or adv <= min_adv
+                                       or (cap is not None and cap <= min_cap)))
+    store.set_kv(conn, SERIES_ONLY_KEY, json.dumps(series_only))
+    if notice and curated:
+        listed = sum(1 for r, _, _, _ in liquid if r["symbol"] in curated)
+        notice(f"Research series: {listed:,} of {len(curated):,} named companies in the universe, "
+               f"{len(series_only):,} of them only because a series names them.")
 
     # Industry, for the survivors that do not have one yet. Polygon's ticker list
     # endpoint carries no industry at all, which left every name Unclassified and

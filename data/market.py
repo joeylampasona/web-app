@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
+import json
 import sqlite3
 from dataclasses import dataclass, field
 
@@ -25,6 +26,9 @@ class Market:
     benchmark: str = "SPY"
     # Caps built from one share class's count: a floor, labelled as such.
     class_caps: frozenset[str] = frozenset()
+    # In the universe only because a research series names them, under the
+    # floors the screens were built around: rated, given pages, not screened.
+    series_only: frozenset[str] = frozenset()
 
     # ---- cached per-symbol derivations -------------------------------
 
@@ -103,4 +107,12 @@ def load(conn: sqlite3.Connection | None = None, include_all: bool = False) -> M
         themes=store.themes_for(conn),
         benchmark=benchmark,
         class_caps=frozenset(class_share_counts(conn)),
+        series_only=frozenset(_series_only(conn)),
     )
+
+
+def _series_only(conn: sqlite3.Connection) -> list[str]:
+    try:
+        return list(json.loads(store.get_kv(conn, "universe.series_only", "") or "[]"))
+    except (ValueError, TypeError):
+        return []
