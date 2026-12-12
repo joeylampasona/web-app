@@ -31,7 +31,58 @@ const MAX_QUESTION = 400;
 /** Earlier exchanges sent with a follow-up so "and software?" makes sense. */
 const CARRIED = 3;
 
-interface Turn { id: number; question: string; answer?: string; problem?: string; pending?: boolean }
+interface Turn {
+  id: number; question: string; answer?: string; problem?: string; pending?: boolean;
+  /** When it was asked, ISO. Kept so an answer read days later says which night it was about. */
+  at?: string;
+}
+
+/** The reader's answered questions, kept in this browser so leaving the
+ *  page does not lose them. Per signed-in reader, the newest HISTORY_KEPT. */
+const HISTORY_KEPT = 40;
+/** A follow-up carries earlier exchanges only from the same sitting: an
+ *  answer about last Tuesday's close is not context for tonight's. */
+const CARRY_WITHIN_MS = 6 * 60 * 60 * 1000;
+const HISTORY_EVENT = "tape:ask-history";
+
+function historyKey(user: string): string {
+  return `tape:ask:${user}`;
+}
+
+function readHistory(user: string | null): Turn[] {
+  if (!user) return [];
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(historyKey(user)) ?? "[]");
+    return Array.isArray(saved)
+      ? saved.filter((t) => t && typeof t.question === "string" && typeof t.answer === "string")
+          .map((t, i) => ({ id: -(saved.length - i), question: t.question, answer: t.answer, at: t.at }))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeHistory(user: string | null, turns: Turn[]): void {
+  if (!user) return;
+  try {
+    const kept = turns.filter((t) => t.answer).slice(-HISTORY_KEPT)
+      .map((t) => ({ question: t.question, answer: t.answer, at: t.at }));
+    if (kept.length) window.localStorage.setItem(historyKey(user), JSON.stringify(kept));
+    else window.localStorage.removeItem(historyKey(user));
+    window.dispatchEvent(new CustomEvent(HISTORY_EVENT));
+  } catch {
+    // Private browsing or blocked storage: the thread still works for this visit.
+  }
+}
+
+/** "Dec 11, 9:42 PM", in New York time. */
+function askedAt(iso: string | undefined): string | null {
+  if (!iso) return null;
+  const when = new Date(iso);
+  if (Number.isNaN(when.getTime())) return null;
+  return when.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+                                         timeZone: "America/New_York" });
+}
 
 const PROBLEMS: Record<string, string> = {
   off: "Ask is not switched on yet.",
@@ -106,7 +157,8 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
   /** Changes each time the panel opens, to put the cursor in the box. */
   focusKey?: number;
 }) {
-  const { ready: authReady } = useAuth();
+  const { ready: authReady, user } = useAuth();
+  const reader = user?.id ?? null;
   const { ready, active } = useSubscription();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
@@ -121,14 +173,32 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
   const turnsRef = useRef<Turn[]>([]);
   turnsRef.current = turns;
 
+  // Earlier questions come back with the reader, and follow the other box
+  // (the page and the drop-down panel) when one of them changes them.
+  useEffect(() => {
+    if (!authReady) return;
+    const load = () => setTurns((now) => {
+      const saved = readHistory(reader);
+      const live = now.filter((turn) => turn.pending || turn.problem || turn.id > 0);
+      const savedAt = new Set(saved.map((turn) => `${turn.at}|${turn.question}`));
+      return [...saved, ...live.filter((turn) => !savedAt.has(`${turn.at}|${turn.question}`))];
+    });
+    load();
+    window.addEventListener(HISTORY_EVENT, load);
+    return () => window.removeEventListener(HISTORY_EVENT, load);
+  }, [authReady, reader]);
+
   const ask = useCallback(async (text: string) => {
     const question = text.trim().slice(0, MAX_QUESTION);
     if (!question || turnsRef.current.some((turn) => turn.pending)) return;
     counter.current += 1;
     const id = counter.current;
-    const history = turnsRef.current.filter((turn) => turn.answer).slice(-CARRIED)
+    const since = Date.now() - CARRY_WITHIN_MS;
+    const history = turnsRef.current
+      .filter((turn) => turn.answer && (!turn.at || Date.parse(turn.at) >= since)).slice(-CARRIED)
       .map((turn) => ({ question: turn.question, answer: turn.answer! }));
-    setTurns((all) => [...all, { id, question, pending: true }]);
+    const at = new Date().toISOString();
+    setTurns((all) => [...all, { id, question, pending: true, at }]);
     setDraft("");
     const settle = (patch: Partial<Turn>) =>
       setTurns((all) => all.map((turn) => (turn.id === id ? { ...turn, pending: false, ...patch } : turn)));
@@ -144,14 +214,19 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
       const body = await response.json().catch(() => ({}));
       if (typeof body.limit === "number") setLimit(body.limit);
       if (typeof body.used === "number" && typeof body.limit === "number") setLeft(Math.max(body.limit - body.used, 0));
-      if (body.answer) { settle({ answer: String(body.answer) }); return; }
+      if (body.answer) {
+        settle({ answer: String(body.answer) });
+        writeHistory(reader, [...turnsRef.current.filter((turn) => turn.id !== id),
+                              { id, question, answer: String(body.answer), at }]);
+        return;
+      }
       if (body.error === "limit") { setSpent(true); setLeft(0); settle({ problem: "" }); return; }
       if (body.error === "subscribers") { setDenied(true); settle({ problem: "" }); return; }
       settle({ problem: PROBLEMS[body.error as string] ?? PROBLEMS.failed });
     } catch {
       settle({ problem: PROBLEMS.failed });
     }
-  }, []);
+  }, [reader]);
 
   // A question handed over in the address (from the search box or Today) is
   // asked once, then taken out of the address so a reload does not ask again.
@@ -221,12 +296,26 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
           {turns.map((turn) => (
             <article key={turn.id} className="ask-turn">
               <h2 className="ask-question">{turn.question}</h2>
+              {turn.at && !turn.pending && (
+                <p className="caption dim" style={{ margin: "-4px 0 0" }}>Asked {askedAt(turn.at)} ET</p>
+              )}
               {turn.pending && <p className="caption dim ask-pending">Reading tonight&rsquo;s pages…</p>}
               {turn.answer && <AskAnswer text={turn.answer} />}
               {turn.problem && <p className="footnote" style={{ margin: 0, color: "var(--loss)" }}>{turn.problem}</p>}
             </article>
           ))}
           <div ref={end} />
+          {turns.some((turn) => turn.answer) && !busy && (
+            <button type="button" className="caption dim ask-clear"
+                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer", textDecoration: "underline", justifySelf: "start", alignSelf: "flex-start", display: "block", marginRight: "auto" }}
+                    onClick={() => {
+                      if (!window.confirm("Clear your saved questions and answers on this device?")) return;
+                      writeHistory(reader, []);
+                      setTurns([]);
+                    }}>
+              Clear history
+            </button>
+          )}
         </div>
       )}
 

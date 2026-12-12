@@ -1834,3 +1834,12 @@ whole files and show them whole.
   rated, ranked, given pages and read by Ask. Names on foreign or
   over-the-counter markets only (Physical uranium's SRUUF and YCA, for
   example) have no US price and stay out.
+- **Ask keeps a reader's questions.** Leaving the page lost the thread. The
+  answered questions are now kept in the reader's own browser, per
+  signed-in reader, the newest forty, and come back on return with the time
+  each was asked (an answer is about the close it was asked after). A
+  follow-up carries earlier exchanges only from the last six hours, so an
+  answer about last Tuesday is not context for tonight. The page and the
+  drop-down panel share the thread, and "Clear history" removes it. Kept in
+  the browser, not the database: it does not follow the reader to another
+  device, and nothing new about them is stored on the server.
