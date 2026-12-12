@@ -1758,3 +1758,16 @@ whole files and show them whole.
   ET" for Finnhub, "Last close" when neither answers. Finnhub's free plan
   is meant for personal use; whether to show it on a paid site is the
   owner's call, which is why it is off until the key is added.
+- **The takeover reader's first night.** It opened 45 item 1.01 filings,
+  found 4 merger agreements and one company agreeing to be bought, which
+  was right (Modexus, $267.35 a share in cash), but named the buyer by the
+  tail of its description ("Co., Ltd., a corporation formed and existing
+  under the laws of the Republic of K"), and that line went to the room.
+  Two causes. Every model call was refused: the schema put a null inside
+  an enum, which the API does not accept, so the rule read all four. And
+  the rule took a party's name as the ninety characters before its defined
+  term. The schema now uses "not_stated"; a name is cut from its
+  description, a date and the words joining the parties; a buyer that
+  starts with "Co." or "Ltd." is dropped rather than shown. The reader is
+  numbered again so those filings are read once more, and a new reading
+  replaces the old one while keeping that the room was already told.

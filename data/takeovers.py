@@ -36,7 +36,10 @@ from data import edgar, filings
 
 log = logging.getLogger(__name__)
 
-READER = "takeovers"
+#: Numbered: the first night's model calls were all refused (a null in an
+#: enum), and the rule named a buyer by the tail of its description. A new
+#: number reads those filings again, and a reading replaces the one before.
+READER = "takeovers_2"
 KIND = "to_be_acquired"
 READ_BUDGET_SECONDS = 180
 MODEL = filings.MODEL
@@ -63,7 +66,9 @@ SCHEMA = {
         "role": {"type": "string", "enum": list(ROLES)},
         "buyer": {"type": "string"},
         "price_per_share": {"type": ["number", "null"]},
-        "paid_in": {"type": ["string", "null"], "enum": [*PAYS, None]},
+        # A string, not a null in the enum: the API refuses that schema, and
+        # on the first night refused every call made with it.
+        "paid_in": {"type": "string", "enum": [*PAYS, "not_stated"]},
         "value_usd": {"type": ["number", "null"]},
         "quote": {"type": "string"},
     },
@@ -77,7 +82,7 @@ SYSTEM = """You read passages from an 8-K a company filed with the SEC under ite
 - Merger agreements define the parties ("Parent", "Merger Sub", "the Company"). In a buyer's own 8-K "the Company" in the agreement is often the business being bought, not the filer. Decide by who the filing company is, from its name given below, not by the defined term.
 - buyer: the acquirer's name as the filing gives it, without "Parent" or "Merger Sub". Empty unless role is "target".
 - price_per_share: what each of the filing company's shares will receive, in US dollars, when stated as a figure. For stock or mixed consideration give the cash part only if there is one, else null.
-- paid_in: "cash", "stock", "cash_and_stock" or "other". Null unless role is "target".
+- paid_in: "cash", "stock", "cash_and_stock" or "other"; "not_stated" when the passages do not say or role is not "target".
 - value_usd: the transaction's total value in dollars when the passages state one (equity or enterprise value), else null.
 - quote: one sentence copied word for word from the passages that shows the role. Empty when role is "not_a_merger"."""
 
@@ -124,7 +129,7 @@ def by_model(text: str, symbol: str, name: str, client=None) -> dict | None:
 #: A party defined in the agreement: `Acme Corp., a Delaware corporation (the
 #: "Company")`. Group 1 is the name, group 2 the term.
 _DEFINED = re.compile(
-    r"([A-Z][\w.,&'’\- ]{1,90}?)(?:,\s+an?\s+[\w ]{1,40}?(?:corporation|company|limited|plc|"
+    r"([A-Z][\w.,&'’\- ]{1,240}?)(?:,\s+an?\s+[\w ]{1,40}?(?:corporation|company|limited|plc|"
     r"partnership|trust|entity))?\s*\(\s*(?:the\s+|together\s+with[^)]{0,40}?\s+)?[\"“]"
     r"(Company|Parent|Buyer|Purchaser|Acquiror|Acquirer|Target)[\"”]",
     re.IGNORECASE)
@@ -140,6 +145,28 @@ _PRICE = re.compile(
     r"right\s+to\s+receive[^.;]{0,160}?\$\s?([\d,]+(?:\.\d+)?)(?:\s+per\s+share)?"
     r"(?:[^.;]{0,20}?\bin\s+cash)?", re.IGNORECASE)
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"“(])")
+
+
+_DESCRIBED = re.compile(
+    r",?\s+an?\s+(?:[\w\-]+\s+){0,6}?(?:corporation|company|limited|plc|partnership|trust|"
+    r"entity|société|aktiengesellschaft|corp\.?)\b.*$", re.IGNORECASE)
+_DATED = re.compile(r"^.*?\b(?:19|20)\d{2},?\s+", re.DOTALL)
+_PARTY = re.compile(r".*\b(?:with|among|by|between)\s+(?=[A-Z])", re.DOTALL)
+_SENTENCE_END = re.compile(r".*(?<=[a-z]{2}[.;])\s+(?=[A-Z])", re.DOTALL)
+
+
+def clean_name(text: str) -> str:
+    """A party's name from the words the agreement puts before its defined
+    term: "... with Samsung Electronics Co., Ltd., a corporation formed and
+    existing under the laws of the Republic of Korea" is "Samsung
+    Electronics Co., Ltd."."""
+    name = " ".join(str(text or "").split())
+    name = _DESCRIBED.sub("", name)
+    name = _SENTENCE_END.sub("", name)
+    name = _DATED.sub("", name) if re.search(r"\b(?:19|20)\d{2}\b", name) else name
+    name = _PARTY.sub("", name)
+    name = re.sub(r"^(?:[a-z][\w'’\-]*\s+)+", "", name)
+    return name.strip(" ,;")
 
 
 def _is(name: str, filer: str) -> bool:
@@ -162,8 +189,7 @@ def by_pattern(text: str, filer: str) -> dict:
         term = match.group(2).lower()
         # The name runs back over the words before it ("... with Clariant
         # AG"); what is left from its first capital is the name.
-        name = re.sub(r"^(?:[a-z][\w'’\-]*\s+)+", "", " ".join(match.group(1).split()))
-        defined.setdefault(term, name.strip(" ,"))
+        defined.setdefault(term, clean_name(match.group(1)))
     bought = _BOUGHT.search(flat)
     if not bought:
         return none
@@ -188,6 +214,10 @@ def by_pattern(text: str, filer: str) -> dict:
             "value_usd": None, "quote": sentence[:400], "read_by": "pattern"}
 
 
+#: A name starts with a word of its own: not "Co.", "Ltd." or "Inc.".
+_NAMED = re.compile(r"^(?!(?:co|ltd|inc|llc|plc|corp|limited|sa|ag|nv)\b)[A-Z0-9]", re.IGNORECASE)
+
+
 def checked(found: dict | None, text: str) -> dict | None:
     """The reading a page may be trusted with, or None. A target, with a
     quote that is in the filing, a buyer the filing names, and a price a
@@ -199,8 +229,8 @@ def checked(found: dict | None, text: str) -> dict | None:
     quote = " ".join(str(found.get("quote") or "").split())[:400]
     if not quote or quote.lower()[:80] not in low:
         return None
-    buyer = " ".join(str(found.get("buyer") or "").split())[:80].strip(" ,")
-    if buyer and buyer.lower() not in low:
+    buyer = clean_name(found.get("buyer") or "")[:80]
+    if buyer and (buyer.lower() not in low or not _NAMED.search(buyer)):
         buyer = ""
     price = found.get("price_per_share")
     if isinstance(price, (int, float)) and price > 0:
@@ -255,8 +285,16 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
                 if found:
                     detail = {k: found[k] for k in ("buyer", "price_per_share", "paid_in",
                                                     "value_usd")}
-                    if filings._store_event(conn, filing, KIND, detail, found["quote"],
-                                            found["read_by"]):
+                    # A reading replaces an earlier one of the same filing, and
+                    # keeps when the room and the watchers were told of it: a
+                    # corrected buyer's name is not news twice.
+                    fixed = conn.execute(
+                        "UPDATE filing_events SET detail = ?, quote = ?, read_by = ?"
+                        " WHERE accession = ? AND kind = ?",
+                        (json.dumps(detail), found["quote"], found["read_by"],
+                         filing["accession"], KIND)).rowcount
+                    if not fixed and filings._store_event(conn, filing, KIND, detail,
+                                                          found["quote"], found["read_by"]):
                         out["events"] += 1
                         if notice:
                             notice(f"takeovers: {symbol} agreed to be bought"
@@ -277,7 +315,9 @@ def read_new(conn: sqlite3.Connection, names: dict[str, str], today: dt.date, *,
 
 def describe(detail: dict) -> str:
     """The line for the page and the room."""
-    buyer = detail.get("buyer") or ""
+    buyer = clean_name(detail.get("buyer") or "")
+    if buyer and not _NAMED.search(buyer):
+        buyer = ""
     line = "Agreed to be bought" + (f" by {buyer}" if buyer else "")
     price, paid_in = detail.get("price_per_share"), detail.get("paid_in")
     if price:

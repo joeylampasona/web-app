@@ -68,6 +68,34 @@ check("an agreement under the same item that is not a merger is nothing",
 check("an agreement that buys a party nothing ties to the filer is not kept for it",
       takeovers.by_pattern(TARGET, "Clariant AG")["role"] == "target", False)
 
+# ---------------------------------------------------------- the first real night
+KOREA = (
+    "Item 1.01. On December 9, 2026, Modexus Solutions, Inc., a Wisconsin corporation (the "
+    "\u201cCompany\u201d), entered into an Agreement and Plan of Merger with Samsung Electronics Co., "
+    "Ltd., a corporation formed and existing under the laws of the Republic of Korea "
+    "(\u201cParent\u201d), and Coolant Merger Sub, Inc. (\u201cMerger Sub\u201d). Merger Sub will merge "
+    "with and into the Company, with the Company surviving as a wholly owned subsidiary of Parent. "
+    "Each share will be converted into the right to receive $267.35 in cash.")
+read_kr = takeovers.by_pattern(KOREA, "Modexus Solutions, Inc.")
+check("a buyer described at length is named by its name",
+      (read_kr["role"], read_kr["buyer"], read_kr["price_per_share"]),
+      ("target", "Samsung Electronics Co., Ltd.", 267.35))
+check("names are cut from the words around them", [takeovers.clean_name(t) for t in (
+    "with Samsung Electronics Co., Ltd., a corporation formed and existing under the laws of the Republic of Korea",
+    "On December 9, 2026, Modexus Solutions, Inc.",
+    "the Merger Agreement. Clariant AG, a Swiss corporation",
+    "among Parent, Merger Sub and Ashland Inc.")],
+      ["Samsung Electronics Co., Ltd.", "Modexus Solutions, Inc.", "Clariant AG",
+       "Parent, Merger Sub and Ashland Inc."])
+check("the line the first night posted, with the tail of a description for a buyer, drops it",
+      takeovers.describe({"buyer": "Co., Ltd., a corporation formed and existing under the laws of "
+                                   "the Republic of K", "price_per_share": 267.35, "paid_in": "cash",
+                          "value_usd": None}),
+      "Agreed to be bought for $267.35 a share in cash")
+check("the schema asks for no null inside an enum, which the API refuses",
+      [k for k, v in takeovers.SCHEMA["properties"].items()
+       if None in (v.get("enum") or [])], [])
+
 # ---------------------------------------------------------- what may be trusted
 good = takeovers.checked(read, TARGET)
 check("a reading with its quote in the filing is kept",
@@ -192,6 +220,22 @@ check("the model is asked about each agreement, and its answer is checked agains
 both = {e["symbol"]: e for e in filings.events(conn, set(names), TODAY)}
 check("the target's total comes from the model", both["ASH"]["detail"]["value_usd"], 4.7e9)
 
+conn.execute("DELETE FROM filing_reads")
+conn.execute("DELETE FROM filing_events")
+conn.commit()
+client = Client(dict(answer, paid_in="not_stated"))
+takeovers.read_new(conn, names, TODAY, session=Sec(pages), sleep=lambda s: None, client=client)
+conn.execute("DELETE FROM filing_reads")
+conn.execute("UPDATE filing_events SET posted_at = '2026-12-12 03:00:00'")
+conn.commit()
+client = Client(dict(answer, buyer="Clariant AG", paid_in="cash", value_usd=5.0e9))
+takeovers.read_new(conn, names, TODAY, session=Sec(pages), sleep=lambda s: None, client=client)
+again = [e for e in filings.events(conn, set(names), TODAY) if e["symbol"] == "ASH"]
+check("and keeps that the room was told of the first",
+      conn.execute("SELECT posted_at FROM filing_events WHERE kind = 'to_be_acquired'").fetchone()[0],
+      "2026-12-12 03:00:00")
+check("a second reading of the same filing replaces the first",
+      [(e["detail"]["paid_in"], e["detail"]["value_usd"]) for e in again], [("cash", 5.0e9)])
 conn.execute("DELETE FROM filing_reads")
 conn.execute("DELETE FROM filing_events")
 conn.commit()
