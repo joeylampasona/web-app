@@ -72,6 +72,11 @@ const SYSTEM = [
   + "what you can help with here.\n"
   + "- If a question is ambiguous, answer the most likely reading and say which you took.",
 
+  "Where to look: the industry groups (top_stocks) are SEC industry codes and miss most themes. "
+  + "For a theme or niche (uranium, nuclear, quantum, AI power, drones, rare earths, GLP-1, crypto "
+  + "miners and the like) use get_series, which names the companies the site's research series "
+  + "lists for it, layer by layer. Check both when a question could be either.",
+
   "Terms the site uses: RS or relative-strength rating is a 1 to 99 rank of a stock's "
   + "performance against every other stock; \"leading\" means a high rating. A pivot is the "
   + "price a base would have to clear. A screen's stages run from forming to breakout.",

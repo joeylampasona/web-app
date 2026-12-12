@@ -55,7 +55,9 @@ function inline(text: string, key: string): React.ReactNode[] {
     if (match[1] !== undefined && match[2] !== undefined && !match[2].startsWith("//")) {
       out.push(<Link key={`${key}-${n}`} href={match[2]}>{match[1]}</Link>);
     } else if (match[3] !== undefined) {
-      out.push(<strong key={`${key}-${n}`}>{match[3]}</strong>);
+      // A bold run can hold a link: "**[FET](/stocks/FET)**" printed the
+      // brackets and the path as text before this read inside it too.
+      out.push(<strong key={`${key}-${n}`}>{inline(match[3], `${key}-${n}`)}</strong>);
     } else {
       out.push(match[0]);
     }

@@ -1788,3 +1788,19 @@ whole files and show them whole.
   it buying EagleRock. Each night the rows are now checked against each
   other, and a company that another row names as its buyer within 60 days
   is set aside; the target's row, which names the buyer, is the one kept.
+- **Ask reads the research series, and Sector strength shows them.** Asked
+  for the top uranium stocks, Ask found one (UEC), because its group lookup
+  searches the SEC's industry codes and the twelve nightly themes, and
+  uranium miners sit under "Mining & Quarrying of Nonmetallic Minerals".
+  The site's 32 research series name 977 companies layer by layer
+  (Nuclear + Energy: producers, developers, enrichment, reactors...), and
+  Ask could not see them. A new lookup, get_series, lists the series
+  ranked by their month, or for a topic returns the matching layers (or the
+  whole series when the topic names it) with each name's role, rating,
+  close, day, month and distance from its 50-day. Ask is told to use it for
+  any theme or niche. The Sector strength page gains the same 32 series,
+  ranked by month with each one's median rating. Also fixed: a bold run in
+  an answer that held a link printed the brackets and path as text.
+  Not changed: series names under $5, under $300M or thinly traded are
+  outside the nightly universe, so they carry no rating (Denison, Ur-Energy
+  and several drone and quantum names among them).

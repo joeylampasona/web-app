@@ -4,6 +4,7 @@ import {
   getIndexes, getMarketContext, getMeta, getRadar, getScreen, getSearchIndex, getStock,
 } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
+import { getSector, listSectors, readLayer, rotationBoard } from "@/lib/sectors";
 import { readReporters } from "./note";
 import { failed, type Tool, type ToolResult } from "./toolkit";
 
@@ -613,7 +614,8 @@ const topStocksTool: Tool = {
       return stems.every((w) => hay.includes(w)) && rs(row.rs_rating) >= floor;
     });
     if (!rows.length) {
-      return failed(`No industry or theme matches "${args.group}". Try one word, such as semiconductor or bank, `
+      return failed(`No industry or theme matches "${args.group}". For a niche such as uranium, quantum or drones, `
+        + "use get_series. Otherwise try one word, such as semiconductor or bank, "
         + "or use search_stocks to find a company and read its industry.");
     }
     const industries = new Map<string, number>();
@@ -858,6 +860,124 @@ const getLevelsTool: Tool = {
   },
 };
 
+// ----------------------------------------------------------- research series
+
+/** The words of a series and each of its layers, to match a question on. */
+function seriesWords(slug: string): { title: string; layers: { slug: string; hay: string }[]; hay: string } | null {
+  const sector = getSector(slug);
+  if (!sector) return null;
+  const layers = sector.layers.map((layer) => ({
+    slug: layer.slug,
+    hay: `${layer.name} ${layer.tagline ?? ""} ${layer.summary ?? ""}`.toLowerCase(),
+  }));
+  // The series by its own name only. Its description mentions half the
+  // layers of every neighbouring theme ("uranium" is in the AI-power dek),
+  // so a word found only there would return all fifteen layers.
+  return { title: sector.title, layers, hay: `${sector.slug.replace(/-/g, " ")} ${sector.title}`.toLowerCase() };
+}
+
+const SERIES_NAMES_PER_LAYER = 12;
+const SERIES_NAMES_WHOLE = 4;
+
+const getSeriesTool: Tool = {
+  name: "get_series",
+  title: "The research series: themes broken into layers of named stocks",
+  description:
+    "The site's research series: 32 hand-built themes (Nuclear + Energy, Quantum Computing, "
+    + "AI Silicon, AI Data Center Buildout, Defense + Space, Critical Minerals, Crypto, Gold + "
+    + "Silver Miners, Obesity + GLP-1 and more), each split into layers (for Nuclear: uranium "
+    + "producers, reactor builders, fuel, the grid...) that name the companies in them. Use it "
+    + "for any question about a theme or niche, such as uranium, nuclear, quantum, robotics, "
+    + "drones, rare earths or AI power, which the industry groups in top_stocks do not cover. "
+    + "With no topic it lists every series ranked by its one-month move. With a topic it "
+    + "returns the matching series, or just the matching layers, with each name's role, its "
+    + "relative-strength rating, last close, the session's change, its one-month move and "
+    + "where it sits against its 50-day average.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      topic: { type: "string", maxLength: 40,
+               description: "A theme, a layer or a series name, such as uranium, quantum, ai silicon. Omit to list every series." },
+      min_rs: { type: "integer", minimum: 1, maximum: 99, description: "Only names rated at least this. Omit for all." },
+    },
+    additionalProperties: false,
+  },
+  run(args) {
+    if (!getMeta()) return noTree();
+    const board = rotationBoard();
+    const topic = typeof args.topic === "string" ? args.topic.trim().toLowerCase() : "";
+    if (!topic) {
+      return say({
+        ...standing(),
+        units: "m1_pct and w1_pct are the equal-weight basket's move in percent; above_50day_pct is the share of its names over their 50-day average.",
+        series: board.map((row) => ({
+          series: row.title, slug: row.slug, rank: row.rank, rank_a_week_ago: row.rankWeekAgo ?? undefined,
+          names: row.names, m1_pct: n(row.ret.m1, 1), w1_pct: n(row.ret.w1, 1),
+          above_50day_pct: row.above ?? undefined, page: `/sectors/${row.slug}`,
+        })),
+        pages: { rotation: "/sectors/rotation", earnings: "/sectors/earnings" },
+      });
+    }
+    const floor = typeof args.min_rs === "number" ? args.min_rs : 0;
+    // A plural asks for the same thing: "miners" finds "Miners", "drones" finds "Drone".
+    const stems = topic.split(/[\s+&,]+/).filter(Boolean)
+      .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w));
+    const found: Loose[] = [];
+    for (const row of listSectors()) {
+      const words = seriesWords(row.slug);
+      const sector = getSector(row.slug);
+      if (!words || !sector) continue;
+      // The series that is named, whole: "quantum" wants the pure plays,
+      // whose layer is called "Hardware". Elsewhere, only the layers that
+      // name it ("uranium" is a layer of Nuclear + Energy).
+      const wholeSeries = stems.every((w) => words.hay.includes(w));
+      const layers = wholeSeries ? sector.layers
+        : sector.layers.filter((_, i) => stems.every((w) => words.layers[i].hay.includes(w)));
+      if (!layers.length) continue;
+      const rank = board.find((b) => b.slug === row.slug);
+      found.push({
+        series: sector.title, page: `/sectors/${sector.slug}`, written: sector.written,
+        rank_of_series: rank?.rank, series_m1_pct: n(rank?.ret.m1, 1),
+        matched: wholeSeries ? "the whole series" : "some of its layers",
+        layers: layers.map((layer) => {
+          const names = readLayer(sector, layer)
+            .filter((r) => /^[A-Z.]{1,6}$/.test(r.symbol))
+            // A name outside the nightly universe has no rating; it stays
+            // unless a floor was asked for.
+            .filter((r) => !floor || (typeof r.rs === "number" && r.rs >= floor))
+            .sort((a, b) => (Number(b.rs ?? -1)) - (Number(a.rs ?? -1)));
+          return {
+            layer: layer.name, about: clip(layer.summary ?? layer.tagline ?? "", wholeSeries ? 80 : 160),
+            names_in_it: names.length,
+            // A whole series is fifteen layers; its strongest few each.
+            names: names.slice(0, wholeSeries ? SERIES_NAMES_WHOLE : SERIES_NAMES_PER_LAYER).map((r) => ({
+              symbol: r.symbol, name: r.name ?? undefined, role: clip(r.role, wholeSeries ? 60 : 110),
+              tier: r.tier === "speculative" ? "speculative" : "established",
+              rs_rating: r.rs ?? "not in the nightly universe",
+              close: n(r.close), change_pct: n(r.change_pct),
+              m1_pct: n(r.ret?.m1, 1), vs_50day_pct: n(r.vs50, 1),
+              next_event: r.event ? `${r.event.label}, ${r.event.date}` : undefined,
+              page: `/stocks/${r.symbol}`,
+            })),
+          };
+        }),
+      });
+    }
+    if (!found.length) {
+      return failed(`No research series or layer mentions "${args.topic}". Call get_series with no topic `
+        + "for the list of series, or try top_stocks for an industry.");
+    }
+    return say({
+      ...standing(),
+      topic: args.topic,
+      units: "rs_rating is a 1-99 rank; close in dollars; change_pct is the last session's change; m1_pct the last month's; "
+        + "vs_50day_pct how far the close is from its 50-day average. A speculative name is an early or binary bet in the theme.",
+      found: found.slice(0, 4),
+      more_series_matched: found.length > 4 ? found.slice(4).map((f) => f.series) : undefined,
+    }, "Ask about one layer or one series.");
+  },
+};
+
 export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, getStockTool,
                               getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool,
-                              getFilingsTool, getBuybacksTool, getLevelsTool];
+                              getFilingsTool, getBuybacksTool, getLevelsTool, getSeriesTool];
