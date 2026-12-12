@@ -20,7 +20,7 @@ import { failed, problems, type AskContext } from "./toolkit";
  */
 const MODEL = "claude-haiku-5-5";
 /** Lookups-then-answer rounds before the question is given up on. */
-const MAX_ROUNDS = 6;
+const MAX_ROUNDS = 8;
 const MAX_TOKENS = 2500;
 export const MAX_QUESTION = 400;
 /** Earlier exchanges sent back with a follow-up, newest last. */
@@ -72,10 +72,27 @@ const SYSTEM = [
   + "what you can help with here.\n"
   + "- If a question is ambiguous, answer the most likely reading and say which you took.",
 
-  "Where to look: the industry groups (top_stocks) are SEC industry codes and miss most themes. "
-  + "For a theme or niche (uranium, nuclear, quantum, AI power, drones, rare earths, GLP-1, crypto "
-  + "miners and the like) use get_series, which names the companies the site's research series "
-  + "lists for it, layer by layer. Check both when a question could be either.",
+  "Where to look. The site carries all of this, and a good answer usually draws on more than "
+  + "one lookup:\n"
+  + "- one company: get_stock, which includes the subscriber's levels, analyst targets, rating "
+  + "changes, hedge funds holding it, earnings moves, base history, gamma, option volume, "
+  + "buyback, filings and share-supply dates; then get_filings or get_buybacks for more\n"
+  + "- themes and niches (uranium, quantum, AI power, drones, rare earths, GLP-1...): get_series; "
+  + "industries: top_stocks or get_groups (one_group); group strength, rotation, leadership "
+  + "layers, early leaders: get_groups\n"
+  + "- hedge funds (13F): get_hedge_funds; members of the House: get_congress; company insiders "
+  + "(Form 4): get_insiders; buybacks: get_buybacks; filings, offerings, stakes, deals, "
+  + "takeovers, lock-ups: get_filings; analyst upgrades and support or resistance boards: "
+  + "get_levels_and_ratings\n"
+  + "- options (unusual volume, gamma, high IV, squeezes, opening gaps): get_options_activity\n"
+  + "- what is coming (earnings, dividends, splits, index changes, CPI and FOMC, lock-ups and "
+  + "buyback windows): get_calendar; reporting now: get_earnings\n"
+  + "- the market: get_edition and get_market_context; rates, futures positioning, seasonality: "
+  + "get_macro; ETFs and index levels: get_etfs; headlines and heavy volume: get_news; screens: "
+  + "list_screens and get_screen; whether a screen has worked: get_track_record\n"
+  + "When a question is about a stock or a theme, check the angles that bear on it (insiders, "
+  + "funds, Congress, buybacks, filings, options, the calendar) rather than stopping at the "
+  + "first answer, and say which you checked.",
 
   "Terms the site uses: RS or relative-strength rating is a 1 to 99 rank of a stock's "
   + "performance against every other stock; \"leading\" means a high rating. A pivot is the "

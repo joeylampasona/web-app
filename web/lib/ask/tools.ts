@@ -2,6 +2,10 @@ import "server-only";
 import {
   getAnalysts, getBoard, getBuybacks, getDealerGamma, getBreadth, getEarnings, getEdition, getEditions, getFilings,
   getIndexes, getMarketContext, getMeta, getRadar, getScreen, getSearchIndex, getStock,
+  getCongress, getEarlyLeaders, getEtf, getEtfBoard, getFunds, getGammaBoard, getGapFade, getGroup,
+  getHighIV, getInsiderCalendar, getLeadership, getLedger, getNews, getOptionsVolumeBoard, getPositioning,
+  getRates, getReleases, getRotation, getScreenRecord, getSeasonals, getSectors, getSqueeze, getUpcoming,
+  getVolumeHeat, listGroups,
 } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
 import { getSector, listSectors, readLayer, rotationBoard } from "@/lib/sectors";
@@ -284,9 +288,11 @@ const getStockTool: Tool = {
     + "screen, support and resistance, its coming dated events, the move options price into "
     + "its next report with the night that was read, the read of its last filed quarter, "
     + "short interest and short volume, the options read, trades by members of the House, "
-    + "and signals from the overnight market sweep. Sections this lookup leaves out are named "
-    + "under more_on_its_page: send the reader to the stock's page for those. Daily bars are "
-    + "left out unless you ask for them.",
+    + "and signals from the overnight market sweep; and, read from the subscriber's own "
+    + "documents, its support, resistance, gaps and anchored VWAPs, analyst price targets and "
+    + "estimates, recent rating changes, which tracked hedge funds hold it, its past earnings "
+    + "moves, its base history, gamma and option volume, its buyback, its recent filings and "
+    + "its coming share-supply dates. Daily bars are left out unless you ask for them.",
   inputSchema: {
     type: "object",
     properties: {
@@ -298,7 +304,7 @@ const getStockTool: Tool = {
     required: ["symbol"],
     additionalProperties: false,
   },
-  run(args) {
+  async run(args, context) {
     if (!getMeta()) return noTree();
     const symbol = String(args.symbol).toUpperCase();
     const stock = getStock(symbol);
@@ -318,14 +324,70 @@ const getStockTool: Tool = {
     const quarter = obj(fundamentals.quarterly);
     const options = obj(loose.options_read);
 
+    // The subscriber's half of the page, each part its own document, read
+    // with the asker's own token. A part they may not have comes back null.
+    const low = symbol.toLowerCase();
+    const [paid, forecast, moves, holders, gamma, optionVolume, xray] = await Promise.all(
+      [`stocks/paid/${low}.json`, `stocks/forecast/${low}.json`, `stocks/earnings/${low}.json`,
+       `stocks/holders/${low}.json`, `stocks/gamma/${low}.json`, `stocks/options_volume/${low}.json`,
+       `stocks/xray/${low}.json`].map(async (path) => {
+        try { return await context.gated(path); } catch { return null; }
+      }));
+    const held = obj(paid);
+    const fc = obj(forecast);
+    const em = obj(moves);
+    const hd = obj(holders);
+    const gm = obj(gamma);
+    const ov = obj(optionVolume);
+    const bases = Array.isArray(xray) ? (xray as Loose[]) : [];
+    const lv = obj(held.levels);
+    const subscriber: Loose = {
+      levels: held.levels ? {
+        ...pick(lv, ["atr", "atr_pct"]),
+        support: pick(lv.support, ["price", "touches", "sessions_ago"]),
+        resistance: pick(lv.resistance, ["price", "touches", "sessions_ago"]),
+        prior_week: pick(lv.prior_week, ["week_of", "high", "low"]),
+        at_a_level_tonight: arr(lv.tonight).map((x) => pick(x, ["kind", "price", "touches"])),
+        open_gaps: arr(lv.gaps).slice(0, 4).map((g) => pick(g, ["date", "direction", "top", "bottom", "earnings"])),
+        anchored_vwaps: arr(held.avwap).slice(0, 4).map((a) => pick(a, ["label", "from", "value", "vs_pct", "above"])),
+        note: "Prices tested three or more times in 120 sessions, and gaps the price has not been back to. Where they sit, not a forecast.",
+      } : undefined,
+      analyst_forecast: fc.targets ? {
+        ...pick(fc, ["upside_pct"], 1), targets: pick(fc.targets, ["current", "low", "mean", "median", "high"]),
+        ratings: fc.ratings,
+        eps_estimates: arr(fc.eps).slice(0, 3).map((e) => pick(e, ["period", "avg", "low", "high", "growth"], 3)),
+        revenue_estimates: arr(fc.revenue).slice(0, 3).map((e) => pick(e, ["period", "avg", "growth"], 3)),
+      } : undefined,
+      rating_changes: arr(obj(held.rating_changes).rows ?? obj(held.rating_changes).actions ?? held.rating_changes)
+        .slice(0, 6).map((r) => pick(r, ["day", "date", "firm", "action", "from_grade", "to_grade", "target", "prior_target"])),
+      hedge_funds: hd.n !== undefined ? {
+        ...pick(hd, ["period", "n", "new", "added", "trimmed", "sold"], 0),
+        note: "change is the fund's move in the quarter; pct is the position's share of the fund's reported portfolio.",
+        funds: arr(hd.funds).slice(0, 12).map((f) => pick(f, ["name", "change", "pct"], 2)),
+      } : undefined,
+      earnings_moves: em.count ? {
+        ...pick(em, ["count", "avg_abs_pct", "up"], 1),
+        largest: pick(em.largest, ["date", "move_pct"], 1),
+        note: "move_pct is the close after the report against the close before it.",
+        recent: arr(em.reports).slice(0, 6).map((m) => pick(m, ["date", "move_pct"], 1)),
+      } : undefined,
+      base_history: bases.length ? { bases: bases.length,
+        recent: bases.slice(-3).map((b) => pick(b, ["start", "end", "pivot", "depth_pct", "weeks", "breakout_date"], 1)) } : undefined,
+      gamma: Object.keys(gm).length ? pick(gm, ["spot", "flip", "total_net", "peak_strike", "call_wall", "put_wall", "open_interest"]) : undefined,
+      option_volume: Object.keys(ov).length ? pick(ov, ["session", "volume", "call_volume", "put_volume", "put_call", "volume_oi", "unusual"]) : undefined,
+      options_read_full: held.options_read ? pick(held.options_read, ["iv30", "iv_rank", "exp_move_pct", "exp_move_expiry", "pc_oi", "pc_vol", "call_wall", "put_wall", "max_pain"]) : undefined,
+      buyback: held.buyback ? pick(held.buyback, ["spent_ttm", "pct_cap", "authorized", "remaining", "window", "shares"]) : undefined,
+      recent_filings: arr(obj(held.filings).rows ?? held.filings).slice(0, 6).map((f) => ({ ...pick(f, ["filed", "kind", "form"]), what: clip(f.what, 140) })),
+      supply_dates: arr(obj(held.supply_dates).events ?? held.supply_dates).slice(0, 5).map((d) => ({ ...pick(d, ["date", "type_label", "confirmed"]), title: clip(d.title, 90) })),
+    };
+    // Named only when the asker's documents did not come back.
     const withheld: string[] = [];
-    if (loose.gamma_gated) withheld.push("gamma by strike");
-    if (loose.forecast_gated) withheld.push("analyst forecasts");
-    if (loose.holders_gated) withheld.push("which tracked funds hold it");
-    if (loose.earnings_moves_gated) withheld.push("its dated earnings moves");
-    if (loose.xray_gated) withheld.push("its full base history");
-    if (loose.levels_gated) withheld.push("support, resistance and anchored VWAPs");
-    if (loose.options_gated) withheld.push("the options read");
+    if (loose.gamma_gated && !subscriber.gamma) withheld.push("gamma by strike");
+    if (loose.forecast_gated && !subscriber.analyst_forecast) withheld.push("analyst forecasts");
+    if (loose.holders_gated && !subscriber.hedge_funds) withheld.push("which tracked funds hold it");
+    if (loose.earnings_moves_gated && !subscriber.earnings_moves) withheld.push("its dated earnings moves");
+    if (loose.levels_gated && !subscriber.levels) withheld.push("support, resistance and anchored VWAPs");
+
 
     const wantBars = typeof args.bars === "number" ? args.bars : 0;
 
@@ -412,6 +474,13 @@ const getStockTool: Tool = {
       headlines: arr(loose.news).slice(0, 4).map((h) => ({
         when: String(h.published_at ?? "").slice(0, 10), title: clip(h.title, 140), publisher: h.publisher,
       })),
+      dividend: loose.dividend ? pick(loose.dividend, ["annual", "yield_pct", "ex_date", "pay_date", "frequency"]) : undefined,
+      eps_record: loose.eps_record ? pick(loose.eps_record, ["beats", "misses", "inline", "of"]) : undefined,
+      rs_line: loose.rs_line_read ? pick(loose.rs_line_read, ["new_high", "high_sessions_ago", "off_high_pct", "price_off_high_pct", "before_price", "change_3m_pct"], 1) : undefined,
+      earnings_gap: loose.earnings_gap ? pick(loose.earnings_gap, ["date", "gap_pct", "held", "gap_filled", "sessions_since"], 1) : undefined,
+      peers: arr(obj(loose.peers).industry).slice(0, 6).map((p) => pick(p, ["symbol", "name", "rs_rating"])),
+      ...Object.fromEntries(Object.entries(subscriber).filter(([, v]) => v !== undefined
+        && !(Array.isArray(v) && v.length === 0))),
       more_on_its_page: withheld.length ? withheld : undefined,
       bars: wantBars > 0
         ? { format: ["date", "open", "high", "low", "close", "volume"],
@@ -978,6 +1047,549 @@ const getSeriesTool: Tool = {
   },
 };
 
+// ------------------------------------------------- everything else the site carries
+//
+// Each lookup below reads one part of the site that Ask could not see. A
+// subscriber asks; a part held for subscribers is read from their own
+// documents (context.gated), and a part the public tree carries in full is
+// read from it.
+
+/** The paid half of a file when there is one, else the public half. */
+async function whole(file: Loose | null, path: string, context: Parameters<Tool["run"]>[1]): Promise<Loose> {
+  const open = obj(file);
+  if (!open.gated) return open;
+  const paid = obj(await context.gated(path));
+  return Object.keys(paid).length ? { ...open, ...paid } : open;
+}
+
+function listRows(list: unknown): Loose[] {
+  const node = obj(list);
+  return Array.isArray(list) ? arr(list) : arr(node.rows);
+}
+
+const getHedgeFundsTool: Tool = {
+  name: "get_hedge_funds",
+  title: "Hedge funds: what the tracked funds hold and changed (13F)",
+  description:
+    "The tracked hedge funds' quarterly 13F filings: the most widely held stocks, the most new "
+    + "positions, the most added to and the most sold out of, and each fund's own count of "
+    + "positions. Give a ticker for how many tracked funds hold it and who; give a fund name "
+    + "for that fund's changes. 13Fs are filed 45 days after the quarter, so this is the "
+    + "quarter's positions, not today's.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "A ticker, for the funds holding it." },
+      fund: { type: "string", maxLength: 60, description: "Part of a fund's name." },
+    },
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    if (typeof args.symbol === "string") {
+      const symbol = args.symbol.toUpperCase();
+      const holders = obj(await context.gated(`stocks/holders/${symbol.toLowerCase()}.json`));
+      const open = obj((getStock(symbol) as unknown as Loose | null)?.holders);
+      const funds = arr(holders.funds);
+      return say({
+        ...standing(), symbol,
+        period: holders.period ?? open.period ?? null,
+        summary: pick(Object.keys(holders).length ? holders : open, ["n", "new", "added", "trimmed", "sold", "value"], 0),
+        note: "change is the fund's move this quarter (new, increased, decreased, sold, unchanged); pct is the position's share of the fund's reported portfolio.",
+        funds: funds.slice(0, 30).map((f) => pick(f, ["name", "change", "pct"], 2)),
+        page: `/stocks/${symbol}`,
+      });
+    }
+    const file = await whole(getFunds() as unknown as Loose, "market/funds.json", context);
+    const lists = obj(file.lists);
+    const wanted = typeof args.fund === "string" ? args.fund.trim().toLowerCase() : "";
+    const funds = arr(file.funds);
+    return say({
+      ...standing(),
+      period: file.period, funds_counted: file.counted, funds_tracked: file.tracked,
+      note: "Counts are of the tracked funds. 13F holdings are as of the quarter's end and filed up to 45 days later.",
+      funds: wanted
+        ? funds.filter((f) => String(f.name ?? "").toLowerCase().includes(wanted)).slice(0, 3)
+            .map((f) => ({ ...pick(f, ["name", "positions", "new", "added", "trimmed", "sold"], 0),
+              largest: arr(f.top).slice(0, 15).map((p) => pick(p, ["symbol", "name", "change", "pct"], 2)),
+              opened: arr(f.opened).slice(0, 10).map((p) => pick(p, ["symbol", "pct"], 2)),
+              exited: arr(f.exited).slice(0, 10).map((p) => p.symbol) }))
+        : undefined,
+      lists: wanted ? undefined : Object.fromEntries(["held", "new", "added", "sold"].map((key) => [
+        key, listRows(lists[key]).slice(0, 12).map((r) => pick(r, ["symbol", "name", "n", "new", "added", "trimmed", "sold", "value"], 0)),
+      ])),
+      page: "/stocks/flows/funds",
+    });
+  },
+};
+
+const getCongressTool: Tool = {
+  name: "get_congress",
+  title: "Trades by members of the House",
+  description:
+    "Stock trades reported by members of the House of Representatives over the last 60 days, "
+    + "from the Clerk's own filings: who, which stock, buy or sell, the size band, when traded "
+    + "and when filed. Filter by member, ticker or buy/sell. Members have up to 45 days to "
+    + "report, so a trade can be weeks old when it appears.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "Only this ticker." },
+      member: { type: "string", maxLength: 60, description: "Part of a member's name." },
+      side: { type: "string", enum: ["buy", "sell"], description: "Only purchases or only sales." },
+      limit: { type: "integer", minimum: 1, maximum: 40, description: "How many trades. Default 25." },
+    },
+    additionalProperties: false,
+  },
+  run(args) {
+    if (!getMeta()) return noTree();
+    const file = obj(getCongress() as unknown);
+    let rows = arr(file.rows);
+    if (typeof args.symbol === "string") rows = rows.filter((r) => r.symbol === args.symbol!.toString().toUpperCase());
+    if (typeof args.member === "string") {
+      const who = args.member.toLowerCase();
+      rows = rows.filter((r) => String(r.member ?? "").toLowerCase().includes(who));
+    }
+    if (args.side === "buy") rows = rows.filter((r) => String(r.type ?? "").startsWith("purchase") || r.type === "buy");
+    if (args.side === "sell") rows = rows.filter((r) => String(r.type ?? "").startsWith("sale") || r.type === "sell");
+    const limit = typeof args.limit === "number" ? args.limit : 25;
+    const byMember = new Map<string, number>();
+    for (const r of rows) byMember.set(String(r.member), (byMember.get(String(r.member)) ?? 0) + 1);
+    return say({
+      ...standing(),
+      window_days: file.days, newest_filed: file.newest_filed, trades: rows.length,
+      most_active_members: [...byMember.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
+        .map(([member, count]) => ({ member, trades: count })),
+      rows: rows.slice(0, limit).map((r) => pick(r, ["symbol", "member", "district", "type", "owner", "traded", "filed", "amount"], 0)),
+      note: "Amounts are the bands members report, not exact figures.",
+      page: "/stocks/flows/congress",
+    });
+  },
+};
+
+const getInsidersTool: Tool = {
+  name: "get_insiders",
+  title: "Insider buying and selling (Form 4)",
+  description:
+    "Open-market purchases and sales by officers, directors and 10% owners over the last few "
+    + "sessions, from Form 4: who, their role, shares, value, and each day's totals. Give a "
+    + "ticker to see only that company. A purchase is somebody spending their own money; a "
+    + "sale is often routine.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "Only this ticker." },
+      side: { type: "string", enum: ["buy", "sell"], description: "Only purchases or only sales." },
+    },
+    additionalProperties: false,
+  },
+  run(args) {
+    if (!getMeta()) return noTree();
+    const file = obj(getInsiderCalendar() as unknown);
+    const symbol = typeof args.symbol === "string" ? args.symbol.toUpperCase() : null;
+    const code = args.side === "buy" ? "P" : args.side === "sell" ? "S" : null;
+    const days = arr(file.days).map((d) => {
+      const rows = arr(d.rows).filter((r) => (!symbol || r.symbol === symbol) && (!code || r.code === code));
+      return {
+        date: d.date, buys: d.buys, sells: d.sells, buy_value: n(d.buy_value, 0), sell_value: n(d.sell_value, 0),
+        rows: rows.slice(0, 15).map((r) => pick(r, ["symbol", "owner", "role", "code", "shares", "price", "value", "traded_at"], 0)),
+      };
+    });
+    return say({
+      ...standing(),
+      note: "code P is an open-market purchase, S an open-market sale.",
+      days, page: symbol ? `/stocks/${symbol}` : "/stocks/flows",
+    });
+  },
+};
+
+const getOptionsActivityTool: Tool = {
+  name: "get_options_activity",
+  title: "Options: unusual volume, gamma, high IV, squeezes, gaps",
+  description:
+    "The options side of the market from the nightly read: where the day's option volume was "
+    + "large against open interest (unusual), where open interest concentrates gamma by stock, "
+    + "the highest implied volatility tied to a dated event, the Market Desk's squeeze list, "
+    + "and the biggest opening gaps with how often they faded. Pick one with view.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      view: { type: "string", enum: ["unusual_volume", "gamma", "high_iv", "squeeze", "gaps"],
+              description: "Which board to read." },
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "Only this ticker, where the board allows." },
+    },
+    required: ["view"],
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const symbol = typeof args.symbol === "string" ? args.symbol.toUpperCase() : null;
+    const view = String(args.view);
+    if (view === "unusual_volume") {
+      if (symbol) {
+        const one = obj(await context.gated(`stocks/options_volume/${symbol.toLowerCase()}.json`));
+        return say({ ...standing(), symbol, read: Object.keys(one).length ? one : null, page: `/stocks/${symbol}` });
+      }
+      const file = await whole(getOptionsVolumeBoard() as unknown as Loose, "market/options_volume.json", context);
+      return say({
+        ...standing(), names_read: file.read, unusual_names: file.count,
+        note: "volume_oi is the day's contracts as a share of open interest; unusual counts contracts trading at least twice their open interest.",
+        rows: arr(file.rows).slice(0, 25).map((r) => pick(r, ["symbol", "volume", "call_volume", "put_volume", "put_call", "volume_oi", "unusual", "spot"])),
+        page: "/stocks/options/volume",
+      });
+    }
+    if (view === "gamma") {
+      if (symbol) {
+        const one = obj(await context.gated(`stocks/gamma/${symbol.toLowerCase()}.json`));
+        return say({ ...standing(), symbol, gamma: Object.keys(one).length ? pick(one, ["spot", "flip", "total_net", "peak_strike", "call_wall", "put_wall", "open_interest", "expiries"]) : null,
+                     note: "Assumes dealers are long calls and short puts, the usual convention; it is not in the data.", page: `/stocks/${symbol}` });
+      }
+      const file = await whole(getGammaBoard() as unknown as Loose, "market/gamma.json", context);
+      return say({
+        ...standing(), names: file.count,
+        rows: arr(file.rows).slice(0, 25).map((r) => pick(r, ["symbol", "name", "spot", "open_interest", "total_net", "flip", "peak_strike"])),
+        page: "/stocks/options/gamma",
+      });
+    }
+    if (view === "high_iv") {
+      const file = obj(getHighIV() as unknown);
+      const rows = arr(file.rows).filter((r) => !symbol || r.ticker === symbol);
+      return say({
+        ...standing(),
+        note: "catalyst_iv is the implied volatility of the expiry just after the event, as a fraction (0.85 = 85%).",
+        rows: rows.slice(0, 25).map((r) => pick(r, ["ticker", "name", "event_label", "event_date", "days_until", "catalyst_iv", "iv_band"], 3)),
+        page: "/stocks/options",
+      });
+    }
+    if (view === "squeeze") {
+      const file = obj(getSqueeze() as unknown);
+      return say({
+        ...standing(), source: file.source,
+        rows: arr(file.rows).map((r) => pick(r, ["symbol", "name", "spot", "call_wall", "call_wall_pct", "iv30", "short_ratio", "net_gex"])),
+        page: "/stocks/options",
+      });
+    }
+    const file = obj(getGapFade() as unknown);
+    return say({
+      ...standing(), read_on: file.read_on, gapped_up: file.n_up, gapped_down: file.n_down,
+      up: arr(file.up).map((r) => pick(r, ["ticker", "name", "gap"])),
+      down: arr(file.down).map((r) => pick(r, ["ticker", "name", "gap"])),
+      how_often_gaps_faded: file.record, source: file.source,
+      page: "/stocks/flows/gap-fade",
+    });
+  },
+};
+
+const getCalendarTool: Tool = {
+  name: "get_calendar",
+  title: "The calendar: earnings, dividends, splits, index changes, macro releases, share supply",
+  description:
+    "Dated events ahead: company earnings, ex-dividend dates, splits and index changes, the "
+    + "economic releases (CPI, jobs, FOMC and the rest), and the share-supply dates "
+    + "subscribers see (lock-ups ending, buyback windows, buyback programmes running out). "
+    + "Filter by ticker, by kind, or by how many days ahead.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "Only this ticker." },
+      kind: { type: "string", enum: ["earnings", "dividend", "split", "index", "macro", "supply", "all"],
+              description: "Which kind of event. Default all." },
+      days: { type: "integer", minimum: 1, maximum: 120, description: "How far ahead, in days. Default 14." },
+    },
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const symbol = typeof args.symbol === "string" ? args.symbol.toUpperCase() : null;
+    const kind = typeof args.kind === "string" ? args.kind : "all";
+    const days = typeof args.days === "number" ? args.days : 14;
+    const types: Record<string, string> = { earnings: "earnings", dividend: "dividend_ex_date", split: "split", index: "index_change" };
+    const upcoming = obj(getUpcoming() as unknown);
+    const within = (e: Loose) => typeof e.days_until === "number" && e.days_until >= 0 && e.days_until <= days;
+    const events = ["all", ...Object.keys(types)].includes(kind)
+      ? arr(upcoming.events).filter((e) => within(e) && (!symbol || e.ticker === symbol)
+          && (kind === "all" || e.type === types[kind]) && !e.readthrough)
+      : [];
+    let supply: Loose[] = [];
+    if (kind === "all" || kind === "supply") {
+      const open = obj(upcoming.supply);
+      const file = open.gated ? obj(await context.gated("catalysts/supply.json")) : open;
+      supply = arr(file.events ?? open.events).filter((e) => within(e) && (!symbol || e.ticker === symbol));
+    }
+    const macro = (kind === "all" || kind === "macro") && !symbol
+      ? arr(obj(getReleases() as unknown).releases).filter((r) => within(r) && r.notable) : [];
+    const fomc = arr(obj(obj(getReleases() as unknown).fomc).meetings);
+    return say({
+      ...standing(), days_ahead: days,
+      events: events.slice(0, 40).map((e) => ({ ...pick(e, ["ticker", "date", "type_label", "confirmed", "days_until", "priced_move_pct"]),
+                                                title: clip(e.title, 80) })),
+      events_total: events.length,
+      supply: supply.slice(0, 25).map((e) => ({ ...pick(e, ["ticker", "date", "type_label", "confirmed", "days_until"]), title: clip(e.title, 80) })),
+      macro: macro.slice(0, 20).map((r) => pick(r, ["date", "name", "days_until"])),
+      next_fomc: fomc[0] ?? undefined,
+      page: "/markets/calendar",
+    }, "Ask for fewer days or one kind of event.");
+  },
+};
+
+const getMacroTool: Tool = {
+  name: "get_macro",
+  title: "Rates, futures positioning and seasonality",
+  description:
+    "The macro pages: the Treasury yield curve with its moves over a week, a month and three "
+    + "months and the 2s10s and 3m10y spreads; futures positioning from the CFTC's weekly "
+    + "report (how leveraged funds and asset managers sit in S&P, Nasdaq and other futures, "
+    + "against the last one and three years); and the month-by-month seasonality grid.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      view: { type: "string", enum: ["rates", "positioning", "seasonality"], description: "Which page." },
+    },
+    required: ["view"],
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    if (args.view === "rates") {
+      const file = obj(getRates() as unknown);
+      return say({
+        ...standing(), session: file.session, inverted: file.inverted, source: file.source,
+        note: "yield in percent; w1, m1 and m3 are the change in basis points.",
+        curve: arr(file.curve).map((r) => pick(r, ["tenor", "yield", "w1", "m1", "m3"])),
+        spreads: file.spreads, page: "/markets/macro",
+      });
+    }
+    if (args.view === "positioning") {
+      const file = await whole(getPositioning() as unknown as Loose, "market/positioning.json", context);
+      return say({
+        ...standing(), report_date: file.as_of,
+        note: "net is contracts long minus short; pct52 and pct156 place it in the last one and three years (100 = most long). From the CFTC's Commitments of Traders.",
+        markets: arr(file.markets).map((m) => pick(m, ["label", "group", "date", "net", "chg", "net_oi", "pct52", "pct156", "extreme"])),
+        page: "/markets/macro/positioning",
+      });
+    }
+    const file = await whole(getSeasonals() as unknown as Loose, "market/seasonals.json", context);
+    return say({
+      ...standing(),
+      note: "Each month's return in percent, compounded within the year. A record of what happened, not a forecast.",
+      symbols: arr(file.symbols).map((s) => ({
+        symbol: s.symbol, name: s.name,
+        years: arr(s.years).slice(-10).map((y) => ({ year: y.year,
+          months: arr(y.months).map((m) => [m.month, n(m.return_pct, 1)]) })),
+      })),
+      page: "/markets/macro/seasonals",
+    }, "Ask about rates or positioning, or one fund's seasonality.");
+  },
+};
+
+const getGroupsTool: Tool = {
+  name: "get_groups",
+  title: "Industries and themes: strength, rotation, leadership layers, early leaders",
+  description:
+    "How groups of stocks stand: the strongest and weakest industries and themes on the 1-99 "
+    + "scale, those heating up and cooling off, the rotation quadrants, the leadership layers "
+    + "(front line, stock-specific strength, turning, caution...) with their top names, and "
+    + "the early-leaders screen (stocks whose strength is just waking up). Give a group to "
+    + "read one industry or theme with its members.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      view: { type: "string", enum: ["strength", "rotation", "layers", "early_leaders", "one_group"],
+              description: "Which reading." },
+      group: { type: "string", maxLength: 60, description: "For one_group: part of an industry or theme name." },
+    },
+    required: ["view"],
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const sectors = obj(getSectors() as unknown);
+    const row = (r: Loose) => pick(r, ["name", "slug", "members", "rs_rating", "avg_member_rs", "leaders", "fresh_breakouts", "delta"], 1);
+    if (args.view === "strength") {
+      const hc = obj(sectors.heating_cooling), thc = obj(sectors.themes_heating_cooling);
+      return say({
+        ...standing(),
+        industries_strongest: arr(sectors.strongest).map(row), industries_weakest: arr(sectors.weakest).map(row),
+        themes_strongest: arr(sectors.themes_strongest).map(row), themes_weakest: arr(sectors.themes_weakest).map(row),
+        industries_heating: arr(hc.heating).slice(0, 8).map(row), industries_cooling: arr(hc.cooling).slice(0, 8).map(row),
+        themes_heating: arr(thc.heating).slice(0, 6).map(row), themes_cooling: arr(thc.cooling).slice(0, 6).map(row),
+        note: "For niche themes (uranium, quantum, drones...) use get_series.",
+        page: "/markets/sectors",
+      });
+    }
+    if (args.view === "rotation") {
+      const file = obj(getRotation() as unknown);
+      const points = (key: string) => arr(obj(file[key]).points).map((p) => pick(p, ["name", "x", "y", "quadrant", "leaders"], 1));
+      return say({
+        ...standing(), compared: file.lookback_label,
+        note: "x is relative strength now (1-99); y is its change against a month ago. Quadrants: powering up, turning up, cooling off, falling back.",
+        industries: points("industries"), themes: points("themes"),
+        page: "/markets/sectors/rotation",
+      });
+    }
+    if (args.view === "layers") {
+      const file = obj(getLeadership() as unknown);
+      const top = obj(file.top);
+      return say({
+        ...standing(), labels: file.labels, counts: file.counts, a_week_ago: file.week_ago,
+        top: Object.fromEntries(Object.entries(top).map(([k, v]) => [k, arr(v).slice(0, 8).map((r) => pick(r, ["symbol", "name", "vs", "rs21", "rs63", "rs126"], 1))])),
+        page: "/markets/sectors/layers",
+      });
+    }
+    if (args.view === "early_leaders") {
+      const file = await whole(getEarlyLeaders() as unknown as Loose, "market/early-leaders.json", context);
+      return say({
+        ...standing(), labels: file.labels, rules: file.rules, counts: file.counts,
+        leaders: arr(file.leaders).slice(0, 25).map((r) => ({ ...pick(r, ["symbol", "name", "industry", "close", "rs", "rs_before", "vs200", "m3"], 1),
+          signs: Object.entries(obj(r.signs)).filter(([, v]) => v).map(([k]) => k) })),
+        themes: arr(file.themes).map((t) => pick(t, ["name", "rs_now", "rs_before", "rs_rise", "emerging"])),
+        page: "/stocks/early",
+      });
+    }
+    const wanted = String(args.group ?? "").toLowerCase().trim();
+    if (!wanted) return failed("Give part of an industry or theme name.");
+    // Every industry and theme with a page, by its name: themes first, as
+    // the narrower of the two.
+    let kind: "industries" | "themes" = "themes";
+    let group: Loose | null = null;
+    for (const k of ["themes", "industries"] as const) {
+      for (const slug of listGroups(k)) {
+        const found = obj(getGroup(k, slug) as unknown);
+        if (String(found.name ?? slug).toLowerCase().includes(wanted) || slug.includes(wanted.replace(/\s+/g, "-"))) {
+          kind = k; group = found; break;
+        }
+      }
+      if (group) break;
+    }
+    const hit = group ? { slug: String(group.slug) } : null;
+    if (!group || !Object.keys(group).length) {
+      return failed(`No industry or theme is called "${args.group}". Use top_stocks to search industries by a word, or get_series for a niche theme.`);
+    }
+    return say({
+      ...standing(), group: row(group),
+      rs_change: pick(group, ["rs_change_w1", "rs_change_m1", "rs_change_m3"], 1),
+      members: arr(group.members_detail).sort((a, b) => Number(b.rs_rating ?? -1) - Number(a.rs_rating ?? -1))
+        .slice(0, 30).map((m) => ({ ...pick(m, ["symbol", "name", "rs_rating", "rs_change_m1", "stage"], 1),
+          on_screens: arr(m.screens).length ? m.screens : undefined })),
+      page: `/${kind}/${hit!.slug}`,
+    });
+  },
+};
+
+const getEtfsTool: Tool = {
+  name: "get_etfs",
+  title: "ETFs and the index levels",
+  description:
+    "The site's ~100 hand-picked ETFs by group (broad market, sectors, industries, countries, "
+    + "bonds, commodities) with their moves over a day, week, month, three months, a year and "
+    + "year to date and where they sit against their 50- and 200-day averages; the real index "
+    + "levels; and the ETF screens. Give a symbol for one fund's own page.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "One fund, for example SMH." },
+      group: { type: "string", maxLength: 40, description: "Part of a group name, for example sector or bond." },
+    },
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    if (!getMeta()) return noTree();
+    const row = (r: Loose) => pick(r, ["symbol", "name", "close", "d1", "w1", "m1", "m3", "y1", "ytd", "vs50", "vs200", "rs_rating"], 1);
+    // Every group at once is a hundred funds; then only the moves that answer most questions.
+    const brief = (r: Loose) => pick(r, ["symbol", "name", "d1", "m1", "ytd", "vs200"], 1);
+    if (typeof args.symbol === "string") {
+      const symbol = args.symbol.toUpperCase();
+      const fund = obj(getEtf(symbol) as unknown);
+      if (!Object.keys(fund).length) return failed(`${symbol} is not one of the site's funds.`);
+      const paid = fund.levels_gated ? obj(await context.gated(`etfs/paid/${symbol.toLowerCase()}.json`)) : {};
+      const merged = { ...fund, ...paid };
+      return say({
+        ...standing(), ...pick(merged, ["symbol", "name", "group_name", "close", "d1", "w1", "m1", "m3", "y1", "ytd", "vs50", "vs200", "rs", "from_high", "high_52w", "low_52w"], 1),
+        setup: obj(merged.primary_setup).screen ? setupRow(obj(merged.primary_setup)) : undefined,
+        peers: arr(merged.peers).slice(0, 6).map((h) => pick(h, ["symbol", "name", "m1", "ytd"], 1)),
+        levels: merged.levels ? { support: pick(obj(merged.levels).support, ["price", "touches"]),
+                                  resistance: pick(obj(merged.levels).resistance, ["price", "touches"]) } : undefined,
+        page: `/etfs/${symbol}`,
+      });
+    }
+    const board = await whole(getEtfBoard() as unknown as Loose, "market/etf-screens.json", context);
+    const wanted = typeof args.group === "string" ? args.group.toLowerCase() : "";
+    const groups = arr(board.groups).filter((g) => !wanted || String(g.name ?? g.slug).toLowerCase().includes(wanted));
+    return say({
+      ...standing(),
+      note: "Moves in percent; vs50 and vs200 are percent from those averages.",
+      indexes: arr(obj(board.indexes).rows).map((r) => pick(r, ["name", "close", "d1", "w1", "m1", "from_high"], 1)),
+      groups: groups.map((g) => ({ group: g.name, funds: arr(g.rows).map(wanted ? row : brief) })),
+      screens: wanted ? undefined : arr(board.screens).slice(0, 15).map((s) => pick(s, ["symbol", "name", "screen_name", "stage_label", "pivot", "close"])),
+      page: "/markets/etfs",
+    }, "Ask about one group of funds, or one fund.");
+  },
+};
+
+const getTrackRecordTool: Tool = {
+  name: "get_track_record",
+  title: "How the screens and events have done",
+  description:
+    "The public record of each screen: how its breakouts have done 5, 10 and 20 sessions on "
+    + "against SPY, and whether it is holding, on watch or has too few to judge; and the "
+    + "research ledger of rules that were tested, kept or dropped. Use it when someone asks "
+    + "whether a screen works.",
+  inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  run() {
+    if (!getMeta()) return noTree();
+    const file = obj(getScreenRecord() as unknown);
+    const ledger = getLedger() as unknown;
+    return say({
+      ...standing(), window_days: file.window_days, benchmark: file.benchmark, rule: obj(file.rule).text,
+      counts: file.counts,
+      screens: arr(file.screens).map((s) => ({ ...pick(s, ["screen", "name", "label", "total", "settled"], 1), reason: clip(s.reason, 200) })),
+      ledger: arr(obj(ledger).entries ?? ledger).slice(0, 12).map((e) => pick(e, ["date", "title", "verdict", "status", "summary"])),
+      page: "/research/record",
+    });
+  },
+};
+
+const getMarketNewsTool: Tool = {
+  name: "get_news",
+  title: "Headlines and the day's volume",
+  description:
+    "The latest market-wide headlines the site carries (publisher, time, tickers), and the "
+    + "stocks that traded the most volume against their usual day. Give a ticker for its own "
+    + "headlines. Headlines are other people's reporting, listed not ranked.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "Only this ticker's headlines." },
+      view: { type: "string", enum: ["headlines", "volume"], description: "Default headlines." },
+    },
+    additionalProperties: false,
+  },
+  run(args) {
+    if (!getMeta()) return noTree();
+    if (args.view === "volume") {
+      const file = obj(getVolumeHeat() as unknown);
+      return say({
+        ...standing(), note: "rvol is the session's volume against its usual day.",
+        rows: arr(file.rows).slice(0, 30).map((r) => pick(r, ["symbol", "name", "industry", "rvol", "close", "change_pct"], 1)),
+        page: "/stocks/flows/volume",
+      });
+    }
+    const symbol = typeof args.symbol === "string" ? args.symbol.toUpperCase() : null;
+    const articles = symbol
+      ? arr((getStock(symbol) as unknown as Loose | null)?.news)
+      : arr(obj(getNews() as unknown).articles);
+    return say({
+      ...standing(),
+      headlines: articles.slice(0, 25).map((a) => ({ when: String(a.published_at ?? "").slice(0, 16).replace("T", " "),
+        title: clip(a.title, 150), publisher: a.publisher, tickers: a.tickers ?? undefined })),
+      page: symbol ? `/stocks/${symbol}` : "/news",
+    });
+  },
+};
+
 export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, getStockTool,
                               getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool,
-                              getFilingsTool, getBuybacksTool, getLevelsTool, getSeriesTool];
+                              getFilingsTool, getBuybacksTool, getLevelsTool, getSeriesTool,
+                              getHedgeFundsTool, getCongressTool, getInsidersTool, getOptionsActivityTool,
+                              getCalendarTool, getMacroTool, getGroupsTool, getEtfsTool, getTrackRecordTool,
+                              getMarketNewsTool];

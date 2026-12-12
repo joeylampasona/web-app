@@ -1804,3 +1804,20 @@ whole files and show them whole.
   Not changed: series names under $5, under $300M or thinly traded are
   outside the nightly universe, so they carry no rating (Denison, Ur-Energy
   and several drone and quantum names among them).
+- **Ask reads everything the site carries.** Ask had twelve lookups and
+  could not see hedge funds, Congress, insiders, the options boards, the
+  calendar, rates, positioning, seasonality, group rotation and layers,
+  early leaders, the ETFs, the screens' record or the headlines; and for a
+  single stock it told the subscriber that analyst targets, the funds
+  holding it, its levels and earnings moves were "on its page", although
+  the subscriber is paying for exactly those. Ten lookups are added
+  (get_hedge_funds, get_congress, get_insiders, get_options_activity,
+  get_calendar, get_macro, get_groups, get_etfs, get_track_record,
+  get_news), each reading the subscriber's own documents where the page is
+  theirs; get_stock now reads the stock's paid documents (levels, gaps and
+  anchored VWAPs, analyst targets and estimates, rating changes, hedge
+  funds, earnings moves, base history, gamma, option volume, buyback,
+  filings, supply dates) and names a section as withheld only when the
+  asker's document did not come back. Ask is given a map of which lookup
+  holds what and told to check the angles that bear on a question rather
+  than stop at the first, and may take eight rounds of lookups, not six.
