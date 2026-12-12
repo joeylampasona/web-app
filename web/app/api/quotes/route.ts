@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { fetchLiveQuote, worthAsking, type LiveQuote } from "@/lib/cboeQuote";
+import { worthAsking } from "@/lib/cboeQuote";
+import { readLiveQuote, type SourcedQuote } from "@/lib/liveQuote";
 import { getIndexes, getMeta } from "@/lib/data";
 import { quotesAreStale } from "@/lib/quoteAge";
 
@@ -79,9 +80,11 @@ export async function GET() {
   if (symbols.length > 0 && worthAsking()) {
     const fetched = await Promise.all(
       symbols.map(async (symbol) =>
-        [symbol, await fetchLiveQuote(symbol)] as const),
+        // Cboe, then Finnhub: Cboe has refused automated requests since
+        // December 2026, which left these two on the hourly sweep's figure.
+        [symbol, await readLiveQuote(symbol)] as const),
     );
-    const live = fetched.filter((pair): pair is [string, LiveQuote] =>
+    const live = fetched.filter((pair): pair is readonly [string, SourcedQuote] =>
       pair[1] !== null);
     for (const [symbol, quote] of live) quotes[symbol] = quote;
     // Only when something actually arrived. A timestamp on a set that came

@@ -108,6 +108,54 @@ export function QuotesProvider({ children }: { children: React.ReactNode }) {
   return <QuotesContext.Provider value={state}>{children}</QuotesContext.Provider>;
 }
 
+/** The price for one stock, read when its page asks rather than from the
+ *  sweep: once on opening and every minute while the page is open and a
+ *  price can still move. Null until something arrives, and whenever the
+ *  sources do not answer, so the caller falls back to the sweep or the close. */
+export interface PageQuote extends Quote {
+  source: "cboe" | "finnhub";
+  read_at: string | null;
+}
+
+const PAGE_POLL_MS = 60 * 1000;
+
+function sessionHours(now: Date = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", weekday: "short", hour: "numeric", hour12: false,
+  }).formatToParts(now);
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "";
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "-1");
+  return weekday !== "Sat" && weekday !== "Sun" && hour >= 4 && hour <= 20;
+}
+
+export function usePageQuote(symbol: string | null | undefined): PageQuote | null {
+  const [quote, setQuote] = useState<PageQuote | null>(null);
+  useEffect(() => {
+    if (!symbol) return;
+    let alive = true;
+    const load = async () => {
+      if (!sessionHours() || document.visibilityState === "hidden") return;
+      try {
+        const response = await fetch(`/api/quote?symbol=${encodeURIComponent(symbol)}`);
+        if (!response.ok) return;
+        const body = await response.json();
+        if (alive && body?.quote?.last > 0) {
+          setQuote({ ...body.quote, read_at: body.read_at ?? null });
+        }
+      } catch {
+        // Keep whatever was shown: the sweep's figure or the close.
+      }
+    };
+    load();
+    const timer = setInterval(load, PAGE_POLL_MS);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [symbol]);
+  return quote;
+}
+
 /** The delayed quote for one symbol, or null. */
 export function useQuote(symbol: string | null | undefined): Quote | null {
   const set = useContext(QuotesContext);

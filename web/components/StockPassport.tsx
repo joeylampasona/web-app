@@ -3,7 +3,7 @@
 import { volumePace } from "@/lib/volumePace";
 import Link from "next/link";
 import { compactMoney, isRanked, price } from "@/lib/format";
-import { useQuote } from "@/lib/useQuotes";
+import { usePageQuote, useQuote } from "@/lib/useQuotes";
 import type { StockFile } from "@/lib/types";
 import { QuadrantBadge, StageBadge } from "./Badges";
 import { ReadOn } from "./CarriedOver";
@@ -50,12 +50,27 @@ function Cell({ label, href, children }: {
   );
 }
 
+/** "2:31 PM ET", the time a price was traded or read. */
+function quoteTime(iso: string | null): string {
+  if (!iso) return "today";
+  const at = new Date(iso);
+  if (Number.isNaN(at.getTime())) return "today";
+  return `${at.toLocaleTimeString("en-US", {
+    hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })} ET`;
+}
+
 const NEW_YORK_DAY = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
 });
 
 export function StockPassport({ stock }: { stock: StockFile }) {
-  const quote = useQuote(stock.symbol);
+  // Read for this page when it can be, the hourly sweep's figure otherwise.
+  const pageQuote = usePageQuote(stock.symbol);
+  const swept = useQuote(stock.symbol);
+  const quote = pageQuote
+    // The sweep carries the session's volume, which the page read does not.
+    ? { ...pageQuote, volume: swept?.volume ?? null, avg_volume: swept?.avg_volume ?? null }
+    : swept;
   const last = stock.bars.at(-1)?.close ?? null;
   const prior = stock.bars.at(-2)?.close ?? null;
   const live = Boolean(quote && quote.last > 0);
@@ -129,7 +144,16 @@ export function StockPassport({ stock }: { stock: StockFile }) {
                 <span className="num passport-figure">{price(shown)}</span>
                 <PriceChange value={change} />
               </div>
-              <span className="caption dim">{live ? "Delayed quote" : "Last close"}</span>
+              <span className="caption dim"
+                    title={pageQuote?.source === "finnhub"
+                      ? "Read from Finnhub when this page asked, about once a minute."
+                      : pageQuote?.source === "cboe"
+                        ? "Cboe's quote, fifteen minutes behind, read when this page asked."
+                        : live ? "From the hourly sweep of prices." : undefined}>
+                {pageQuote
+                  ? `${pageQuote.source === "finnhub" ? "Quote" : "Delayed quote"}, ${quoteTime(pageQuote.at ?? pageQuote.read_at)}`
+                  : live ? "Delayed quote" : "Last close"}
+              </span>
               {pace !== null && (
                 <span className="caption dim" title="Shares traded so far today against what an ordinary day has usually traded by this time">
                   Volume {pace.toFixed(1)}× its usual pace

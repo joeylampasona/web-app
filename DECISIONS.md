@@ -1743,3 +1743,18 @@ whole files and show them whole.
   side. Each is shown as "Reported by <publisher>; no SEC filing for it",
   linking the article, on the page, in the room and in alerts. If a filing
   turns up later, the filing is the record and the report is dropped.
+- **A stock's page reads its own price when opened.** The pages are built
+  nightly and the intraday prices came from a GitHub job that GitHub runs
+  about once an hour. The stock page now asks for its own price on opening
+  and every minute while a price can still move (4am to 9pm New York,
+  weekdays), through a route that only answers for stocks the site has a
+  page for, cached a minute so one request a minute per stock reaches the
+  source. Cboe first; Cboe has refused automated requests with a 403 since
+  at least December 10 (the nightly's option chains log it too), so
+  Finnhub's free quote is asked when Cboe refuses, and only when
+  FINNHUB_API_KEY is set on the site (LIVE_QUOTES_FINNHUB=off stands it
+  down). The header's SPY and QQQ use the same order. Each price says what
+  it is and when: "Delayed quote, 11:16 AM ET" for Cboe, "Quote, 11:31 AM
+  ET" for Finnhub, "Last close" when neither answers. Finnhub's free plan
+  is meant for personal use; whether to show it on a paid site is the
+  owner's call, which is why it is off until the key is added.
