@@ -70,8 +70,9 @@
     "Rate hike Wednesday",
     "Margins squeezed by incentives"
    ],
-   "read": "DHI and PHM hold the 50-day with rates above 7%. LEN is 4% under into its report.",
-   "next": "Dec 7: TOL (after close)  |  Dec 16: LEN (confirmed)  |  Mid-Dec: KBH (est.)"
+   "read": "PHM holds the 50-day, DHI sits 1% under. LEN is 7% under into its report.",
+   "next": "Dec 7: TOL (after close)  |  Dec 16: LEN (confirmed)  |  Mid-Dec: KBH (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "building-products",
@@ -130,8 +131,9 @@
     "New construction slowdown (BLDR)",
     "Tariffs on materials"
    ],
-   "read": "MAS and TREX lead. BLDR is -45% YTD, tied to new-home starts.",
-   "next": "Early Feb: MAS, OC (est.)  |  Late Feb: BLDR, TREX (est.)"
+   "read": "MAS and TREX lead. BLDR is -47% YTD, tied to new-home starts.",
+   "next": "Early Feb: MAS, OC (est.)  |  Late Feb: BLDR, TREX (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "home-improvement",
@@ -180,8 +182,9 @@
     "Big-ticket projects delayed",
     "Consumer slowdown"
    ],
-   "read": "The strongest layer: HD, LOW and SHW are 6-11% over the 50-day.",
-   "next": "Late Jan: SHW (est.)  |  Late Feb: HD, LOW, FND (est.)"
+   "read": "The strongest layer: HD, LOW and SHW are 3-7% over the 50-day.",
+   "next": "Late Jan: SHW (est.)  |  Late Feb: HD, LOW, FND (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "mortgage-lenders",
@@ -330,8 +333,9 @@
     "Zillow forecasts sales -5.4% in 2027",
     "Commission pressure"
    ],
-   "read": "Z and CSGP are -50% YTD; Z sits on its 50-day, CSGP is 8% over.",
-   "next": "Mid-Feb: Z, CSGP, COMP (est.)  |  Late Feb: OPEN (est.)"
+   "read": "Z and CSGP are -51% to -57% YTD; Z sits on its 50-day, CSGP is 4% over.",
+   "next": "Mid-Feb: Z, CSGP, COMP (est.)  |  Late Feb: OPEN (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "single-family-rental",

@@ -50,8 +50,9 @@
     "Fault-tolerant machines are years away",
     "RGTI -52% YTD"
    ],
-   "read": "IBM is 11% over its 50-day. RGTI is 6% under.",
-   "next": "Late Jan: IBM (est.)  |  Early Feb: GOOGL (est.)  |  Late Feb: RGTI (est.)"
+   "read": "IBM is 12% over its 50-day. RGTI is 8% under.",
+   "next": "Late Jan: IBM (est.)  |  Early Feb: GOOGL (est.)  |  Late Feb: RGTI (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "trapped-ion",
@@ -95,8 +96,9 @@
     "QNT +60% in a month, stretched",
     "Pre-profit, rich valuations"
    ],
-   "read": "QNT is 31% over its 50-day after +60% in a month. IONQ is 3% under.",
-   "next": "Late Jan: HON (est.)  |  Late Feb: IONQ (est.)  |  Mar: QNT (est.)"
+   "read": "QNT is 30% over its 50-day after +15% in a month. IONQ is 7% under.",
+   "next": "Late Jan: HON (est.)  |  Late Feb: IONQ (est.)  |  Mar: QNT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "neutral-atom-photonic",
@@ -139,8 +141,9 @@
     "Share overhang (XNDU registered 294M for resale)",
     "Cash burn"
    ],
-   "read": "XNDU is -76% YTD on share supply. INFQ sits 3% under its 50-day.",
-   "next": "Mar: INFQ, XNDU, QUBT (est.)"
+   "read": "XNDU is -78% YTD on share supply. INFQ sits 6% under its 50-day.",
+   "next": "Mar: INFQ, XNDU, QUBT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "other-approaches",
@@ -184,8 +187,9 @@
     "Quantum is a small slice of MSFT and AMZN",
     "QBTS -63% YTD"
    ],
-   "read": "AMZN sits on its 50-day. MSFT is 11% under, QBTS 13% under.",
-   "next": "Late Jan: MSFT (est.)  |  Early Feb: AMZN (est.)  |  Late Feb: QBTS (est.)"
+   "read": "AMZN is 2% under its 50-day. MSFT is 14% under, QBTS 19% under.",
+   "next": "Late Jan: MSFT (est.)  |  Early Feb: AMZN (est.)  |  Late Feb: QBTS (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "software-hybrid",
@@ -224,8 +228,9 @@
     "NVDA's own slide",
     "Small software market today"
    ],
-   "read": "Hybrid is the near-term path. NVDA is 32% under its 50-day.",
-   "next": "Late Feb: NVDA (est.)"
+   "read": "Hybrid is the near-term path. NVDA is 31% under its 50-day.",
+   "next": "Late Feb: NVDA (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "enablers",
@@ -269,8 +274,9 @@
     "Quantum is a small part of revenue",
     "Semis cycle"
    ],
-   "read": "Paid whoever wins. COHR is 2% under its 50-day.",
-   "next": "Early Feb: COHR (est.)  |  Late Feb: KEYS (est.)"
+   "read": "Paid whoever wins. COHR is 7% over its 50-day.",
+   "next": "Early Feb: COHR (est.)  |  Late Feb: KEYS (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "post-quantum-security",
@@ -319,8 +325,9 @@
     "Stretched after the spike",
     "Tiny revenue (LAES, ARQQ, BTQ)"
    ],
-   "read": "The hot layer: LAES +190% in a month. Late to chase.",
-   "next": "Ongoing: NSA and NIST migration deadlines"
+   "read": "The hot layer: LAES +122% in a month. Late to chase.",
+   "next": "Ongoing: NSA and NIST migration deadlines",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

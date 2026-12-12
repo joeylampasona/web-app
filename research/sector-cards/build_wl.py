@@ -10,9 +10,9 @@ esp=[("UEC","Uranium producer"),("UUUU","Uranium + rare earths"),("URG","Uranium
      ("OKLO","SMR"),("SMR","SMR"),("NNE","Microreactors"),("MIR","Radiation detection"),("TLN","Nuclear operator"),("SMEGF","Gas turbines (OTC)"),
      ("POWL","Switchgear"),("D","Utility, VA data centers"),("AR","Gas producer"),("VG","LNG export"),("ENPH","Residential solar"),("FLNC","Grid batteries"),("BE","Fuel cells")]
 watchlist("NUCLEAR + ENERGY WATCHLIST","Solid picks: status vs the 50-day",es,"SOLID",NAVYc,
-  ("Uptrends: utilities, pipelines, LNG, PWR. Uranium, nuclear and solar are below.","Below the 50-day means wait for a reclaim. Don't catch the knife."),"energy/Energy_Watchlist_Solid.png")
+  ("Uptrends: SO, DUK, LNG and CW. Uranium, nuclear and solar are well below.","Below the 50-day means wait for a reclaim. Don't catch the knife."),"energy/Energy_Watchlist_Solid.png")
 watchlist("NUCLEAR + ENERGY WATCHLIST","Speculative picks: status vs the 50-day",esp,"SPECULATIVE",PURP,
-  ("SMRs and uranium juniors are down 50-75% this year.","Above the 50-day: TLN, MIR, ASPI, POWL, D. Size small, trade the reclaim."),"energy/Energy_Watchlist_Spec.png")
+  ("SMRs and uranium juniors are down 57-81% this year.","Above the 50-day: ASPI, MIR, TLN. Size small, trade the reclaim."),"energy/Energy_Watchlist_Spec.png")
 # BIOTECH
 cat={"GILD","PRAX","COGT","ARGX","DYN","INSM","AGIO","BBIO","RVMD"}
 binv={"VKTX","RVMD","SMMT","COGT","NTLA","BEAM","RGNX","DYN","ABVX","MLTX","PRAX","RXRX","ABSI"}
@@ -26,7 +26,7 @@ bsp=[("PFE","Big pharma, value"),("BMY","Big pharma, value"),("AMGN","Obesity (M
      ("PRAX","Neuroscience"),("AGIO","Rare disease"),("MRNA","Vaccines"),("NVAX","Vaccines"),("RXRX","AI drug discovery"),("ABSI","AI drug discovery"),
      ("ILMN","Sequencing"),("ICLR","CRO"),("GH","Diagnostics"),("TEM","Diagnostics")]
 watchlist("BIOTECH WATCHLIST","Solid picks: status vs the 50-day, plus catalyst flags",bs,"SOLID",NAVYc,
-  ("Biotech is holding up while the market sits below its 50-day.","Entry zone: LLY, VRTX, GILD, ABBV, TMO.  Wait: ARGX, INSM, BBIO after big runs."),"biotech/Biotech_Watchlist_Solid.png",catalyst=cat,binary=binv)
+  ("Biotech is holding up while the market sits below its 50-day.","Entry zone: LLY, GILD, ABBV, EXEL.  Wait: ARGX, INSM, BBIO after big runs."),"biotech/Biotech_Watchlist_Solid.png",catalyst=cat,binary=binv)
 watchlist("BIOTECH WATCHLIST","Speculative picks: status, catalysts and binary risk",bsp,"SPECULATIVE",PURP,
   ("Binary + catalyst = size it like a lottery ticket.","Options price the event in. Decide before the date, not after the gap."),"biotech/Biotech_Watchlist_Spec.png",catalyst=cat,binary=binv)
 # ETFs
@@ -37,8 +37,8 @@ etf_card("NUCLEAR + ENERGY ETFs","Broad ways to own the AI-power theme",
   ("NUKZ","Range","Nuclear renaissance: SMRs, fuel, components.","Next-gen nuclear",RED),
   ("GRID","First Trust","Grid infrastructure: ETN, PWR, ABB, Schneider.","Grid build-out",TEAL),
   ("XLU","SPDR","S&P 500 utilities. Rate-sensitive, dividends.","Defensive AI power",GREEN)],
- "XLE (oil + gas majors, +41% YTD)  •  ICLN (global clean energy)",
- ("Uranium ETFs are down 30%+ in 3 months. Utilities are the only uptrend.","Wait for URA and NLR to reclaim the 50-day. XLU and GRID are the steady holds."),"energy/Energy_ETFs.png")
+ "XLE (oil + gas majors, +32% YTD)  •  ICLN (global clean energy)",
+ ("Uranium ETFs are down 33-36% in 3 months. Even XLU is 2% under its 50-day.","Wait for URA and NLR to reclaim the 50-day. XLU and GRID are the steady holds."),"energy/Energy_ETFs.png")
 etf_card("BIOTECH ETFs","Broad ways to own biotech and pharma",
  [("XBI","SPDR","Equal-weight small and mid caps. The real biotech trade.","Small-cap upside, M&A",RED),
   ("IBB","iShares","Cap-weighted, led by the large caps (VRTX, GILD, AMGN).","Core biotech holding",BLUE),
@@ -46,5 +46,5 @@ etf_card("BIOTECH ETFs","Broad ways to own biotech and pharma",
   ("ARKG","ARK","Genomics and AI drug discovery, high beta.","Theme and momentum",PURP),
   ("XLV","SPDR","Whole healthcare sector: pharma, insurers, devices.","Defensive core",GREEN)],
  "LABU (3x XBI, trade only, never hold)  •  PJP (pharma)",
- ("XBI, IBB and BBH are +34-43% YTD and above the 50-day. SPY is below it.","XBI and IBB are in the entry zone. Catalysts cluster Dec 22-30 and late Jan."),"biotech/Biotech_ETFs.png")
+ ("XBI, IBB and BBH are +28-38% YTD and above the 50-day. SPY is below it.","XBI and IBB are in the entry zone. Catalysts cluster Dec 22-30 and late Jan."),"biotech/Biotech_ETFs.png")
 print("ok")

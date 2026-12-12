@@ -60,8 +60,9 @@
     "Weak industrial volumes",
     "Merger blocked or delayed"
    ],
-   "read": "All five sit 1-2% over the 50-day and within 8% of highs.",
-   "next": "Mid-Jan: CSX (est.)  |  Late Jan: UNP, NSC, CP, CNI (est.)"
+   "read": "All five sit 1-4% under the 50-day and within 11% of highs.",
+   "next": "Mid-Jan: CSX (est.)  |  Late Jan: UNP, NSC, CP, CNI (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "trucking",
@@ -130,8 +131,9 @@
     "Freight recession drags on",
     "Fuel spikes"
    ],
-   "read": "XPO is 7% over the 50-day. ODFL and SAIA are 2-4% under, both 31-35% off highs.",
-   "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO, SAIA (est.)"
+   "read": "XPO is 4% over the 50-day. ODFL and SAIA are 5% under, both 33-35% off highs.",
+   "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO, SAIA (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "parcel-logistics",
@@ -200,8 +202,9 @@
     "Tariffs cut trade volumes",
     "UPS cutting Amazon volume"
    ],
-   "read": "EXPD and RXO are within 2% of highs. UPS is 9% over the 50-day, GXO 13%.",
-   "next": "Mid-Dec: FDX (est.)  |  Late Jan: UPS, CHRW (est.)"
+   "read": "EXPD and RXO are within 4% of highs. UPS is 3% over the 50-day, GXO 8%.",
+   "next": "Mid-Dec: FDX (est.)  |  Late Jan: UPS, CHRW (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "container-shipping",
@@ -245,8 +248,9 @@
     "New ships flood capacity",
     "Rates fall when routes reopen"
    ],
-   "read": "ZIM is at its high, 10% over the 50-day. MATX is 7% under.",
-   "next": "Weekly: container rate indexes  |  Mid-Mar: ZIM (est.)"
+   "read": "ZIM is near its high, 7% over the 50-day. MATX is 7% under.",
+   "next": "Weekly: container rate indexes  |  Mid-Mar: ZIM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "oil-tankers",
@@ -305,8 +309,9 @@
     "Peace or a reopened route cuts rates",
     "Oil demand slows"
    ],
-   "read": "Up 63-143% YTD, all six sit within 3% of the 50-day, 13-15% off highs.",
-   "next": "Early Feb: STNG, INSW (est.)  |  Late Feb: FRO, DHT (est.)"
+   "read": "Up 53-111% YTD, all six sit 5-11% under the 50-day, 18-25% off highs.",
+   "next": "Early Feb: STNG, INSW (est.)  |  Late Feb: FRO, DHT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "dry-bulk-gas-ships",
@@ -350,8 +355,9 @@
     "Weak China demand",
     "FLNG 14% under the 50-day"
    ],
-   "read": "SBLK holds the 50-day, +49% YTD. FLNG is 14% under.",
-   "next": "Mid-Feb: SBLK, GNK earnings (est.)"
+   "read": "SBLK is 4% under the 50-day, +40% YTD. FLNG is 17% under.",
+   "next": "Mid-Feb: SBLK, GNK earnings (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

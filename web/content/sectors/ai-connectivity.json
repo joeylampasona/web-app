@@ -155,8 +155,9 @@
     "Price cuts from Chinese makers",
     "Dilution (AAOI)"
    ],
-   "read": "COHR is 2% under its 50-day. AAOI is -67% in 3 months.",
-   "next": "Early Feb: COHR, FN (est.)  |  Late Feb: AAOI (est.)"
+   "read": "COHR is 7% over its 50-day. AAOI is -67% in 3 months.",
+   "next": "Early Feb: COHR, FN (est.)  |  Late Feb: AAOI (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "lasers-optical-chips",
@@ -245,8 +246,9 @@
     "CPO adoption slower than hoped",
     "Pre-revenue names (POET, LWLG)"
    ],
-   "read": "The future of AI optics, priced like it. TSEM is -44% in 3 months.",
-   "next": "Mid-Feb: TSEM earnings (est.)"
+   "read": "The future of AI optics, priced like it. TSEM is -40% in 3 months.",
+   "next": "Mid-Feb: TSEM earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "optical-systems",
@@ -290,8 +292,9 @@
     "Lumpy carrier spending",
     "CIEN -58% from its high"
    ],
-   "read": "CIEN on Dec 10 is the test for the whole optics group.",
-   "next": "Dec 10: CIEN earnings (confirmed)  |  Jan 28: NOK (tentative)"
+   "read": "CIEN is 22% under its 50-day. NOK is 12% under.",
+   "next": "Dec 10: CIEN earnings (confirmed)  |  Jan 28: NOK (tentative)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "fiber-connectors",
@@ -335,8 +338,9 @@
     "Telecom slowdown",
     "GLW -61% from its high"
    ],
-   "read": "APH is 5% under its 50-day. The steadiest place in connectivity.",
-   "next": "Late Jan: GLW, APH (est.)"
+   "read": "APH is 6% under its 50-day. The steadiest place in connectivity.",
+   "next": "Late Jan: GLW, APH (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "network-test",
@@ -375,8 +379,9 @@
     "R&D budget cuts",
     "Cyclical orders"
    ],
-   "read": "Early in every cycle. KEYS is 9% under its 50-day.",
-   "next": "Late Feb: KEYS (est.)  |  Late Jan: VIAV (est.)"
+   "read": "Early in every cycle. KEYS is 6% under its 50-day.",
+   "next": "Late Feb: KEYS (est.)  |  Late Jan: VIAV (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "fiber-networks",
@@ -414,8 +419,9 @@
     "Heavy debt",
     "Legacy copper decline"
    ],
-   "read": "Down 45-61% in 3 months. Debt stories, not AI stories.",
-   "next": null
+   "read": "Down 39-59% in 3 months. Debt stories, not AI stories.",
+   "next": null,
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

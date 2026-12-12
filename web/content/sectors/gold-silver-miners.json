@@ -60,8 +60,9 @@
     "Gold keeps falling",
     "Cost inflation"
    ],
-   "read": "AEM and NEM sit on the 50-day. B is 6% under, KGC 9%.",
-   "next": "Mid-Feb: NEM, AEM, B earnings (est.)"
+   "read": "AEM and NEM sit 2-3% under the 50-day. B is 7% under, KGC 10%.",
+   "next": "Mid-Feb: NEM, AEM, B earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "mid-tier-gold",
@@ -115,8 +116,9 @@
     "Mine delays",
     "Gold price"
    ],
-   "read": "IAG is 5% over the 50-day. EQX is 4% under and 48% off its high.",
-   "next": "Mid-Feb: AGI, IAG earnings (est.)"
+   "read": "IAG is 2% over the 50-day. EQX is 8% under and 50% off its high.",
+   "next": "Mid-Feb: AGI, IAG earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "south-africa",
@@ -165,8 +167,9 @@
     "Power and labor issues",
     "Rand strength"
    ],
-   "read": "GFI is 7% over the 50-day, the strongest miner here. HMY is 6% under.",
-   "next": "Late Feb: GFI, HMY results (est.)"
+   "read": "GFI is 6% over the 50-day, the strongest miner here. HMY is 8% under.",
+   "next": "Late Feb: GFI, HMY results (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "royalties-streaming",
@@ -220,8 +223,9 @@
     "Gold price",
     "Mine operator problems"
    ],
-   "read": "All five sit 6-9% over the 50-day. FNV is +28% YTD while gold is -13%.",
-   "next": "Mid-Feb: RGLD (est.)  |  Early Mar: FNV, WPM (est.)"
+   "read": "All five sit 2-6% over the 50-day. FNV is +20% YTD while gold is -15%.",
+   "next": "Mid-Feb: RGLD (est.)  |  Early Mar: FNV, WPM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "silver-miners",
@@ -290,8 +294,9 @@
     "Silver 63% off its high",
     "High costs"
    ],
-   "read": "Weakest layer: AG is 13% under the 50-day, PAAS 10%. HL and AG are 60-62% off highs.",
-   "next": "Mid-Feb: PAAS, HL, CDE earnings (est.)"
+   "read": "Weakest layer: AG is 15% under the 50-day, PAAS 12%. HL and AG are 62-64% off highs.",
+   "next": "Mid-Feb: PAAS, HL, CDE earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "developers",
@@ -329,8 +334,9 @@
     "Funding in a falling market",
     "Build-cost overruns"
    ],
-   "read": "PPTA sits 2% under the 50-day. SA is 8% under.",
-   "next": "Project milestones (dates vary)"
+   "read": "PPTA sits 5% under the 50-day. SA is 12% under.",
+   "next": "Project milestones (dates vary)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

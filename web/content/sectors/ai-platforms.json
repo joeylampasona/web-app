@@ -55,8 +55,9 @@
     "Capex outrunning revenue",
     "Political push to limit data centers"
    ],
-   "read": "MSFT is 11% under its 50-day. AMZN sits right on it.",
-   "next": "Late Jan: MSFT (est.)  |  Early Feb: AMZN, GOOGL (est.)  |  Feb 17: BABA (tentative)"
+   "read": "MSFT is 14% under its 50-day. AMZN sits 2% under it.",
+   "next": "Late Jan: MSFT (est.)  |  Early Feb: AMZN, GOOGL (est.)  |  Feb 17: BABA (tentative)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "ai-ads-consumer",
@@ -115,8 +116,9 @@
     "Meta's capex",
     "Regulation"
    ],
-   "read": "AAPL holds its 50-day and APP is 20% over it. META is 1% under.",
-   "next": "Late Jan: META, AAPL (est.)  |  Early Feb: RDDT (est.)  |  Mid-Feb: APP (est.)"
+   "read": "META is 5% over its 50-day, APP 34%. AAPL is 2% under.",
+   "next": "Late Jan: META, AAPL (est.)  |  Early Feb: RDDT (est.)  |  Mid-Feb: APP (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "ai-software",
@@ -165,8 +167,9 @@
     "Valuation (PLTR)",
     "Unproven models (AI, BBAI, SOUN)"
    ],
-   "read": "PLTR sits 2% under its 50-day. The small caps are -55% to -72% YTD.",
-   "next": "Early Feb: PLTR (est.)  |  Late Feb: SOUN (est.)"
+   "read": "PLTR sits 1% under its 50-day. The small caps are -63% to -75% YTD.",
+   "next": "Early Feb: PLTR (est.)  |  Late Feb: SOUN (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "data-infrastructure",
@@ -265,8 +268,9 @@
     "Long sales cycles",
     "Pre-profit names (SERV)"
    ],
-   "read": "ISRG is 2% under its 50-day. Humanoid pure plays aren't public yet.",
-   "next": "Late Jan: ISRG, ROK (est.)  |  Early Feb: SYM (est.)"
+   "read": "ISRG is 6% under its 50-day. Humanoid pure plays aren't public yet.",
+   "next": "Late Jan: ISRG, ROK (est.)  |  Early Feb: SYM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "autonomous-vehicles",
@@ -330,8 +334,9 @@
     "Safety incidents",
     "Long road to profit"
    ],
-   "read": "TSLA is 4% under its 50-day. MBLY and PONY are in free fall.",
-   "next": "Late Jan: TSLA, MBLY (est.)  |  Early Feb: UBER (est.)"
+   "read": "TSLA is 9% under its 50-day. MBLY and PONY are in free fall.",
+   "next": "Late Jan: TSLA, MBLY (est.)  |  Early Feb: UBER (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "drones-defense-ai",
@@ -385,8 +390,9 @@
     "Contract timing",
     "AVAV and KTOS -60% YTD"
    ],
-   "read": "Down 60-74% YTD. AVAV tomorrow is the test.",
-   "next": "Dec 8: AVAV earnings (confirmed)  |  Late Feb: KTOS (est.)"
+   "read": "Down 45-75% YTD. AVAV is 15% over its 50-day.",
+   "next": "Dec 8: AVAV earnings (confirmed)  |  Late Feb: KTOS (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

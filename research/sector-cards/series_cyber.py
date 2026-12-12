@@ -22,20 +22,20 @@ SHORT = {"Endpoint": "Security software on every device.", "Network": "Firewalls
          "Consumer": "Antivirus and identity protection for households.", "Hardware / Chip": "Security built into chips.",
          "Post-Quantum": "Encryption for the quantum era.", "Government": "Cyber work for federal agencies.",
          "OT / Industrial": "Security for factories and utilities.", "AI Security": "Securing AI models and agents."}
-READ = {"Endpoint": "CRWD sits on its 50-day, +107% YTD. S is 33% over it after a big month.",
-        "Network": "PANW is 22% over the 50-day, CHKP 20%, RDWR 27%. FTNT is 8% over.",
-        "Cloud / Zero-Trust": "ZS is 22% over the 50-day, NTSK 51%. NET is 14% over.",
-        "Identity": "OKTA sits near its 50-day, +140% YTD. MSFT is 11% under it.",
-        "Data + Recovery": "VRNS is 1% from its high. RBRK is the one under the 50-day: 5% below.",
-        "Exposure Mgmt": "TENB is 25% over the 50-day, +129% YTD. QLYS 16%, RPD 19%.",
-        "Security Ops": "CRWD sits on the 50-day. CSCO is 6% over it.",
-        "App / API": "ATEN is 30% over the 50-day and 5% from its high. FFIV sits near it.",
-        "Consumer": "GEN is 17% over the 50-day and 4% from its high.",
-        "Hardware / Chip": "LSCC is 23% over the 50-day. RMBS is 11% under, 55% off its high.",
-        "Post-Quantum": "LAES is 107% over the 50-day after a 191% month. Trade it, don't marry it.",
-        "Government": "CACI is 1% from its high. BAH 30% and TLS 57% over the 50-day.",
-        "OT / Industrial": "No pure play listed yet. FTNT is the proxy, 8% over the 50-day.",
-        "AI Security": "No pure play yet. PANW and ZS are both 22% over the 50-day."}
+READ = {"Endpoint": "CRWD is 5% under its 50-day, +95% YTD. S is 25% over it after a big month.",
+        "Network": "PANW is 17% over the 50-day, CHKP 12%, RDWR 22%. FTNT is 11% over.",
+        "Cloud / Zero-Trust": "ZS is 12% over the 50-day, NTSK 37%. NET is 2% under.",
+        "Identity": "OKTA is 4% under its 50-day, +124% YTD. MSFT is 14% under it.",
+        "Data + Recovery": "VRNS is 1% from its high. RBRK is the one under the 50-day: 10% below.",
+        "Exposure Mgmt": "TENB is 17% over the 50-day, +123% YTD. QLYS 14%, RPD 13%.",
+        "Security Ops": "CRWD is 5% under the 50-day. CSCO is 11% over it.",
+        "App / API": "ATEN is 30% over the 50-day and 7% from its high. FFIV is 4% over.",
+        "Consumer": "GEN is 12% over the 50-day and 5% from its high.",
+        "Hardware / Chip": "LSCC is 29% over the 50-day. RMBS is 4% under, 52% off its high.",
+        "Post-Quantum": "LAES is 81% over the 50-day after a 122% month. Trade it, don't marry it.",
+        "Government": "CACI is 3% from its high. BAH 27% and TLS 55% over the 50-day.",
+        "OT / Industrial": "No pure play listed yet. FTNT is the proxy, 11% over the 50-day.",
+        "AI Security": "No pure play yet. PANW is 17% over the 50-day, ZS 12%."}
 _d = _json.load(open(_os.path.join(_os.path.dirname(__file__), "../../web/content/sectors/cybersecurity.json")))
 def _names(rows): return [(n["symbol"], n["role"], n["binary"]) for n in rows if n["symbol"] not in _PLACEHOLDER][:3]
 L = [dict(n=l["name"].upper(), s=l["tagline"], st=l["style"], hot=l["highlight"], short=SHORT[l["name"]], what=l["what"],
@@ -47,13 +47,13 @@ WL_SOL = [("CRWD", "Endpoint"), ("PANW", "Network"), ("FTNT", "Network"), ("ZS",
 WL_SPC = [("S", "Endpoint"), ("CHKP", "Network"), ("RDWR", "Network"), ("NTSK", "Zero-trust cloud"), ("AKAM", "Edge security"), ("SAIL", "Identity"),
           ("YOU", "Identity"), ("RBRK", "Data + recovery"), ("VRNS", "Data security"), ("RPD", "Exposure mgmt"), ("ATEN", "App + API"), ("LAES", "Security chips"),
           ("ARQQ", "Post-quantum"), ("BAH", "Government"), ("SAIC", "Government"), ("TLS", "Government")]
-WL_FOOT_SOL = ("15 of 17 hold the 50-day. PANW, ZS, TENB and LSCC are 22-25% over.", "MSFT and RMBS are 11% under. Extended names: wait for a pullback.")
-WL_FOOT_SPC = ("Only RBRK is under the 50-day. LAES is 107% over, NTSK and TLS 51-57%.", "Most are stretched after a +20% month. Let them base first.")
+WL_FOOT_SOL = ("12 of 17 hold the 50-day. LSCC is 29% over, TENB and PANW 17%.", "MSFT is 14% under, RMBS 4%. Extended names: wait for a pullback.")
+WL_FOOT_SPC = ("RBRK, NET and ARQQ are under the 50-day. LAES is 81% over, TLS 55%.", "Most are stretched after a +20% month. Let them base first.")
 ETFS = [("CIBR", "First Trust", "Large caps: AVGO, CSCO, CRWD, PANW.", "Core cyber", "NAVY"), ("HACK", "Amplify", "Cyber software and hardware, broad.", "Broad cyber", "BLUE"),
         ("BUG", "Global X", "Pure-play cyber software.", "Pure play", "GREEN"), ("IHAK", "iShares", "Global cyber and data security.", "Global", "GOLD"),
         ("WCBR", "WisdomTree", "Cloud-first cyber, smaller names.", "Higher beta", "PURP")]
 SHELF = "UCYB (2x cyber: trade only, never hold)"
-ETF_FOOT = ("HACK and IHAK are +21% in a month. CIBR is 7% over its 50-day.", "CIBR is the least extended way in. The rest need a pullback.")
+ETF_FOOT = ("HACK and IHAK are +15-16% in a month. CIBR is 4% over its 50-day.", "CIBR is the least extended way in. The rest need a pullback.")
 CAL_SUB = "Cyber earnings, Dec 2026 to Mar 2027"
 CAL_SECTIONS = [("THIS MONTH", [("Mid-Dec", "S", "SentinelOne earnings", False)]),
                 ("FEBRUARY 2027", [("Early Feb", "FTNT  CHKP  NET", "Network and edge", False), ("Mid-Feb", "PANW  QLYS  TENB", "Platform and exposure", False),

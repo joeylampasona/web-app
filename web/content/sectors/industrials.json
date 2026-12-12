@@ -60,8 +60,9 @@
     "Factory capex delays",
     "Tariff costs on parts"
    ],
-   "read": "EMR sits on its 50-day; ROK is 6% under. Automation lags the PMI.",
-   "next": "Late Jan: ROK, EMR (est.)  |  Early Feb: AME, CGNX (est.)"
+   "read": "EMR is 5% under its 50-day; ROK is 7% under. Automation lags the PMI.",
+   "next": "Late Jan: ROK, EMR (est.)  |  Early Feb: AME, CGNX (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "machinery",
@@ -115,8 +116,9 @@
     "CAT's AI-power premium is gone",
     "Farm incomes"
    ],
-   "read": "DE and PH hold the 50-day. CAT is 16% under after the AI unwind.",
-   "next": "Late Jan: CAT, PH (est.)  |  Mid-Feb: DE (est.)"
+   "read": "PH sits on the 50-day, DE 4% under. CAT is 18% under after the AI unwind.",
+   "next": "Late Jan: CAT, PH (est.)  |  Mid-Feb: DE (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "industrial-distribution",
@@ -175,8 +177,9 @@
     "Tariffs raising costs",
     "Slowing construction"
    ],
-   "read": "FAST and GWW both hold the 50-day. The steadiest read on factories.",
-   "next": "Mid-Jan: FAST (est.)  |  Early Feb: GWW (est.)"
+   "read": "FAST sits on the 50-day and GWW holds it. The steadiest read on factories.",
+   "next": "Mid-Jan: FAST (est.)  |  Early Feb: GWW (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "railroads",
@@ -229,8 +232,9 @@
     "Merger rejected or delayed",
     "Freight recession"
    ],
-   "read": "All three sit 2-3% over the 50-day. UP-NS has no decision date yet.",
-   "next": "Late Jan: CSX, UNP, NSC (est.)  |  STB schedule: pending"
+   "read": "All three sit 2-4% under the 50-day. UP-NS has no decision date yet.",
+   "next": "Late Jan: CSX, UNP, NSC (est.)  |  STB schedule: pending",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "trucking-logistics",
@@ -289,8 +293,9 @@
     "Weak goods demand",
     "Tariff-driven import drop"
    ],
-   "read": "XPO leads, 7% over the 50-day. ODFL sits right on it.",
-   "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO (est.)"
+   "read": "XPO leads, 4% over the 50-day. ODFL is 5% under it.",
+   "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "steel",
@@ -339,8 +344,9 @@
     "Tariff rollbacks",
     "Auto slowdown"
    ],
-   "read": "NUE is +61% YTD and 4% over its 50-day. The tariff winner.",
-   "next": "Late Jan: NUE, STLD (est.)  |  Mid-Feb: CLF (est.)"
+   "read": "NUE is +52% YTD and 2% under its 50-day. The tariff winner.",
+   "next": "Late Jan: NUE, STLD (est.)  |  Mid-Feb: CLF (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "building-materials",
@@ -449,8 +455,9 @@
     "Government funding lapses",
     "Project delays"
    ],
-   "read": "ACM is +32% in a month, 26% over its 50-day. Stretched.",
-   "next": "Early Feb: ACM, J (est.)  |  Late Feb: GVA, PRIM (est.)"
+   "read": "ACM is +15% in a month, 16% over its 50-day. Stretched.",
+   "next": "Early Feb: ACM, J (est.)  |  Late Feb: GVA, PRIM (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

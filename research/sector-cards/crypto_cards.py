@@ -21,9 +21,9 @@ sol=[("COIN","Exchange"),("HOOD","Broker"),("IBKR","Broker"),("SCHW","Broker"),(
 spc=[("BLSH","Exchange"),("GEMI","Exchange"),("ETOR","Broker"),("CRCL","USDC issuer"),("FIGR","Tokenized lending"),("MSTR","Bitcoin treasury"),
      ("BMNR","Ether treasury"),("SBET","Ether treasury"),("CLSK","Miner"),("BTDR","Miner + rigs"),("GLXY","Trading, lending")]
 watchlist("CRYPTO EQUITIES WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Winners of the crash: CME, CBOE, V. Losers: anything tied to the bitcoin price.","Wait for bitcoin to stabilize before COIN and HOOD. Fed decision Wednesday."),"crypto/Crypto_Watchlist_Solid.png",note=N)
+  ("Winners of the crash: CME, CBOE, V. Losers: anything tied to the bitcoin price.","Wait for bitcoin to stabilize before COIN and HOOD. Both are 21-30% under."),"crypto/Crypto_Watchlist_Solid.png",note=N)
 watchlist("CRYPTO EQUITIES WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("Treasury companies and miners fell harder than bitcoin. Only FIGR holds the 50-day.","Fear and Greed at 6. Bottoms form here, but wait for a reclaim, not a guess."),"crypto/Crypto_Watchlist_Spec.png",note=N)
+  ("Treasury companies and miners fell harder than bitcoin. Only FIGR holds the 50-day.","MSTR is 49% under the 50-day. Bottoms form here, but wait for a reclaim."),"crypto/Crypto_Watchlist_Spec.png",note=N)
 etf_card("CRYPTO ETFs","Spot crypto and crypto-stock funds",
  [("IBIT","iShares","Spot bitcoin. The largest bitcoin ETF.","Bitcoin itself",GOLD),
   ("ETHA","iShares","Spot ether.","Ether itself",BLUE),
@@ -31,7 +31,7 @@ etf_card("CRYPTO ETFs","Spot crypto and crypto-stock funds",
   ("BLOK","Amplify","Blockchain companies, active, broader mix.","Diversified blockchain",TEAL),
   ("WGMI","CoinShares","Bitcoin miners and AI hosts.","Miners",RED)],
  "FBTC, BITB (spot bitcoin)  •  BITO (futures-based)  •  Leveraged crypto ETFs: trade only, never hold",
- ("Every crypto ETF is below its 50-day. IBIT is 35% under, RSI 19.","IBIT needs 41.77 to reclaim. That's bitcoin back near \\$68K."),"crypto/Crypto_ETFs.png",note=N)
+ ("Every crypto ETF is below its 50-day. IBIT is 35% under, RSI 23.","IBIT needs 40.14 to reclaim. That's bitcoin back near \\$65K."),"crypto/Crypto_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"CRYPTO CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"What broke crypto, and what's ahead, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

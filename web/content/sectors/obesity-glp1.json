@@ -44,8 +44,9 @@
     "Price cuts for coverage",
     "NVO losing share"
    ],
-   "read": "LLY is 3% from its high, 8% over the 50-day. NVO is 36% off its high.",
-   "next": "Early Feb: LLY, NVO earnings (est.)"
+   "read": "LLY is 7% from its high, 3% over the 50-day. NVO is 37% off its high.",
+   "next": "Early Feb: LLY, NVO earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "next-gen-pipeline",
@@ -99,8 +100,9 @@
     "Failed or messy data",
     "GPCR and ALT down 61-74% YTD"
    ],
-   "read": "AMGN is 1% from its high. RYTM is 17% over the 50-day. GPCR is 15% under.",
-   "next": "Data readouts through 2027 (dates vary)"
+   "read": "AMGN is 3% from its high. RYTM is 20% over the 50-day. GPCR is 5% under.",
+   "next": "Data readouts through 2027 (dates vary)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "telehealth",
@@ -133,8 +135,9 @@
     "FDA limits on copycat GLP-1s",
     "Profit outlook cut in Q3"
    ],
-   "read": "HIMS is 39% under the 50-day and -57% YTD.",
-   "next": "Late Feb: HIMS earnings (est.)"
+   "read": "HIMS is 43% under the 50-day and -61% YTD.",
+   "next": "Late Feb: HIMS earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "supply-chain",
@@ -177,8 +180,9 @@
     "Drugmakers bring work in-house",
     "WST 6% under the 50-day"
    ],
-   "read": "TMO and BDX are within 3% of highs. WST is 6% under the 50-day.",
-   "next": "Late Jan: TMO (est.)  |  Early Feb: BDX, WST (est.)"
+   "read": "TMO and BDX are 6-8% from highs. WST is 5% under the 50-day.",
+   "next": "Late Jan: TMO (est.)  |  Early Feb: BDX, WST (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "said-to-lose",
@@ -237,8 +241,9 @@
     "Volumes fall as pill use grows",
     "CAG -17% YTD"
    ],
-   "read": "MDLZ is 3% from its high. HSY is 7% over the 50-day, RMD 1%.",
-   "next": "Late Jan: RMD (est.)  |  Early Feb: MDLZ, HSY (est.)"
+   "read": "MDLZ is 6% from its high. HSY is 5% over the 50-day, RMD on it.",
+   "next": "Late Jan: RMD (est.)  |  Early Feb: MDLZ, HSY (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

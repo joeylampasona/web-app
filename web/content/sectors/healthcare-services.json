@@ -55,8 +55,9 @@
     "Medicare audit and rate policy",
     "Medical costs rising"
    ],
-   "read": "UNH, ELV and CI are 6-7% under the 50-day. UNH is 22% off its high.",
-   "next": "Mid-Jan: UNH earnings (est.)  |  Late Jan: ELV, CI, CVS (est.)"
+   "read": "UNH, ELV and CI are 10-11% under the 50-day. UNH is 26% off its high.",
+   "next": "Mid-Jan: UNH earnings (est.)  |  Late Jan: ELV, CI, CVS (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "government-plans",
@@ -110,8 +111,9 @@
     "ACA subsidies and Medicaid cuts",
     "OSCR 18% under the 50-day"
    ],
-   "read": "HUM and MOH hold the 50-day. CNC is 9% under, OSCR 18%.",
-   "next": "Early Feb: HUM, CNC, MOH, OSCR earnings (est.)"
+   "read": "MOH and HUM sit on the 50-day. CNC is 10% under, OSCR 20%.",
+   "next": "Early Feb: HUM, CNC, MOH, OSCR earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "hospitals",
@@ -160,8 +162,9 @@
     "Medicaid cuts hit payer mix",
     "CYH debt"
    ],
-   "read": "THC holds the 50-day, HCA sits 1% under. CYH is 52% under after a 50% month.",
-   "next": "Late Jan: HCA, THC, UHS earnings (est.)"
+   "read": "THC and HCA hold the 50-day. CYH is 43% under after a 42% drop in a month.",
+   "next": "Late Jan: HCA, THC, UHS earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "distributors",
@@ -204,8 +207,9 @@
     "Opioid settlements",
     "Drug pricing rules"
    ],
-   "read": "All three are 4-8% over the 50-day and within 6% of highs.",
-   "next": "Early Feb: MCK, COR, CAH earnings (est.)"
+   "read": "All three are 2-6% over the 50-day and within 7% of highs.",
+   "next": "Early Feb: MCK, COR, CAH earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "labs-care-at-home",
@@ -279,8 +283,9 @@
     "Medicare rate cuts",
     "DVA 10% under the 50-day"
    ],
-   "read": "DGX and LH are 1% from highs, 9-10% over the 50-day. DVA is 10% under.",
-   "next": "Late Jan: DGX, LH (est.)  |  Mid-Feb: DVA, EHC (est.)"
+   "read": "DGX and LH are 3-4% from highs, 5-7% over the 50-day. DVA is 8% under.",
+   "next": "Late Jan: DGX, LH (est.)  |  Mid-Feb: DVA, EHC (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "health-tech",
@@ -329,8 +334,9 @@
     "Hospital budgets",
     "DOCS -33% YTD"
    ],
-   "read": "HQY is 4% over the 50-day. DOCS is 3% under, -33% YTD.",
-   "next": "Early Feb: DOCS, WAY (est.)  |  Mid-Mar: HQY (est.)"
+   "read": "HQY sits on the 50-day. DOCS is 2% under, -32% YTD.",
+   "next": "Early Feb: DOCS, WAY (est.)  |  Mid-Mar: HQY (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

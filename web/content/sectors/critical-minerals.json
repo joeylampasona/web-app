@@ -65,8 +65,9 @@
     "Copper -17% in November, worst month in a decade",
     "US stockpile flowing back out"
    ],
-   "read": "Record in September, then -17% in November. FCX and SCCO are 16% under the 50-day.",
-   "next": "Late Jan: FCX, SCCO (est.)  |  Mid-Feb: TECK (est.)"
+   "read": "Record in September, then -17% in November. FCX and SCCO are 16-17% under the 50-day.",
+   "next": "Late Jan: FCX, SCCO (est.)  |  Mid-Feb: TECK (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "diversified-aluminum",
@@ -120,8 +121,9 @@
     "China property slump",
     "Strong dollar"
    ],
-   "read": "BHP and RIO sit 4-6% under the 50-day. The steadiest way to own the cycle.",
-   "next": "Mid-Feb: BHP half-year (est.)  |  Late Feb: RIO (est.)"
+   "read": "BHP and RIO sit 6% under the 50-day. The steadiest way to own the cycle.",
+   "next": "Mid-Feb: BHP half-year (est.)  |  Late Feb: RIO (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "gold-miners",
@@ -185,8 +187,9 @@
     "Fed hike Wednesday",
     "Gold 32% off its peak"
    ],
-   "read": "NEM and AEM sit right on the 50-day. Miners held up better than gold itself.",
-   "next": "Mid-Feb: AEM, B (est.)  |  Late Feb: NEM (est.)"
+   "read": "NEM and AEM sit 2-3% under the 50-day. B is 7% under, CDE 11%.",
+   "next": "Mid-Feb: AEM, B (est.)  |  Late Feb: NEM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "silver-miners",
@@ -240,8 +243,9 @@
     "Silver ~60% off its January record",
     "Leveraged products amplify drops"
    ],
-   "read": "Silver went $121 to $45 in ten months. Miners 8-13% under the 50-day.",
-   "next": "Mid-Feb: PAAS, HL (est.)  |  Late Feb: AG (est.)"
+   "read": "Silver went $121 to $45 in ten months. Miners 12-15% under the 50-day.",
+   "next": "Mid-Feb: PAAS, HL (est.)  |  Late Feb: AG (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "royalties-streaming",
@@ -284,8 +288,9 @@
     "Gold and silver prices",
     "Premium valuation"
    ],
-   "read": "The strongest layer: FNV +10% and WPM +7% over the 50-day.",
-   "next": "Early Mar: FNV (est.)  |  Mid-Mar: WPM (est.)"
+   "read": "The strongest layer: FNV +2% and WPM +3% over the 50-day.",
+   "next": "Early Mar: FNV (est.)  |  Mid-Mar: WPM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "rare-earths",
@@ -334,8 +339,9 @@
     "Pentagon waivers soften the Jan 1 rule",
     "Pre-revenue names (USAR, CRML)"
    ],
-   "read": "MP is 6% under its 50-day. CRML is -55% in a month.",
-   "next": "Jan 1: Pentagon procurement limits start  |  Late Feb: MP (est.)"
+   "read": "MP is 10% under its 50-day. CRML is -62% in a month.",
+   "next": "Jan 1: Pentagon procurement limits start  |  Late Feb: MP (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "lithium",
@@ -389,8 +395,9 @@
     "Oversupply",
     "EV slowdown"
    ],
-   "read": "ALB is -41% YTD and 10% under its 50-day. No bottom confirmed.",
-   "next": "Mid-Feb: ALB, SQM (est.)"
+   "read": "ALB is -45% YTD and 14% under its 50-day. No bottom confirmed.",
+   "next": "Mid-Feb: ALB, SQM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "strategic-deep-sea",
@@ -428,8 +435,9 @@
     "Permitting delays",
     "Environmental pushback (TMC)"
    ],
-   "read": "PPTA sits 2% under its 50-day. TMC is -66% YTD.",
-   "next": null
+   "read": "PPTA sits 5% under its 50-day. TMC is -69% YTD.",
+   "next": null,
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

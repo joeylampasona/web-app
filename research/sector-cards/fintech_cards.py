@@ -27,9 +27,9 @@ sol=[("JPM","Money-center bank"),("BAC","Money-center bank"),("WFC","Money-cente
 spc=[("C","Bank turnaround"),("WAL","Regional bank"),("CHYM","Digital bank"),("UPST","AI lending"),("DAVE","Cash advances"),("AFRM","BNPL"),
      ("KLAR","BNPL"),("SEZL","BNPL"),("TOST","Restaurant POS"),("FOUR","Hospitality payments"),("MSCI","Indexes")]
 watchlist("FINTECH + BANKS WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Banks are 3-9% under the 50-day after November. Exchanges, MA and GPN lead.","KRE's RSI of 28 is oversold. Bank earnings mid-January are the test."),"fintech/Fintech_Watchlist_Solid.png",note=N)
+  ("Banks are 8-11% under the 50-day. Exchanges, MA and SPGI lead.","KRE's RSI of 20 is oversold. Bank earnings mid-January are the test."),"fintech/Fintech_Watchlist_Solid.png",note=N)
 watchlist("FINTECH + BANKS WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("CHYM, SEZL, KLAR, TOST, FOUR and MSCI hold the 50-day.","UPST and DAVE are 20-23% under. Rate hikes hurt lenders valued like tech."),"fintech/Fintech_Watchlist_Spec.png",note=N)
+  ("CHYM, SEZL, KLAR, TOST and MSCI hold the 50-day.","UPST and DAVE are 20-21% under. Rate hikes hurt lenders valued like tech."),"fintech/Fintech_Watchlist_Spec.png",note=N)
 etf_card("FINTECH + BANKS ETFs","Ways to own banks and fintech",
  [("XLF","SPDR","S&P 500 financials: JPM, BRK, V, MA, BAC.","Core financials",NAVY),
   ("KBE","SPDR","Equal-weight US banks.","Banks broadly",BLUE),
@@ -37,7 +37,7 @@ etf_card("FINTECH + BANKS ETFs","Ways to own banks and fintech",
   ("FINX","Global X","Fintech: payments, digital banks, software.","Fintech",PURP),
   ("ARKF","ARK","Fintech and blockchain, high beta.","High-beta fintech",RED)],
  "FAS (3x financials: trade only, never hold)",
- ("XLF sits on its 50-day. KRE is 7% under with an RSI of 28.","Oversold banks bounce first. Wait for JPM's mid-January report to confirm."),"fintech/Fintech_ETFs.png",note=N)
+ ("XLF is 3% under its 50-day. KRE is 11% under with an RSI of 20.","Oversold banks bounce first. Wait for JPM's mid-January report to confirm."),"fintech/Fintech_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"FINTECH + BANKS CATALYST CALENDAR",fontsize=13.5,weight="bold",color=INK)
 T(0.05,0.931,"Rates and the reports that move financials, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

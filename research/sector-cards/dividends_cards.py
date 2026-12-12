@@ -26,9 +26,9 @@ spc=[("KMB","Staples, 4.7%"),("CLX","Staples, 4.4%"),("GIS","Staples, 7.3%"),("P
      ("IBM","Tech, 2.5%"),("UPS","Industrial, 5.7%"),("TGT","Retail, 2.6%"),("ARCC","BDC, 10.2%"),("AGNC","mREIT, 18.6%")]
 sol, spc = _live(sol), _live(spc)
 watchlist("DIVIDEND WATCHLIST","Solid picks: status vs the 50-day, yield in the layer column",sol,"SOLID",NAVY,
-  ("Defensives hold the 50-day: PG is 9% over, VZ 7%, DUK 5%.","MSFT is 7% under, JPM 6%, XOM 4%. Those are the ones to watch for a turn."),"dividends/Dividends_Watchlist_Solid.png",note=N)
+  ("Defensives hold the 50-day: MCD is 8% over, PG 5%, VZ 5%.","MSFT is 14% under, XOM 10%, JPM 8%. Those are the ones to watch for a turn."),"dividends/Dividends_Watchlist_Solid.png",note=N)
 watchlist("DIVIDEND WATCHLIST","Speculative picks: status vs the 50-day, yield in the layer column",spc,"SPECULATIVE",PURP,
-  ("CLX is 18% over the 50-day after a 17% month. Let it rest.","AGNC is 10% under and GIS 3% under. A big yield on a falling stock is a warning."),"dividends/Dividends_Watchlist_Spec.png",note=N)
+  ("CLX is 16% over the 50-day after an 8% month. Let it rest.","GIS is 7% under and AGNC 4% under. A big yield on a falling stock is a warning."),"dividends/Dividends_Watchlist_Spec.png",note=N)
 etf_card("DIVIDEND ETFs","Ways to own dividends in one fund",
  [("SCHD","Schwab","100 quality payers: cash flow + dividend growth.","Core income",NAVY),
   ("VIG","Vanguard","Stocks with 10+ years of raises.","Dividend growth",GOLD),
@@ -36,7 +36,7 @@ etf_card("DIVIDEND ETFs","Ways to own dividends in one fund",
   ("HDV","iShares","75 high-yield, financially strong payers.","Defensive yield",BLUE),
   ("JEPI","JPMorgan","Large caps plus covered calls. Monthly.","Monthly income",PURP)],
  "NOBL, SDY (aristocrats)  |  DGRO  |  SPYD (top 80 yielders)",
- ("SCHD is +29% YTD and 2% over its 50-day. HDV is +26%.","JEPI pays monthly but caps the upside: -2% YTD."),"dividends/Dividends_ETFs.png",note=N)
+ ("SCHD is +24% YTD but 2% under its 50-day. HDV is +22%.","JEPI pays monthly but caps the upside: -4% YTD."),"dividends/Dividends_ETFs.png",note=N)
 
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"DIVIDEND CALENDAR",fontsize=13.5,weight="bold",color=INK)

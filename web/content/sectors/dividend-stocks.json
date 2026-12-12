@@ -80,8 +80,9 @@
     "GLP-1 drugs hit food volumes",
     "GIS and HRL in downtrends"
    ],
-   "read": "PG is 9% over the 50-day and 1% from its high. PEP yields 4.3% at 20% off its high.",
-   "next": "Jan 11: GIS ex-date  |  Feb: KO, PEP raises (est.)"
+   "read": "PG is 5% over the 50-day and 3% from its high. PEP yields 4.4% at 22% off its high.",
+   "next": "Jan 11: GIS ex-date  |  Feb: KO, PEP raises (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "tobacco",
@@ -125,8 +126,9 @@
     "Cigarette volumes fall every year",
     "Taxes and regulation"
    ],
-   "read": "MO is 1% from its high. PM is 3% under the 50-day.",
-   "next": "Mid-Dec: MO ex-date (est.)  |  Dec 29: BTI ex-date"
+   "read": "MO is 6% from its high. PM is 8% under the 50-day.",
+   "next": "Mid-Dec: MO ex-date (est.)  |  Dec 29: BTI ex-date",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "healthcare",
@@ -200,8 +202,9 @@
     "Drug pricing pressure",
     "Patent cliffs (Keytruda 2028)"
    ],
-   "read": "JNJ, MRK and PFE sit right on the 50-day. BMY is 5% over.",
-   "next": "Dec 15: MRK ex-date  |  Dec 23: MDT  |  Jan 15: ABBV"
+   "read": "JNJ, MRK and PFE sit 3-4% under the 50-day. ABBV holds.",
+   "next": "Dec 15: MRK ex-date  |  Dec 23: MDT  |  Jan 15: ABBV",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "utilities",
@@ -275,8 +278,9 @@
     "Higher bond yields",
     "Big build plans need new shares"
    ],
-   "read": "All six are over the 50-day. DUK and ED are within 2% of highs.",
-   "next": "Dec 9: Fed  |  Dec 10: SRE ex-date  |  Feb: Q4 earnings (est.)"
+   "read": "DUK, SO and ED hold the 50-day. NEE, D and AEP are 3-4% under.",
+   "next": "Dec 9: Fed  |  Dec 10: SRE ex-date  |  Feb: Q4 earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "reits",
@@ -355,8 +359,9 @@
     "Bond yields rising",
     "Tenant failures"
    ],
-   "read": "PLD sits on the 50-day. VICI yields 7.5% at 20% off its high.",
-   "next": "Dec 15: CCI, PSA ex-dates  |  Dec 16: PLD, VICI  |  Dec 29: AMT"
+   "read": "PLD sits on the 50-day. VICI yields 7.7% at 22% off its high.",
+   "next": "Dec 15: CCI, PSA ex-dates  |  Dec 16: PLD, VICI  |  Dec 29: AMT",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "telecom",
@@ -405,8 +410,9 @@
     "Wireless price war",
     "Heavy debt"
    ],
-   "read": "VZ is 7% over the 50-day. T and TMUS are 22-25% off their highs.",
-   "next": "Jan 6: CMCSA ex-date  |  Jan 8: VZ  |  Late Jan: VZ, T earnings (est.)"
+   "read": "VZ is 5% over the 50-day. T and TMUS are 23-30% off their highs.",
+   "next": "Jan 6: CMCSA ex-date  |  Jan 8: VZ  |  Late Jan: VZ, T earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "energy-pipelines",
@@ -470,8 +476,9 @@
     "WTI -11% in a month",
     "MLPs send K-1 tax forms"
    ],
-   "read": "XOM is 4% under the 50-day after crude's slide. EPD and MPLX sit on it.",
-   "next": "Dec 11: WMB ex-date  |  Late Jan: XOM, CVX earnings (est.)"
+   "read": "XOM is 10% under the 50-day after crude's slide. EPD and MPLX sit near it.",
+   "next": "Dec 11: WMB ex-date  |  Late Jan: XOM, CVX earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "banks-asset-managers",
@@ -525,8 +532,9 @@
     "Credit losses",
     "Rate cuts squeeze lending margins"
    ],
-   "read": "Weakest corner: JPM is 5% and BAC 8% under the 50-day. BAC is -26% in 3 months.",
-   "next": "Dec 8: BLK ex-date  |  Mid-Jan: JPM, BAC earnings (est.)"
+   "read": "Weakest corner: JPM is 8% and BAC 10% under the 50-day. BAC is -28% in 3 months.",
+   "next": "Dec 8: BLK ex-date  |  Mid-Jan: JPM, BAC earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "insurers",
@@ -580,8 +588,9 @@
     "Hurricane and wildfire losses",
     "Low yields (1-2%) on CB, TRV"
    ],
-   "read": "CB and TRV are within 2% of highs. MET and PRU sit on the 50-day.",
-   "next": "Dec 10: TRV ex-date  |  Dec 11: CB  |  Late Jan: earnings (est.)"
+   "read": "CB and TRV are 7-9% off highs. MET and PRU are 10-11% under.",
+   "next": "Dec 10: TRV ex-date  |  Dec 11: CB  |  Late Jan: earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "dividend-growth-tech",
@@ -645,8 +654,9 @@
     "AI trade cooling",
     "Yields under 1% (MSFT, AVGO)"
    ],
-   "read": "Weakest layer: MSFT is 11%, QCOM 10% and AVGO 8% under the 50-day.",
-   "next": "Mid-Dec: AVGO earnings + raise (est.)  |  Jan 4: CSCO ex-date"
+   "read": "Weakest layer: MSFT is 14% and QCOM 9% under the 50-day. AVGO holds.",
+   "next": "Mid-Dec: AVGO earnings + raise (est.)  |  Jan 4: CSCO ex-date",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "industrial-aristocrats",
@@ -730,8 +740,9 @@
     "Slowing factory orders",
     "UPS cutting Amazon volume"
    ],
-   "read": "UPS is 11% over the 50-day, ADP 9%. ITW sits near it.",
-   "next": "Dec 11: ADP ex-date  |  Dec 31: ITW  |  Jan 15: GD"
+   "read": "ADP is 4% over the 50-day, UPS 3%. ITW sits near it.",
+   "next": "Dec 11: ADP ex-date  |  Dec 31: ITW  |  Jan 15: GD",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "retail-restaurants",
@@ -790,8 +801,9 @@
     "Consumer slowdown",
     "Tariffs on goods"
    ],
-   "read": "All five are over the 50-day. TGT is 1% from its high, +82% YTD.",
-   "next": "Jan 20: LOW ex-date  |  Late Feb: HD, LOW earnings (est.)"
+   "read": "Four of five hold the 50-day. TGT is +68% YTD, 9% off its high.",
+   "next": "Jan 20: LOW ex-date  |  Late Feb: HD, LOW earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "bdcs-mortgage-reits",
@@ -855,8 +867,9 @@
     "Payouts get cut when credit sours",
     "AGNC -28% in 3 months"
    ],
-   "read": "MAIN is 3% over the 50-day. AGNC is 9% under it.",
-   "next": "Dec 8: MAIN ex-date  |  Dec 15: ARCC  |  Dec 31: OBDC"
+   "read": "MAIN sits on the 50-day. AGNC is 4% under it.",
+   "next": "Dec 8: MAIN ex-date  |  Dec 15: ARCC  |  Dec 31: OBDC",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

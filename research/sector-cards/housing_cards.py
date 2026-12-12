@@ -22,9 +22,9 @@ sol=[("DHI","Homebuilder"),("PHM","Homebuilder"),("LEN","Homebuilder"),("MAS","B
 spc=[("KBH","First-time buyers"),("LGIH","Entry-level homes"),("TREX","Decking"),("FND","Flooring"),("UWMC","Wholesale lender"),("FNMA","Fannie Mae (OTC)"),
      ("FMCC","Freddie Mac (OTC)"),("COMP","Brokerage"),("OPEN","iBuyer")]
 watchlist("HOUSING WATCHLIST","Solid picks: status vs the 50-day, plus catalyst flags",sol,"SOLID",NAVY,
-  ("12 of 16 solid names hold the 50-day even with mortgage rates above 7%.","Remodel (HD, LOW, SHW) leads. LEN reports Dec 16; the Fed decides Wednesday."),"housing/Housing_Watchlist_Solid.png",catalyst={"LEN","RKT"},note=N)
+  ("10 of 16 solid names hold the 50-day even with mortgage rates above 7%.","Remodel (HD, LOW, SHW) leads. LEN reports Dec 16."),"housing/Housing_Watchlist_Solid.png",catalyst={"LEN","RKT"},note=N)
 watchlist("HOUSING WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("Volume-driven names are broken: UWMC, OPEN, FNMA and FMCC are -66% to -82% YTD.","TREX and COMP hold the 50-day. KBH reports mid-December."),"housing/Housing_Watchlist_Spec.png",catalyst={"KBH"},note=N)
+  ("Volume-driven names are broken: UWMC, OPEN, FNMA and FMCC are -66% to -83% YTD.","TREX and COMP hold the 50-day. KBH reports mid-December."),"housing/Housing_Watchlist_Spec.png",catalyst={"KBH"},note=N)
 etf_card("HOUSING ETFs","Ways to own the housing market",
  [("ITB","iShares","Homebuilders, cap-weighted: DHI, LEN, PHM, NVR.","Pure homebuilders",GOLD),
   ("XHB","SPDR","Equal-weight: builders, products and retailers.","Broad housing",NAVY),
@@ -32,7 +32,7 @@ etf_card("HOUSING ETFs","Ways to own the housing market",
   ("HOMZ","Hoya","The whole housing chain: builders to lenders to REITs.","All of housing",PURP),
   ("REZ","iShares","Residential REITs: rentals, apartments.","Housing via rent",GREEN)],
  "NAIL (3x homebuilders, -35% YTD: trade only, never hold)",
- ("ITB and XHB sit 3% over the 50-day. REZ is +17% YTD on rental demand.","Housing moves on mortgage rates. A Fed hike Wednesday is the swing factor."),"housing/Housing_ETFs.png",note=N)
+ ("ITB and XHB sit on the 50-day. REZ is +15% YTD on rental demand.","Housing moves on mortgage rates. The Fed path is the swing factor."),"housing/Housing_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"HOUSING CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"Rates, builder reports and housing data, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

@@ -54,8 +54,9 @@
     "China export rules + NVDA scandal",
     "Hyperscaler capex cuts"
    ],
-   "read": "NVDA is -44% in 3 months. The leader is now the risk.",
-   "next": "Early Feb: AMD earnings (est.)  |  Late Feb: NVDA earnings (est.)"
+   "read": "NVDA is -42% in 3 months. The leader is now the risk.",
+   "next": "Early Feb: AMD earnings (est.)  |  Late Feb: NVDA earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "custom-chips-asics",
@@ -94,8 +95,9 @@
     "Customer concentration",
     "Hyperscalers designing in-house"
    ],
-   "read": "AVGO's Dec 9 report sets the tone for the whole group.",
-   "next": "Dec 9: AVGO earnings (confirmed)"
+   "read": "AVGO holds its 50-day. MRVL is 22% under it.",
+   "next": "Dec 9: AVGO earnings (confirmed)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "foundry",
@@ -314,8 +316,9 @@
     "Lumpy orders",
     "Customer concentration"
    ],
-   "read": "More complex chips mean more test. Down 25-40% in 3 months.",
-   "next": "Late Jan: KLAC, TER (est.)"
+   "read": "More complex chips mean more test. Down 22-53% in 3 months.",
+   "next": "Late Jan: KLAC, TER (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "fab-materials",
@@ -374,8 +377,9 @@
     "Equipment cycle (UCTT, ICHR)",
     "China exposure"
    ],
-   "read": "LIN and ENTG are above the 50-day. Most of silicon is not.",
-   "next": null
+   "read": "LIN and ENTG slipped under the 50-day, like the rest.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "memory-hbm",
@@ -604,8 +608,9 @@
     "Thin margins",
     "Customer concentration"
    ],
-   "read": "Down 25-53% in 3 months. Wait for orders to confirm.",
-   "next": "Mid-Dec: JBL (est.)  |  Late Jan: CLS (est.)"
+   "read": "Down 23-52% in 3 months. Wait for orders to confirm.",
+   "next": "Mid-Dec: JBL (est.)  |  Late Jan: CLS (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

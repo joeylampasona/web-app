@@ -49,8 +49,9 @@
     "Price war at home",
     "US tariffs on small parcels"
    ],
-   "read": "PDD is 10% over the 50-day. BABA is 12% under and -43% YTD.",
-   "next": "Mid-Feb: BABA earnings (est.)  |  Mid-Mar: PDD, JD (est.)"
+   "read": "PDD is 11% over the 50-day. BABA is 11% under and -43% YTD.",
+   "next": "Mid-Feb: BABA earnings (est.)  |  Mid-Mar: PDD, JD (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "china-internet-games",
@@ -99,8 +100,9 @@
     "Regulation",
     "Weak ad market"
    ],
-   "read": "TME is 14% over the 50-day. BIDU is 18% under, NTES 10% under.",
-   "next": "Late Feb: BIDU, NTES earnings (est.)"
+   "read": "TME is 17% over the 50-day. BIDU is 12% under, NTES 5% under.",
+   "next": "Late Feb: BIDU, NTES earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "china-consumer-services",
@@ -154,8 +156,9 @@
     "Property slump",
     "Consumer confidence"
    ],
-   "read": "BEKE is 5% from its high. YUMC is 10% over the 50-day.",
-   "next": "Early Feb: YUMC (est.)  |  Mid-Mar: BEKE, ZTO (est.)"
+   "read": "BEKE is 4% from its high. YUMC is 9% over the 50-day.",
+   "next": "Early Feb: YUMC (est.)  |  Mid-Mar: BEKE, ZTO (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "china-evs",
@@ -199,8 +202,9 @@
     "Price war with BYD",
     "Cash burn (NIO)"
    ],
-   "read": "NIO is 25% under the 50-day, XPEV 15%. LI is 6% under.",
-   "next": "Jan 1: December deliveries"
+   "read": "NIO is 14% under the 50-day, XPEV 4%. LI sits on it.",
+   "next": "Jan 1: December deliveries",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "india",
@@ -244,8 +248,9 @@
     "Rupee weakness",
     "AI cuts IT services demand"
    ],
-   "read": "IBN is at its high, 19% over the 50-day. HDB is 17% over, INFY 12%.",
-   "next": "Mid-Jan: INFY, HDB, IBN earnings (est.)"
+   "read": "IBN is near its high, 15% over the 50-day. HDB is 15% over, INFY 5%.",
+   "next": "Mid-Jan: INFY, HDB, IBN earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "latin-america",
@@ -299,8 +304,9 @@
     "Brazil's currency and rates",
     "Credit losses"
    ],
-   "read": "Under the 50-day: MELI 11%, NU 8%, STNE 20%. GLOB is 10% over.",
-   "next": "Late Feb: MELI, NU earnings (est.)"
+   "read": "Under the 50-day: MELI 10%, NU 4%, STNE 17%. GLOB sits on it.",
+   "next": "Late Feb: MELI, NU earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "southeast-asia-korea",
@@ -338,8 +344,9 @@
     "Competition from TikTok Shop",
     "SE -44% YTD"
    ],
-   "read": "CPNG is 14% over the 50-day. SE is 8% under and -44% YTD.",
-   "next": "Late Feb: CPNG (est.)  |  Early Mar: SE (est.)"
+   "read": "CPNG is 13% over the 50-day. SE is 6% under and -44% YTD.",
+   "next": "Late Feb: CPNG (est.)  |  Early Mar: SE (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

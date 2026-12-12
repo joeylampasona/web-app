@@ -50,8 +50,9 @@
     "AI agents mean fewer paid seats",
     "HUBS -52% YTD"
    ],
-   "read": "CRM is 16% under the 50-day, HUBS 13%. HUBS is -52% YTD.",
-   "next": "Late Feb: CRM earnings (est.)  |  Mid-Feb: HUBS (est.)"
+   "read": "CRM and HUBS are 23% under the 50-day. HUBS is -58% YTD.",
+   "next": "Late Feb: CRM earnings (est.)  |  Mid-Feb: HUBS (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "it-workflow",
@@ -115,8 +116,9 @@
     "AI agents replace seats",
     "NOW -44% YTD"
    ],
-   "read": "Hardest hit: NOW is 27% under the 50-day, TEAM 21%, MNDY 19%.",
-   "next": "Late Jan: NOW earnings (est.)  |  Early Feb: TEAM (est.)"
+   "read": "Hardest hit: NOW is 34% under the 50-day, TEAM 30%, MNDY 24%.",
+   "next": "Late Jan: NOW earnings (est.)  |  Early Feb: TEAM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "finance-hr-suites",
@@ -159,8 +161,9 @@
     "AI tax and bookkeeping tools",
     "INTU -57% YTD"
    ],
-   "read": "INTU is -57% YTD and 9% under the 50-day. SAP and WDAY are 5-7% under.",
-   "next": "Late Feb: INTU, WDAY earnings (est.)  |  Late Jan: SAP (est.)"
+   "read": "INTU is -58% YTD and 11% under the 50-day. SAP and WDAY are 11-13% under.",
+   "next": "Late Feb: INTU, WDAY earnings (est.)  |  Late Jan: SAP (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "payroll-spend",
@@ -204,8 +207,9 @@
     "Rate cuts lower interest on client cash",
     "Layoffs shrink headcount"
    ],
-   "read": "All three are over the 50-day. PCTY is 1% from its high.",
-   "next": "Early Feb: PAYC, PCTY earnings (est.)  |  Early Feb: BILL (est.)"
+   "read": "PCTY and BILL hold the 50-day. PAYC sits 2% under.",
+   "next": "Early Feb: PAYC, PCTY earnings (est.)  |  Early Feb: BILL (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "creative-design",
@@ -254,8 +258,9 @@
     "AI image and video tools",
     "FIG -53% YTD"
    ],
-   "read": "ADBE is -37% YTD. ADSK sits on the 50-day. U is 4% from its high.",
-   "next": "Mid-Dec: ADBE earnings (est.)  |  Late Feb: ADSK (est.)"
+   "read": "ADBE is -41% YTD. ADSK is 7% under the 50-day. U is 6% from its high.",
+   "next": "Mid-Dec: ADBE earnings (est.)  |  Late Feb: ADSK (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "databases-data-cloud",
@@ -304,8 +309,9 @@
     "ORCL debt for AI data centers",
     "Usage slows if budgets tighten"
    ],
-   "read": "ORCL is -51% YTD and 22% under the 50-day. SNOW is 3% under it.",
-   "next": "Mid-Dec: ORCL earnings (est.)  |  Late Feb: SNOW (est.)"
+   "read": "ORCL is -51% YTD and 20% under the 50-day. SNOW is 13% under it.",
+   "next": "Mid-Dec: ORCL earnings (est.)  |  Late Feb: SNOW (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "observability-devops",
@@ -354,8 +360,9 @@
     "Cloud cost cutting",
     "DDOG 15% under the 50-day"
    ],
-   "read": "GTLB and FROG are 2-4% from highs. DDOG is 15% under the 50-day.",
-   "next": "Early Feb: DDOG, DT (est.)  |  Mid-Feb: FROG (est.)"
+   "read": "FROG holds the 50-day, GTLB is 5% under. DDOG is 24% under.",
+   "next": "Early Feb: DDOG, DT (est.)  |  Mid-Feb: FROG (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "vertical-software",
@@ -424,8 +431,9 @@
     "Slower IT budgets",
     "Valuations still rich"
    ],
-   "read": "MANH is at its high, PCOR 4% off. VEEV and GWRE are under the 50-day.",
-   "next": "Late Jan: MANH (est.)  |  Early Mar: VEEV (est.)"
+   "read": "MANH and PCOR are 8-9% from highs. VEEV and GWRE are under the 50-day.",
+   "next": "Late Jan: MANH (est.)  |  Early Mar: VEEV (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "docs-communication",
@@ -479,8 +487,9 @@
     "Microsoft bundles rivals",
     "TWLO 20% under the 50-day"
    ],
-   "read": "BOX is 2% from its high, DOCU 5%. TWLO is 20% under the 50-day.",
-   "next": "Early Mar: DOCU, BOX (est.)  |  Late Feb: ZM (est.)"
+   "read": "BOX is 10% from its high, DOCU 12%. TWLO is 26% under the 50-day.",
+   "next": "Early Mar: DOCU, BOX (est.)  |  Late Feb: ZM (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "chip-design-software",
@@ -518,8 +527,9 @@
     "China export limits",
     "SNPS 9% under the 50-day"
    ],
-   "read": "CDNS is 6% and SNPS 9% under the 50-day.",
-   "next": "Mid-Feb: CDNS, SNPS earnings (est.)"
+   "read": "CDNS is 7% and SNPS 4% under the 50-day.",
+   "next": "Mid-Feb: CDNS, SNPS earnings (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

@@ -45,8 +45,9 @@
     "China export limits",
     "AI capex cuts"
    ],
-   "read": "ASML is 14% under the 50-day, 34% off its high.",
-   "next": "Late Jan: ASML earnings and orders (est.)"
+   "read": "ASML is 13% under the 50-day, 34% off its high.",
+   "next": "Late Jan: ASML earnings and orders (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "deposition-etch",
@@ -95,8 +96,9 @@
     "China is a large share of sales",
     "Capex pullback"
    ],
-   "read": "LRCX is 23% under the 50-day, AMAT 21%. Both are 57% off their highs.",
-   "next": "Late Jan: LRCX (est.)  |  Mid-Feb: AMAT (est.)"
+   "read": "LRCX is 23% under the 50-day, AMAT 20%. Both are 58% off their highs.",
+   "next": "Late Jan: LRCX (est.)  |  Mid-Feb: AMAT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "process-control",
@@ -150,8 +152,9 @@
     "Capex pullback",
     "China limits"
    ],
-   "read": "NVMI sits 2% under the 50-day, the best here. KLAC is 13% under, ONTO 19%.",
-   "next": "Late Jan: KLAC (est.)  |  Mid-Feb: NVMI, ONTO, CAMT (est.)"
+   "read": "NVMI sits 6% under the 50-day. KLAC is 10% under, ONTO 19%.",
+   "next": "Late Jan: KLAC (est.)  |  Mid-Feb: NVMI, ONTO, CAMT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "test",
@@ -200,8 +203,9 @@
     "AI order pauses",
     "AEHR 71% off its high"
    ],
-   "read": "TER is 26% under the 50-day. AEHR is 32% under after a 52% drop in 3 months.",
-   "next": "Late Jan: TER (est.)  |  Early Feb: FORM, COHU (est.)"
+   "read": "TER is 21% under the 50-day. AEHR is 26% under after a 53% drop in 3 months.",
+   "next": "Late Jan: TER (est.)  |  Early Feb: FORM, COHU (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "subsystems-components",
@@ -250,8 +254,9 @@
     "UCTT and ICHR 76-77% off highs",
     "Customer concentration"
    ],
-   "read": "MKSI is 10% under the 50-day, AEIS 12%. UCTT and ICHR are 33-36% under.",
-   "next": "Early Feb: MKSI, AEIS, UCTT, ICHR (est.)"
+   "read": "MKSI is 8% under the 50-day, AEIS 10%. UCTT and ICHR are 28-32% under.",
+   "next": "Early Feb: MKSI, AEIS, UCTT, ICHR (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "materials-wafers",
@@ -290,8 +295,9 @@
     "Fab output cuts",
     "AXTI 77% off its high"
    ],
-   "read": "ENTG sits on its 50-day after a 13% month, the strongest here. AXTI is 36% under.",
-   "next": "Mid-Feb: ENTG (est.)"
+   "read": "ENTG is 4% under its 50-day, still the strongest here. AXTI is 32% under.",
+   "next": "Mid-Feb: ENTG (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "packaging-assembly",
@@ -340,8 +346,9 @@
     "AI order pauses",
     "AMKR -38% in 3 months"
    ],
-   "read": "AMKR and KLIC are 21% under the 50-day. ASX is 16% under, +92% YTD.",
-   "next": "Early Feb: AMKR, KLIC (est.)"
+   "read": "AMKR and KLIC are 20-21% under the 50-day. ASX is 17% under, +87% YTD.",
+   "next": "Early Feb: AMKR, KLIC (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

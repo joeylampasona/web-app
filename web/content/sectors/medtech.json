@@ -45,8 +45,9 @@
     "Medtronic and others entering",
     "Slower growth than 2025"
    ],
-   "read": "ISRG is -26% YTD but only 2% under its 50-day. PRCT is +26% over.",
-   "next": "Mid-Jan: JPM conference  |  Late Jan: ISRG (est.)  |  Late Feb: PRCT (est.)"
+   "read": "ISRG is -29% YTD and 6% under its 50-day. PRCT is 26% over.",
+   "next": "Mid-Jan: JPM conference  |  Late Jan: ISRG (est.)  |  Late Feb: PRCT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "heart-vascular",
@@ -100,8 +101,9 @@
     "Rivals taking AFib share from BSX",
     "Watchman referrals slowing"
    ],
-   "read": "Split: EW is 13% over its 50-day; BSX is -54% YTD on EP and Watchman.",
-   "next": "Late Jan: EW (est.)  |  Early Feb: BSX (est.)  |  Mid-Feb: MDT (est.)"
+   "read": "Split: EW is 9% over its 50-day; BSX is -54% YTD on EP and Watchman.",
+   "next": "Late Jan: EW (est.)  |  Early Feb: BSX (est.)  |  Mid-Feb: MDT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "diabetes-tech",
@@ -150,8 +152,9 @@
     "Type 2 users dropping off (PODD)",
     "GLP-1 drugs changing the market"
    ],
-   "read": "ABT holds its 50-day. PODD is -53% YTD after its type 2 stumble.",
-   "next": "Late Jan: ABT (est.)  |  Mid-Feb: DXCM, PODD (est.)"
+   "read": "ABT sits on its 50-day. PODD is -53% YTD after its type 2 stumble.",
+   "next": "Late Jan: ABT (est.)  |  Mid-Feb: DXCM, PODD (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "orthopedics-spine",
@@ -200,8 +203,9 @@
     "Hospital capital budgets",
     "Pricing pressure"
    ],
-   "read": "Healthy: SYK, ZBH and SIBN hold the 50-day. ZBH is +21% YTD.",
-   "next": "Late Jan: SYK (est.)  |  Early Feb: ZBH (est.)  |  Late Feb: GMED, SIBN (est.)"
+   "read": "Healthy: ZBH, GMED and SIBN hold the 50-day. ZBH is +19% YTD.",
+   "next": "Late Jan: SYK (est.)  |  Early Feb: ZBH (est.)  |  Late Feb: GMED, SIBN (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "imaging",
@@ -240,8 +244,9 @@
     "China sales",
     "Tariffs on components"
    ],
-   "read": "GEHC is 11% over its 50-day, +24% in 3 months.",
-   "next": "Early Feb: GEHC (est.)"
+   "read": "GEHC is 2% over its 50-day, +21% in 3 months.",
+   "next": "Early Feb: GEHC (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "sleep-neuro-eye",
@@ -300,8 +305,9 @@
     "GLP-1 drugs shrinking sleep apnea",
     "INSP -36% YTD"
    ],
-   "read": "GKOS is +136% YTD and 28% over its 50-day. INSP is the GLP-1 casualty.",
-   "next": "Late Jan: RMD (est.)  |  Late Feb: GKOS, INSP, LIVN (est.)"
+   "read": "GKOS is +124% YTD and 17% over its 50-day. INSP is the GLP-1 casualty.",
+   "next": "Late Jan: RMD (est.)  |  Late Feb: GKOS, INSP, LIVN (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "hospital-supplies",

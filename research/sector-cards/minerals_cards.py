@@ -22,9 +22,9 @@ sol=[("FCX","Copper"),("SCCO","Copper"),("TECK","Copper + zinc"),("BHP","Diversi
 spc=[("TMQ","Alaska copper"),("AA","Aluminum"),("CENX","Aluminum"),("CDE","Gold + silver"),("AG","Silver"),("HL","Silver"),("USAR","Rare earth magnets"),
      ("CRML","Rare earths, Greenland"),("LAC","Lithium, US stake"),("SGML","Lithium"),("PPTA","Antimony + gold"),("TMC","Deep-sea nodules")]
 watchlist("CRITICAL MINERALS WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Only NEM, AEM, FNV and WPM hold the 50-day. Copper and lithium are 8-16% under.","A Fed hike Wednesday is the near-term risk for every metal."),"minerals/Minerals_Watchlist_Solid.png",note=N)
+  ("Only FNV and WPM hold the 50-day. Copper and lithium are 10-17% under.","NEM and AEM slipped 2-3% under. Gold names still hold up best."),"minerals/Minerals_Watchlist_Solid.png",note=N)
 watchlist("CRITICAL MINERALS WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("Every speculative name is under its 50-day. PPTA is closest at -2%.","Policy names (USAR, CRML, LAC, TMQ) move on Washington headlines. Size small."),"minerals/Minerals_Watchlist_Spec.png",note=N)
+  ("Every speculative name is under its 50-day. PPTA is closest at -5%.","Policy names (USAR, CRML, LAC, TMQ) move on Washington headlines. Size small."),"minerals/Minerals_Watchlist_Spec.png",note=N)
 etf_card("CRITICAL MINERALS ETFs","Ways to own miners and metals",
  [("GDX","VanEck","Large gold miners: NEM, AEM, B.","Gold miners",GOLD),
   ("SIL","Global X","Silver miners: PAAS, WPM, AG, HL.","Silver miners",BLUE),
@@ -32,7 +32,7 @@ etf_card("CRITICAL MINERALS ETFs","Ways to own miners and metals",
   ("REMX","VanEck","Rare earth and strategic metals.","Rare earths",PURP),
   ("LIT","Global X","Lithium miners and battery makers.","Lithium + batteries",TEAL)],
  "GLD, SLV (physical gold, silver)  •  CPER (copper futures)  •  GDXJ (junior gold miners)",
- ("GDX sits on its 50-day; gold miners held up better than gold.","COPX, REMX and LIT are 12-14% under. Wait for copper to turn."),"minerals/Minerals_ETFs.png",note=N)
+ ("GDX is 4% under its 50-day; gold miners held up better than silver.","COPX, REMX and LIT are 10-15% under. Wait for copper to turn."),"minerals/Minerals_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"METALS CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"How metals got here, and what's ahead, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

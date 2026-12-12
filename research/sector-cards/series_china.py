@@ -18,44 +18,44 @@ dict(n="CHINA E-COMMERCE", s="Taobao, Temu, JD", st="Policy-driven", short="Chin
  solid=[p("BABA", "Alibaba: e-commerce + cloud"), p("PDD", "PDD: Pinduoduo + Temu"), p("JD", "JD.com")], spec=[],
  none_note="The big three cover it.",
  cat=["China stimulus", "Singles Day and Q4 results"], risk=["Price war at home", "US tariffs on small parcels"],
- read="PDD is 10% over the 50-day. BABA is 12% under and -43% YTD.", next="Mid-Feb: BABA earnings (est.)  |  Mid-Mar: PDD, JD (est.)"),
+ read="PDD is 11% over the 50-day. BABA is 11% under and -43% YTD.", next="Mid-Feb: BABA earnings (est.)  |  Mid-Mar: PDD, JD (est.)"),
 dict(n="CHINA INTERNET + GAMES", s="Apps", st="Policy-driven", short="Search, gaming, music and video platforms.",
  what="Search, gaming, music and video platforms. Game approvals and ad spending decide the year.",
  how=["Ads and search (BIDU)", "Game licenses (NTES)", "Music subscriptions (TME)"],
  solid=[p("NTES", "NetEase: games"), p("BIDU", "Baidu: search + AI, -57% YTD")], spec=[p("TME", "Tencent Music"), p("BILI", "Bilibili: video")],
  cat=["Game approvals", "AI model launches"], risk=["Regulation", "Weak ad market"],
- read="TME is 14% over the 50-day. BIDU is 18% under, NTES 10% under.", next="Late Feb: BIDU, NTES earnings (est.)"),
+ read="TME is 17% over the 50-day. BIDU is 12% under, NTES 5% under.", next="Late Feb: BIDU, NTES earnings (est.)"),
 dict(n="CHINA CONSUMER + SERVICES", s="Daily life", st="Value", hot=True, short="Consumer services inside China.",
  what="Businesses that live on Chinese household spending: home sales, fast food, travel and parcel delivery.",
  how=["Home deal fees (BEKE)", "KFC and Pizza Hut in China (YUMC)", "Parcel volumes (ZTO)"],
  solid=[p("YUMC", "Yum China"), p("ZTO", "ZTO Express: parcels")], spec=[p("BEKE", "KE Holdings: homes"), p("TCOM", "Trip.com: travel"), p("FUTU", "Futu: online brokerage")],
  cat=["Property stimulus", "Travel demand"], risk=["Property slump", "Consumer confidence"],
- read="BEKE is 5% from its high. YUMC is 10% over the 50-day.", next="Early Feb: YUMC (est.)  |  Mid-Mar: BEKE, ZTO (est.)"),
+ read="BEKE is 4% from its high. YUMC is 9% over the 50-day.", next="Early Feb: YUMC (est.)  |  Mid-Mar: BEKE, ZTO (est.)"),
 dict(n="CHINA EVs", s="Price-war carmakers", st="Speculative", short="Chinese EV makers listed in the US.",
  what="Chinese EV startups competing with BYD in a brutal price war. Deliveries come out monthly.",
  how=["EV sales in China, then Europe", "Monthly delivery numbers move the stock", "Raise cash to fund losses"],
  solid=[p("LI", "Li Auto: hybrids")], spec=[p("NIO", "NIO: -56% YTD"), p("XPEV", "XPeng: -61% YTD")],
  cat=["Monthly deliveries (1st of month)", "Price-war truce"], risk=["Price war with BYD", "Cash burn (NIO)"],
- read="NIO is 25% under the 50-day, XPEV 14%. LI is 6% under.", next="Jan 1: December deliveries"),
+ read="NIO is 14% under the 50-day, XPEV 4%. LI sits on it.", next="Jan 1: December deliveries"),
 dict(n="INDIA", s="Banks and IT services", st="Growth", hot=True, short="India's banks and IT services.",
  what="India's largest private banks and IT service firms. Credit growth drives the banks; global tech budgets drive IT services.",
  how=["Loan growth in a fast-growing economy", "IT services billed by the hour", "Rupee moves affect US returns"],
  solid=[p("IBN", "ICICI Bank: at its high"), p("HDB", "HDFC Bank")], spec=[p("INFY", "Infosys: IT services")],
  cat=["Rate cuts in India", "Mid-Jan earnings"], risk=["Rupee weakness", "AI cuts IT services demand"],
- read="IBN is at its high, 19% over the 50-day. HDB is 17% over, INFY 12%.", next="Mid-Jan: INFY, HDB, IBN earnings (est.)"),
+ read="IBN is near its high, 15% over the 50-day. HDB is 15% over, INFY 5%.", next="Mid-Jan: INFY, HDB, IBN earnings (est.)"),
 dict(n="LATIN AMERICA", s="Fintech and e-commerce", st="Growth", short="Latin America's digital winners.",
  what="Latin America's e-commerce and digital banking leaders. Fast growth, but tied to Brazil's rates and currency.",
  how=["Marketplace plus payments (MELI)", "Digital bank accounts and cards (NU)", "Merchant payments (STNE, PAGS)"],
  solid=[p("MELI", "MercadoLibre"), p("NU", "Nu: digital bank")], spec=[p("STNE", "StoneCo"), p("PAGS", "PagSeguro"), p("GLOB", "Globant: IT services")],
  cat=["Brazil rate cuts", "Late-Feb earnings"], risk=["Brazil's currency and rates", "Credit losses"],
- read="Under the 50-day: MELI 11%, NU 8%, STNE 20%. GLOB is 10% over.", next="Late Feb: MELI, NU earnings (est.)"),
+ read="Under the 50-day: MELI 10%, NU 4%, STNE 17%. GLOB sits on it.", next="Late Feb: MELI, NU earnings (est.)"),
 dict(n="SOUTHEAST ASIA + KOREA", s="Shopee and Coupang", st="Growth", short="E-commerce and gaming in SE Asia and Korea.",
  what="Sea runs Shopee, Garena games and a digital bank across Southeast Asia; Coupang is Korea's Amazon.",
  how=["Marketplace fees and ads", "Gaming (Sea's Free Fire)", "Fast delivery memberships (CPNG)"],
  solid=[p("SE", "Sea: Shopee + Garena"), p("CPNG", "Coupang: Korea")], spec=[],
  none_note="The two leaders cover it.",
  cat=["Shopee margin gains", "Late-Feb earnings"], risk=["Competition from TikTok Shop", "SE -44% YTD"],
- read="CPNG is 14% over the 50-day. SE is 8% under and -44% YTD.", next="Late Feb: CPNG (est.)  |  Early Mar: SE (est.)"),
+ read="CPNG is 13% over the 50-day. SE is 6% under and -44% YTD.", next="Late Feb: CPNG (est.)  |  Early Mar: SE (est.)"),
 ]
 EXTRA = {}
 WL_SOL = [("BABA", "China e-commerce"), ("PDD", "China e-commerce"), ("JD", "China e-commerce"), ("NTES", "China games"), ("BIDU", "China search"),
@@ -63,15 +63,15 @@ WL_SOL = [("BABA", "China e-commerce"), ("PDD", "China e-commerce"), ("JD", "Chi
           ("MELI", "LatAm e-commerce"), ("NU", "LatAm bank"), ("SE", "SE Asia"), ("CPNG", "Korea")]
 WL_SPC = [("TME", "China music"), ("BILI", "China video"), ("BEKE", "China homes"), ("TCOM", "China travel"), ("FUTU", "China brokerage"),
           ("NIO", "China EV"), ("XPEV", "China EV"), ("INFY", "India IT"), ("STNE", "LatAm payments"), ("PAGS", "LatAm payments"), ("GLOB", "LatAm IT")]
-WL_FOOT_SOL = ("India leads: IBN is 19% over the 50-day, HDB 16%. Extended.", "BIDU is 18% under, BABA 12%, MELI 10%.")
-WL_FOOT_SPC = ("TME is 13% over the 50-day, INFY 12%, GLOB 9%.", "NIO is 25% under, STNE 20%, XPEV 14%.")
+WL_FOOT_SOL = ("India leads: IBN and HDB are 15% over the 50-day. Extended.", "BIDU is 12% under, BABA 11%, MELI 10%.")
+WL_FOOT_SPC = ("TME is 17% over the 50-day, TCOM 8%, BEKE 6%.", "STNE is 17% under, NIO 14%, PAGS 13%.")
 ETFS = [("KWEB", "KraneShares", "China internet: BABA, PDD, Tencent.", "China internet", "RED"),
         ("FXI", "iShares", "China large caps, banks heavy.", "China large caps", "GOLD"),
         ("MCHI", "iShares", "Broad China.", "Broad China", "PURP"),
         ("INDA", "iShares", "Broad India.", "India", "GREEN"),
         ("EEM", "iShares", "Emerging markets: TSMC, Tencent, Samsung.", "Broad EM", "NAVY")]
 SHELF = "EWZ (Brazil)  |  EMQQ (EM internet)  |  YINN (3x China: trade only)"
-ETF_FOOT = ("INDA is near its high and 8% over its 50-day.", "KWEB is -38% YTD. EWZ is 13% under its 50-day.")
+ETF_FOOT = ("INDA is near its high and 7% over its 50-day.", "KWEB is -37% YTD. EWZ is 14% under its 50-day.")
 CAL_SUB = "Deliveries, policy and earnings, Dec 2026 to Mar 2027"
 CAL_SECTIONS = [("THIS MONTH", [("Mid-Dec", "", "China Central Economic Work Conference", False)]),
                 ("JANUARY 2027", [("Jan 1", "NIO  XPEV  LI", "December EV deliveries", False), ("Mid-Jan", "INFY  HDB  IBN", "India earnings", False)]),

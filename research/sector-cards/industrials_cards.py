@@ -23,7 +23,7 @@ sol=[("ROK","Automation"),("EMR","Automation"),("AME","Instruments"),("CAT","Mac
      ("VMC","Aggregates"),("MLM","Aggregates"),("CRH","Materials"),("ACM","Engineering"),("J","Engineering")]
 spc=[("CGNX","Machine vision"),("TEX","Lifts + cranes"),("DXPE","Industrial services"),("XPO","LTL trucking"),("CLF","Steel"),("USLM","Lime"),("GVA","Roads + bridges"),("PRIM","Utility builds")]
 watchlist("RESHORING + INDUSTRIALS WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("15 of 20 solid names hold the 50-day. The broadest uptrend after medtech.","Entry zone: rail, FAST, DE, PH, NUE, aggregates. ACM is stretched; CAT is broken."),"industrials/Industrials_Watchlist_Solid.png",note=N)
+  ("Only 6 of 20 solid names hold the 50-day. Most sit 0-7% under it.","Aggregates (VMC, MLM) and GWW hold up. ACM is stretched; CAT is broken."),"industrials/Industrials_Watchlist_Solid.png",note=N)
 watchlist("RESHORING + INDUSTRIALS WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
   ("XPO, TEX, GVA and USLM hold the 50-day. CGNX, DXPE, CLF and PRIM don't.","Speculative here means cyclical, not pre-revenue. Size for the cycle."),"industrials/Industrials_Watchlist_Spec.png",note=N)
 etf_card("INDUSTRIALS ETFs","Ways to own reshoring and infrastructure",
@@ -33,7 +33,7 @@ etf_card("INDUSTRIALS ETFs","Ways to own reshoring and infrastructure",
   ("IYT","iShares","Transports: rail, trucking, airlines.","Freight cycle",TEAL),
   ("SLX","VanEck","Steel producers worldwide.","Steel + tariffs",RED)],
  "MADE (US manufacturing)  •  XAR, ITA (aerospace, see Defense + Space)",
- ("XLI, PAVE and IYT sit on the 50-day. AIRR is 6% under.","ISM 55.4 says the cycle is up. A close over the 50-day is the trigger."),"industrials/Industrials_ETFs.png",note=N)
+ ("XLI, PAVE and IYT are 2-3% under the 50-day. AIRR is 5% under.","ISM 55.4 says the cycle is up. A close over the 50-day is the trigger."),"industrials/Industrials_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"INDUSTRIALS CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"Data and reports that move industrials, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

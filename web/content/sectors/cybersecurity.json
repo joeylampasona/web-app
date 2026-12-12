@@ -44,8 +44,9 @@
     "Microsoft Defender bundled cheaply",
     "Rich valuations"
    ],
-   "read": "The anchor layer. CRWD is the cleanest way to own it.",
-   "next": null
+   "read": "CRWD is 5% under its 50-day, +95% YTD. S is 25% over it after a big month.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "network",
@@ -94,8 +95,9 @@
     "Cloud shift shrinks the perimeter",
     "Hardware demand is cyclical"
    ],
-   "read": "The cash-flow layer. FTNT on pullbacks, PANW as the core.",
-   "next": null
+   "read": "PANW is 17% over the 50-day, CHKP 12%, RDWR 22%. FTNT is 11% over.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "cloud-zero-trust",
@@ -144,8 +146,9 @@
     "Richest valuations in the group",
     "Most sensitive to rates"
    ],
-   "read": "Highest growth, highest multiple. Most sensitive to pullbacks toward the 50-day.",
-   "next": null
+   "read": "ZS is 12% over the 50-day, NTSK 37%. NET is 2% under.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "identity",
@@ -199,8 +202,9 @@
     "Microsoft Entra bundling",
     "OKTA's own breach history"
    ],
-   "read": "The AI-agent trade in cyber. OKTA is the purest way to play it.",
-   "next": null
+   "read": "OKTA is 4% under its 50-day, +124% YTD. MSFT is 14% under it.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "data-recovery",
@@ -244,8 +248,9 @@
     "Cloud-native backup competition",
     "Hyperscalers building it in"
    ],
-   "read": "Breach-headline beneficiary. RBRK and VRNS are near support now.",
-   "next": null
+   "read": "VRNS is 1% from its high. RBRK is the one under the 50-day: 10% below.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "exposure-mgmt",
@@ -289,8 +294,9 @@
     "Bundled into CRWD and PANW",
     "Commoditizing"
    ],
-   "read": "AI finds holes faster than humans patch. That is the bull case.",
-   "next": null
+   "read": "TENB is 17% over the 50-day, +123% YTD. QLYS 14%, RPD 13%.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "security-ops",
@@ -339,8 +345,9 @@
     "Slow, expensive SIEM migrations",
     "Pricing pressure"
    ],
-   "read": "Where AI automation shows up first. Watch CRWD's SIEM growth.",
-   "next": null
+   "read": "CRWD is 5% under the 50-day. CSCO is 11% over it.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "app-api",
@@ -389,8 +396,9 @@
     "Slower growth than platforms",
     "Price competition"
    ],
-   "read": "Quiet beneficiary of AI agents flooding the web.",
-   "next": null
+   "read": "ATEN is 30% over the 50-day and 7% from its high. FFIV is 4% over.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "consumer",
@@ -423,8 +431,9 @@
     "Low growth",
     "Phones building in protection"
    ],
-   "read": "Value and dividend, not growth. A defensive hold.",
-   "next": null
+   "read": "GEN is 12% over the 50-day and 5% from its high.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "hardware-chip",
@@ -468,8 +477,9 @@
     "Cyclical chip demand",
     "LAES dilution history"
    ],
-   "read": "Trades like semis, not software. Size LAES as a momentum trade.",
-   "next": null
+   "read": "LSCC is 29% over the 50-day. RMBS is 4% under, 52% off its high.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "post-quantum",
@@ -518,8 +528,9 @@
     "Revenue does not match the hype yet",
     "Extreme volatility"
    ],
-   "read": "Headline momentum, not an investment yet. Trade it, don't marry it.",
-   "next": null
+   "read": "LAES is 81% over the 50-day after a 122% month. Trade it, don't marry it.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "government",
@@ -573,8 +584,9 @@
     "Budget fights",
     "Government efficiency cuts"
    ],
-   "read": "The low-beta layer. Stability when software drops.",
-   "next": null
+   "read": "CACI is 3% from its high. BAH 27% and TLS 55% over the 50-day.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "ot-industrial",
@@ -613,8 +625,9 @@
     "Few public pure plays",
     "Slow industrial spending cycles"
    ],
-   "read": "Watch for IPOs. Until then, FTNT is the proxy.",
-   "next": null
+   "read": "No pure play listed yet. FTNT is the proxy, 11% over the 50-day.",
+   "next": null,
+   "read_date": "2026-12-12"
   },
   {
    "slug": "ai-security",
@@ -663,8 +676,9 @@
     "No pure play yet",
     "Theme is crowded"
    ],
-   "read": "The platforms acquiring the startups are the exposure. No pure play yet.",
-   "next": null
+   "read": "No pure play yet. PANW is 17% over the 50-day, ZS 12%.",
+   "next": null,
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

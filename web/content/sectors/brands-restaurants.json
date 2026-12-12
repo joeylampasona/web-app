@@ -70,8 +70,9 @@
     "Tariffs on shoes from Asia",
     "Discounting to clear stock"
    ],
-   "read": "CROX is 12% over the 50-day. NKE, LULU, DECK and ONON are 5-9% under.",
-   "next": "Mid-Dec: NKE earnings (est.)  |  Late Jan: DECK (est.)"
+   "read": "CROX is 7% over the 50-day. NKE, LULU, DECK and ONON are 6-11% under.",
+   "next": "Mid-Dec: NKE earnings (est.)  |  Late Jan: DECK (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "fashion-luxury",
@@ -125,8 +126,9 @@
     "Tariffs",
     "China luxury demand"
    ],
-   "read": "RL and TPR sit on the 50-day. CPRI is 6% under and -34% YTD.",
-   "next": "Early Feb: RL, TPR earnings (est.)"
+   "read": "RL and TPR sit near the 50-day. CPRI is 5% under and -33% YTD.",
+   "next": "Early Feb: RL, TPR earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "beauty",
@@ -170,8 +172,9 @@
     "Trends fade fast",
     "China travel retail (EL)"
    ],
-   "read": "All three are 7-8% over the 50-day. ELF is 6% from its high.",
-   "next": "Early Feb: EL, ELF (est.)  |  Mid-Mar: ULTA (est.)"
+   "read": "All three are 1-2% over the 50-day. ELF is 10% from its high.",
+   "next": "Early Feb: EL, ELF (est.)  |  Mid-Mar: ULTA (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "fast-casual",
@@ -220,8 +223,9 @@
     "Traffic slows with jobs",
     "Beef and labor costs"
    ],
-   "read": "SG is 20% over the 50-day, CMG 14%. CAVA is still 38% off its high.",
-   "next": "Early Feb: CMG (est.)  |  Late Feb: CAVA, SG (est.)"
+   "read": "CMG is 18% over the 50-day, SG 14%. CAVA is still 38% off its high.",
+   "next": "Early Feb: CMG (est.)  |  Late Feb: CAVA, SG (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "quick-service",
@@ -275,8 +279,9 @@
     "Low-income diners cut back",
     "Price wars"
    ],
-   "read": "All five are 7-12% over the 50-day. YUM and QSR are within 3% of highs.",
-   "next": "Early Feb: MCD, YUM, QSR (est.)  |  Late Feb: DPZ, WING (est.)"
+   "read": "All five are 6-11% over the 50-day. YUM and QSR are within 3% of highs.",
+   "next": "Early Feb: MCD, YUM, QSR (est.)  |  Late Feb: DPZ, WING (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "sit-down-coffee",
@@ -325,8 +330,9 @@
     "Beef prices (TXRH)",
     "Coffee costs"
    ],
-   "read": "DRI and SBUX are within 3% of highs. BROS is 6% under the 50-day.",
-   "next": "Mid-Dec: DRI earnings (est.)  |  Late Jan: SBUX (est.)"
+   "read": "DRI and SBUX are 6-8% from highs. BROS is 11% under the 50-day.",
+   "next": "Mid-Dec: DRI earnings (est.)  |  Late Jan: SBUX (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

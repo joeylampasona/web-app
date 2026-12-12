@@ -17,47 +17,47 @@ dict(n="STREAMING", s="Who wins the TV screen", st="Subscription", short="Stream
  how=["Monthly subscriptions", "Cheaper ad-supported tiers", "Live sports to cut churn"],
  solid=[p("NFLX", "Netflix: global leader"), p("DIS", "Disney: parks + streaming")], spec=[p("SKYD", "Skydance: Paramount + CBS"), p("FUBO", "Fubo: live TV")],
  cat=["Ad tier growth", "Live sports rights"], risk=["Sports rights costs keep rising", "NFLX -37% YTD"],
- read="DIS is at its high, 15% over the 50-day. NFLX is 7% under and -37% YTD.", next="Mid-Jan: NFLX earnings (est.)  |  Early Feb: DIS (est.)"),
+ read="DIS is near its high, 12% over the 50-day. NFLX is 3% under and -34% YTD.", next="Mid-Jan: NFLX earnings (est.)  |  Early Feb: DIS (est.)"),
 dict(n="MUSIC + AUDIO", s="Every stream pays", st="Subscription", hot=True, short="Streaming music, labels and radio.",
  what="Music streaming, record labels and satellite radio. Labels earn on every stream; Spotify now earns more by raising prices.",
  how=["Subscriptions and price increases", "Royalties on every stream (WMG)", "Ads on free tiers and podcasts"],
  solid=[p("SPOT", "Spotify: 1% from its high")], spec=[p("WMG", "Warner Music"), p("SIRI", "SiriusXM: +62% YTD")],
  cat=["Price increases", "Early-Feb earnings (SPOT)"], risk=["AI-made music floods streams", "Label royalty fights"],
- read="SPOT is 1% from its high. WMG and SIRI are 8-10% over the 50-day.", next="Early Feb: SPOT, WMG (est.)  |  Late Jan: SIRI (est.)"),
+ read="SPOT is 4% from its high. WMG and SIRI are 6-8% over the 50-day.", next="Early Feb: SPOT, WMG (est.)  |  Late Jan: SIRI (est.)"),
 dict(n="TV, CABLE + NEWS", s="The old guard", st="Legacy", hot=True, short="Cable, broadcast TV and news.",
  what="Cable networks, broadband and newspapers. Cord cutting shrinks TV; broadband, sports and digital news subscriptions are what grow.",
  how=["Broadband and TV bills (CMCSA, CHTR)", "Ads and fees for TV channels", "Digital news subscriptions (NYT)"],
  solid=[p("CMCSA", "Comcast: broadband + NBC"), p("FOXA", "Fox: news + sports"), p("NYT", "New York Times")], spec=[p("CHTR", "Charter: +53% in a month"), p("NWSA", "News Corp")],
  cat=["Broadband pricing", "Late-Jan earnings"], risk=["Cord cutting", "Wireless broadband competition"],
- read="CHTR is 43% over the 50-day after a 53% month. CMCSA is 16% over.", next="Late Jan: CMCSA, CHTR earnings (est.)  |  Early Feb: FOXA, NYT (est.)"),
+ read="CHTR is 38% over the 50-day after a 32% month. CMCSA is 11% over.", next="Late Jan: CMCSA, CHTR earnings (est.)  |  Early Feb: FOXA, NYT (est.)"),
 dict(n="VIDEO GAMES", s="Hits and platforms", st="Hit-driven", hot=True, short="Game publishers and platforms.",
  what="Game publishers live on big releases; platforms like Roblox take a cut of what players spend inside games.",
  how=["Big releases drive the year", "In-game spending never stops", "Platforms take a cut of creators' sales"],
  solid=[p("TTWO", "Take-Two: GTA VI"), p("SONY", "Sony: PlayStation")], spec=[p("RBLX", "Roblox: +46% in a month")],
  none_note=None,
  cat=["GTA VI launch-window sales (Nov 19 date)", "Early-Feb earnings"], risk=["Slow year after a mega-hit", "Child safety rules (RBLX)"],
- read="RBLX is 37% over the 50-day after a 46% month. TTWO is 12% over.", next="Early Feb: TTWO, RBLX earnings (est.)"),
+ read="RBLX is 37% over the 50-day after a 40% month. TTWO is 8% over.", next="Early Feb: TTWO, RBLX earnings (est.)"),
 dict(n="MOVIE THEATERS", s="The big screen", st="Hit-driven", short="Theaters and premium screens.",
  what="Movie theaters and premium-format screens. Attendance lives and dies on the release slate.",
  how=["Ticket sales split with studios", "Food and drinks carry margins", "Premium screens charge more (IMAX)"],
  solid=[p("IMAX", "IMAX: premium screens"), p("CNK", "Cinemark: +67% YTD")], spec=[p("AMC", "AMC: debt-heavy, +108% YTD")],
  cat=["Holiday box office", "2027 release slate"], risk=["Streaming windows shrink", "AMC's debt"],
- read="CNK and IMAX sit on the 50-day. AMC is +108% YTD.", next="Holiday box office  |  Late Feb: IMAX, CNK earnings (est.)"),
+ read="CNK and IMAX sit on the 50-day. AMC is +134% YTD.", next="Holiday box office  |  Late Feb: IMAX, CNK earnings (est.)"),
 ]
 EXTRA = {"video-games": {"speculative": [("GENI", "Genius Sports: sports data")]}}
 WL_SOL = [("NFLX", "Streaming"), ("DIS", "Streaming + parks"), ("SPOT", "Music"), ("CMCSA", "Cable"), ("FOXA", "TV"), ("NYT", "News"),
           ("TTWO", "Games"), ("SONY", "Games"), ("IMAX", "Theaters"), ("CNK", "Theaters")]
 WL_SPC = [("SKYD", "Streaming"), ("FUBO", "Streaming"), ("WMG", "Music"), ("SIRI", "Audio"), ("CHTR", "Cable"), ("NWSA", "News"),
           ("RBLX", "Games"), ("AMC", "Theaters"), ("GENI", "Sports data")]
-WL_FOOT_SOL = ("DIS and CMCSA are 15-16% over the 50-day. SPOT is 13% over.", "NFLX is the laggard: 8% under and -37% YTD.")
-WL_FOOT_SPC = ("CHTR and RBLX are 35-44% over the 50-day after huge months.", "SKYD is 15% under, FUBO 22% under.")
+WL_FOOT_SOL = ("DIS and CMCSA are 11-12% over the 50-day. SPOT is 9% over.", "NFLX is the laggard: 3% under and -34% YTD.")
+WL_FOOT_SPC = ("CHTR and RBLX are 37-38% over the 50-day after huge months.", "SKYD is 6% under, FUBO 33% under.")
 ETFS = [("XLC", "SPDR", "Communication services: META, GOOGL, NFLX, DIS.", "Core media", "NAVY"),
         ("ESPO", "VanEck", "Video game and esports companies.", "Games", "PURP"),
         ("HERO", "Global X", "Video games and esports.", "Games", "GOLD"),
         ("PEJ", "Invesco", "Leisure and entertainment.", "Entertainment", "GREEN"),
         ("FDN", "First Trust", "Internet, incl. NFLX.", "Streaming", "BLUE")]
 SHELF = "Leveraged media ETFs: trade only, never hold"
-ETF_FOOT = ("XLC is 4% over its 50-day after an 8% month.", "ESPO is 4% from its high.")
+ETF_FOOT = ("XLC is 3% over its 50-day after a 3% month.", "ESPO is 2% from its high.")
 CAL_SUB = "Releases and earnings, Dec 2026 to Feb 2027"
 CAL_SECTIONS = [("HOLIDAYS", [("Late Dec", "IMAX  CNK  AMC", "Holiday box office", False)]),
                 ("JANUARY 2027", [("Mid-Jan", "NFLX", "Opens media earnings", False), ("Late Jan", "CMCSA  CHTR", "Broadband adds", False)]),

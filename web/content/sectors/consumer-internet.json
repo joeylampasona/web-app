@@ -75,8 +75,9 @@
     "Tariffs on imported goods",
     "Shoppers trading down"
    ],
-   "read": "AMZN sits 2% over the 50-day. MELI is 11% under, W 13% under.",
-   "next": "Late Jan: AMZN earnings (est.)  |  Late Feb: MELI, EBAY (est.)"
+   "read": "AMZN sits 2% under the 50-day. MELI is 10% under, W 14% under.",
+   "next": "Late Jan: AMZN earnings (est.)  |  Late Feb: MELI, EBAY (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "commerce-software",
@@ -115,8 +116,9 @@
     "Tariffs hit small merchants",
     "Payments margin pressure"
    ],
-   "read": "SHOP is 2% under the 50-day, +9% in 3 months. GLBE is 6% under.",
-   "next": "Mid-Feb: SHOP, GLBE earnings (est.)"
+   "read": "SHOP is 5% over the 50-day, +23% in 3 months. GLBE is 8% under.",
+   "next": "Mid-Feb: SHOP, GLBE earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "delivery-rides",
@@ -165,8 +167,9 @@
     "Robotaxis could cut out the app",
     "Driver pay rules"
    ],
-   "read": "UBER is 8% under the 50-day and -24% YTD. CART is 5% over it.",
-   "next": "Early Feb: UBER, DASH, LYFT earnings (est.)"
+   "read": "UBER is 10% under the 50-day and -26% YTD. CART is 3% over it.",
+   "next": "Early Feb: UBER, DASH, LYFT earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "social-search-ads",
@@ -220,8 +223,9 @@
     "AI chat replaces search",
     "RDDT 20% under the 50-day"
    ],
-   "read": "META sits on the 50-day. GOOGL is 7% under. RDDT is 20% under.",
-   "next": "Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)"
+   "read": "META is 5% over the 50-day. GOOGL is 12% under. RDDT is 19% under.",
+   "next": "Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "ad-tech",
@@ -259,8 +263,9 @@
     "Amazon's ad business competes",
     "TTD -60% YTD"
    ],
-   "read": "APP is 31% over the 50-day, TTD 13% over. Both are still -38% to -60% YTD.",
-   "next": "Mid-Feb: APP, TTD earnings (est.)"
+   "read": "APP is 34% over the 50-day, TTD 9% over. Both are still -34% to -61% YTD.",
+   "next": "Mid-Feb: APP, TTD earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "apps-subscriptions",
@@ -304,8 +309,9 @@
     "Users leaving dating apps",
     "AI tutors compete with DUOL"
    ],
-   "read": "All three are over the 50-day. BMBL is at its high, MTCH 8% off.",
-   "next": "Early Feb: MTCH (est.)  |  Late Feb: DUOL (est.)"
+   "read": "All three are over the 50-day. BMBL is at its high, MTCH 7% off.",
+   "next": "Early Feb: MTCH (est.)  |  Late Feb: DUOL (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "online-autos-homes",
@@ -349,8 +355,9 @@
     "High mortgage rates",
     "Z -56% YTD"
    ],
-   "read": "CVNA is 16% over the 50-day. Z and CSGP are 51-61% under their highs.",
-   "next": "Mid-Feb: CVNA, Z earnings (est.)"
+   "read": "CVNA is 15% over the 50-day. Z and CSGP are 54-59% under their highs.",
+   "next": "Mid-Feb: CVNA, Z earnings (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

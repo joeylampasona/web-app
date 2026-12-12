@@ -30,9 +30,9 @@ spc=[("BABA","China cloud"),("APP","AI ads"),("RDDT","Data licensing"),("AI","AI
      ("MDB","Database"),("ESTC","Search + retrieval"),("SYM","Warehouse robots"),("SERV","Delivery robots"),("MBLY","Driver-assist chips"),
      ("PONY","China robotaxis"),("RCAT","Army drones")]
 watchlist("AI PLATFORMS WATCHLIST","Part 4 of 4  |  Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Only AAPL holds the 50-day. AMZN, META and PLTR are within 3%.","MSFT is -11% on capex and AI-office competition. Late Jan reports decide it."),"ai4/AI4_Watchlist_Solid.png",catalyst=cat,note=N)
+  ("Only META and AVAV hold the 50-day. AAPL, AMZN and PLTR are within 2%.","MSFT is -9% YTD on capex and AI-office competition. Late Jan reports decide it."),"ai4/AI4_Watchlist_Solid.png",catalyst=cat,note=N)
 watchlist("AI PLATFORMS WATCHLIST","Part 4 of 4  |  Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("APP is the only speculative name above its 50-day.","Small-cap AI, robotaxis and drones are -55% to -80% YTD. Size small."),"ai4/AI4_Watchlist_Spec.png",catalyst=cat,note=N)
+  ("APP is the only speculative name above its 50-day.","Small-cap AI, robotaxis and drones are -56% to -81% YTD. Size small."),"ai4/AI4_Watchlist_Spec.png",catalyst=cat,note=N)
 etf_card("AI PLATFORMS ETFs","Ways to own AI software, robotics and autonomy",
  [("AIQ","Global X","AI and tech: hyperscalers, chips, software.","Broad AI exposure",NAVY),
   ("CHAT","Roundhill","Generative AI: model builders and AI platforms.","Generative AI theme",PURP),
@@ -40,13 +40,13 @@ etf_card("AI PLATFORMS ETFs","Ways to own AI software, robotics and autonomy",
   ("BOTZ","Global X","Robotics and AI: ISRG, Nvidia, automation.","Robotics exposure",GOLD),
   ("ARKQ","ARK","Autonomy and robotics: TSLA, drones, robotaxis.","High-beta autonomy",RED)],
  "ROBO (robotics index)  •  Leveraged software ETFs: trade only, never hold",
- ("Every AI platform ETF is below its 50-day. CHAT is -25% in 3 months.","IGV is closest to a reclaim (103.90). Wait for it."),"ai4/AI4_ETFs.png",note=N)
+ ("Every AI platform ETF is below its 50-day. CHAT is -24% in 3 months.","IGV is closest to a reclaim (103.37). Wait for it."),"ai4/AI4_ETFs.png",note=N)
 # AI losers
 los=[("CRM","Seat-based CRM"),("NOW","Workflow seats"),("ADBE","Creative tools"),("INTU","Tax + accounting"),("HUBS","Marketing software"),
      ("MNDY","Work management"),("TEAM","Developer seats"),("WIX","Website builder"),("PATH","Old-style automation"),("FVRR","Freelance work"),
      ("UPWK","Freelance work"),("CHGG","Homework help")]
 watchlist("AI LOSERS","Bonus  |  Business models AI agents threaten, status vs the 50-day",los,"AI LOSERS",RED,
-  ("Seat-based software and freelance sites: -18% to -62% YTD.","AI agents do the work, so fewer seats get sold. ADBE reports Dec 9."),"ai4/AI4_AI_Losers.png",catalyst={"ADBE"},note=N)
+  ("Seat-based software and freelance sites: -25% to -63% YTD.","AI agents do the work, so fewer seats get sold. NOW is 34% under the 50-day."),"ai4/AI4_AI_Losers.png",catalyst={"ADBE"},note=N)
 # calendar
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"AI PLATFORMS EARNINGS CALENDAR",fontsize=14,weight="bold",color=INK)

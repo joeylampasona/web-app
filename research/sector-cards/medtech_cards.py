@@ -23,7 +23,7 @@ sol=[("ISRG","Surgical robots"),("BSX","Heart, buying PEN"),("EW","Heart valves"
 spc=[("PRCT","Surgical robots"),("IRTC","Heart monitoring"),("TMDX","Organ transport"),("PODD","Insulin pumps"),("TNDM","Insulin pumps"),
      ("SIBN","Spine implants"),("BFLY","Handheld ultrasound"),("INSP","Sleep apnea implant"),("GKOS","Glaucoma"),("TFX","Catheters")]
 watchlist("MEDTECH WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Medtech is holding up: 11 of 15 solid names are at or over the 50-day.","Entry zone: ABT, SYK, BSX, RMD, BDX, BAX. EW and LIVN are extended."),"medtech/Medtech_Watchlist_Solid.png",note=N)
+  ("Medtech is holding up: 9 of 15 solid names are over the 50-day.","Entry zone: BSX, ZBH, BDX, BAX, STE. LIVN is extended; ABT and SYK slipped."),"medtech/Medtech_Watchlist_Solid.png",note=N)
 watchlist("MEDTECH WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
   ("GKOS, PRCT and TFX are stretched after big runs. Wait for a pullback.","PODD and INSP are the broken charts. Wait for a reclaim."),"medtech/Medtech_Watchlist_Spec.png",note=N)
 etf_card("MEDTECH ETFs","Ways to own medical devices",
@@ -32,7 +32,7 @@ etf_card("MEDTECH ETFs","Ways to own medical devices",
   ("XLV","SPDR","All of healthcare: pharma, insurers, devices.","Defensive core",GREEN),
   ("IBB","iShares","Biotech, for pairing with medtech.","Biotech pairing",PURP)],
  "XHS (healthcare services)  •  BBH, XBI (biotech, see the Biotech series)",
- ("XLV is +20% YTD and over its 50-day. Healthcare is leading while tech lags.","IHI and XHE are in the entry zone, 2-4% over the 50-day."),"medtech/Medtech_ETFs.png",note=N)
+ ("XLV is +16% YTD and sits on its 50-day. Healthcare still leads while tech lags.","IHI and XHE sit right on the 50-day. A hold there is the entry."),"medtech/Medtech_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"MEDTECH CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"The conference and reports that move devices, Jan to Feb 2027",fontsize=7.2,color=INK2)

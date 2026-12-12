@@ -65,8 +65,9 @@
     "Fuel spikes on Hormuz headlines",
     "Weak economy hits fares"
    ],
-   "read": "DAL is 4% under the 50-day, UAL 6%. AAL and ALK are 8-9% under.",
-   "next": "Mid-Jan: DAL earnings (est.)  |  Late Jan: UAL, AAL, LUV (est.)"
+   "read": "DAL is 4% over the 50-day, UAL 6%. AAL and ALK are 2-5% over.",
+   "next": "Mid-Jan: DAL earnings (est.)  |  Late Jan: UAL, AAL, LUV (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "cruises",
@@ -115,8 +116,9 @@
     "Fuel costs",
     "Debt (CCL, NCLH)"
    ],
-   "read": "All four are over the 50-day. VIK is 13% over, RCL 8%.",
-   "next": "Late Dec: CCL earnings (est.)  |  Late Jan: RCL (est.)"
+   "read": "All four are over the 50-day. VIK is 12% over, RCL 8%.",
+   "next": "Late Dec: CCL earnings (est.)  |  Late Jan: RCL (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "hotels",
@@ -165,8 +167,9 @@
     "Business travel slowdown",
     "Room rates flatten"
    ],
-   "read": "MAR is at its high, HLT 2% off. Both are +31-39% YTD.",
-   "next": "Early Feb: HLT (est.)  |  Mid-Feb: MAR, H (est.)"
+   "read": "MAR and HLT are 4% off highs. Both are +27-35% YTD.",
+   "next": "Early Feb: HLT (est.)  |  Mid-Feb: MAR, H (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "online-travel",
@@ -215,8 +218,9 @@
     "AI agents book direct",
     "BKNG -30% YTD"
    ],
-   "read": "ABNB is 7% over the 50-day. BKNG is 3% under and -30% YTD.",
-   "next": "Late Feb: BKNG, ABNB, EXPE earnings (est.)"
+   "read": "ABNB is 8% over the 50-day. BKNG sits on it and is -27% YTD.",
+   "next": "Late Feb: BKNG, ABNB, EXPE earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "casinos",
@@ -265,8 +269,9 @@
     "China's economy",
     "Las Vegas visits slowing"
    ],
-   "read": "CZR is 4% from its high. LVS is -43% YTD and 2% under the 50-day.",
-   "next": "Jan 1: December Macau revenue  |  Late Jan: LVS earnings (est.)"
+   "read": "CZR is 5% from its high. LVS is -42% YTD and sits on the 50-day.",
+   "next": "Jan 1: December Macau revenue  |  Late Jan: LVS earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "online-betting",
@@ -315,8 +320,9 @@
     "Prediction markets take share",
     "Higher state taxes"
    ],
-   "read": "Worst layer: FLUT is -68% YTD, DKNG -49%. Both are 8-9% under the 50-day.",
-   "next": "Mid-Feb: DKNG, FLUT earnings (est.)"
+   "read": "Worst layer: FLUT is -69% YTD, DKNG -52%. Both are 11-13% under the 50-day.",
+   "next": "Mid-Feb: DKNG, FLUT earnings (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "live-events",
@@ -355,8 +361,9 @@
     "DOJ case vs Ticketmaster",
     "Consumer slowdown"
    ],
-   "read": "LYV is at its high, +36% YTD. TKO is 15% over the 50-day.",
-   "next": "Late Feb: LYV, TKO earnings (est.)"
+   "read": "LYV is 1% from its high, +38% YTD. TKO is 14% over the 50-day.",
+   "next": "Late Feb: LYV, TKO earnings (est.)",
+   "read_date": "2026-12-12"
   }
  ],
  "etfs": [

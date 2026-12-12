@@ -50,8 +50,9 @@
     "OpenAI revenue running ~20% below plan",
     "Debt costs rising"
    ],
-   "read": "ORCL is -52% YTD. Dec 14 is the test for the whole build-out.",
-   "next": "Dec 14: ORCL earnings (confirmed)  |  Mid-Feb: CRWV, NBIS (est.)"
+   "read": "ORCL is -51% YTD. Dec 14 is the test for the whole build-out.",
+   "next": "Dec 14: ORCL earnings (confirmed)  |  Mid-Feb: CRWV, NBIS (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "miners-turned-ai-hosts",
@@ -109,8 +110,9 @@
     "Tenant concentration",
     "25-47% under the 50-day"
    ],
-   "read": "Down 52-71% in 3 months. They trade with CRWV and bitcoin.",
-   "next": "Early Jan: APLD (est.)  |  Feb: IREN, CIFR (est.)"
+   "read": "Down 59-73% in 3 months. They trade with CRWV and bitcoin.",
+   "next": "Early Jan: APLD (est.)  |  Feb: IREN, CIFR (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "data-center-reits",
@@ -194,8 +196,9 @@
     "Thin margins",
     "GPU supply and pricing"
    ],
-   "read": "DELL is 22% under its 50-day after a +160% year.",
-   "next": "Early Feb: SMCI (est.)  |  Late Feb: DELL (est.)"
+   "read": "DELL is 27% under its 50-day after a +134% year.",
+   "next": "Early Feb: SMCI (est.)  |  Late Feb: DELL (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "storage",
@@ -244,8 +247,9 @@
     "Capacity additions",
     "Down 37-42% in 3 months"
    ],
-   "read": "Huge YTD winners, now -14% to -20% under the 50-day.",
-   "next": "Late Jan: STX, WDC (est.)  |  Late Feb: P (est.)"
+   "read": "Huge YTD winners, now 9-16% under the 50-day.",
+   "next": "Late Jan: STX, WDC (est.)  |  Late Feb: P (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "cooling",
@@ -299,8 +303,9 @@
     "Deal talks can collapse (MOD)",
     "VRT -54% from its high"
    ],
-   "read": "MOD is +32% over its 50-day on takeover talk. VRT is -17% under.",
-   "next": "Early Feb: NVT, MOD (est.)  |  Mid-Feb: VRT (est.)"
+   "read": "MOD is 69% over its 50-day on takeover talk. VRT is 16% under.",
+   "next": "Early Feb: NVT, MOD (est.)  |  Mid-Feb: VRT (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "electrical-gear",
@@ -344,8 +349,9 @@
     "Long lead times easing",
     "Capex pullback"
    ],
-   "read": "HUBB and POWL sit within 3% of the 50-day.",
-   "next": "Late Jan: HUBB (est.)  |  Early Feb: ETN, POWL (est.)"
+   "read": "HUBB is 4% under the 50-day, POWL 9%.",
+   "next": "Late Jan: HUBB (est.)  |  Early Feb: ETN, POWL (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "on-site-power",
@@ -389,8 +395,9 @@
     "Gas prices",
     "Grid catching up"
    ],
-   "read": "BE and CMI are within 11% of the 50-day. CAT is -16%.",
-   "next": "Late Jan: CAT (est.)  |  Early Feb: CMI (est.)  |  Late Feb: BE (est.)"
+   "read": "CMI is 11% under the 50-day, BE 17%. CAT is -18%.",
+   "next": "Late Jan: CAT (est.)  |  Early Feb: CMI (est.)  |  Late Feb: BE (est.)",
+   "read_date": "2026-12-12"
   },
   {
    "slug": "builders-engineering",
