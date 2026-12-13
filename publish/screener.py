@@ -58,12 +58,13 @@ PRESETS = {
     "funds": "Hedge funds piling in: five or more tracked funds opened or added to a position last quarter",
     "squeeze": "Squeeze setup: short interest of 5+ days to cover, back above its 50-day, RS up 10+ points in three months",
     "fallen": "The next Intel: under 2.5x sales and 40% or more below the 52-week high, as Intel was in 2024 before it ran, cap ≥ $2B, largest first",
+    "gold": "Gold stars: stocks passing long-term presets built on three or more different ideas (the three cheap-on-sales presets count as one), most first",
 }
 
 # The presets that read the business rather than the tape. They are the
 # subscriber's whole: the public file counts what each finds and samples none.
 LONG_TERM = ("value", "growth", "quality", "div", "sales", "fallen", "turning", "garp", "rule40", "cash",
-             "insiders", "buyback", "funds", "squeeze")
+             "insiders", "buyback", "funds", "squeeze", "gold")
 
 
 def business(fund: dict | None, cap: float | None, dividend: dict | None,

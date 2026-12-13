@@ -26,6 +26,10 @@ interface File {
    *  preset ("" is the unfiltered table), and how many each one found. */
   samples?: Record<string, Row[]>; counts?: Record<string, number>;
   gated?: boolean; free_rows?: number;
+  /** How many different ideas earn a gold star (publish/gated.py GOLD_MIN). */
+  gold_min?: number;
+  /** The subscriber's copy: when each gold star's current run began, and the close that night. */
+  gold_since?: Record<string, [string, number | null]>;
 }
 
 interface Filters {
@@ -46,6 +50,8 @@ interface Filters {
    *  buybacks as a share of value, the share count falling, tracked funds
    *  opening or adding, short interest in days to cover. */
   insb: number; bb: number; shrDown: boolean; fnd: number; dtc: number;
+  /** Gold stars only: passing long-term presets built on GOLD_MIN or more different ideas. */
+  gold: boolean;
   rvol: boolean; near: boolean; setup: string; sp500: boolean; rs: number;
   earn: number; early: boolean; sigs: boolean;
 }
@@ -53,10 +59,10 @@ const NONE: Filters = {
   q: "", price: 0, avgvol: 0, vol: 0, dvol: 0, mcap: 0, trend: "", ema: "", rvol: false, near: false,
   setup: "", sp500: false, rs: 0, earn: 0, early: false, sigs: false,
   pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false, ps: 0, off: 0,
-  rs3: 0, earnFrom: 0, rule40: false, insb: 0, bb: 0, shrDown: false, fnd: 0, dtc: 0,
+  rs3: 0, earnFrom: 0, rule40: false, insb: 0, bb: 0, shrDown: false, fnd: 0, dtc: 0, gold: false,
 };
 type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn"
-  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div" | "insb" | "bb" | "shr" | "fnd" | "dtc";
+  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div" | "insb" | "bb" | "shr" | "fnd" | "dtc" | "stars";
 
 /** Market Desk's four presets, with the same thresholds, and Early leaders. */
 const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean; asc?: boolean;
@@ -73,6 +79,9 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
   { key: "early", label: "Early leaders", sort: "rs", set: { early: true } },
   // The long-term four read the business, not the tape. The same thresholds
   // as publish/gated.py, which counts what each finds for the public file.
+  // Gold stars first: the nightly works out which long-term presets each
+  // stock passes (publish/gated.py), and three different ideas earn one.
+  { key: "gold", needs: "stars", label: "★ Gold stars", sort: "stars", long: true, set: { gold: true } },
   { key: "value", label: "Value", sort: "fcfy", long: true, set: { pe: 15, fcfy: 5, mcap: 2e9 } },
   { key: "growth", label: "Growth", sort: "growth", long: true, set: { growth: 25, profit: true, rs: 70, mcap: 1e9 } },
   { key: "quality", label: "Quality", sort: "opm", long: true,
@@ -99,6 +108,13 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
 ];
 
 const PAGE = 100;
+
+/** Each long-term preset's label, for the gold star's tooltip. */
+const LABEL: Record<string, string> = Object.fromEntries(PRESETS.map((p) => [p.key, p.label]));
+
+function day(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
 
 function money(v: number | null): string {
   if (v == null) return "—";
@@ -135,6 +151,8 @@ export function Screener() {
 
   const C = useMemo(() => Object.fromEntries((file?.cols ?? []).map((c, i) => [c, i])) as Record<string, number>, [file]);
   const n = (r: Row, k: string) => r[C[k]] as number | null;
+  const goldMin = file?.gold_min ?? 3;
+  const since = whole.state === "ready" ? whole.data?.gold_since ?? {} : {};
 
   const results = useMemo(() => {
     if (!file) return [];
@@ -165,6 +183,7 @@ export function Screener() {
       if (f.shrDown) { const v = n(r, "shr"); if (v == null || v >= 0) return false; }
       if (f.fnd) { const v = n(r, "fnd"); if (v == null || v < f.fnd) return false; }
       if (f.dtc) { const v = n(r, "dtc"); if (v == null || v < f.dtc) return false; }
+      if (f.gold && (n(r, "stars") ?? 0) < goldMin) return false;
       // A stock that has not filed the figure is left out of a screen on it,
       // not read as zero.
       if (f.pe) { const v = n(r, "pe"); if (v == null || v > f.pe) return false; }
@@ -197,7 +216,7 @@ export function Screener() {
       return desc ? y - x : x - y;
     });
     return kept;
-  }, [file, table, locked, f, sort, desc, C]);
+  }, [file, table, locked, f, sort, desc, C, goldMin]);
 
   // The business columns join the table when a filter on the business is on,
   // so the tape presets keep the table they always had.
@@ -324,6 +343,9 @@ export function Screener() {
             </select></label>
           </>
         )}
+        {C.stars !== undefined && (
+          <label className="scr-check"><input type="checkbox" checked={f.gold} onChange={(e) => set("gold", e.target.checked)} /> <span className="scr-gold">★</span> Gold stars only</label>
+        )}
         <label className="scr-check"><input type="checkbox" checked={f.rvol} onChange={(e) => set("rvol", e.target.checked)} /> Rel vol ≥ 1.5</label>
         <label className="scr-check"><input type="checkbox" checked={f.near} onChange={(e) => set("near", e.target.checked)} /> Within 5% of 52w high</label>
         <label className="scr-check"><input type="checkbox" checked={f.sp500} onChange={(e) => set("sp500", e.target.checked)} /> S&amp;P 500</label>
@@ -381,11 +403,26 @@ export function Screener() {
               const setup = r[C.setup] as string | null;
               const sigs = (r[C.sigs] as string[]) ?? [];
               const rs3 = n(r, "rs3");
+              const stars = n(r, "stars") ?? 0;
+              const passes = (C.passes !== undefined ? r[C.passes] as string[] | null : null) ?? [];
+              const run = since[sym];
+              const gain = run && run[1] ? ((n(r, "close") ?? 0) / run[1] - 1) * 100 : null;
+              const goldNote = stars >= goldMin
+                ? `Gold star: passes ${passes.map((k) => LABEL[k] ?? k).join(", ")}`
+                  + (run ? `. Gold since ${day(run[0])}${gain != null ? `, ${gain >= 0 ? "+" : ""}${gain.toFixed(1)}% since` : ""}` : "")
+                : "";
               return (
                 <tr key={sym}>
                   <td className="text">
                     <Link href={`/stocks/${sym}`} className="mono sx-sym">{sym}</Link>
+                    {goldNote && <span className="scr-gold" title={goldNote} aria-label={goldNote}> ★</span>}
                     <div className="caption muted sx-role">{String(r[C.name])}{r[C.industry] ? ` · ${r[C.industry]}` : ""}</div>
+                    {goldNote && (
+                      <div className="caption scr-gold-note">
+                        {passes.map((k) => LABEL[k] ?? k).join(" · ")}
+                        {run && <> · since {day(run[0])}{gain != null && <span className="mono"> {gain >= 0 ? "+" : ""}{gain.toFixed(1)}%</span>}</>}
+                      </div>
+                    )}
                   </td>
                   <td className="mono">{(n(r, "close") ?? 0).toFixed(2)}</td>
                   <td><span className="sx-ret mono" style={{ background: heat(n(r, "r1"), "d1") }}>{pct(n(r, "r1"))}</span></td>

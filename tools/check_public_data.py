@@ -351,6 +351,14 @@ def check(out: pathlib.Path) -> list[str]:
             failures.append(
                 f"screener.json publishes {len(screener['rows'])} rows. The whole "
                 "universe is the subscriber's; the public file is each preset's sample.")
+        # Which long-term presets a stock passes, and its gold star, are the
+        # subscriber's: the free rows carry both columns empty.
+        cols = screener.get("cols") or []
+        gold_at = [cols.index(k) for k in ("stars", "passes") if k in cols]
+        starred = sorted({str(r[0]) for rows in (screener.get("samples") or {}).values() for r in rows
+                          if any(i < len(r) and r[i] not in (None, [], 0) for i in gold_at)})
+        if starred or screener.get("gold_since"):
+            failures.append(f"screener.json gives away gold stars or preset passes: {', '.join(starred[:10]) or 'gold_since'}.")
         big = [f"{key or 'all'} ({len(rows)})" for key, rows in (screener.get("samples") or {}).items()
                if len(rows) > FREE_SCREENER_ROWS]
         if big:

@@ -97,7 +97,9 @@ rows = ([stock(f"UP{i}", ma=3, rvol=1.5 + i, ema=1) for i in range(7)]
            stock("INSIDE", insb=450_000, hi52=-35.0),
            stock("BUYER", bb=4.2, shr=-3.1, hi52=-33.0),
            stock("CROWD", fnd=7),
-           stock("SHORTY", dtc=6.5, ma=2, rs3=12)])
+           stock("SHORTY", dtc=6.5, ma=2, rs3=12),
+           # Value, a cash machine and funds piling in: three different ideas, a gold star.
+           stock("GOLDY", pe=10.0, fcfy=9.0, opm=12.0, mcap=6e9, fnd=6)])
 public, whole = gated.split_screener({"as_of": "2026-12-08", "cols": C, "presets": screener.PRESETS,
                                       "rows": rows, "n": len(rows)})
 check("the public file has no table", "rows" in public, False)
@@ -107,8 +109,8 @@ check("every preset has an entry, and the unfiltered table",
 check("the long-term presets are counted", all(public["counts"][k] >= 1 for k in screener.LONG_TERM), True)
 check("and sampled not at all", [public["samples"][k] for k in screener.LONG_TERM], [[]] * len(screener.LONG_TERM))
 found = {k: [r[C.index("symbol")] for r in whole["rows"] if gated._screener_presets(C)[k][0](r)]
-         for k in screener.LONG_TERM}
-check("value wants positive earnings, not just cash flow", found["value"], ["CHEAP"])
+         for k in screener.LONG_TERM if k != "gold"}
+check("value wants positive earnings, not just cash flow", sorted(found["value"]), ["CHEAP", "GOLDY"])
 check("growth wants the growth at a profit", found["growth"], ["FAST"])
 check("quality", found["quality"], ["FORT"])
 check("a dividend its free cash flow does not cover is left out", found["div"], ["PAYER"])
@@ -118,10 +120,10 @@ check("turning: the one back over its 50-day with RS rising", found["turning"], 
 check("GARP", found["garp"], ["GARP"])
 check("rule of 40 adds growth and margin, so fast growth at a small loss counts",
       sorted(found["rule40"]), ["FAST", "FASTLOSS", "FORT", "R40"])
-check("cash machines", found["cash"], ["CASHY"])
+check("cash machines", sorted(found["cash"]), ["CASHY", "GOLDY"])
 check("insiders buying the dip", found["insiders"], ["INSIDE"])
 check("buying back with the count falling", found["buyback"], ["BUYER"])
-check("funds piling in", found["funds"], ["CROWD"])
+check("funds piling in", sorted(found["funds"]), ["CROWD", "GOLDY"])
 check("squeeze setup", found["squeeze"], ["SHORTY"])
 runup = [r[C.index("symbol")] for r in whole["rows"] if gated._screener_presets(C)["runup"][0](r)]
 check("earnings run-up, a tape preset sampled in public", (runup, public["samples"]["runup"][0][0]), (["RUNUP"], "RUNUP"))
@@ -138,6 +140,19 @@ check("Leaders: near the high, by the month's return",
 check("Early leaders wants the core signs, not just some",
       [r[sym] for r in public["samples"]["early"]], ["EARLY"])
 check("the same presets the page offers", sorted(k for k in public["samples"] if k), sorted(screener.PRESETS))
+WC = whole["cols"]
+gold_of = {r[WC.index("symbol")]: (r[WC.index("stars")], r[WC.index("passes")]) for r in whole["rows"]}
+check("the gold columns join the end of both tables", (WC[-2:], public["cols"][-2:]), (["stars", "passes"],) * 2)
+check("three different ideas is a gold star", gold_of["GOLDY"], (3, ["value", "cash", "funds"]))
+check("the three cheap-on-sales presets are one idea", gold_of["TURNING"], (1, ["sales", "fallen", "turning"]))
+check("two ideas is not gold", gold_of["FAST"][0], 2)
+check("a stock passing no long-term preset carries nothing", gold_of["UP0"], (None, None))
+check("the gold stars, counted in public", public["counts"]["gold"], 1)
+check("and named only for the subscriber", (whole["members"]["gold"], "members" in public), (["GOLDY"], False))
+check("each preset's names in its own order, for Ask and the record",
+      whole["members"]["fvup"][:3], ["UP6", "UP5", "UP4"])
+check("no free row carries a star or a pass",
+      {tuple(r[-2:]) for rows_ in public["samples"].values() for r in rows_}, {(None, None)})
 check("the business columns: a multiple on a loss is null",
       screener.business({"revenue_ttm": 100.0, "net_income_ttm": -5.0, "fcf_ttm": 10.0, "revenue_growth": 12.0,
                          "op_margin": 8.0}, 1000.0, {"annual": 2.0}, 50.0), [None, 10.0, 12.0, 8.0, 1.0, 4.0])

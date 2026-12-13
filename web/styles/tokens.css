@@ -114,6 +114,7 @@
   --warn:             #8F5A00;  /* earnings proximity, squat, failed poke */
   --warn-bg:          rgba(168,106,0,0.12);
   --warn-border:      #D9B36A;
+  --gold:             #C08A00;  /* the screener's gold star */
   --info:             #0D7680;
   --provisional:      #8F5A00;
   /* A second and third series colour for charts that compare named things.
@@ -259,6 +260,7 @@
   --warn:             #E8B04F;
   --warn-bg:          rgba(232,176,79,0.13);
   --warn-border:      #6B5220;
+  --gold:             #F5C542;
   --info:             #5CC8D1;
   --provisional:      #E8B04F;
   --series-1:         #3DB5BF;

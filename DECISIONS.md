@@ -1899,3 +1899,18 @@ whole files and show them whole.
   preset but the run-up reads the business or who is buying and is the
   subscriber's; the page hides the four who-is-buying presets until the
   nightly has published their columns.
+- **Gold stars, and the screener's picks kept night by night.** A stock that
+  passes long-term presets built on three or more different ideas gets a
+  gold star. The three cheap-on-sales presets (Under 2.5x sales, The next
+  Intel, Turning from the bottom) are one idea narrowed twice, so they count
+  once; without that a turning stock would be gold on one idea. The
+  nightly works the stars out from the presets themselves (publish/gated.py)
+  and adds two columns to the subscriber's table, `stars` and `passes`; the
+  public file carries both empty and counts the gold stars without naming
+  them, and the public-data check fails a tree whose free rows carry
+  either. Every preset's picks, and the gold stars, are now recorded as runs
+  with the close on the night each began (data/preset_picks.py, migration
+  025). Nothing reads the record yet beyond "gold since" on the page; it is
+  what a later trophy for picks that went on to win will be measured from,
+  and it cannot be built backwards. Ask reads the presets and the stars
+  through get_screener.

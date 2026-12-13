@@ -619,31 +619,82 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
     }
 
 
+# Gold stars: a stock that passes long-term presets built on three or more
+# different ideas. Under 2.5x sales, The next Intel and Turning from the
+# bottom are one idea, cheap on sales, narrowed twice: a turning stock passes
+# all three by construction, and that is one reason to like it, not three.
+GOLD_MIN = 3
+GOLD_IDEA = {"sales": "sales", "fallen": "sales", "turning": "sales"}
+GOLD_COLS = ("stars", "passes")
+
+
+def screener_members(cols: list[str], rows: list) -> dict[str, list[int]]:
+    """Each named preset's rows (by index), in the preset's own order."""
+    c = {name: i for i, name in enumerate(cols)}
+    members: dict[str, list[int]] = {}
+    for key, (keep, sort) in _screener_presets(cols).items():
+        if not key:
+            continue
+        kept = [i for i, r in enumerate(rows) if keep(r)]
+        kept.sort(key=lambda i: (rows[i][c[sort]] is None, -(rows[i][c[sort]] or 0)))
+        members[key] = kept
+    return members
+
+
+def gold(members: dict[str, list[int]]) -> dict[int, tuple[int, list[str]]]:
+    """row index -> (how many different ideas it passes, the long-term presets
+    it passes in the page's order), for every row that passes at least one."""
+    passes: dict[int, list[str]] = {}
+    for key in LONG_TERM_PRESETS:
+        for i in members.get(key, []):
+            passes.setdefault(i, []).append(key)
+    return {i: (len({GOLD_IDEA.get(k, k) for k in keys}), keys) for i, keys in passes.items()}
+
+
 def split_screener(payload: dict) -> tuple[dict, dict]:
     """(the free samples, the whole table) for the screener.
 
     Free is each preset's first rows in the preset's own order and how many
     names it found. The whole universe, and filtering it, is the paid half.
+    The whole table also carries two columns the nightly works out from the
+    presets themselves: how many different ideas a stock passes (`stars`,
+    gold at GOLD_MIN) and which long-term presets (`passes`). The free rows
+    carry them empty: which business screens a name passes is the paid half.
     """
-    cols = payload["cols"]
-    c = {name: i for i, name in enumerate(cols)}
+    cols = list(payload["cols"])
     rows = payload.get("rows") or []
-    samples: dict[str, list] = {}
-    counts: dict[str, int] = {}
-    for key, (keep, sort) in _screener_presets(cols).items():
-        kept = [r for r in rows if keep(r)]
-        kept.sort(key=lambda r: (r[c[sort]] is None, -(r[c[sort]] or 0)))
+    members = screener_members(cols, rows)
+    starred = gold(members)
+    samples: dict[str, list] = {"": [list(r) + [None, None] for r in
+                                     sorted(rows, key=lambda r: -(r[cols.index("dvol")] or 0))[:FREE_SCREENER_ROWS]]}
+    counts: dict[str, int] = {"": len(rows)}
+    for key, kept in members.items():
         counts[key] = len(kept)
         # A long-term preset is the subscriber's whole: counted, not sampled.
-        samples[key] = [] if key in LONG_TERM_PRESETS else kept[:FREE_SCREENER_ROWS]
+        samples[key] = ([] if key in LONG_TERM_PRESETS
+                        else [list(rows[i]) + [None, None] for i in kept[:FREE_SCREENER_ROWS]])
+    counts["gold"] = sum(1 for stars, _ in starred.values() if stars >= GOLD_MIN)
+    samples["gold"] = []
+    whole_cols = cols + list(GOLD_COLS)
+    whole_rows = [list(r) + (list(starred[i][:1]) + [starred[i][1]] if i in starred else [None, None])
+                  for i, r in enumerate(rows)]
     public = {k: v for k, v in payload.items() if k != "rows"}
-    public.update({"samples": samples, "counts": counts, "gated": True,
-                   "free_rows": FREE_SCREENER_ROWS})
-    return public, payload
+    public.update({"cols": whole_cols, "samples": samples, "counts": counts, "gated": True,
+                   "free_rows": FREE_SCREENER_ROWS, "gold_min": GOLD_MIN})
+    # Each preset's names in its own order, and the gold stars most ideas
+    # first: what Ask reads, and what the nightly records (data/preset_picks.py).
+    sym = cols.index("symbol")
+    mcap = cols.index("mcap")
+    names = {key: [rows[i][sym] for i in kept] for key, kept in members.items()}
+    names["gold"] = [rows[i][sym] for i in sorted(
+        (i for i, (stars, _) in starred.items() if stars >= GOLD_MIN),
+        key=lambda i: (-starred[i][0], -(rows[i][mcap] or 0)))]
+    whole = {**payload, "cols": whole_cols, "rows": whole_rows, "gold_min": GOLD_MIN, "members": names}
+    return public, whole
 
 
 LONG_TERM_PRESETS = ("value", "growth", "quality", "div", "sales", "fallen", "turning", "garp", "rule40",
-                     "cash", "insiders", "buyback", "funds", "squeeze")
+                     "cash", "insiders", "buyback", "funds", "squeeze", "gold")
 SCREENER_DOC = "screener/all.json"
 EARLY_DOC = "market/early-leaders.json"
 FUND_SCREENS_DOC = "market/etf-screens.json"

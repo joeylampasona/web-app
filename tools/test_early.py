@@ -114,7 +114,7 @@ base = [50.0] * 40 + [52.0] * 3 + [51.0] * 5
 check("a pullback to just above the old high is a retest",
       screener.setup_flag(base, ma=1, ema=1), "retest")
 check("the desk's four presets, Early leaders, and the six long-term ones", sorted(screener.PRESETS),
-      ["buyback", "cash", "div", "down", "early", "fallen", "funds", "fvup", "garp", "growth", "insiders", "lead",
+      ["buyback", "cash", "div", "down", "early", "fallen", "funds", "fvup", "garp", "gold", "growth", "insiders", "lead",
        "quality", "rule40", "runup", "sales", "squeeze", "turning", "up", "value"])
 
 print()

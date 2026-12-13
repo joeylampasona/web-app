@@ -1275,6 +1275,29 @@ def cmd_publish(args) -> int:
                   f"{len({i['symbol'] for i in lately}):,} stocks", flush=True)
     except Exception as exc:                          # noqa: BLE001 - never the publish
         print(f"  watchlist changes not written: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
+    # Every screener preset's picks tonight, and the gold stars, kept night by
+    # night (data/preset_picks.py); and when each gold star's run began, into
+    # the subscriber's screener.
+    try:
+        from data import preset_picks
+        screener_path = gatedmod.gated_dir() / gatedmod.SCREENER_DOC
+        if screener_path.exists():
+            doc = json.loads(screener_path.read_text(encoding="utf-8"))
+            body = doc.get("payload") or {}
+            cols, rows = body.get("cols") or [], body.get("rows") or []
+            c = {name: i for i, name in enumerate(cols)}
+            close = {r[c["symbol"]]: r[c["close"]] for r in rows}
+            members = body.get("members") or {}
+            picks = {key: {s: close.get(s) for s in names} for key, names in members.items()}
+            done = preset_picks.record(conn, market.as_of, picks)
+            body["gold_since"] = {s: list(v) for s, v in
+                                  preset_picks.current(conn, "gold", market.as_of).items()}
+            doc["payload"] = body
+            screener_path.write_text(json.dumps(doc, separators=(",", ":"), default=str), encoding="utf-8")
+            print(f"  screener picks: {len(members.get('gold') or [])} gold star(s); {done['opened']:,} new run(s), "
+                  f"{done['extended']:,} continued across {len(picks)} presets", flush=True)
+    except Exception as exc:                          # noqa: BLE001 - never the publish
+        print(f"  screener picks not recorded: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
     staged = gatedmod.load()
     _banner("Gated")
     if staged:

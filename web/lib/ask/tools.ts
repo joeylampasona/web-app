@@ -4,7 +4,7 @@ import {
   getIndexes, getMarketContext, getMeta, getRadar, getScreen, getSearchIndex, getStock,
   getCongress, getEarlyLeaders, getEtf, getEtfBoard, getFunds, getGammaBoard, getGapFade, getGroup,
   getHighIV, getInsiderCalendar, getLeadership, getLedger, getNews, getOptionsVolumeBoard, getPositioning,
-  getRates, getReleases, getRotation, getScreenRecord, getSeasonals, getSectors, getSqueeze, getUpcoming,
+  getRates, getReleases, getRotation, getScreener, getScreenRecord, getSeasonals, getSectors, getSqueeze, getUpcoming,
   getVolumeHeat, listGroups,
 } from "@/lib/data";
 import { SITE_NAME } from "@/lib/copy";
@@ -1526,6 +1526,85 @@ const getEtfsTool: Tool = {
   },
 };
 
+const SCREENER_FIELDS = ["symbol", "name", "industry", "close", "r21", "hi52", "rs", "rs3", "mcap", "pe", "ps",
+                         "growth", "opm", "fcfy", "div", "earn", "insb", "bb", "shr", "fnd", "dtc", "stars", "passes"];
+const SCREENER_ROWS = 25;
+
+const getScreenerTool: Tool = {
+  name: "get_screener",
+  title: "The screener's presets and gold stars",
+  description:
+    "The stock screener's presets (Value, Growth, Quality, Dividend, Under 2.5x sales, The next "
+    + "Intel, Turning from the bottom, Growth at a reasonable price, Rule of 40, Cash machines, "
+    + "Earnings run-up, Insiders buying the dip, Buying back while beaten down, Hedge funds piling "
+    + "in, Squeeze setup, the Finviz and leader presets) and the gold stars: stocks passing "
+    + "long-term presets built on three or more different ideas. With no arguments, every preset "
+    + "with how many stocks it finds tonight and the gold stars. Give a preset key for its names, "
+    + "or a symbol for which presets that stock passes.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      preset: { type: "string", maxLength: 20,
+                description: "A preset key: gold, value, growth, quality, div, sales, fallen (The next Intel), "
+                  + "turning, garp, rule40, cash, runup, insiders, buyback, funds, squeeze, fvup, down, up, lead, early." },
+      symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "One stock, to see which presets it passes." },
+    },
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    const file = getScreener() as unknown as Loose | null;
+    if (!file) return noTree();
+    const paid = file.gated ? obj(await context.gated("screener/all.json")) : file;
+    const full = Array.isArray(paid.rows);
+    const cols = arr(full ? paid.cols : file.cols) as unknown as string[];
+    const asRow = (r: unknown[]) => pick(Object.fromEntries(cols.map((c, i) => [c, r[i]])) as Loose, SCREENER_FIELDS, 1);
+    const bySymbol = new Map<string, unknown[]>(
+      full ? (paid.rows as unknown[][]).map((r) => [String(r[cols.indexOf("symbol")]), r]) : []);
+    const presets = obj(file.presets) as Record<string, unknown>;
+    const counts = obj(file.counts) as Record<string, unknown>;
+    const members = obj(paid.members) as Record<string, unknown>;
+    const since = obj(paid.gold_since) as Record<string, unknown>;
+    const locked = { locked: true, note: "Which stocks pass the long-term presets, and the gold stars, are for "
+      + "subscribers. Say how many each finds and point to the screener." };
+    const page = "/stocks/screener";
+    if (typeof args.symbol === "string") {
+      const symbol = args.symbol.toUpperCase();
+      if (!full) return say({ ...standing(), symbol, ...locked, page });
+      const row = bySymbol.get(symbol);
+      if (!row) return failed(`${symbol} is not in the screener's universe.`);
+      const passes = Object.entries(members).filter(([, names]) => arr(names as unknown).includes(symbol as never)).map(([k]) => k);
+      return say({ ...standing(), ...asRow(row), presets_passed: passes.map((k) => ({ key: k, about: presets[k] })),
+                   gold_since: since[symbol], page });
+    }
+    if (typeof args.preset === "string" && args.preset) {
+      const key = args.preset;
+      if (!(key in presets)) return failed(`No preset "${key}". The presets are: ${Object.keys(presets).join(", ")}.`);
+      const found = counts[key] ?? arr(members[key] as unknown).length;
+      if (!full) {
+        const sample = arr(obj(file.samples)[key] as unknown) as unknown as unknown[][];
+        return say({ ...standing(), preset: key, about: presets[key], found,
+                     ...(sample.length ? { first: sample.map(asRow), note: "The first few; subscribers see every name." } : locked), page });
+      }
+      const names = arr(members[key] as unknown).slice(0, SCREENER_ROWS) as unknown as string[];
+      return say({ ...standing(), preset: key, about: presets[key], found: arr(members[key] as unknown).length,
+                   names: names.map((s) => ({ ...asRow(bySymbol.get(s) ?? []),
+                                              ...(key === "gold" && since[s] ? { gold_since: since[s] } : {}) })),
+                   note: "In the preset's own order. passes lists the long-term presets a stock passes; "
+                     + "stars counts the different ideas among them (the three cheap-on-sales presets are one).",
+                   page }, "Ask for fewer names, or one stock.");
+    }
+    return say({
+      ...standing(),
+      presets: Object.entries(presets).map(([key, about]) => ({ key, about, found: counts[key] ?? arr(members[key] as unknown).length })),
+      gold: full ? arr(members.gold as unknown).slice(0, SCREENER_ROWS).map((s) => {
+        const r = obj(asRow(bySymbol.get(String(s)) ?? []) as unknown);
+        return { symbol: s, stars: r.stars, passes: r.passes, gold_since: since[String(s)] };
+      }) : locked,
+      page,
+    });
+  },
+};
+
 const getTrackRecordTool: Tool = {
   name: "get_track_record",
   title: "How the screens and events have done",
@@ -1648,4 +1727,4 @@ export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, ge
                               getFilingsTool, getBuybacksTool, getLevelsTool, getSeriesTool,
                               getHedgeFundsTool, getCongressTool, getInsidersTool, getOptionsActivityTool,
                               getCalendarTool, getMacroTool, getGroupsTool, getEtfsTool, getTrackRecordTool,
-                              getMarketNewsTool, getMyWatchlistTool];
+                              getMarketNewsTool, getMyWatchlistTool, getScreenerTool];

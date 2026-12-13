@@ -1360,6 +1360,8 @@ a.ix-card:hover { border-color: var(--text-primary); }
 }
 .scr-dials input[type="search"] { width: 200px; }
 .scr-check { cursor: pointer; }
+.scr-gold { color: var(--gold); font-weight: 700; }
+.scr-gold-note { color: var(--warn); max-width: 34ch; white-space: normal; line-height: 1.35; margin-top: 2px; }
 .scr-table td { white-space: nowrap; }
 .scr-table td.text .sx-role { max-width: 26ch; overflow: hidden; text-overflow: ellipsis; }
 .scr-flags { display: flex; gap: 4px; flex-wrap: wrap; }
