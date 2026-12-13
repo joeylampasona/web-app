@@ -1865,3 +1865,12 @@ whole files and show them whole.
   its record against estimates, analysts' split, insiders and funds; a
   subscriber opens it for the targets, each past reaction and the latest
   rating changes, and can ask about the report.
+- **Screener: "Under 2x sales".** A long-term preset beside Value, Growth,
+  Quality and Dividend: market value at most twice the last four quarters'
+  revenue, $2B and up, cheapest first. A company with no revenue on file
+  is left out, not read as zero. The screener gains a Max P/S filter and a
+  P/S column for any screen on the business. Like the other long-term
+  presets it is the subscriber's: the public file counts what it finds and
+  shows none. On the Dec 11 data it finds about 550 companies; the
+  cheapest on sales are distributors and brokers, whose revenue is large
+  against thin margins, so it reads best beside the margin column.

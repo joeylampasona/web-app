@@ -34,19 +34,21 @@ interface Filters {
   /** The business: a ceiling on P/E (and earnings must be positive), floors
    *  on the rest, and whether free cash flow covers the dividend. */
   pe: number; fcfy: number; growth: number; opm: number; div: number; covered: boolean; profit: boolean;
+  /** A ceiling on price to sales (market value over the last four quarters' revenue). */
+  ps: number;
   rvol: boolean; near: boolean; setup: string; sp500: boolean; rs: number;
   earn: number; early: boolean; sigs: boolean;
 }
 const NONE: Filters = {
   q: "", price: 0, avgvol: 0, vol: 0, dvol: 0, mcap: 0, trend: "", ema: "", rvol: false, near: false,
   setup: "", sp500: false, rs: 0, earn: 0, early: false, sigs: false,
-  pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false,
+  pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false, ps: 0,
 };
 type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn"
-  | "pe" | "growth" | "opm" | "fcfy" | "div";
+  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div";
 
 /** Market Desk's four presets, with the same thresholds, and Early leaders. */
-const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean }[] = [
+const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean; asc?: boolean }[] = [
   { key: "fvup", label: "Finviz upside", sort: "rvol",
     set: { trend: "up2050", rvol: true, avgvol: 500_000, vol: 500_000, price: 3, mcap: 300e6 } },
   { key: "down", label: "Finviz downside", sort: "rvol",
@@ -63,6 +65,8 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
   { key: "quality", label: "Quality", sort: "opm", long: true,
     set: { opm: 20, fcfy: 3, growth: 5, trend: "up200", mcap: 10e9 } },
   { key: "div", label: "Dividend", sort: "div", long: true, set: { div: 3, pe: 1e9, covered: true, mcap: 2e9 } },
+  // Cheapest on sales first.
+  { key: "sales", label: "Under 2x sales", sort: "ps", long: true, asc: true, set: { ps: 2, mcap: 2e9 } },
 ];
 
 const PAGE = 100;
@@ -126,6 +130,7 @@ export function Screener() {
       // A stock that has not filed the figure is left out of a screen on it,
       // not read as zero.
       if (f.pe) { const v = n(r, "pe"); if (v == null || v > f.pe) return false; }
+      if (f.ps) { const v = n(r, "ps"); if (v == null || v > f.ps) return false; }
       if (f.fcfy) { const v = n(r, "fcfy"); if (v == null || v < f.fcfy) return false; }
       if (f.growth) { const v = n(r, "growth"); if (v == null || v < f.growth) return false; }
       if (f.opm) { const v = n(r, "opm"); if (v == null || v < f.opm) return false; }
@@ -158,12 +163,12 @@ export function Screener() {
   // The business columns join the table when a filter on the business is on,
   // so the tape presets keep the table they always had.
   const longTerm = C.pe !== undefined
-    && Boolean(f.pe || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
-               || ["pe", "growth", "opm", "fcfy", "div"].includes(sort));
+    && Boolean(f.pe || f.ps || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
+               || ["pe", "ps", "growth", "opm", "fcfy", "div"].includes(sort));
   const apply = (key: string) => {
     if (preset === key) { setPreset(""); setF(NONE); setSort("dvol"); setDesc(true); return; }
     const p = PRESETS.find((x) => x.key === key)!;
-    setPreset(key); setF({ ...NONE, ...p.set }); setSort(p.sort); setDesc(true); setShown(PAGE);
+    setPreset(key); setF({ ...NONE, ...p.set }); setSort(p.sort); setDesc(!p.asc); setShown(PAGE);
   };
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => { setF((o) => ({ ...o, [k]: v })); setPreset(""); setShown(PAGE); };
   const head = (k: SortKey, label: string, cls = "") => (
@@ -240,6 +245,9 @@ export function Screener() {
             <label>Max P/E <select value={f.pe} onChange={(e) => set("pe", Number(e.target.value))}>
               {[0, 10, 15, 25, 40].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
             </select></label>
+            <label>Max P/S <select value={f.ps} onChange={(e) => set("ps", Number(e.target.value))}>
+              {[0, 1, 2, 3, 5].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
+            </select></label>
             <label>Sales growth <select value={f.growth} onChange={(e) => set("growth", Number(e.target.value))}>
               {[0, 5, 15, 25, 50].map((v) => <option key={v} value={v}>{v ? `≥ ${v}%` : "any"}</option>)}
             </select></label>
@@ -290,6 +298,7 @@ export function Screener() {
               {head("rs", "RS")}
               {head("mcap", "Cap", "sx-hide-sm")}
               {longTerm && head("pe", "P/E")}
+              {longTerm && head("ps", "P/S")}
               {longTerm && head("growth", "Sales")}
               {longTerm && head("opm", "Margin", "sx-hide-sm")}
               {longTerm && head("fcfy", "FCF yld", "sx-hide-sm")}
@@ -325,6 +334,7 @@ export function Screener() {
                   </td>
                   <td className="mono sx-hide-sm">{money(n(r, "mcap"))}</td>
                   {longTerm && <td className="mono">{n(r, "pe") != null ? `${n(r, "pe")}×` : "—"}</td>}
+                  {longTerm && <td className="mono">{n(r, "ps") != null ? `${n(r, "ps")}×` : "—"}</td>}
                   {longTerm && <td className="mono">{pct(n(r, "growth"))}</td>}
                   {longTerm && <td className="mono sx-hide-sm">{n(r, "opm") != null ? `${n(r, "opm")}%` : "—"}</td>}
                   {longTerm && <td className="mono sx-hide-sm">{n(r, "fcfy") != null ? `${n(r, "fcfy")}%` : "—"}</td>}
