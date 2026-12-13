@@ -36,13 +36,15 @@ interface Filters {
   pe: number; fcfy: number; growth: number; opm: number; div: number; covered: boolean; profit: boolean;
   /** A ceiling on price to sales (market value over the last four quarters' revenue). */
   ps: number;
+  /** At least this far, in percent, below the 52-week high. */
+  off: number;
   rvol: boolean; near: boolean; setup: string; sp500: boolean; rs: number;
   earn: number; early: boolean; sigs: boolean;
 }
 const NONE: Filters = {
   q: "", price: 0, avgvol: 0, vol: 0, dvol: 0, mcap: 0, trend: "", ema: "", rvol: false, near: false,
   setup: "", sp500: false, rs: 0, earn: 0, early: false, sigs: false,
-  pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false, ps: 0,
+  pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false, ps: 0, off: 0,
 };
 type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn"
   | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div";
@@ -66,7 +68,11 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
     set: { opm: 20, fcfy: 3, growth: 5, trend: "up200", mcap: 10e9 } },
   { key: "div", label: "Dividend", sort: "div", long: true, set: { div: 3, pe: 1e9, covered: true, mcap: 2e9 } },
   // Cheapest on sales first.
-  { key: "sales", label: "Under 2x sales", sort: "ps", long: true, asc: true, set: { ps: 2, mcap: 2e9 } },
+  { key: "sales", label: "Under 2.5x sales", sort: "ps", long: true, asc: true, set: { ps: 2.5, mcap: 2e9 } },
+  // Intel in 2024: a large company cheap on its sales and far below its high.
+  // Largest first.
+  { key: "fallen", label: "Fallen and cheap on sales", sort: "mcap", long: true,
+    set: { ps: 2.5, off: 40, mcap: 2e9 } },
 ];
 
 const PAGE = 100;
@@ -131,6 +137,7 @@ export function Screener() {
       // not read as zero.
       if (f.pe) { const v = n(r, "pe"); if (v == null || v > f.pe) return false; }
       if (f.ps) { const v = n(r, "ps"); if (v == null || v > f.ps) return false; }
+      if (f.off) { const v = n(r, "hi52"); if (v == null || v > -f.off) return false; }
       if (f.fcfy) { const v = n(r, "fcfy"); if (v == null || v < f.fcfy) return false; }
       if (f.growth) { const v = n(r, "growth"); if (v == null || v < f.growth) return false; }
       if (f.opm) { const v = n(r, "opm"); if (v == null || v < f.opm) return false; }
@@ -163,7 +170,7 @@ export function Screener() {
   // The business columns join the table when a filter on the business is on,
   // so the tape presets keep the table they always had.
   const longTerm = C.pe !== undefined
-    && Boolean(f.pe || f.ps || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
+    && Boolean(f.pe || f.ps || f.off || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
                || ["pe", "ps", "growth", "opm", "fcfy", "div"].includes(sort));
   const apply = (key: string) => {
     if (preset === key) { setPreset(""); setF(NONE); setSort("dvol"); setDesc(true); return; }
@@ -246,7 +253,10 @@ export function Screener() {
               {[0, 10, 15, 25, 40].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
             </select></label>
             <label>Max P/S <select value={f.ps} onChange={(e) => set("ps", Number(e.target.value))}>
-              {[0, 1, 2, 3, 5].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
+              {[0, 1, 2, 2.5, 3, 5].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
+            </select></label>
+            <label>Off its high <select value={f.off} onChange={(e) => set("off", Number(e.target.value))}>
+              {[0, 20, 40, 60].map((v) => <option key={v} value={v}>{v ? `${v}%+ below` : "any"}</option>)}
             </select></label>
             <label>Sales growth <select value={f.growth} onChange={(e) => set("growth", Number(e.target.value))}>
               {[0, 5, 15, 25, 50].map((v) => <option key={v} value={v}>{v ? `≥ ${v}%` : "any"}</option>)}

@@ -597,7 +597,9 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
                     and (int(n(r, "ma")) & 4) == 4 and n(r, "mcap") >= 10e9, "opm"),
         "div": (lambda r: has(r, "div", "pe", "fcfy") and r[c["div"]] >= 3
                 and r[c["fcfy"]] >= r[c["div"]] and n(r, "mcap") >= 2e9, "div"),
-        "sales": (lambda r: has(r, "ps") and r[c["ps"]] <= 2 and n(r, "mcap") >= 2e9, "ps"),
+        "sales": (lambda r: has(r, "ps") and r[c["ps"]] <= 2.5 and n(r, "mcap") >= 2e9, "ps"),
+        "fallen": (lambda r: has(r, "ps", "hi52") and r[c["ps"]] <= 2.5 and r[c["hi52"]] <= -40
+                   and n(r, "mcap") >= 2e9, "mcap"),
     }
 
 
@@ -624,7 +626,7 @@ def split_screener(payload: dict) -> tuple[dict, dict]:
     return public, payload
 
 
-LONG_TERM_PRESETS = ("value", "growth", "quality", "div", "sales")
+LONG_TERM_PRESETS = ("value", "growth", "quality", "div", "sales", "fallen")
 SCREENER_DOC = "screener/all.json"
 EARLY_DOC = "market/early-leaders.json"
 FUND_SCREENS_DOC = "market/etf-screens.json"

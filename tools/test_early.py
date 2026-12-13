@@ -113,8 +113,8 @@ check("under 30 bars there is no row", screener.row("X", bars(up[:20]), name="X"
 base = [50.0] * 40 + [52.0] * 3 + [51.0] * 5
 check("a pullback to just above the old high is a retest",
       screener.setup_flag(base, ma=1, ema=1), "retest")
-check("the desk's four presets, Early leaders, and the five long-term ones", sorted(screener.PRESETS),
-      ["div", "down", "early", "fvup", "growth", "lead", "quality", "sales", "up", "value"])
+check("the desk's four presets, Early leaders, and the six long-term ones", sorted(screener.PRESETS),
+      ["div", "down", "early", "fallen", "fvup", "growth", "lead", "quality", "sales", "up", "value"])
 
 print()
 if FAILED:

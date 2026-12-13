@@ -1874,3 +1874,13 @@ whole files and show them whole.
   shows none. On the Dec 11 data it finds about 550 companies; the
   cheapest on sales are distributors and brokers, whose revenue is large
   against thin margins, so it reads best beside the margin column.
+- **"Under 2.5x sales", and "Fallen and cheap on sales".** The owner's
+  example was Intel in 2024: about 1.5 to 2 times sales near $20, before it
+  ran several times over. The sales preset moves to 2.5 times. On its own
+  it finds about 660 companies, most of them distributors that are always
+  cheap on sales; what set Intel apart was being cheap and far below its
+  high. A second preset adds 40% or more below the 52-week high, largest
+  first: 87 names on the Dec 11 data (Dell, HPE, Nike, Flex, Jabil,
+  SanDisk, Lululemon, FIS among them). The screener gains an "Off its high"
+  filter (20, 40 or 60% below) and 2.5x on Max P/S. A description of
+  where a company sits, not a forecast that it turns.

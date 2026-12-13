@@ -41,12 +41,13 @@ PRESETS = {
     "growth": "Growth: sales up 25% or more on the year, operating at a profit, RS ≥ 70, cap ≥ $1B",
     "quality": "Quality: operating margin ≥ 20%, free cash flow yield ≥ 3%, sales growing, above the 200-day, cap ≥ $10B",
     "div": "Dividend: yield ≥ 3%, profitable, and the payout covered by free cash flow, cap ≥ $2B",
-    "sales": "Under 2x sales: market value at most twice the last four quarters' revenue, cap ≥ $2B, cheapest first",
+    "sales": "Under 2.5x sales: market value at most 2.5 times the last four quarters' revenue, cap ≥ $2B, cheapest first",
+    "fallen": "Fallen and cheap on sales: under 2.5x sales, 40% or more below the 52-week high, cap ≥ $2B, largest first",
 }
 
 # The presets that read the business rather than the tape. They are the
 # subscriber's whole: the public file counts what each finds and samples none.
-LONG_TERM = ("value", "growth", "quality", "div", "sales")
+LONG_TERM = ("value", "growth", "quality", "div", "sales", "fallen")
 
 
 def business(fund: dict | None, cap: float | None, dividend: dict | None,
