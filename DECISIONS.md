@@ -1914,3 +1914,19 @@ whole files and show them whole.
   what a later trophy for picks that went on to win will be measured from,
   and it cannot be built backwards. Ask reads the presets and the stars
   through get_screener.
+- **The home-screen app keeps your place for 30 minutes.** It used to go to
+  Today on every return (2026-12-09), which lost a reader's page, tab and
+  spot each time they answered a text. Now a return within 30 minutes,
+  whether the phone kept the app or closed it, comes back to the same
+  address (tabs ride in it) and scroll; a longer absence, or a start with
+  nothing recent kept, opens on Today as before, and a reader part-way
+  through signing in or paying stays put. Both rules live in
+  web/components/ResumePlace.tsx; Shell's old start-on-Today hook is gone,
+  so the two cannot undo each other. The screener also keeps its preset,
+  dials and sort for the same 30 minutes. A browser tab is left alone.
+- **Ask screens the screener.** get_screener takes the presets plus its own
+  filters (P/S, P/E, growth, margin, FCF yield, RS and its change, distance
+  from the high, market value, trend, industry, S&P 500, insider buys,
+  buybacks, funds adding, days to cover, gold only) and a sort, over the
+  whole universe, so "best stocks under 2.5x sales" is the preset ranked by
+  RS. Tool arguments may now be decimals ("number"), checked like the rest.

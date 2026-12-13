@@ -18,7 +18,7 @@
 export interface InputSchema {
   type: "object";
   properties: Record<string, {
-    type: "string" | "integer" | "boolean";
+    type: "string" | "integer" | "number" | "boolean";
     description: string;
     enum?: string[];
     pattern?: string;
@@ -89,6 +89,10 @@ export function problems(schema: InputSchema, args: Record<string, unknown>): st
       }
     } else if (rule.type === "integer") {
       if (typeof value !== "number" || !Number.isInteger(value)) return `"${key}" must be a whole number.`;
+      if (rule.minimum !== undefined && value < rule.minimum) return `"${key}" must be at least ${rule.minimum}.`;
+      if (rule.maximum !== undefined && value > rule.maximum) return `"${key}" must be at most ${rule.maximum}.`;
+    } else if (rule.type === "number") {
+      if (typeof value !== "number" || !Number.isFinite(value)) return `"${key}" must be a number.`;
       if (rule.minimum !== undefined && value < rule.minimum) return `"${key}" must be at least ${rule.minimum}.`;
       if (rule.maximum !== undefined && value > rule.maximum) return `"${key}" must be at most ${rule.maximum}.`;
     } else if (rule.type === "boolean") {

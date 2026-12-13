@@ -1530,24 +1530,59 @@ const SCREENER_FIELDS = ["symbol", "name", "industry", "close", "r21", "hi52", "
                          "growth", "opm", "fcfy", "div", "earn", "insb", "bb", "shr", "fnd", "dtc", "stars", "passes"];
 const SCREENER_ROWS = 25;
 
+/** get_screener's own narrowing: argument -> (column, floor or ceiling). */
+const SCREENER_NUMBERS: Record<string, [string, "min" | "max", number?]> = {
+  max_ps: ["ps", "max"], max_pe: ["pe", "max"], min_fcf_yield: ["fcfy", "min"], min_sales_growth: ["growth", "min"],
+  min_op_margin: ["opm", "min"], min_dividend: ["div", "min"], min_rs: ["rs", "min"], min_rs_change_3m: ["rs3", "min"],
+  min_market_cap_billions: ["mcap", "min", 1e9], min_insider_buys: ["insb", "min"], min_buyback_pct: ["bb", "min"],
+  min_funds_adding: ["fnd", "min"], min_days_to_cover: ["dtc", "min"], min_return_3m: ["r63", "min"],
+};
+const SCREENER_SORTS = ["rs", "rs3", "r21", "r63", "growth", "opm", "fcfy", "div", "ps", "pe", "mcap", "hi52",
+                        "insb", "bb", "fnd", "dtc", "stars"];
+
 const getScreenerTool: Tool = {
   name: "get_screener",
-  title: "The screener's presets and gold stars",
+  title: "The screener: its presets, gold stars, and any screen you describe",
   description:
-    "The stock screener's presets (Value, Growth, Quality, Dividend, Under 2.5x sales, The next "
-    + "Intel, Turning from the bottom, Growth at a reasonable price, Rule of 40, Cash machines, "
-    + "Earnings run-up, Insiders buying the dip, Buying back while beaten down, Hedge funds piling "
-    + "in, Squeeze setup, the Finviz and leader presets) and the gold stars: stocks passing "
-    + "long-term presets built on three or more different ideas. With no arguments, every preset "
-    + "with how many stocks it finds tonight and the gold stars. Give a preset key for its names, "
-    + "or a symbol for which presets that stock passes.",
+    "The stock screener over the whole universe (about 3,000 US stocks) and its presets: value, growth, "
+    + "quality, div (dividend), sales (under 2.5x sales), fallen (The next Intel: under 2.5x sales and 40%+ "
+    + "below the high), turning (turning from the bottom), garp (growth at a reasonable price), rule40, cash "
+    + "(cash machines), runup (earnings run-up), insiders (insiders buying the dip), buyback (buying back while "
+    + "beaten down), funds (hedge funds piling in), squeeze (squeeze setup), fvup, down, up, lead, early; and "
+    + "gold (gold stars: passing presets built on three or more different ideas). With no arguments: every "
+    + "preset, how many it finds tonight, and the gold stars. Give a preset for its names; add any of the "
+    + "filters to narrow it, or use the filters alone for a screen of your own; sort_by to rank. For \"best\" "
+    + "or \"strongest\", rank by rs (relative strength) unless the question says otherwise, and say what you "
+    + "ranked by. Give a symbol to see which presets one stock passes.",
   inputSchema: {
     type: "object",
     properties: {
-      preset: { type: "string", maxLength: 20,
-                description: "A preset key: gold, value, growth, quality, div, sales, fallen (The next Intel), "
-                  + "turning, garp, rule40, cash, runup, insiders, buyback, funds, squeeze, fvup, down, up, lead, early." },
+      preset: { type: "string", maxLength: 20, description: "A preset key from the list above." },
       symbol: { type: "string", pattern: SYMBOL, maxLength: 8, description: "One stock, to see which presets it passes." },
+      max_ps: { type: "number", description: "Price to sales at most this, e.g. 2.5." },
+      max_pe: { type: "number", description: "P/E at most this (on positive earnings)." },
+      min_fcf_yield: { type: "number", description: "Free cash flow yield, percent." },
+      min_sales_growth: { type: "number", description: "Sales growth on the year, percent." },
+      min_op_margin: { type: "number", description: "Operating margin, percent." },
+      min_dividend: { type: "number", description: "Dividend yield, percent." },
+      min_rs: { type: "number", description: "RS rating 1-99." },
+      min_rs_change_3m: { type: "number", description: "RS rating points gained in three months." },
+      min_return_3m: { type: "number", description: "Three-month return, percent." },
+      min_market_cap_billions: { type: "number", description: "Market value in $ billions." },
+      min_below_high: { type: "number", description: "At least this many percent below the 52-week high, e.g. 40." },
+      max_below_high: { type: "number", description: "At most this many percent below the 52-week high, e.g. 5 for near highs." },
+      above_50d: { type: "boolean", description: "Above its 50-day average." },
+      above_200d: { type: "boolean", description: "Above its 200-day average." },
+      sp500: { type: "boolean", description: "In the S&P 500." },
+      min_insider_buys: { type: "number", description: "Insiders' open-market buys over six months, dollars." },
+      min_buyback_pct: { type: "number", description: "A year's buybacks as percent of market value." },
+      min_funds_adding: { type: "number", description: "Tracked hedge funds that opened or added last quarter." },
+      min_days_to_cover: { type: "number", description: "Short interest in days to cover." },
+      gold_only: { type: "boolean", description: "Only gold-star stocks." },
+      industry: { type: "string", maxLength: 40, description: "Part of an industry name, e.g. semiconductor." },
+      sort_by: { type: "string", enum: SCREENER_SORTS, description: "Rank by this column; highest first unless ascending." },
+      ascending: { type: "boolean", description: "Lowest first, e.g. cheapest on sales." },
+      limit: { type: "integer", minimum: 1, maximum: 25, description: "How many names, at most 25." },
     },
     additionalProperties: false,
   },
@@ -1557,16 +1592,20 @@ const getScreenerTool: Tool = {
     const paid = file.gated ? obj(await context.gated("screener/all.json")) : file;
     const full = Array.isArray(paid.rows);
     const cols = arr(full ? paid.cols : file.cols) as unknown as string[];
+    const at = (name: string) => cols.indexOf(name);
     const asRow = (r: unknown[]) => pick(Object.fromEntries(cols.map((c, i) => [c, r[i]])) as Loose, SCREENER_FIELDS, 1);
-    const bySymbol = new Map<string, unknown[]>(
-      full ? (paid.rows as unknown[][]).map((r) => [String(r[cols.indexOf("symbol")]), r]) : []);
+    const rows = (full ? paid.rows : []) as unknown[][];
+    const bySymbol = new Map<string, unknown[]>(rows.map((r) => [String(r[at("symbol")]), r]));
     const presets = obj(file.presets) as Record<string, unknown>;
     const counts = obj(file.counts) as Record<string, unknown>;
     const members = obj(paid.members) as Record<string, unknown>;
     const since = obj(paid.gold_since) as Record<string, unknown>;
-    const locked = { locked: true, note: "Which stocks pass the long-term presets, and the gold stars, are for "
-      + "subscribers. Say how many each finds and point to the screener." };
+    const goldMin = Number(paid.gold_min ?? file.gold_min ?? 3);
+    const locked = { locked: true, note: "The whole screener, which stocks pass the long-term presets and the gold "
+      + "stars are for subscribers. Say how many each preset finds and point to the screener." };
     const page = "/stocks/screener";
+    const narrowing = Object.keys(args).filter((k) => !["preset", "symbol", "sort_by", "ascending", "limit"].includes(k));
+
     if (typeof args.symbol === "string") {
       const symbol = args.symbol.toUpperCase();
       if (!full) return say({ ...standing(), symbol, ...locked, page });
@@ -1576,32 +1615,88 @@ const getScreenerTool: Tool = {
       return say({ ...standing(), ...asRow(row), presets_passed: passes.map((k) => ({ key: k, about: presets[k] })),
                    gold_since: since[symbol], page });
     }
-    if (typeof args.preset === "string" && args.preset) {
-      const key = args.preset;
-      if (!(key in presets)) return failed(`No preset "${key}". The presets are: ${Object.keys(presets).join(", ")}.`);
-      const found = counts[key] ?? arr(members[key] as unknown).length;
-      if (!full) {
-        const sample = arr(obj(file.samples)[key] as unknown) as unknown as unknown[][];
-        return say({ ...standing(), preset: key, about: presets[key], found,
-                     ...(sample.length ? { first: sample.map(asRow), note: "The first few; subscribers see every name." } : locked), page });
-      }
-      const names = arr(members[key] as unknown).slice(0, SCREENER_ROWS) as unknown as string[];
-      return say({ ...standing(), preset: key, about: presets[key], found: arr(members[key] as unknown).length,
-                   names: names.map((s) => ({ ...asRow(bySymbol.get(s) ?? []),
-                                              ...(key === "gold" && since[s] ? { gold_since: since[s] } : {}) })),
-                   note: "In the preset's own order. passes lists the long-term presets a stock passes; "
-                     + "stars counts the different ideas among them (the three cheap-on-sales presets are one).",
-                   page }, "Ask for fewer names, or one stock.");
+    const key = typeof args.preset === "string" ? args.preset : "";
+    if (key && !(key in presets)) return failed(`No preset "${key}". The presets are: ${Object.keys(presets).join(", ")}.`);
+
+    if (!key && !narrowing.length) {
+      return say({
+        ...standing(),
+        presets: Object.entries(presets).map(([k, about]) => ({ key: k, about, found: counts[k] ?? arr(members[k] as unknown).length })),
+        gold: full ? arr(members.gold as unknown).slice(0, SCREENER_ROWS).map((s) => {
+          const r = obj(asRow(bySymbol.get(String(s)) ?? []) as unknown);
+          return { symbol: s, stars: r.stars, passes: r.passes, gold_since: since[String(s)] };
+        }) : locked,
+        page,
+      });
     }
+
+    if (!full) {
+      const sample = key ? arr(obj(file.samples)[key] as unknown) as unknown as unknown[][] : [];
+      return say({ ...standing(), preset: key || undefined, about: key ? presets[key] : undefined,
+                   found: key ? counts[key] : undefined,
+                   ...(sample.length && !narrowing.length ? { first: sample.map(asRow), note: "The first few; subscribers see every name." } : locked),
+                   page });
+    }
+
+    // The preset's names in its own order, or the whole universe; then the
+    // reader's own narrowing, then their ranking.
+    let kept: unknown[][];
+    if (key && key === "gold" && !members.gold) kept = rows.filter((r) => Number(r[at("stars")] ?? 0) >= goldMin);
+    else if (key) {
+      if (!Array.isArray(members[key])) {
+        return failed(`The "${key}" list arrives with the next nightly run. Describe the screen with the filters instead `
+          + `(for example max_ps and min_market_cap_billions for under 2.5x sales).`);
+      }
+      kept = arr(members[key] as unknown).map((s) => bySymbol.get(String(s))).filter((r): r is unknown[] => Boolean(r));
+    } else kept = rows;
+    const num = (r: unknown[], c: string) => { const v = r[at(c)]; return typeof v === "number" ? v : null; };
+    for (const [arg, [col, side, scale]] of Object.entries(SCREENER_NUMBERS)) {
+      const want = args[arg];
+      if (typeof want !== "number" || at(col) < 0) continue;
+      const bound = want * (scale ?? 1);
+      kept = kept.filter((r) => { const v = num(r, col); return v != null && (side === "min" ? v >= bound : v <= bound); });
+    }
+    if (typeof args.min_below_high === "number") kept = kept.filter((r) => { const v = num(r, "hi52"); return v != null && v <= -Number(args.min_below_high); });
+    if (typeof args.max_below_high === "number") kept = kept.filter((r) => { const v = num(r, "hi52"); return v != null && v >= -Number(args.max_below_high); });
+    if (args.above_50d === true) kept = kept.filter((r) => ((num(r, "ma") ?? 0) & 2) === 2);
+    if (args.above_200d === true) kept = kept.filter((r) => ((num(r, "ma") ?? 0) & 4) === 4);
+    if (args.sp500 === true) kept = kept.filter((r) => Boolean(num(r, "sp500")));
+    if (args.gold_only === true) kept = kept.filter((r) => (num(r, "stars") ?? 0) >= goldMin);
+    if (typeof args.industry === "string" && args.industry.trim()) {
+      const want = args.industry.trim().toLowerCase();
+      kept = kept.filter((r) => String(r[at("industry")] ?? "").toLowerCase().includes(want));
+    }
+    const sortBy = typeof args.sort_by === "string" && at(args.sort_by) >= 0 ? args.sort_by : null;
+    if (sortBy) {
+      const up = args.ascending === true;
+      kept = [...kept].sort((a, b) => {
+        const x = num(a, sortBy), y = num(b, sortBy);
+        if (x == null) return y == null ? 0 : 1;
+        if (y == null) return -1;
+        return up ? x - y : y - x;
+      });
+    } else if (!key) {
+      kept = [...kept].sort((a, b) => (num(b, "mcap") ?? 0) - (num(a, "mcap") ?? 0));
+    }
+    const limit = typeof args.limit === "number" ? Math.min(Math.max(1, args.limit), SCREENER_ROWS) : SCREENER_ROWS;
     return say({
       ...standing(),
-      presets: Object.entries(presets).map(([key, about]) => ({ key, about, found: counts[key] ?? arr(members[key] as unknown).length })),
-      gold: full ? arr(members.gold as unknown).slice(0, SCREENER_ROWS).map((s) => {
-        const r = obj(asRow(bySymbol.get(String(s)) ?? []) as unknown);
-        return { symbol: s, stars: r.stars, passes: r.passes, gold_since: since[String(s)] };
-      }) : locked,
+      preset: key || undefined, about: key ? presets[key] : undefined,
+      narrowed_by: narrowing.length ? Object.fromEntries(narrowing.map((k) => [k, args[k]])) : undefined,
+      ranked_by: sortBy ? `${sortBy}${args.ascending === true ? ", lowest first" : ", highest first"}` : key ? "the preset's own order" : "market value",
+      found: kept.length,
+      names: kept.slice(0, limit).map((r) => {
+        const s = String(r[at("symbol")]);
+        return { ...asRow(r), ...(since[s] ? { gold_since: since[s] } : {}) };
+      }),
+      note: "Figures: close in dollars; r21 one-month return and hi52 distance from the 52-week high in percent; "
+        + "ps price to sales; pe; growth sales growth and opm operating margin and fcfy free cash flow yield in "
+        + "percent; rs the 1-99 RS rating and rs3 its three-month change; mcap in dollars; earn days to the next "
+        + "report; insb insiders' buys in dollars, bb buybacks as percent of value, shr share count change, fnd "
+        + "funds adding, dtc days to cover; passes the long-term presets it passes and stars how many different "
+        + "ideas among them (gold at three).",
       page,
-    });
+    }, "Ask for fewer names, or narrow the screen.");
   },
 };
 

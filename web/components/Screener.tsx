@@ -3,7 +3,8 @@
 import { Locked } from "./Locked";
 import { useGated } from "@/lib/useGated";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { RESUME_WITHIN_MS } from "./ResumePlace";
 import { heat, pct } from "@/lib/sectorShared";
 
 /**
@@ -124,6 +125,10 @@ function money(v: number | null): string {
   return `${(v / 1e3).toFixed(0)}K`;
 }
 
+/** The reader's last preset, dials and sort, so coming back finds them as left. */
+const KEPT = "tape:screener";
+interface Kept { preset: string; f: Filters; sort: SortKey; desc: boolean; at: number }
+
 export function Screener() {
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -132,6 +137,21 @@ export function Screener() {
   const [sort, setSort] = useState<SortKey>("dvol");
   const [desc, setDesc] = useState(true);
   const [shown, setShown] = useState(PAGE);
+  // Back as the reader left it, within the same sitting (the place-keeper's window).
+  const restored = useRef(false);
+  useEffect(() => {
+    try {
+      const kept = JSON.parse(window.localStorage.getItem(KEPT) ?? "null") as Kept | null;
+      if (kept && Date.now() - kept.at <= RESUME_WITHIN_MS && kept.f) {
+        setPreset(kept.preset ?? ""); setF({ ...NONE, ...kept.f }); setSort(kept.sort ?? "dvol"); setDesc(kept.desc ?? true);
+      }
+    } catch { /* nothing kept */ }
+    restored.current = true;
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    try { window.localStorage.setItem(KEPT, JSON.stringify({ preset, f, sort, desc, at: Date.now() })); } catch { /* not kept */ }
+  }, [preset, f, sort, desc]);
 
   useEffect(() => {
     fetch("/api/screener").then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))))

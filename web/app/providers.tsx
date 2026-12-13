@@ -2,6 +2,7 @@
 
 import { AuthProvider } from "@/lib/auth";
 import { AskOnContext } from "@/components/AskAbout";
+import { ResumePlace } from "@/components/ResumePlace";
 import { Shell } from "@/components/Shell";
 import { StockDrawerProvider } from "@/components/StockDrawer";
 import { BarsProvider } from "@/lib/useBars";
@@ -15,6 +16,7 @@ export function Providers({ children, tape, ask }: {
   return (
     <AskOnContext.Provider value={ask}>
     <AuthProvider>
+      <ResumePlace />
       <WatchlistProvider>
         <BarsProvider>
           <QuotesProvider>
