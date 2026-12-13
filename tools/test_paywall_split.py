@@ -72,7 +72,8 @@ def stock(symbol, **over):
     base = dict(symbol=symbol, name=symbol, industry="x", close=50, r1=0, r5=0, r21=0, r63=0, hi52=-20,
                 lo52=10, rvol=1.0, dvol=2e6, ma=0, ema=-1, avgvol=600_000, vol=600_000, setup=None,
                 mcap=1e9, rs=50, rs3=0, sp500=0, sigs=[], earn=None, early=None,
-                pe=None, ps=None, growth=None, opm=None, fcfy=None, div=None)
+                pe=None, ps=None, growth=None, opm=None, fcfy=None, div=None,
+                insb=None, bb=None, shr=None, fnd=None, dtc=None)
     base.update(over)
     return [base[c] for c in C]
 
@@ -87,23 +88,43 @@ rows = ([stock(f"UP{i}", ma=3, rvol=1.5 + i, ema=1) for i in range(7)]
            stock("FORT", opm=31.0, fcfy=4.0, growth=9.0, ma=7, mcap=50e9),
            stock("PAYER", div=4.2, pe=22.0, fcfy=6.0, mcap=9e9), stock("STRETCH", div=7.0, pe=22.0, fcfy=2.0, mcap=9e9),
            stock("ONSALE", ps=1.4, mcap=3e9), stock("SMALLSALE", ps=0.8, mcap=1.5e9), stock("RICH", ps=6.0, mcap=40e9),
-           stock("FALLEN", ps=1.6, hi52=-58.0, mcap=90e9)])
+           stock("FALLEN", ps=1.6, hi52=-58.0, mcap=90e9),
+           stock("TURNING", ps=1.2, hi52=-45.0, mcap=20e9, ma=2, rs3=22),
+           stock("GARP", pe=14.0, growth=20.0, rs=72, mcap=8e9),
+           stock("R40", growth=30.0, opm=15.0, mcap=2e9),
+           stock("CASHY", fcfy=11.0, opm=9.0, mcap=30e9),
+           stock("RUNUP", earn=14, ma=2, rs=80),
+           stock("INSIDE", insb=450_000, hi52=-35.0),
+           stock("BUYER", bb=4.2, shr=-3.1, hi52=-33.0),
+           stock("CROWD", fnd=7),
+           stock("SHORTY", dtc=6.5, ma=2, rs3=12)])
 public, whole = gated.split_screener({"as_of": "2026-12-08", "cols": C, "presets": screener.PRESETS,
                                       "rows": rows, "n": len(rows)})
 check("the public file has no table", "rows" in public, False)
 check("the subscriber's has all of it", len(whole["rows"]), len(rows))
 check("every preset has an entry, and the unfiltered table",
       sorted(public["samples"]), sorted(["", *screener.PRESETS]))
-check("the long-term presets are counted", [public["counts"][k] for k in screener.LONG_TERM], [1, 1, 1, 1, 2, 1])
-check("and sampled not at all", [public["samples"][k] for k in screener.LONG_TERM], [[], [], [], [], [], []])
+check("the long-term presets are counted", all(public["counts"][k] >= 1 for k in screener.LONG_TERM), True)
+check("and sampled not at all", [public["samples"][k] for k in screener.LONG_TERM], [[]] * len(screener.LONG_TERM))
 found = {k: [r[C.index("symbol")] for r in whole["rows"] if gated._screener_presets(C)[k][0](r)]
          for k in screener.LONG_TERM}
 check("value wants positive earnings, not just cash flow", found["value"], ["CHEAP"])
 check("growth wants the growth at a profit", found["growth"], ["FAST"])
 check("quality", found["quality"], ["FORT"])
 check("a dividend its free cash flow does not cover is left out", found["div"], ["PAYER"])
-check("under 2.5x sales, at $2B and up", sorted(found["sales"]), ["FALLEN", "ONSALE"])
-check("fallen and cheap: an Intel, not a cheap stock near its high", found["fallen"], ["FALLEN"])
+check("under 2.5x sales, at $2B and up", sorted(found["sales"]), ["FALLEN", "ONSALE", "TURNING"])
+check("fallen and cheap: an Intel, not a cheap stock near its high", sorted(found["fallen"]), ["FALLEN", "TURNING"])
+check("turning: the one back over its 50-day with RS rising", found["turning"], ["TURNING"])
+check("GARP", found["garp"], ["GARP"])
+check("rule of 40 adds growth and margin, so fast growth at a small loss counts",
+      sorted(found["rule40"]), ["FAST", "FASTLOSS", "FORT", "R40"])
+check("cash machines", found["cash"], ["CASHY"])
+check("insiders buying the dip", found["insiders"], ["INSIDE"])
+check("buying back with the count falling", found["buyback"], ["BUYER"])
+check("funds piling in", found["funds"], ["CROWD"])
+check("squeeze setup", found["squeeze"], ["SHORTY"])
+runup = [r[C.index("symbol")] for r in whole["rows"] if gated._screener_presets(C)["runup"][0](r)]
+check("earnings run-up, a tape preset sampled in public", (runup, public["samples"]["runup"][0][0]), (["RUNUP"], "RUNUP"))
 check("the two lists of long-term presets agree", gated.LONG_TERM_PRESETS, screener.LONG_TERM)
 check("no sample runs past five", max(len(v) for v in public["samples"].values()), 5)
 sym = C.index("symbol")

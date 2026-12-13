@@ -1884,3 +1884,18 @@ whole files and show them whole.
   SanDisk, Lululemon, FIS among them). The screener gains an "Off its high"
   filter (20, 40 or 60% below) and 2.5x on Max P/S. A description of
   where a company sits, not a forecast that it turns.
+- **Nine more presets, and "The next Intel".** The fallen-and-cheap preset
+  is renamed "The next Intel". Added: Turning from the bottom (the next
+  Intel back above its 50-day with RS up 15+ points in three months), Growth
+  at a reasonable price, Rule of 40, Cash machines, Earnings run-up,
+  Insiders buying the dip, Buying back while beaten down, Hedge funds piling
+  in, and Squeeze setup. The last four read five new screener columns, all
+  data the nightly already holds: insiders' open-market purchases over six
+  months, a year's buybacks as a share of market value, the share count's
+  change on a year, tracked funds opening or adding last quarter, and short
+  interest in days to cover (only for the names the Market Desk reads it
+  on, so the squeeze list is short by design). A missing reading is null,
+  never zero, and a stock without it is left out of a screen on it. Every
+  preset but the run-up reads the business or who is buying and is the
+  subscriber's; the page hides the four who-is-buying presets until the
+  nightly has published their columns.

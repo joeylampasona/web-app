@@ -29,7 +29,13 @@ COLS = ["symbol", "name", "industry", "close", "r1", "r5", "r21", "r63", "hi52",
         # and to sales, sales growth, operating margin, free cash flow as a
         # share of market value, and the dividend yield. From the filings the
         # stock page already reads; null where a company has not filed them.
-        "pe", "ps", "growth", "opm", "fcfy", "div"]
+        "pe", "ps", "growth", "opm", "fcfy", "div",
+        # Who is buying (2026-12): insiders' open-market purchases over six
+        # months in dollars; the last four quarters' buyback spend as a share of
+        # market value; the share count's change on a year; how many tracked
+        # hedge funds opened or added a position last quarter; and short
+        # interest in days to cover, for the names the Market Desk reads it on.
+        "insb", "bb", "shr", "fnd", "dtc"]
 
 PRESETS = {
     "fvup": "Finviz upside: above 20d & 50d, rel vol ≥ 1.5, avg & today vol > 500K, > $3, cap ≥ $300M",
@@ -42,12 +48,22 @@ PRESETS = {
     "quality": "Quality: operating margin ≥ 20%, free cash flow yield ≥ 3%, sales growing, above the 200-day, cap ≥ $10B",
     "div": "Dividend: yield ≥ 3%, profitable, and the payout covered by free cash flow, cap ≥ $2B",
     "sales": "Under 2.5x sales: market value at most 2.5 times the last four quarters' revenue, cap ≥ $2B, cheapest first",
-    "fallen": "Fallen and cheap on sales: under 2.5x sales, 40% or more below the 52-week high, cap ≥ $2B, largest first",
+    "turning": "Turning from the bottom: the next Intel with a turn under way, back above its 50-day and RS up 15+ points in three months",
+    "garp": "Growth at a reasonable price: P/E of 20 or less, sales up 15%+, RS ≥ 60, cap ≥ $2B",
+    "rule40": "Rule of 40: sales growth plus operating margin of 40 or more, cap ≥ $1B",
+    "cash": "Cash machines: free cash flow yield ≥ 8%, profitable, cap ≥ $5B",
+    "runup": "Earnings run-up: reports in 10 to 20 days, above its 50-day, RS ≥ 70",
+    "insiders": "Insiders buying the dip: 30%+ below the 52-week high, insiders bought $100K or more on the open market in six months",
+    "buyback": "Buying back while beaten down: 30%+ below the high, a year's buybacks worth 3%+ of its value, and the share count falling",
+    "funds": "Hedge funds piling in: five or more tracked funds opened or added to a position last quarter",
+    "squeeze": "Squeeze setup: short interest of 5+ days to cover, back above its 50-day, RS up 10+ points in three months",
+    "fallen": "The next Intel: under 2.5x sales and 40% or more below the 52-week high, as Intel was in 2024 before it ran, cap ≥ $2B, largest first",
 }
 
 # The presets that read the business rather than the tape. They are the
 # subscriber's whole: the public file counts what each finds and samples none.
-LONG_TERM = ("value", "growth", "quality", "div", "sales", "fallen")
+LONG_TERM = ("value", "growth", "quality", "div", "sales", "fallen", "turning", "garp", "rule40", "cash",
+             "insiders", "buyback", "funds", "squeeze")
 
 
 def business(fund: dict | None, cap: float | None, dividend: dict | None,
@@ -63,6 +79,24 @@ def business(fund: dict | None, cap: float | None, dividend: dict | None,
         fund.get("revenue_growth"), fund.get("op_margin"),
         round(100.0 * fcf / cap, 1) if cap and fcf is not None else None,
         round(annual / close * 100, 2) if annual and close else None,
+    ]
+
+
+def buyers(symbol: str, insiders: dict | None, buybacks: dict | None, holders: dict | None,
+           short: dict | None) -> list:
+    """[insb, bb, shr, fnd, dtc] for one stock. Null where the site has no
+    reading, never zero: a company nobody has filed on is not one nobody buys."""
+    ins = (insiders or {}).get(symbol) or {}
+    block = (buybacks or {}).get(symbol) or {}
+    held = (holders or {}).get(symbol) or {}
+    si = (short or {}).get(symbol) or {}
+    shares = block.get("shares") or {}
+    return [
+        round(float(ins.get("buy_value") or 0)) if ins else None,
+        block.get("pct_cap") if block.get("spent_ttm") is not None else None,
+        shares.get("change_pct"),
+        int((held.get("new") or 0) + (held.get("added") or 0)) if held else None,
+        si.get("days_to_cover"),
     ]
 
 
@@ -113,7 +147,8 @@ def setup_flag(c: list[float], ma: int, ema: int | None, look: int = 20, within:
 
 def row(symbol: str, bars, *, name: str, industry: str, cap: float | None,
         rs: Any, rs3: int | None, sp500: bool, sigs: list[str], earn: int | None,
-        early: dict | None, fund: dict | None = None, dividend: dict | None = None) -> list | None:
+        early: dict | None, fund: dict | None = None, dividend: dict | None = None,
+        who: list | None = None) -> list | None:
     c = [b.close for b in bars if b.close and b.close > 0]
     v = [b.volume or 0 for b in bars if b.close and b.close > 0]
     if len(c) < 30:
@@ -143,12 +178,15 @@ def row(symbol: str, bars, *, name: str, industry: str, cap: float | None,
         # signs are there. Null for a name that shows none worth listing.
         [early["met"], 1 if early["core"] else 0] if early else None,
         *business(fund, cap, dividend, last),
+        *(who or [None, None, None, None, None]),
     ]
 
 
 def build(market, bundle, *, pretty_industry, sp500: set, desk: dict | None,
           calendar, early: dict | None, fundamentals: dict | None = None,
-          dividends: dict | None = None) -> dict:
+          dividends: dict | None = None, insiders: dict | None = None,
+          buybacks: dict | None = None, holders: dict | None = None,
+          short: dict | None = None) -> dict:
     as_of = market.as_of
     early_by = {r["symbol"]: r for r in (early or {}).get("leaders", []) + (early or {}).get("watch", [])}
     # The desk's latest run, whatever night it is dated: it sweeps after the
@@ -168,7 +206,8 @@ def build(market, bundle, *, pretty_industry, sp500: set, desk: dict | None,
                 cap=market.caps.get(symbol), rs=bundle.now.get(symbol),
                 rs3=bundle.change(symbol, "m3"), sp500=symbol in sp500,
                 sigs=sigs, earn=earn, early=early_by.get(symbol),
-                fund=(fundamentals or {}).get(symbol), dividend=(dividends or {}).get(symbol))
+                fund=(fundamentals or {}).get(symbol), dividend=(dividends or {}).get(symbol),
+                who=buyers(symbol, insiders, buybacks, holders, short))
         if r:
             rows.append(r)
     rows.sort(key=lambda r: -(r[COLS.index("dvol")] or 0))

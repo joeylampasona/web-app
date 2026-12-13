@@ -600,6 +600,22 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
         "sales": (lambda r: has(r, "ps") and r[c["ps"]] <= 2.5 and n(r, "mcap") >= 2e9, "ps"),
         "fallen": (lambda r: has(r, "ps", "hi52") and r[c["ps"]] <= 2.5 and r[c["hi52"]] <= -40
                    and n(r, "mcap") >= 2e9, "mcap"),
+        "turning": (lambda r: has(r, "ps", "hi52", "rs3") and r[c["ps"]] <= 2.5 and r[c["hi52"]] <= -40
+                    and n(r, "mcap") >= 2e9 and (int(n(r, "ma")) & 2) == 2 and r[c["rs3"]] >= 15, "rs3"),
+        "garp": (lambda r: has(r, "pe", "growth") and r[c["pe"]] <= 20 and r[c["growth"]] >= 15
+                 and n(r, "rs") >= 60 and n(r, "mcap") >= 2e9, "growth"),
+        "rule40": (lambda r: has(r, "growth", "opm") and r[c["growth"]] + r[c["opm"]] >= 40
+                   and n(r, "mcap") >= 1e9, "growth"),
+        "cash": (lambda r: has(r, "fcfy", "opm") and r[c["fcfy"]] >= 8 and r[c["opm"]] > 0
+                 and n(r, "mcap") >= 5e9, "fcfy"),
+        "runup": (lambda r: has(r, "earn") and 10 <= r[c["earn"]] <= 20 and (int(n(r, "ma")) & 2) == 2
+                  and n(r, "rs") >= 70, "rs"),
+        "insiders": (lambda r: has(r, "insb", "hi52") and r[c["insb"]] >= 100_000 and r[c["hi52"]] <= -30, "insb"),
+        "buyback": (lambda r: has(r, "bb", "shr", "hi52") and r[c["bb"]] >= 3 and r[c["shr"]] < 0
+                    and r[c["hi52"]] <= -30, "bb"),
+        "funds": (lambda r: has(r, "fnd") and r[c["fnd"]] >= 5, "fnd"),
+        "squeeze": (lambda r: has(r, "dtc", "rs3") and r[c["dtc"]] >= 5 and (int(n(r, "ma")) & 2) == 2
+                    and r[c["rs3"]] >= 10, "dtc"),
     }
 
 
@@ -626,7 +642,8 @@ def split_screener(payload: dict) -> tuple[dict, dict]:
     return public, payload
 
 
-LONG_TERM_PRESETS = ("value", "growth", "quality", "div", "sales", "fallen")
+LONG_TERM_PRESETS = ("value", "growth", "quality", "div", "sales", "fallen", "turning", "garp", "rule40",
+                     "cash", "insiders", "buyback", "funds", "squeeze")
 SCREENER_DOC = "screener/all.json"
 EARLY_DOC = "market/early-leaders.json"
 FUND_SCREENS_DOC = "market/etf-screens.json"

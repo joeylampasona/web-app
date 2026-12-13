@@ -30,7 +30,7 @@ interface File {
 
 interface Filters {
   q: string; price: number; avgvol: number; vol: number; dvol: number; mcap: number;
-  trend: "" | "up" | "up2050" | "down2050" | "up200"; ema: "" | "1" | "-1";
+  trend: "" | "up" | "up2050" | "down2050" | "up200" | "up50"; ema: "" | "1" | "-1";
   /** The business: a ceiling on P/E (and earnings must be positive), floors
    *  on the rest, and whether free cash flow covers the dividend. */
   pe: number; fcfy: number; growth: number; opm: number; div: number; covered: boolean; profit: boolean;
@@ -38,6 +38,14 @@ interface Filters {
   ps: number;
   /** At least this far, in percent, below the 52-week high. */
   off: number;
+  /** Floors on the RS rating's three-month change, and on days to the next report. */
+  rs3: number; earnFrom: number;
+  /** Sales growth plus operating margin of 40 or more. */
+  rule40: boolean;
+  /** Who is buying: insiders' purchases in dollars over six months, a year's
+   *  buybacks as a share of value, the share count falling, tracked funds
+   *  opening or adding, short interest in days to cover. */
+  insb: number; bb: number; shrDown: boolean; fnd: number; dtc: number;
   rvol: boolean; near: boolean; setup: string; sp500: boolean; rs: number;
   earn: number; early: boolean; sigs: boolean;
 }
@@ -45,12 +53,15 @@ const NONE: Filters = {
   q: "", price: 0, avgvol: 0, vol: 0, dvol: 0, mcap: 0, trend: "", ema: "", rvol: false, near: false,
   setup: "", sp500: false, rs: 0, earn: 0, early: false, sigs: false,
   pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false, ps: 0, off: 0,
+  rs3: 0, earnFrom: 0, rule40: false, insb: 0, bb: 0, shrDown: false, fnd: 0, dtc: 0,
 };
 type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn"
-  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div";
+  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div" | "insb" | "bb" | "shr" | "fnd" | "dtc";
 
 /** Market Desk's four presets, with the same thresholds, and Early leaders. */
-const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean; asc?: boolean }[] = [
+const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean; asc?: boolean;
+                  /** A column the preset reads, for a table published before it existed. */
+                  needs?: string }[] = [
   { key: "fvup", label: "Finviz upside", sort: "rvol",
     set: { trend: "up2050", rvol: true, avgvol: 500_000, vol: 500_000, price: 3, mcap: 300e6 } },
   { key: "down", label: "Finviz downside", sort: "rvol",
@@ -71,8 +82,20 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
   { key: "sales", label: "Under 2.5x sales", sort: "ps", long: true, asc: true, set: { ps: 2.5, mcap: 2e9 } },
   // Intel in 2024: a large company cheap on its sales and far below its high.
   // Largest first.
-  { key: "fallen", label: "Fallen and cheap on sales", sort: "mcap", long: true,
+  { key: "fallen", label: "The next Intel", sort: "mcap", long: true,
     set: { ps: 2.5, off: 40, mcap: 2e9 } },
+  { key: "turning", label: "Turning from the bottom", sort: "rs3", long: true,
+    set: { ps: 2.5, off: 40, mcap: 2e9, trend: "up50", rs3: 15 } },
+  { key: "garp", label: "Growth at a reasonable price", sort: "growth", long: true,
+    set: { pe: 20, growth: 15, rs: 60, mcap: 2e9 } },
+  { key: "rule40", label: "Rule of 40", sort: "growth", long: true, set: { rule40: true, mcap: 1e9 } },
+  { key: "cash", label: "Cash machines", sort: "fcfy", long: true, set: { fcfy: 8, profit: true, mcap: 5e9 } },
+  { key: "runup", label: "Earnings run-up", sort: "rs", set: { earnFrom: 10, earn: 20, trend: "up50", rs: 70 } },
+  { key: "insiders", needs: "insb", label: "Insiders buying the dip", sort: "insb", long: true, set: { insb: 100_000, off: 30 } },
+  { key: "buyback", needs: "insb", label: "Buying back while beaten down", sort: "bb", long: true,
+    set: { bb: 3, shrDown: true, off: 30 } },
+  { key: "funds", needs: "insb", label: "Hedge funds piling in", sort: "fnd", long: true, set: { fnd: 5 } },
+  { key: "squeeze", needs: "insb", label: "Squeeze setup", sort: "dtc", long: true, set: { dtc: 5, trend: "up50", rs3: 10 } },
 ];
 
 const PAGE = 100;
@@ -133,6 +156,15 @@ export function Screener() {
       if (f.trend === "up2050" && (ma & 3) !== 3) return false;
       if (f.trend === "down2050" && (ma & 3) !== 0) return false;
       if (f.trend === "up200" && (ma & 4) !== 4) return false;
+      if (f.trend === "up50" && (ma & 2) !== 2) return false;
+      if (f.rs3) { const v = n(r, "rs3"); if (v == null || v < f.rs3) return false; }
+      if (f.earnFrom) { const e = n(r, "earn"); if (e == null || e < f.earnFrom) return false; }
+      if (f.rule40) { const g = n(r, "growth"), o = n(r, "opm"); if (g == null || o == null || g + o < 40) return false; }
+      if (f.insb) { const v = n(r, "insb"); if (v == null || v < f.insb) return false; }
+      if (f.bb) { const v = n(r, "bb"); if (v == null || v < f.bb) return false; }
+      if (f.shrDown) { const v = n(r, "shr"); if (v == null || v >= 0) return false; }
+      if (f.fnd) { const v = n(r, "fnd"); if (v == null || v < f.fnd) return false; }
+      if (f.dtc) { const v = n(r, "dtc"); if (v == null || v < f.dtc) return false; }
       // A stock that has not filed the figure is left out of a screen on it,
       // not read as zero.
       if (f.pe) { const v = n(r, "pe"); if (v == null || v > f.pe) return false; }
@@ -170,8 +202,11 @@ export function Screener() {
   // The business columns join the table when a filter on the business is on,
   // so the tape presets keep the table they always had.
   const longTerm = C.pe !== undefined
-    && Boolean(f.pe || f.ps || f.off || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
+    && Boolean(f.pe || f.ps || f.off || f.rule40 || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
                || ["pe", "ps", "growth", "opm", "fcfy", "div"].includes(sort));
+  // The who-is-buying columns, when a filter or the sort is on one of them.
+  const who = C.insb !== undefined
+    && Boolean(f.insb || f.bb || f.shrDown || f.fnd || f.dtc || ["insb", "bb", "shr", "fnd", "dtc"].includes(sort));
   const apply = (key: string) => {
     if (preset === key) { setPreset(""); setF(NONE); setSort("dvol"); setDesc(true); return; }
     const p = PRESETS.find((x) => x.key === key)!;
@@ -193,7 +228,7 @@ export function Screener() {
   return (
     <div className="stack" style={{ gap: "var(--gap-md)" }}>
       <div className="sx-filters" role="group" aria-label="Presets">
-        {PRESETS.filter((p) => !p.long || C.pe !== undefined).map((p) => (
+        {PRESETS.filter((p) => (!p.long || C.pe !== undefined) && (!p.needs || C[p.needs] !== undefined)).map((p) => (
           <button key={p.key} type="button" aria-pressed={preset === p.key} onClick={() => apply(p.key)}
                   title={file.presets[p.key] ?? p.label}>
             {p.label}
@@ -217,7 +252,7 @@ export function Screener() {
         <label>Trend <select value={f.trend} onChange={(e) => set("trend", e.target.value as Filters["trend"])}>
           <option value="">any</option><option value="up">above 50d &amp; 200d</option>
           <option value="up2050">above 20d &amp; 50d</option><option value="down2050">below 20d &amp; 50d</option>
-          <option value="up200">above 200d</option>
+          <option value="up200">above 200d</option><option value="up50">above 50d</option>
         </select></label>
         <label>8 / 21 <select value={f.ema} onChange={(e) => set("ema", e.target.value as Filters["ema"])}>
           <option value="">any</option><option value="1">8 above 21</option><option value="-1">8 below 21</option>
@@ -245,7 +280,10 @@ export function Screener() {
           {[0, 50, 70, 80, 90].map((v) => <option key={v} value={v}>{v || "any"}</option>)}
         </select></label>
         <label>Reports within <select value={f.earn} onChange={(e) => set("earn", Number(e.target.value))}>
-          {[0, 7, 14, 30].map((v) => <option key={v} value={v}>{v ? `${v} days` : "any"}</option>)}
+          {[0, 7, 14, 20, 30].map((v) => <option key={v} value={v}>{v ? `${v} days` : "any"}</option>)}
+        </select></label>
+        <label>RS change, 3 mo <select value={f.rs3} onChange={(e) => set("rs3", Number(e.target.value))}>
+          {[0, 10, 15, 25].map((v) => <option key={v} value={v}>{v ? `+${v} or more` : "any"}</option>)}
         </select></label>
         {C.pe !== undefined && (
           <>
@@ -255,6 +293,20 @@ export function Screener() {
             <label>Max P/S <select value={f.ps} onChange={(e) => set("ps", Number(e.target.value))}>
               {[0, 1, 2, 2.5, 3, 5].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
             </select></label>
+            <label>Insiders bought <select value={f.insb} onChange={(e) => set("insb", Number(e.target.value))}>
+              {[0, 100_000, 1_000_000].map((v) => <option key={v} value={v}>{v ? `≥ ${money(v)}` : "any"}</option>)}
+            </select></label>
+            <label>Buyback <select value={f.bb} onChange={(e) => set("bb", Number(e.target.value))}>
+              {[0, 1, 3, 5].map((v) => <option key={v} value={v}>{v ? `≥ ${v}% of value` : "any"}</option>)}
+            </select></label>
+            <label>Funds adding <select value={f.fnd} onChange={(e) => set("fnd", Number(e.target.value))}>
+              {[0, 3, 5, 10].map((v) => <option key={v} value={v}>{v ? `${v}+ funds` : "any"}</option>)}
+            </select></label>
+            <label>Days to cover <select value={f.dtc} onChange={(e) => set("dtc", Number(e.target.value))}>
+              {[0, 3, 5, 10].map((v) => <option key={v} value={v}>{v ? `≥ ${v}` : "any"}</option>)}
+            </select></label>
+            <label className="scr-check"><input type="checkbox" checked={f.shrDown} onChange={(e) => set("shrDown", e.target.checked)} /> Share count falling</label>
+            <label className="scr-check"><input type="checkbox" checked={f.rule40} onChange={(e) => set("rule40", e.target.checked)} /> Rule of 40</label>
             <label>Off its high <select value={f.off} onChange={(e) => set("off", Number(e.target.value))}>
               {[0, 20, 40, 60].map((v) => <option key={v} value={v}>{v ? `${v}%+ below` : "any"}</option>)}
             </select></label>
@@ -313,6 +365,11 @@ export function Screener() {
               {longTerm && head("opm", "Margin", "sx-hide-sm")}
               {longTerm && head("fcfy", "FCF yld", "sx-hide-sm")}
               {longTerm && head("div", "Div")}
+              {who && head("insb", "Insiders", "sx-hide-sm")}
+              {who && head("bb", "Buyback")}
+              {who && head("shr", "Shares", "sx-hide-sm")}
+              {who && head("fnd", "Funds")}
+              {who && head("dtc", "Days cover", "sx-hide-sm")}
               <th className="text sx-hide-sm">Flags</th>
               {head("earn", "Reports", "sx-hide-sm")}
             </tr>
@@ -349,6 +406,11 @@ export function Screener() {
                   {longTerm && <td className="mono sx-hide-sm">{n(r, "opm") != null ? `${n(r, "opm")}%` : "—"}</td>}
                   {longTerm && <td className="mono sx-hide-sm">{n(r, "fcfy") != null ? `${n(r, "fcfy")}%` : "—"}</td>}
                   {longTerm && <td className="mono">{n(r, "div") != null ? `${n(r, "div")}%` : "—"}</td>}
+                  {who && <td className="mono sx-hide-sm">{n(r, "insb") ? money(n(r, "insb")) : "—"}</td>}
+                  {who && <td className="mono">{n(r, "bb") != null ? `${n(r, "bb")}%` : "—"}</td>}
+                  {who && <td className="mono sx-hide-sm">{pct(n(r, "shr"))}</td>}
+                  {who && <td className="mono">{n(r, "fnd") ?? "—"}</td>}
+                  {who && <td className="mono sx-hide-sm">{n(r, "dtc") ?? "—"}</td>}
                   <td className="text sx-hide-sm">
                     <div className="scr-flags">
                       {early?.[1] ? <span className="scr-flag scr-flag--early" title={`${early[0]} of 5 early signs`}>early {early[0]}/5</span> : null}
