@@ -20,6 +20,10 @@ import { useSubscription } from "@/lib/useSubscription";
  * is a subscriber and whether they have questions left today, and this
  * renders what comes back.
  */
+/** What the page says; the counts themselves are the server's (ASK_FREE_LIMIT, ASK_DAILY_LIMIT). */
+const FREE_QUESTIONS = 3;
+const SUBSCRIBER_QUESTIONS = 25;
+
 const EXAMPLES = [
   "Top leading semis right now",
   "What cleared a pivot today?",
@@ -157,9 +161,14 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
   /** Changes each time the panel opens, to put the cursor in the box. */
   focusKey?: number;
 }) {
-  const { ready: authReady, user } = useAuth();
+  const { ready: authReady, user, requireSignUp } = useAuth();
   const reader = user?.id ?? null;
   const { ready, active } = useSubscription();
+  // A subscriber asks the day's full count; anyone else signed in, a few
+  // (FREE_QUESTIONS, decided again in the database).
+  const canAsk = active || Boolean(user);
+  const [paid, setPaid] = useState<boolean | null>(null);
+  const subscriber = paid ?? active;
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [left, setLeft] = useState<number | null>(null);
@@ -213,6 +222,7 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
       });
       const body = await response.json().catch(() => ({}));
       if (typeof body.limit === "number") setLimit(body.limit);
+      if (typeof body.subscriber === "boolean") setPaid(body.subscriber);
       if (typeof body.used === "number" && typeof body.limit === "number") setLeft(Math.max(body.limit - body.used, 0));
       if (body.answer) {
         settle({ answer: String(body.answer) });
@@ -232,7 +242,7 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
   // asked once, then taken out of the address so a reload does not ask again.
   const handed = useRef(false);
   useEffect(() => {
-    if (handed.current || !authReady || !ready || !active) return;
+    if (handed.current || !authReady || !ready || !canAsk) return;
     handed.current = true;
     let q = "";
     try {
@@ -241,7 +251,7 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
       if (q) { url.searchParams.delete("q"); window.history.replaceState(window.history.state, "", url); }
     } catch { /* no address to read */ }
     if (q.trim()) void ask(q);
-  }, [authReady, ready, active, ask]);
+  }, [authReady, ready, canAsk, ask]);
 
   useEffect(() => {
     if (turns.length) end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -249,20 +259,45 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
 
   const asked = useRef(0);
   useEffect(() => {
-    if (!handedOver || handedOver.n === asked.current || !authReady || !ready || !active) return;
+    if (!handedOver || handedOver.n === asked.current || !authReady || !ready || !canAsk) return;
     asked.current = handedOver.n;
     if (handedOver.text.trim()) void ask(handedOver.text);
-  }, [handedOver, authReady, ready, active, ask]);
+  }, [handedOver, authReady, ready, canAsk, ask]);
 
   useEffect(() => {
-    if (focusKey && active) input.current?.focus({ preventScroll: true });
-  }, [focusKey, active, ready]);
+    if (focusKey && canAsk) input.current?.focus({ preventScroll: true });
+  }, [focusKey, canAsk, ready]);
 
   if (!authReady || !ready) {
     return <p className="caption dim">Checking your subscription…</p>;
   }
 
-  if (!active || denied) {
+  if (!user && !active) {
+    return (
+      <div className="stack" style={{ gap: "var(--gap-md)" }}>
+        <div className="stack" style={{ gap: 6 }}>
+          <div className="label-caps caption muted">The kind of thing you can ask</div>
+          <div className="row wrap" style={{ gap: 6 }}>
+            {EXAMPLES.map((example) => <span key={example} className="badge">{example}</span>)}
+          </div>
+        </div>
+        <div className="card stack" style={{ gap: "var(--gap-md)" }}>
+          <div className="stack" style={{ gap: 4 }}>
+            <div className="eyebrow">With a free account</div>
+            <p className="footnote muted" style={{ margin: 0 }}>
+              Create a free account with your email and ask {FREE_QUESTIONS} questions a day, answered from
+              tonight&rsquo;s pages. A subscription gives you {SUBSCRIBER_QUESTIONS} a day and the paid lists.
+            </p>
+          </div>
+          <button type="button" className="control primary" onClick={() => requireSignUp("Create a free account to ask")}>
+            Create a free account
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!canAsk || denied) {
     return (
       <div className="stack" style={{ gap: "var(--gap-md)" }}>
         <div className="stack" style={{ gap: 6 }}>
@@ -321,7 +356,8 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
 
       {spent ? (
         <div className="card footnote muted">
-          That is today&rsquo;s {limit ?? ""} questions. They come back at midnight, New York time.
+          That is today&rsquo;s {limit ?? ""} {subscriber ? "" : "free "}questions. They come back at midnight, New York time.
+          {!subscriber && <> A subscription gives you {SUBSCRIBER_QUESTIONS} a day and the paid lists: <Link href="/settings">see the plans</Link>.</>}
         </div>
       ) : (
         <form className="ask-form" onSubmit={(event) => { event.preventDefault(); void ask(draft); }}>
@@ -341,7 +377,9 @@ export function AskBox({ session, panel = false, handed: handedOver, focusKey = 
           </div>
           <p className="caption dim" style={{ margin: 0 }}>
             Answered from The Tape&rsquo;s own pages{session ? ` for the ${session} close` : " for the last close"}, not live prices.
-            {left !== null && limit !== null ? ` ${left} of ${limit} questions left today.` : ""}
+            {left !== null && limit !== null
+              ? ` ${left} of ${limit} ${subscriber ? "" : "free "}questions left today.`
+              : subscriber ? "" : ` ${FREE_QUESTIONS} free questions a day; subscribers get ${SUBSCRIBER_QUESTIONS} and the paid lists.`}
             {" "}A description of what the data shows, not advice.
           </p>
         </form>

@@ -4,13 +4,17 @@ import { answer, configured, MAX_HISTORY, MAX_QUESTION, type Exchange } from "@/
 import type { AskContext } from "@/lib/ask/toolkit";
 
 /**
- * Ask The Tape: a subscriber's question, answered from the site's own pages.
+ * Ask The Tape: a reader's question, answered from the site's own pages.
  *
  * Three things have to be true before a question reaches the model, and each
  * is decided somewhere this file cannot overrule:
  *
- *   1. The asker is a subscriber. The database says so, to the asker's own
- *      token, inside `ask_spend`.
+ *   1. The asker is signed in: a subscriber, or a free account with its few
+ *      questions a day (2026-12-13). The database says which, to the asker's
+ *      own token, inside `ask_take` (or `ask_spend`, subscribers only, on a
+ *      database that has not been given ask_take yet). A free account's
+ *      lookups read with its own token too, so the paid documents stay shut
+ *      to it however the question is put.
  *   2. They have questions left today. The same function counts the day's
  *      questions and records this one, in one step, so two tabs cannot both
  *      take the last one.
@@ -27,12 +31,29 @@ const PROJECT_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 /** Questions one subscriber may ask in a New York day. */
 const DAILY = Math.max(1, Math.min(200, Number(process.env.ASK_DAILY_LIMIT) || 25));
+/** Questions a free account may ask in a New York day; 0 switches them off. */
+const FREE = Math.max(0, Math.min(10, Number(process.env.ASK_FREE_LIMIT ?? 3)));
 const MAX_BODY = 16 * 1024;
 
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
 function say(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ limit: DAILY, ...body }, { status, headers: PRIVATE });
+  return NextResponse.json({ limit: DAILY, free_limit: FREE, ...body }, { status, headers: PRIVATE });
+}
+
+interface Taken { ok: boolean; reason?: string; used?: number; limit?: number; subscriber?: boolean }
+
+/** The day's count, from ask_take, or from ask_spend where ask_take is not installed yet. */
+type Client = { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }> };
+
+async function take(supabase: Client): Promise<Taken | null> {
+  const taken = await supabase.rpc("ask_take", { day_limit: DAILY, free_limit: FREE });
+  if (!taken.error && taken.data && typeof (taken.data as Taken).ok === "boolean") return taken.data as Taken;
+  const spent = await supabase.rpc("ask_spend", { day_limit: DAILY });
+  if (spent.error || typeof spent.data !== "number") return null;
+  if (spent.data === -2) return { ok: false, reason: "subscribers" };
+  if (spent.data === -1) return { ok: false, reason: "limit", used: DAILY, limit: DAILY, subscriber: true };
+  return { ok: true, used: spent.data, limit: DAILY, subscriber: true };
 }
 
 export async function POST(request: Request) {
@@ -59,13 +80,17 @@ export async function POST(request: Request) {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const spent = await supabase.rpc("ask_spend", { day_limit: DAILY });
-  if (spent.error || typeof spent.data !== "number") return say({ error: "off" }, 503);
-  if (spent.data === -2) return say({ error: "subscribers" }, 403);
-  if (spent.data === -1) return say({ error: "limit", used: DAILY }, 429);
-  const used = spent.data;
+  const taken = await take(supabase as unknown as Client);
+  if (!taken) return say({ error: "off" }, 503);
+  const mine = { limit: taken.limit ?? DAILY, subscriber: taken.subscriber ?? false };
+  if (!taken.ok) {
+    if (taken.reason === "limit") return say({ error: "limit", used: taken.used ?? mine.limit, ...mine }, 429);
+    return say({ error: "subscribers" }, taken.reason === "signin" ? 401 : 403);
+  }
+  const used = taken.used ?? 1;
 
   const context: AskContext = {
+    subscriber: mine.subscriber,
     async gated(path) {
       const { data, error } = await supabase.from("gated_content")
         .select("payload").eq("path", path).maybeSingle();
@@ -84,7 +109,7 @@ export async function POST(request: Request) {
   if (!result.ok) {
     // Which step failed, for the function log. Never the question.
     if (result.reason === "failed") console.error("ask: could not answer:", result.detail ?? "unknown");
-    return say({ error: result.reason, used }, result.reason === "refused" ? 200 : 502);
+    return say({ error: result.reason, used, ...mine }, result.reason === "refused" ? 200 : 502);
   }
-  return say({ answer: result.answer, used });
+  return say({ answer: result.answer, used, ...mine });
 }

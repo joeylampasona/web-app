@@ -1930,3 +1930,13 @@ whole files and show them whole.
   buybacks, funds adding, days to cover, gold only) and a sort, over the
   whole universe, so "best stocks under 2.5x sales" is the preset ranked by
   RS. Tool arguments may now be decimals ("number"), checked like the rest.
+- **Free accounts get three Ask questions a day.** Anyone signed in (every
+  account is made by email; the site's only sign-in is an emailed link) may
+  ask 3 a day; a subscriber 25. `ask_take` in supabase/ask.sql decides which
+  and counts, in the database, as ask_spend did; the website passes both
+  limits (ASK_FREE_LIMIT, 0 to switch free questions off; ASK_DAILY_LIMIT)
+  and falls back to ask_spend, subscribers only, on a database that has not
+  been given ask_take. A free account's lookups read with its own token, so
+  the paid documents stay shut to it; Ask is told the reader has a free
+  account and says where the full list comes with a subscription. A
+  visitor who is not signed in sees an offer to create a free account.

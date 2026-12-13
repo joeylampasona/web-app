@@ -72,3 +72,58 @@ comment on function public.ask_spend(int) is
 --   select (asked_at at time zone 'America/New_York')::date as day,
 --          count(*) as questions, count(distinct user_id) as people
 --     from public.ask_usage group by 1 order by 1 desc limit 30;
+
+-- ---------------------------------------------------------------------------
+-- Free accounts (2026-12-13): anyone signed in may ask a few questions a day;
+-- a subscriber, the full day's worth. Added beside ask_spend rather than in
+-- place of it, so the website keeps working on a database where this part
+-- has not been run yet (it then asks ask_spend, subscribers only).
+--
+-- Returns one object:
+--   {"ok": true,  "used": N, "limit": L, "subscriber": true|false}
+--   {"ok": false, "reason": "limit", "used": N, "limit": L, "subscriber": ...}
+--   {"ok": false, "reason": "signin"}       not signed in
+--   {"ok": false, "reason": "subscribers"}  free questions switched off (0)
+--
+-- As with ask_spend, both limits are passed in by the website, and calling
+-- this directly with larger numbers gains nothing: it only counts.
+
+create or replace function public.ask_take(day_limit int, free_limit int)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me        uuid := auth.uid();
+  paid      boolean;
+  cap       int;
+  day_start timestamptz;
+  used      int;
+begin
+  if me is null then
+    return jsonb_build_object('ok', false, 'reason', 'signin');
+  end if;
+  paid := public.is_subscriber();
+  cap := greatest(case when paid then day_limit else free_limit end, 0);
+  if cap = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'subscribers');
+  end if;
+  day_start := date_trunc('day', now() at time zone 'America/New_York')
+               at time zone 'America/New_York';
+  select count(*) into used
+    from public.ask_usage
+   where user_id = me and asked_at >= day_start;
+  if used >= cap then
+    return jsonb_build_object('ok', false, 'reason', 'limit', 'used', used, 'limit', cap, 'subscriber', paid);
+  end if;
+  insert into public.ask_usage (user_id) values (me);
+  return jsonb_build_object('ok', true, 'used', used + 1, 'limit', cap, 'subscriber', paid);
+end;
+$$;
+
+revoke all on function public.ask_take(int, int) from public;
+grant execute on function public.ask_take(int, int) to authenticated;
+
+comment on function public.ask_take(int, int) is
+  'The Ask box: a subscriber''s or a free account''s questions left today. Records the question if there is room.';

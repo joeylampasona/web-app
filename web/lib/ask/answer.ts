@@ -136,6 +136,13 @@ export function configured(): boolean {
   return Boolean(process.env.ANTHROPIC_API_KEY);
 }
 
+/** Said after the instructions when the asker has a free account. */
+const FREE_READER =
+  "This reader has a free account, not a subscription. The lookups show them the free parts of the "
+  + "site; where one comes back locked or with only a first few names, answer from what is free, and "
+  + "say in one short line at the end that the full list (or the paid detail) comes with a "
+  + "subscription, linking [the plans](/settings). Do not guess at what a locked list holds.";
+
 export async function answer(question: string, history: Exchange[], context: AskContext): Promise<AskResult> {
   const client = new Anthropic({ maxRetries: 1, timeout: 40_000 });
   const messages: Anthropic.MessageParam[] = [];
@@ -153,7 +160,8 @@ export async function answer(question: string, history: Exchange[], context: Ask
         max_tokens: MAX_TOKENS,
         // The instructions and the lookups are the same for every question,
         // so they are read once and reused.
-        system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+        system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
+                 ...(context.subscriber === false ? [{ type: "text" as const, text: FREE_READER }] : [])],
         tools: TOOL_DEFINITIONS,
         messages,
       });

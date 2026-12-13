@@ -37,6 +37,8 @@ export interface ToolResult {
 
 /** What a lookup is handed besides its arguments. */
 export interface AskContext {
+  /** False for a free account: its answers draw on the free pages only. */
+  subscriber?: boolean;
   /** One of the subscriber's documents, read with the asker's own token so
    *  the database decides whether they may have it. Null when they may not,
    *  or when there is no such document. */
