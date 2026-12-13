@@ -1587,9 +1587,65 @@ const getMarketNewsTool: Tool = {
   },
 };
 
+const getMyWatchlistTool: Tool = {
+  name: "get_my_watchlist",
+  title: "The asker's own watchlist",
+  description:
+    "The stocks this subscriber has starred, each with where it stands tonight: last close and "
+    + "the session's move, relative-strength rating, the screen and stage it is on with its "
+    + "distance from the pivot, its next report, and what the site has on it lately (filings, "
+    + "insider buying or selling, a buyback, a lock-up or buyback window coming). Use it for "
+    + "questions about \"my stocks\", \"my list\" or \"my watchlist\"; then get_stock on "
+    + "the names that need more.",
+  inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  async run(_args, context) {
+    if (!getMeta()) return noTree();
+    const symbols = context.watchlist ? await context.watchlist() : [];
+    if (!symbols.length) {
+      return say({ ...standing(), symbols: [],
+                   note: "The reader has no stocks starred. A star on any stock's page adds it.",
+                   page: "/watchlist" });
+    }
+    const watchDoc = obj(await context.gated("market/watch.json"));
+    const reading = obj(watchDoc.stocks);
+    const changes = obj(watchDoc.changes);
+    const rows = symbols.slice(0, 40).map((symbol) => {
+      const stock = getStock(symbol) as unknown as Loose | null;
+      const here = obj(reading[symbol]);
+      if (!stock) return { symbol, note: "not in tonight's universe" };
+      const bars = arr(stock.bars);
+      const last = obj(bars[bars.length - 1]);
+      const prev = obj(bars[bars.length - 2]);
+      const setup = obj(stock.primary_setup);
+      const next = arr(stock.catalyst_roadmap).find((e) => e.type === "earnings" && !e.readthrough
+                                                       && typeof e.days_until === "number" && (e.days_until as number) >= 0);
+      return {
+        symbol, name: stock.name, rs_rating: stock.rs_rating,
+        close: n(last.close), change_pct: last.close && prev.close ? n(100 * (Number(last.close) / Number(prev.close) - 1)) : null,
+        setup: setup.screen ? pick(setup, ["screen", "stage", "pivot", "gap_pct"]) : undefined,
+        on_screens: arr(here.setups).length ? arr(here.setups).map((s) => pick(s, ["name", "stage", "pivot", "gap_pct"])) : undefined,
+        next_report: next ? { date: next.date, days: next.days_until, confirmed: next.confirmed } : undefined,
+        lately: arr(here.signals).length ? arr(here.signals).map((s) => pick(s, ["label", "date", "tone"])) : undefined,
+        lockup: here.lockup ?? undefined,
+        buyback_window: here.window ? pick(here.window, ["state", "since", "until"]) : undefined,
+        against_its_industry: obj(stock.leadership).label ?? undefined,
+        changed_lately: arr(changes[symbol]).length
+          ? arr(changes[symbol]).slice(0, 6).map((c) => ({ date: c.date, what: c.kind, line: clip(c.line, 140) }))
+          : undefined,
+        page: `/stocks/${symbol}`,
+      };
+    });
+    return say({
+      ...standing(), starred: symbols.length, shown: rows.length,
+      note: "lately lists what the site has on each stock from the last thirty days; tone is how it leans for a holder. changed_lately is what is new in the last few sessions: filings, insiders, Congress, analysts, earnings ahead, levels and screens.",
+      rows, page: "/watchlist",
+    }, "Ask about a few of the stocks by name with get_stock.");
+  },
+};
+
 export const TOOLS: Tool[] = [getEditionTool, listScreensTool, getScreenTool, getStockTool,
                               getEarningsTool, getMarketContextTool, searchStocksTool, topStocksTool,
                               getFilingsTool, getBuybacksTool, getLevelsTool, getSeriesTool,
                               getHedgeFundsTool, getCongressTool, getInsidersTool, getOptionsActivityTool,
                               getCalendarTool, getMacroTool, getGroupsTool, getEtfsTool, getTrackRecordTool,
-                              getMarketNewsTool];
+                              getMarketNewsTool, getMyWatchlistTool];

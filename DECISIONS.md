@@ -1843,3 +1843,25 @@ whole files and show them whole.
   drop-down panel share the thread, and "Clear history" removes it. Kept in
   the browser, not the database: it does not follow the reader to another
   device, and nothing new about them is stored on the server.
+- **What changed on a watchlist, on the page and by email.** The watchlist
+  showed where each starred stock stood, and the nightly watchlist email
+  said only what was filed. A new reader of the edition
+  (digest/watch_changes.py) lists what is new about each stock: insiders'
+  purchases (and sales over $1M), House members' trades filed lately, an
+  analyst's upgrade, downgrade or new coverage, a report within five days
+  with what options price, the stock coming to support or resistance or
+  into a gap, its RS line leading its price, a screen it started forming on
+  or broke out of, and the quarter's hedge-fund moves. The watchlist page
+  shows the last five sessions of it for the reader's stocks ("What changed
+  lately"); the nightly email, now titled "What changed on your watchlist",
+  carries each item once, remembered by a key for the stocks somebody
+  watches. Who gets the email is unchanged: watchlist alerts on, a live
+  subscription.
+- **Ask knows the reader's watchlist,** read with their own token, and a
+  stock or series page has an "Ask about this" button that opens Ask with a
+  starting question.
+- **Earnings: a card for each company reporting in the next ten days,** on
+  a new "Coming up" tab: the move options price in against its usual move,
+  its record against estimates, analysts' split, insiders and funds; a
+  subscriber opens it for the targets, each past reaction and the latest
+  rating changes, and can ask about the report.

@@ -1778,6 +1778,9 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
                 text-transform: uppercase; color: var(--brand-ink); border: 1px solid var(--brand-ink); }
 .masthead-ask:hover { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
 .masthead-ask-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* "Ask about this" on a stock or series page: the masthead's Ask, small. */
+.ask-about { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px;
+             color: var(--brand-ink); }
 /* A phone's masthead is the mark, search, Ask and the account button, and
    that is all it has room for: the gaps give a little. */
 @media (max-width: 759px) { .masthead-bar { gap: 8px; } .masthead-ask { padding: 0 11px; } }

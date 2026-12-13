@@ -41,6 +41,9 @@ export interface AskContext {
    *  the database decides whether they may have it. Null when they may not,
    *  or when there is no such document. */
   gated: (path: string) => Promise<unknown | null>;
+  /** The asker's own watchlist, read with their token. Empty when they have
+   *  none or it could not be read. */
+  watchlist?: () => Promise<string[]>;
 }
 
 export interface Tool {

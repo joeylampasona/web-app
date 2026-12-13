@@ -1259,6 +1259,22 @@ def cmd_publish(args) -> int:
     for problem in problems:
         print(f"    - {problem}")
     from publish import gated as gatedmod
+    # What changed lately for each stock, read from what was just published,
+    # into the subscriber's watchlist document (digest/watch_changes.py).
+    try:
+        from digest import watch_changes
+        watch_path = gatedmod.gated_dir() / gatedmod.WATCH_DOC
+        if watch_path.exists():
+            doc = json.loads(watch_path.read_text(encoding="utf-8"))
+            lately = watch_changes.collect(out, gatedmod.gated_dir(), market.universe,
+                                           market.as_of.isoformat(), dt.date.today(), conn=conn)
+            doc["payload"] = {**(doc.get("payload") or {}), "changes": watch_changes.by_symbol(lately),
+                              "changes_days": watch_changes.PAGE_DAYS}
+            watch_path.write_text(json.dumps(doc, separators=(",", ":"), default=str), encoding="utf-8")
+            print(f"  watchlist: {len(lately):,} things changed lately across "
+                  f"{len({i['symbol'] for i in lately}):,} stocks", flush=True)
+    except Exception as exc:                          # noqa: BLE001 - never the publish
+        print(f"  watchlist changes not written: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
     staged = gatedmod.load()
     _banner("Gated")
     if staged:
@@ -2276,7 +2292,15 @@ def cmd_filingalerts(args) -> int:
         conn, market.universe, {s: r.name for s, r in market.refs.items()},
         {s: r.list_date for s, r in market.refs.items() if r.list_date}, dt.date.today(),
         windows=windows, ipos=_ipo_deals(conn))
-    _banner(f"Filing alerts — {len(items)} event(s) not yet emailed")
+    # And the rest of the edition: insiders, Congress, analysts, earnings ahead,
+    # levels, screens and the quarter's fund moves, each sent once.
+    try:
+        from publish import gated as gatedmod
+        items += filing_alerts.more(conn, settings.out_dir(), gatedmod.gated_dir(), market.universe,
+                                    market.as_of.isoformat(), dt.date.today())
+    except Exception as exc:                          # noqa: BLE001 - never the nightly
+        print(f"  the edition's other news not read: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
+    _banner(f"Watchlist email — {len(items)} thing(s) not yet emailed")
     for item in items[:40]:
         print(f"  {item['symbol']:6} {item['line'][:100]}")
     try:

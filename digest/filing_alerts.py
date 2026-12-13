@@ -1,5 +1,8 @@
-"""Watchlist alerts for what a company files: an email when a stock a
-subscriber starred has a red flag, a senior change, a sale of stock, a
+"""What changed on your watchlist: one email a night to each subscriber with
+watchlist alerts on, listing what is new about the stocks they starred.
+
+It began as alerts for what a company files, and still carries those: an
+email when a stock a subscriber starred has a red flag, a senior change, a sale of stock, a
 buyback, a holder who may push for change, a deal, a large notice of sale by
 an insider, an index change, a lock-up about to end, or a buyback window
 about to open.
@@ -22,6 +25,12 @@ sent last week's filings, and a person whose one email failed is not retried,
 because retrying would mean sending everyone else theirs twice. The failure
 is counted in the log.
 
+Beside the filings, the rest of the edition (digest/watch_changes.py): what
+insiders bought or sold, members of the House traded, an analyst's upgrade
+or downgrade, a report within days, the stock coming to a level or into a
+gap, a screen it started forming on or broke out of, and the quarter's
+hedge-fund moves. Each of those is sent once too, by a key kept in TOLD_KEY.
+
 No address is printed: recipients are numbered, as in the pivot alerts.
 """
 from __future__ import annotations
@@ -42,6 +51,9 @@ from digest.send import DigestError, PAUSE_BETWEEN_SENDS, deliver
 from publish import filings as page
 
 LOCKUP_KEY = "alerts.lockups"
+#: The keys of the edition's other items already sent (digest/watch_changes.py).
+TOLD_KEY = "alerts.told"
+TOLD_KEPT = 6000
 #: A lock-up is mentioned once, when it is this many days off or fewer.
 LOCKUP_WITHIN = 7
 #: And a buyback window once, when it is estimated to open within this many.
@@ -113,6 +125,26 @@ def gather(conn: sqlite3.Connection, universe: Iterable[str], names: dict[str, s
     return out
 
 
+def _told(conn: sqlite3.Connection) -> list[str]:
+    try:
+        kept = json.loads(store.get_kv(conn, TOLD_KEY, "") or "[]")
+        return [str(k) for k in kept] if isinstance(kept, list) else []
+    except (TypeError, ValueError):
+        return []
+
+
+def more(conn: sqlite3.Connection, out_dir, gated_dir, universe: Iterable[str], as_of: str,
+         today: dt.date) -> list[dict]:
+    """The edition's other news about each stock, not yet sent. Read from what
+    was published tonight; the filings and buybacks are gather's."""
+    from digest import watch_changes                  # noqa: PLC0415
+    told = set(_told(conn))
+    found = watch_changes.collect(out_dir, gated_dir, universe, as_of, today,
+                                  days=2, with_funds=True)
+    return [{**{k: i[k] for k in ("symbol", "line", "date", "url")}, "kind": i["kind"],
+             "mark": ("told", i["key"], "")} for i in found if i["key"] not in told]
+
+
 def mark(conn: sqlite3.Connection, items: list[dict]) -> None:
     """Record that the watchers were emailed about each of these."""
     source.mark_alerted(conn, [(m[1], m[2]) for m in (i["mark"] for i in items) if m[0] == "filing"])
@@ -121,6 +153,10 @@ def mark(conn: sqlite3.Connection, items: list[dict]) -> None:
     lockups = [m[1] for m in (i["mark"] for i in items) if m[0] == "lockup"]
     if lockups:
         store.set_kv(conn, LOCKUP_KEY, json.dumps(sorted(_told_lockups(conn) | set(lockups))[-400:]))
+    told = [m[1] for m in (i["mark"] for i in items) if m[0] == "told"]
+    if told:
+        kept = _told(conn)
+        store.set_kv(conn, TOLD_KEY, json.dumps((kept + [k for k in told if k not in set(kept)])[-TOLD_KEPT:]))
     conn.commit()
 
 
@@ -130,9 +166,9 @@ def subject(items: list[dict]) -> str:
         line = items[0]["line"]
         return f"{symbols[0]}: {line[:1].lower() + line[1:]}"[:110]
     if len(symbols) == 1:
-        return f"{symbols[0]}: {len(items)} things filed worth knowing"
-    more = f" and {len(symbols) - 3} more" if len(symbols) > 3 else ""
-    return f"Watchlist: news on {', '.join(symbols[:3])}{more}"
+        return f"{symbols[0]}: {len(items)} things changed"
+    rest = f" and {len(symbols) - 3} more" if len(symbols) > 3 else ""
+    return f"What changed on your watchlist: {', '.join(symbols[:3])}{rest}"
 
 
 def render(items: list[dict], site: str, unsubscribe: str) -> tuple[str, str]:
@@ -141,8 +177,9 @@ def render(items: list[dict], site: str, unsubscribe: str) -> tuple[str, str]:
     for item in items:
         by_symbol.setdefault(item["symbol"], []).append(item)
     settings_url = f"{site}/settings"
-    foot = ("Taken from SEC filings the evening they are made. A filing is a fact about a "
-            "company, not a prediction, and not investment advice.")
+    foot = ("From tonight's edition: SEC filings, Form 4s, the House's disclosures, analysts' "
+            "changes, the calendar, levels and screens. A description of what happened, not a "
+            "prediction, and not investment advice.")
     text_blocks, html_blocks = [], []
     for symbol, found in by_symbol.items():
         text_blocks.append(
@@ -152,7 +189,8 @@ def render(items: list[dict], site: str, unsubscribe: str) -> tuple[str, str]:
         rows = "".join(
             f'<li style="margin:0 0 6px">{htmlmod.escape(i["line"])} '
             f'<span style="color:#777">({i["date"]})</span>'
-            + (f' · <a href="{htmlmod.escape(i["url"])}" style="color:#1a56db">the filing</a>'
+            + (f' · <a href="{htmlmod.escape(i["url"])}" style="color:#1a56db">'
+               f'{"the filing" if i.get("kind", "filing") in ("filing", "buyback") else "the source"}</a>'
                if i["url"] else "") + "</li>" for i in found)
         html_blocks.append(
             f'<p style="margin:0 0 4px"><a href="{site}/stocks/{symbol}#news" '
@@ -214,7 +252,12 @@ def run(conn: sqlite3.Connection, items: list[dict], *, send: bool, notice=print
         notice(f"  {who}: sent {len(mine)} line(s)")
         time.sleep(PAUSE_BETWEEN_SENDS)
     if send:
-        mark(conn, items)
+        # The edition's other news is remembered only for stocks somebody
+        # watches: a screen stage lasts weeks, and the kept list would turn
+        # over in days if it held every stock's. A stock starred later is told
+        # where it stands once, which is what a new star should bring.
+        watched = {s for person in watchers.values() for s in person["symbols"]}
+        mark(conn, [i for i in items if i["mark"][0] != "told" or i["symbol"] in watched])
     notice(f"filing alerts: {len(items)} event(s), {total} watcher(s), {sent} emailed, "
            f"{quiet} with none of their stocks, {failed} failed")
     return failed

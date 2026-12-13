@@ -10,6 +10,7 @@ import { ReadOn } from "./CarriedOver";
 import { LAYER_HELP, LayerChip } from "./Leadership";
 import { PriceChange } from "./PriceChange";
 import { RsRing } from "./RsRing";
+import { AskAbout } from "./AskAbout";
 import { WatchStar } from "./WatchStar";
 
 /**
@@ -163,6 +164,7 @@ export function StockPassport({ stock }: { stock: StockFile }) {
           )}
           {/* Always here: a stock on no screen has no card to carry it. */}
           <WatchStar symbol={stock.symbol} withLabel />
+          <AskAbout question={`What's the full picture on ${stock.symbol}: setup, levels, earnings, analysts, insiders, funds, Congress, buybacks and filings?`} />
         </div>
       </div>
 

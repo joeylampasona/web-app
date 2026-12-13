@@ -503,7 +503,7 @@ check("one stock, several things", filing_alerts.subject(mine).startswith("AAA: 
 check("one thing is its own subject line",
       filing_alerts.subject([i for i in items if i["symbol"] == "IPO"]),
       "IPO: a standard lock-up would end about Dec 14, 180 days after it began trading")
-check("several stocks are named", filing_alerts.subject(items).startswith("Watchlist: news on "), True)
+check("several stocks are named", filing_alerts.subject(items).startswith("What changed on your watchlist: "), True)
 html, text = filing_alerts.render(mine, "https://thetape.cc", "https://thetape.cc/unsubscribe?t=x")
 check("the letter links the stock, the filing and the way out",
       ("https://thetape.cc/stocks/AAA#news" in text, "https://sec/x" in text,

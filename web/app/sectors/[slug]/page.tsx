@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AskAbout } from "@/components/AskAbout";
 import { notFound } from "next/navigation";
 import { DataBanner, NoData } from "@/components/DataBanner";
 import { SeriesGate } from "@/components/SeriesGate";
@@ -56,6 +57,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
           <div className="stack" style={{ gap: "var(--gap-xs)", minWidth: 0 }}>
             <h1 className="sx-title">{sector.title}</h1>
             <p className="sx-dek">{sector.dek}</p>
+            <div><AskAbout question={`In the ${sector.title} series, which names are leading, which layers are strongest, and who is buying: funds, insiders or Congress?`} /></div>
           </div>
           <ReturnRow ret={lineReturns(line)} big />
         </div>

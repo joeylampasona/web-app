@@ -90,6 +90,8 @@ const SYSTEM = [
   + "- the market: get_edition and get_market_context; rates, futures positioning, seasonality: "
   + "get_macro; ETFs and index levels: get_etfs; headlines and heavy volume: get_news; screens: "
   + "list_screens and get_screen; whether a screen has worked: get_track_record\n"
+  + "- the reader's own stocks (\"my stocks\", \"my list\", \"my watchlist\"): get_my_watchlist, "
+  + "then get_stock on the ones that need more\n"
   + "When a question is about a stock or a theme, check the angles that bear on it (insiders, "
   + "funds, Congress, buybacks, filings, options, the calendar) rather than stopping at the "
   + "first answer, and say which you checked.",

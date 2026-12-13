@@ -1,6 +1,7 @@
 "use client";
 
 import { AuthProvider } from "@/lib/auth";
+import { AskOnContext } from "@/components/AskAbout";
 import { Shell } from "@/components/Shell";
 import { StockDrawerProvider } from "@/components/StockDrawer";
 import { BarsProvider } from "@/lib/useBars";
@@ -12,6 +13,7 @@ export function Providers({ children, tape, ask }: {
   children: React.ReactNode; tape: TapeData | null; ask: boolean;
 }) {
   return (
+    <AskOnContext.Provider value={ask}>
     <AuthProvider>
       <WatchlistProvider>
         <BarsProvider>
@@ -23,5 +25,6 @@ export function Providers({ children, tape, ask }: {
         </BarsProvider>
       </WatchlistProvider>
     </AuthProvider>
+    </AskOnContext.Provider>
   );
 }

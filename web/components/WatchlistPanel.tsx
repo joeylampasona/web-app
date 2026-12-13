@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { AuthGate } from "./AuthGate";
 import { SignalBadges, StageBadge } from "./Badges";
 import { Sparkline } from "./Sparkline";
@@ -30,7 +31,54 @@ interface WatchReading {
   lockup?: { ends: string; days_left: number };
   window?: BuybackWindow;
 }
-interface WatchFile { as_of: string; stocks: Record<string, WatchReading> }
+interface WatchChange { kind: string; line: string; date: string; url: string }
+interface WatchFile {
+  as_of: string; stocks: Record<string, WatchReading>;
+  /** What changed lately, a list a stock (digest/watch_changes.py). */
+  changes?: Record<string, WatchChange[]>; changes_days?: number;
+}
+
+const CHANGE_LABEL: Record<string, string> = {
+  filing: "Filed", buyback: "Buyback", insider: "Insiders", congress: "Congress", rating: "Analyst",
+  earnings: "Earnings", level: "Level", rs_line: "RS line", screen: "Screen", funds: "Funds",
+};
+
+/** Everything new about the reader's stocks in the last few sessions,
+ *  newest first, a line each. The same items the nightly email sends. */
+function Lately({ changes, symbols, days }: { changes: Record<string, WatchChange[]>; symbols: string[]; days: number }) {
+  const [all, setAll] = useState(false);
+  const items = symbols.flatMap((symbol) => (changes[symbol] ?? []).map((c) => ({ ...c, symbol })))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.symbol.localeCompare(b.symbol));
+  if (!items.length) {
+    return <p className="caption muted" style={{ margin: 0 }}>Nothing new on your stocks in the last {days} sessions.</p>;
+  }
+  const shown = all ? items : items.slice(0, 12);
+  return (
+    <section className="card stack" style={{ gap: "var(--gap-sm)" }}>
+      <div className="eyebrow">What changed lately</div>
+      <ul className="stack" style={{ gap: 6, margin: 0, padding: 0, listStyle: "none" }}>
+        {shown.map((item, i) => (
+          <li key={`${item.symbol}-${i}`} className="row wrap" style={{ gap: 8, alignItems: "baseline" }}>
+            <span className="caption dim num" style={{ minWidth: 48 }}>{longDate(item.date).replace(/, \d{4}$/, "")}</span>
+            <TickerLink symbol={item.symbol}><span className="mono" style={{ color: "var(--link)" }}>{item.symbol}</span></TickerLink>
+            <span className="badge">{CHANGE_LABEL[item.kind] ?? item.kind}</span>
+            <span style={{ minWidth: 0, flex: "1 1 240px" }}>
+              {item.line}
+              {item.url && <> · <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>source</a></>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {items.length > shown.length && (
+        <button type="button" className="control" onClick={() => setAll(true)}>Show all {items.length}</button>
+      )}
+      <p className="caption dim" style={{ margin: 0 }}>
+        With watchlist alerts on in <Link href="/settings" style={{ textDecoration: "underline" }}>settings</Link>,
+        each of these is emailed to you once, the night it appears.
+      </p>
+    </section>
+  );
+}
 
 /** Days from the edition's date to a day; null when either is missing. */
 function daysTo(day: string | null | undefined, asOf: string | undefined): number | null {
@@ -129,6 +177,9 @@ export function WatchlistPanel({ rows }: { rows: WatchRow[] }) {
           {flagged === 0 ? "Nothing has been filed about your stocks in the last thirty days."
             : `${flagged} of your ${held.length} have something filed about them in the last thirty days.`}
         </p>
+      )}
+      {reading?.changes && held.length > 0 && (
+        <Lately changes={reading.changes} symbols={held.map((row) => row.symbol)} days={reading.changes_days ?? 5} />
       )}
       {soon.length > 0 && (
         <section>

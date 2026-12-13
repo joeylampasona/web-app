@@ -71,6 +71,13 @@ export async function POST(request: Request) {
         .select("payload").eq("path", path).maybeSingle();
       return error || !data ? null : data.payload;
     },
+    async watchlist() {
+      // Their own rows only: the database's row-level rule decides, as it
+      // does for the watchlist page.
+      const { data, error } = await supabase.from("watchlist").select("symbol")
+        .order("created_at", { ascending: true });
+      return error || !data ? [] : data.map((row: { symbol: string }) => String(row.symbol).toUpperCase());
+    },
   };
 
   const result = await answer(question, history, context);
