@@ -114,6 +114,13 @@ check("the subject says what it is",
       filing_alerts.subject([dict(first[0], symbol=s) for s in ("MU", "NVDA", "AAPL", "TSLA")]),
       "What changed on your watchlist: MU, NVDA, AAPL and 1 more")
 
+many = [dict(first[0], symbol=f"S{n}", kind="screen") for n in range(50)] + [dict(first[0], symbol="F", kind="filing")]
+shown, more = filing_alerts.trim(many)
+check("a long email is cut to forty lines, what was filed kept first",
+      (len(shown), more, any(i["kind"] == "filing" for i in shown)), (40, 11, True))
+html, text = filing_alerts.render(shown, "https://site", "https://site/u", more)
+check("and says how many more are on the page", "And 11 more on your watchlist page" in text, True)
+
 print()
 if FAILED:
     print(f"{len(FAILED)} failed: {', '.join(FAILED)}")

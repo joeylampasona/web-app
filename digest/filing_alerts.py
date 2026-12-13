@@ -54,6 +54,12 @@ LOCKUP_KEY = "alerts.lockups"
 #: The keys of the edition's other items already sent (digest/watch_changes.py).
 TOLD_KEY = "alerts.told"
 TOLD_KEPT = 6000
+#: The most lines one email carries; the rest are on the watchlist page. The
+#: first night of the digest tells each watcher where every stock stands.
+MAX_LINES = 40
+#: What leads when an email is cut: what was filed, then the rest.
+LEAD = {"filing": 0, "buyback": 0, "insider": 1, "rating": 2, "earnings": 3, "congress": 4,
+        "funds": 5, "screen": 6, "level": 7, "rs_line": 8}
 #: A lock-up is mentioned once, when it is this many days off or fewer.
 LOCKUP_WITHIN = 7
 #: And a buyback window once, when it is estimated to open within this many.
@@ -171,7 +177,17 @@ def subject(items: list[dict]) -> str:
     return f"What changed on your watchlist: {', '.join(symbols[:3])}{rest}"
 
 
-def render(items: list[dict], site: str, unsubscribe: str) -> tuple[str, str]:
+def trim(items: list[dict], limit: int = MAX_LINES) -> tuple[list[dict], int]:
+    """The lines one email carries, the most telling first, and how many
+    were left for the page. Kept in their original order otherwise."""
+    if len(items) <= limit:
+        return items, 0
+    ranked = sorted(range(len(items)), key=lambda i: (LEAD.get(items[i].get("kind", "filing"), 9), i))
+    keep = sorted(ranked[:limit])
+    return [items[i] for i in keep], len(items) - limit
+
+
+def render(items: list[dict], site: str, unsubscribe: str, more: int = 0) -> tuple[str, str]:
     """(html, text), a short block a stock. Plain on purpose."""
     by_symbol: dict[str, list[dict]] = {}
     for item in items:
@@ -196,6 +212,10 @@ def render(items: list[dict], site: str, unsubscribe: str) -> tuple[str, str]:
             f'<p style="margin:0 0 4px"><a href="{site}/stocks/{symbol}#news" '
             f'style="color:#1a56db;font-weight:600;text-decoration:none">{symbol}</a></p>'
             f'<ul style="padding-left:18px;margin:0 0 16px">{rows}</ul>')
+    if more:
+        text_blocks.append(f"And {more} more on your watchlist page: {site}/watchlist")
+        html_blocks.append(f'<p style="margin:0 0 16px">And {more} more on '
+                           f'<a href="{site}/watchlist" style="color:#1a56db">your watchlist page</a>.</p>')
     text = ("\n\n".join(text_blocks) + f"\n\n{foot}"
             + f"\n\nTurn these off: {settings_url}\nUnsubscribe from all email: {unsubscribe}\n")
     html = (
@@ -241,7 +261,8 @@ def run(conn: sqlite3.Connection, items: list[dict], *, send: bool, notice=print
                    f"{len({i['symbol'] for i in mine})} stock(s)")
             continue
         unsubscribe = f"{site}/unsubscribe?t={person['token']}"
-        html, text = render(mine, site, unsubscribe)
+        shown, more = trim(mine)
+        html, text = render(shown, site, unsubscribe, more)
         try:
             deliver(api_key, sender, person["email"], subject(mine), html, text, unsubscribe)
         except (DigestError, requests.RequestException) as exc:
