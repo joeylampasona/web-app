@@ -32,17 +32,17 @@ spc=[("CBRS","Wafer-scale AI chips"),("MRVL","Custom chips"),("INTC","Foundry tu
      ("SIMO","SSD controllers"),("RMBS","Memory interface IP"),("CEVA","Edge AI IP"),("VICR","Power modules"),("NVTS","GaN power"),("POWI","GaN power"),
      ("TTMI","Circuit boards"),("SANM","AI racks")]
 watchlist("AI SILICON WATCHLIST","Part 1 of 4  |  Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Almost all of AI silicon is below the 50-day. Only AVGO and MPWR hold it.","Wait for reclaims. MU reports Dec 17: the next test for memory and AI chips."),"ai1/AI1_Watchlist_Solid.png",catalyst=cat,note=N)
+  ("10 of 23 hold the 50-day. MPWR and AVGO lead, 17-18% over it.","NVDA is 19% under, LRCX 11%, AMAT 10%. Wait for reclaims there."),"ai1/AI1_Watchlist_Solid.png",catalyst=cat,note=N)
 watchlist("AI SILICON WATCHLIST","Part 1 of 4  |  Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("Every speculative silicon name is below its 50-day.","Small caps are down 30-60% in 3 months. Size small and trade the reclaim only."),"ai1/AI1_Watchlist_Spec.png",catalyst=cat,note=N)
+  ("6 of 20 hold the 50-day. CBRS is 29% over, RMBS 16%.","SNDK is 24% under, INTC 14%. Size small and trade the reclaim only."),"ai1/AI1_Watchlist_Spec.png",catalyst=cat,note=N)
 etf_card("AI SILICON ETFs","Broad ways to own semiconductors",
  [("SMH","VanEck","25 largest chip names, heavy NVDA and TSM.","Core semis holding",NAVY),
   ("SOXX","iShares","30 US chip names, less concentrated than SMH.","Balanced semis",BLUE),
   ("SOXQ","Invesco","PHLX semiconductor index, low fee.","Cheapest core option",TEAL),
   ("PSI","Invesco","Dynamic semis: equipment-heavy mix.","Equipment tilt",GOLD),
   ("XSD","SPDR","Equal-weight semis, more small caps.","Small-cap upside",PURP)],
- "SOXL (3x semis, down 72% in 3 months: trade only, never hold)",
- ("Every semis ETF is below its 50-day. SMH is -25% in 3 months.","Wait for SMH to reclaim the 50-day (506) before buying the core."),"ai1/AI1_ETFs.png",note=N)
+ "SOXL (3x semis, down 61% in 3 months: trade only, never hold)",
+ ("XSD is 4% over its 50-day. SMH is 4% under, -16% in 3 months.","Wait for SMH to reclaim the 50-day (488) before buying the core."),"ai1/AI1_ETFs.png",note=N)
 # catalyst card
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"AI SILICON EARNINGS CALENDAR",fontsize=14.5,weight="bold",color=INK)

@@ -54,9 +54,9 @@
     "China export rules + NVDA scandal",
     "Hyperscaler capex cuts"
    ],
-   "read": "NVDA is -42% in 3 months. The leader is now the risk.",
+   "read": "NVDA is -36% in 3 months. The leader is now the risk.",
    "next": "Early Feb: AMD earnings (est.)  |  Late Feb: NVDA earnings (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "custom-chips-asics",
@@ -95,9 +95,9 @@
     "Customer concentration",
     "Hyperscalers designing in-house"
    ],
-   "read": "AVGO holds its 50-day. MRVL is 22% under it.",
+   "read": "AVGO is 17% over its 50-day. MRVL sits 2% under it.",
    "next": "Dec 9: AVGO earnings (confirmed)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "foundry",
@@ -316,9 +316,9 @@
     "Lumpy orders",
     "Customer concentration"
    ],
-   "read": "More complex chips mean more test. Down 22-53% in 3 months.",
+   "read": "More complex chips mean more test. Down 10-38% in 3 months.",
    "next": "Late Jan: KLAC, TER (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "fab-materials",
@@ -377,9 +377,9 @@
     "Equipment cycle (UCTT, ICHR)",
     "China exposure"
    ],
-   "read": "LIN and ENTG slipped under the 50-day, like the rest.",
+   "read": "ENTG is 10% over the 50-day. LIN and the parts names are under it.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "memory-hbm",
@@ -428,8 +428,9 @@
     "Memory cycle turning",
     "New capacity flooding supply"
    ],
-   "read": "The most cyclical layer. MU on Dec 17 is the tell.",
-   "next": "Dec 17: MU earnings (confirmed)"
+   "read": "The most cyclical layer. MU is +173% YTD, back over the 50-day.",
+   "next": "Dec 17: MU earnings (confirmed)",
+   "read_date": "2026-12-19"
   },
   {
    "slug": "chip-design-ip",
@@ -548,8 +549,9 @@
     "Share shifts between suppliers",
     "Volatile small caps"
    ],
-   "read": "MPWR is holding its 50-day. The small caps are not.",
-   "next": null
+   "read": "MPWR is 18% over its 50-day. VICR is 13% under it.",
+   "next": null,
+   "read_date": "2026-12-19"
   },
   {
    "slug": "boards-manufacturing",
@@ -608,9 +610,9 @@
     "Thin margins",
     "Customer concentration"
    ],
-   "read": "Down 23-52% in 3 months. Wait for orders to confirm.",
+   "read": "TTMI is -35% in 3 months, JBL +5%. Wait for orders to confirm.",
    "next": "Mid-Dec: JBL (est.)  |  Late Jan: CLS (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   }
  ],
  "etfs": [

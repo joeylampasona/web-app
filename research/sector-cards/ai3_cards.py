@@ -24,9 +24,9 @@ sol=[("ORCL","AI cloud"),("EQIX","Data center REIT"),("DLR","Data center REIT"),
 spc=[("CRWV","Neocloud"),("NBIS","Neocloud"),("IREN","Miner to AI host"),("CIFR","Miner to AI host"),("APLD","Miner to AI host"),("IRM","Data center REIT"),
      ("SMCI","AI servers"),("P","Flash storage"),("MOD","Cooling, deal talks"),("POWL","Switchgear"),("BE","Fuel cells"),("STRL","Site prep")]
 watchlist("AI DATA CENTER WATCHLIST","Part 3 of 4  |  Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("Every solid name is below its 50-day. EQIX and HUBB are within 4%.","ORCL Dec 14 sets the tone. Wait for reclaims, not for the first bounce."),"ai3/AI3_Watchlist_Solid.png",catalyst=cat,note=N)
+  ("5 of 14 hold the 50-day. WDC is 12% over, STX 6%, EQIX 4%.","DELL, CAT and CMI are 8% under. Wait for reclaims, not the first bounce."),"ai3/AI3_Watchlist_Solid.png",catalyst=cat,note=N)
 watchlist("AI DATA CENTER WATCHLIST","Part 3 of 4  |  Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("MOD is the only name above its 50-day, on takeover talk.","Neoclouds and miners are -55% to -73% in 3 months. Debt is the risk."),"ai3/AI3_Watchlist_Spec.png",catalyst=cat,note=N)
+  ("MOD is 61% over the 50-day after a 95% month. Stretched.","Neoclouds and miners are -51% to -68% in 3 months. Debt is the risk."),"ai3/AI3_Watchlist_Spec.png",catalyst=cat,note=N)
 etf_card("AI DATA CENTER ETFs","Ways to own the build-out",
  [("DTCR","Global X","Data center REITs, towers and digital infrastructure.","Broad data center exposure",TEAL),
   ("SRVR","Pacer","Data center and infrastructure REITs. Dividends.","Landlord exposure",GREEN),
@@ -34,7 +34,7 @@ etf_card("AI DATA CENTER ETFs","Ways to own the build-out",
   ("GRID","First Trust","Grid and electrical: ETN, PWR, ABB, Schneider.","Electrical build-out",BLUE),
   ("WGMI","CoinShares","Bitcoin miners and AI hosts: IREN, CIFR, WULF.","Miners turned AI hosts",PURP)],
  "No neocloud ETF yet  •  CRWV and NBIS trade on their own",
- ("Every data center ETF is below its 50-day. WGMI is -55% in 3 months.","SRVR and GRID are closest to a reclaim. Wait for it."),"ai3/AI3_ETFs.png",note=N)
+ ("CRWV, SRVR, AIPO and DTCR hold the 50-day. WGMI is -48% in 3 months.","GRID sits 1% under it, WGMI 9%. Wait for a reclaim."),"ai3/AI3_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"AI DATA CENTER EARNINGS CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"Part 3 of 4  |  The reports that move the build-out, Dec 2026 to Feb 2027",fontsize=7.2,color=INK2)

@@ -32,7 +32,7 @@ etf_card("MEDTECH ETFs","Ways to own medical devices",
   ("XLV","SPDR","All of healthcare: pharma, insurers, devices.","Defensive core",GREEN),
   ("IBB","iShares","Biotech, for pairing with medtech.","Biotech pairing",PURP)],
  "XHS (healthcare services)  •  BBH, XBI (biotech, see the Biotech series)",
- ("XLV is +16% YTD and sits on its 50-day. Healthcare still leads while tech lags.","IHI and XHE sit right on the 50-day. A hold there is the entry."),"medtech/Medtech_ETFs.png",note=N)
+ ("XLV is +15% YTD and 2% under its 50-day. Biotech ETFs are 3% over theirs.","IHI and XHE sit right on the 50-day. A hold there is the entry."),"medtech/Medtech_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"MEDTECH CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"The conference and reports that move devices, Jan to Feb 2027",fontsize=7.2,color=INK2)

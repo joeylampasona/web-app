@@ -70,9 +70,9 @@
     "Rate hike Wednesday",
     "Margins squeezed by incentives"
    ],
-   "read": "PHM holds the 50-day, DHI sits 1% under. LEN is 7% under into its report.",
+   "read": "PHM is 8% under the 50-day, DHI 10%. LEN is 21% under, -22% in a month.",
    "next": "Dec 7: TOL (after close)  |  Dec 16: LEN (confirmed)  |  Mid-Dec: KBH (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "building-products",
@@ -131,9 +131,9 @@
     "New construction slowdown (BLDR)",
     "Tariffs on materials"
    ],
-   "read": "MAS and TREX lead. BLDR is -47% YTD, tied to new-home starts.",
+   "read": "OC leads, 8% over the 50-day. BLDR is -54% YTD, tied to new-home starts.",
    "next": "Early Feb: MAS, OC (est.)  |  Late Feb: BLDR, TREX (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "home-improvement",
@@ -182,9 +182,9 @@
     "Big-ticket projects delayed",
     "Consumer slowdown"
    ],
-   "read": "The strongest layer: HD, LOW and SHW are 3-7% over the 50-day.",
+   "read": "HD, LOW and SHW sit within 1% of the 50-day. FND is 8% under.",
    "next": "Late Jan: SHW (est.)  |  Late Feb: HD, LOW, FND (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "mortgage-lenders",
@@ -228,8 +228,9 @@
     "Rate hike this week",
     "Mortgage rates above 7%"
    ],
-   "read": "RKT is 17% over its 50-day on servicing. UWMC is -76% YTD.",
-   "next": "Dec 9: Fed decision  |  Late Feb: RKT, UWMC (est.)"
+   "read": "RKT is 15% over its 50-day on servicing. UWMC is -76% YTD.",
+   "next": "Dec 9: Fed decision  |  Late Feb: RKT, UWMC (est.)",
+   "read_date": "2026-12-19"
   },
   {
    "slug": "title-gses",
@@ -283,8 +284,9 @@
     "Low transaction volume",
     "GSE IPO timing and terms"
    ],
-   "read": "FNMA and FMCC are -66% YTD on IPO doubts. Title tracks sales volume.",
-   "next": "Mid-Feb: FNF, FAF (est.)  |  2027: GSE IPO (no date)"
+   "read": "FNMA and FMCC are -64% to -65% YTD on IPO doubts. Title tracks sales volume.",
+   "next": "Mid-Feb: FNF, FAF (est.)  |  2027: GSE IPO (no date)",
+   "read_date": "2026-12-19"
   },
   {
    "slug": "portals-brokers",
@@ -333,9 +335,9 @@
     "Zillow forecasts sales -5.4% in 2027",
     "Commission pressure"
    ],
-   "read": "Z and CSGP are -51% to -57% YTD; Z sits on its 50-day, CSGP is 4% over.",
+   "read": "Z and CSGP are -55% to -61% YTD; Z is 10% under its 50-day, CSGP 3%.",
    "next": "Mid-Feb: Z, CSGP, COMP (est.)  |  Late Feb: OPEN (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "single-family-rental",
@@ -373,8 +375,9 @@
     "Rising bond yields",
     "Supply of new rentals"
    ],
-   "read": "Both hold the 50-day. The way to own housing if rates stay high.",
-   "next": "Mid-Feb: INVH, AMH (est.)"
+   "read": "Both sit at or over the 50-day. The way to own housing if rates stay high.",
+   "next": "Mid-Feb: INVH, AMH (est.)",
+   "read_date": "2026-12-19"
   }
  ],
  "etfs": [

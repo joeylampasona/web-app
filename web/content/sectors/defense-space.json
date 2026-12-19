@@ -55,9 +55,9 @@
     "Democratic Congress may cut toward $1T",
     "Dec 11 funding deadline"
    ],
-   "read": "All three primes are 5-6% over the 50-day. The Nov 4 drop recovered.",
+   "read": "All three primes are 2-3% over the 50-day. The Nov 4 drop recovered.",
    "next": "Dec 11: stopgap funding deadline  |  Late Jan: LMT, NOC, GD, BA (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "missiles-missile-defense",
@@ -106,8 +106,9 @@
     "Senate bill gives Golden Dome $9.4B, under the ask",
     "Solid rocket motor supply"
    ],
-   "read": "RTX and LHX hold the 50-day. KTOS and KRMN don't.",
-   "next": "Late Jan: RTX, LHX (est.)  |  Late Feb: KTOS (est.)"
+   "read": "RTX, LHX and KRMN hold the 50-day. KTOS doesn't.",
+   "next": "Late Jan: RTX, LHX (est.)  |  Late Feb: KTOS (est.)",
+   "read_date": "2026-12-19"
   },
   {
    "slug": "shipbuilding-naval",
@@ -145,9 +146,9 @@
     "Labor shortages at shipyards",
     "Program delays"
    ],
-   "read": "HII is 6% over its 50-day. BWXT is 2% under it.",
+   "read": "HII is 5% over its 50-day, BWXT 7%.",
    "next": "Early Feb: HII (est.)  |  Late Feb: BWXT (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "defense-electronics",
@@ -247,9 +248,9 @@
     "Shutdown after Dec 11",
     "Extended after a fast run"
    ],
-   "read": "The hottest layer: BAH is 27% over its 50-day. Late to chase.",
+   "read": "The hottest layer: BAH is 22% over its 50-day. Late to chase.",
    "next": "Late Jan: BAH, CACI (est.)  |  Mid-Feb: LDOS, PSN (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "drones-autonomy",
@@ -303,9 +304,9 @@
     "Contract timing",
     "Down 60-74% YTD"
    ],
-   "read": "Weakest part of defense. RCAT is 45% under the 50-day.",
+   "read": "Weakest part of defense. RCAT is 26% under the 50-day.",
    "next": "Dec 8: AVAV earnings (confirmed)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "aerospace-engines-parts",
@@ -409,9 +410,9 @@
     "Final SPCX lockup ends Dec 8",
     "Launch failures and delays"
    ],
-   "read": "SPCX is 7% over its $135 IPO price. FLY sits on the 50-day.",
+   "read": "SPCX is 14% over its $135 IPO price. FLY is 8% over the 50-day.",
    "next": "Dec 8: SPCX lockup ends  |  Before Christmas: SpaceX-Tesla terms targeted  |  Late Feb: RKLB (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "satellite-comms",
@@ -460,9 +461,9 @@
     "SpaceX competing in direct-to-cell",
     "Capital needs (ASTS)"
    ],
-   "read": "IRDM sits on its 50-day. ASTS is -60% in 3 months.",
+   "read": "ASTS is -55% in 3 months and 16% under its 50-day.",
    "next": "Early Feb: VSAT (est.)  |  Mid-Feb: IRDM (est.)  |  Early Mar: ASTS (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "earth-observation",
@@ -510,9 +511,9 @@
     "Budget-dependent",
     "Cash burn"
    ],
-   "read": "All three are 12-22% under the 50-day.",
+   "read": "All three sit within 3% of the 50-day.",
    "next": "Dec 10: PL earnings (confirmed)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "space-infrastructure",
@@ -560,9 +561,9 @@
     "NASA budget",
     "Mission failures"
    ],
-   "read": "Down 36-38% in 3 months. Trades with SPCX sentiment.",
+   "read": "Down 27-43% in 3 months. Trades with SPCX sentiment.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   }
  ],
  "etfs": [

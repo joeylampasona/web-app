@@ -17,43 +17,43 @@ dict(n="LITHOGRAPHY", s="Printing the circuits", st="Monopoly", short="The machi
  how=["EUV machines at $200M+ each", "Service revenue on the installed base", "Photomasks hold the patterns (PLAB)"],
  solid=[p("ASML", "ASML: EUV monopoly")], spec=[p("PLAB", "Photronics: photomasks")],
  cat=["Late-Jan earnings and 2027 orders", "High-NA EUV shipments"], risk=["China export limits", "AI capex cuts"],
- read="ASML is 13% under the 50-day, 34% off its high.", next="Late Jan: ASML earnings and orders (est.)"),
+ read="ASML is 2% under the 50-day, 28% off its high.", next="Late Jan: ASML earnings and orders (est.)"),
 dict(n="DEPOSITION + ETCH", s="Building the layers", st="Cyclical", short="Tools that lay down and carve the layers.",
  what="Tools that deposit thin films and etch them away, layer by layer. The biggest slice of every fab budget.",
  how=["Tools sold per fab build-out", "Memory and logic both need them", "Service contracts on installed tools"],
  solid=[p("AMAT", "Applied Materials"), p("LRCX", "Lam Research: etch leader")], spec=[p("ACMR", "ACM Research: China"), p("VECO", "Veeco")],
  cat=["Memory spending (HBM)", "Mid-Feb earnings (AMAT)"], risk=["China is a large share of sales", "Capex pullback"],
- read="LRCX is 23% under the 50-day, AMAT 20%. Both are 58% off their highs.", next="Late Jan: LRCX (est.)  |  Mid-Feb: AMAT (est.)"),
+ read="LRCX is 11% under the 50-day, AMAT 10%. Both are 55-56% off their highs.", next="Late Jan: LRCX (est.)  |  Mid-Feb: AMAT (est.)"),
 dict(n="PROCESS CONTROL", s="Inspection and metrology", st="Monopoly", short="Tools that find defects on the wafer.",
  what="Inspection and measurement tools that catch defects before they cost a wafer. KLA dominates; the smaller names niche down.",
  how=["Higher share of spend at each new node", "Software and service attached", "Advanced packaging needs inspection too"],
  solid=[p("KLAC", "KLA: inspection leader")], spec=[p("NVMI", "Nova: metrology"), p("ONTO", "Onto Innovation"), p("CAMT", "Camtek: packaging inspection")],
  cat=["Late-Jan earnings (KLAC)", "Advanced packaging demand"], risk=["Capex pullback", "China limits"],
- read="NVMI sits 6% under the 50-day. KLAC is 10% under, ONTO 19%.", next="Late Jan: KLAC (est.)  |  Mid-Feb: NVMI, ONTO, CAMT (est.)"),
+ read="NVMI is 3% over the 50-day, KLAC 1%. ONTO is 6% under.", next="Late Jan: KLAC (est.)  |  Mid-Feb: NVMI, ONTO, CAMT (est.)"),
 dict(n="TEST", s="Checking every chip", st="High beta", short="Testers and probe cards.",
  what="Testers and probe cards check every chip before it ships. AI chips need far more test time, which drove the run-up.",
  how=["Testers per chip line", "Probe cards are consumables", "AI chips need longer test"],
  solid=[p("TER", "Teradyne")], spec=[p("FORM", "FormFactor: probe cards"), p("AEHR", "Aehr: burn-in"), p("COHU", "Cohu")],
  cat=["AI chip volumes", "Late-Jan earnings"], risk=["AI order pauses", "AEHR 71% off its high"],
- read="TER is 21% under the 50-day. AEHR is 26% under after a 53% drop in 3 months.", next="Late Jan: TER (est.)  |  Early Feb: FORM, COHU (est.)"),
+ read="TER is 8% under the 50-day. AEHR is 3% over after a 38% drop in 3 months.", next="Late Jan: TER (est.)  |  Early Feb: FORM, COHU (est.)"),
 dict(n="SUBSYSTEMS + COMPONENTS", s="Parts inside the tools", st="High beta", short="Parts suppliers to the toolmakers.",
  what="Power supplies, gas and fluid systems, and lasers that go inside every tool. They swing harder than the toolmakers.",
  how=["Sell parts to AMAT, LRCX and others", "Paid on tool shipments", "Swing hardest in the cycle"],
  solid=[p("MKSI", "MKS: lasers + vacuum"), p("AEIS", "Advanced Energy: power")], spec=[p("UCTT", "Ultra Clean"), p("ICHR", "Ichor")],
  cat=["Tool orders recover", "Early-Feb earnings"], risk=["UCTT and ICHR 76-77% off highs", "Customer concentration"],
- read="MKSI is 8% under the 50-day, AEIS 10%. UCTT and ICHR are 28-32% under.", next="Early Feb: MKSI, AEIS, UCTT, ICHR (est.)"),
+ read="MKSI and AEIS are 2-3% over the 50-day. UCTT and ICHR are 8% under.", next="Early Feb: MKSI, AEIS, UCTT, ICHR (est.)"),
 dict(n="MATERIALS + WAFERS", s="What goes into the fab", st="Materials", hot=True, short="Chemicals, filters and wafers.",
  what="Specialty chemicals, filters and compound wafers used up in every fab run. Paid per wafer made, not per tool shipped.",
  how=["Consumed with every wafer", "Steadier than tools", "Compound wafers for lasers (AXTI)"],
  solid=[p("ENTG", "Entegris: +13% in a month")], spec=[p("AXTI", "AXT: compound wafers")],
  cat=["Fab utilization", "Mid-Feb earnings"], risk=["Fab output cuts", "AXTI 77% off its high"],
- read="ENTG is 4% under its 50-day, still the strongest here. AXTI is 32% under.", next="Mid-Feb: ENTG (est.)"),
+ read="ENTG is 10% over its 50-day, the strongest here. AXTI is 8% under.", next="Mid-Feb: ENTG (est.)"),
 dict(n="PACKAGING + ASSEMBLY", s="Putting chips together", st="Cyclical", short="Packaging tools and assembly houses.",
  what="Bonding tools and the assembly houses that package chips, including the advanced packaging AI chips need.",
  how=["Bonding tools per line (KLIC)", "Assembly and test services (AMKR, ASX)", "Advanced packaging for AI"],
  solid=[p("AMKR", "Amkor: US assembly"), p("ASX", "ASE: largest OSAT")], spec=[p("KLIC", "Kulicke & Soffa"), p("ASYS", "Amtech")],
  cat=["Advanced packaging capacity", "Early-Feb earnings"], risk=["AI order pauses", "AMKR -38% in 3 months"],
- read="AMKR and KLIC are 20-21% under the 50-day. ASX is 17% under, +87% YTD.", next="Early Feb: AMKR, KLIC (est.)"),
+ read="AMKR and KLIC are 9-10% under the 50-day. ASX is 7% under, +101% YTD.", next="Early Feb: AMKR, KLIC (est.)"),
 ]
 EXTRA = {"process-control": {"speculative": [("PDFS", "PDF Solutions: yield software")]}}
 WL_SOL = [("ASML", "Lithography"), ("AMAT", "Deposition"), ("LRCX", "Etch"), ("KLAC", "Inspection"), ("TER", "Test"), ("MKSI", "Subsystems"),
@@ -61,15 +61,15 @@ WL_SOL = [("ASML", "Lithography"), ("AMAT", "Deposition"), ("LRCX", "Etch"), ("K
 WL_SPC = [("PLAB", "Photomasks"), ("ACMR", "Cleaning"), ("VECO", "Deposition"), ("NVMI", "Metrology"), ("ONTO", "Inspection"), ("CAMT", "Inspection"),
           ("FORM", "Probe cards"), ("AEHR", "Burn-in"), ("COHU", "Test"), ("UCTT", "Subsystems"), ("ICHR", "Subsystems"), ("AXTI", "Wafers"),
           ("KLIC", "Bonding"), ("ASYS", "Packaging tools")]
-WL_FOOT_SOL = ("All ten are under the 50-day. ENTG (4%) is the closest to it.", "LRCX is 23% under, TER 21%. No base yet: wait for one.")
-WL_FOOT_SPC = ("ASYS is the only one over the 50-day. NVMI is 6% under, VECO 8%.", "ICHR, AXTI, UCTT and PLAB are 28-32% under.")
+WL_FOOT_SOL = ("4 of 10 hold the 50-day. ENTG is 10% over it.", "LRCX is 11% under, AMAT 10%. No base yet: wait for one.")
+WL_FOOT_SPC = ("ASYS is 23% over the 50-day. NVMI and AEHR are 3% over.", "PLAB is 24% under, CAMT 14%, ACMR 12%.")
 ETFS = [("SMH", "VanEck", "Top chipmakers: NVDA, TSM, AVGO, ASML.", "Core semis", "NAVY"),
         ("SOXX", "iShares", "30 US-listed chip companies.", "Broad semis", "GOLD"),
         ("PSI", "Invesco", "Chip and equipment momentum.", "Equipment tilt", "RED"),
         ("XSD", "SPDR", "Equal-weight semis.", "Breadth", "GREEN"),
         ("FTXL", "First Trust", "Semis, smart beta.", "Factor tilt", "PURP")]
 SHELF = "SOXL (3x semis: trade only, never hold)"
-ETF_FOOT = ("SMH is 16% under its 50-day and 36% off its high.", "XSD (equal weight) is down least: 11% under.")
+ETF_FOOT = ("SMH is 4% under its 50-day and 30% off its high.", "XSD (equal weight) is strongest: 4% over.")
 CAL_SUB = "Orders and earnings, Dec 2026 to Feb 2027"
 CAL_SECTIONS = [("THIS MONTH", [("Mid-Dec", "MU", "Memory spending read (see AI Silicon)", False), ("Mid-Dec", "", "SEMI year-end equipment forecast", False)]),
                 ("JANUARY 2027", [("Mid-Jan", "TSM", "2027 capex budget", False), ("Late Jan", "ASML", "Orders: the cycle's tell", False),

@@ -44,9 +44,9 @@
     "Microsoft Defender bundled cheaply",
     "Rich valuations"
    ],
-   "read": "CRWD is 5% under its 50-day, +95% YTD. S is 25% over it after a big month.",
+   "read": "CRWD is 7% over its 50-day, +115% YTD. S is 33% over it after a big month.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "network",
@@ -95,9 +95,9 @@
     "Cloud shift shrinks the perimeter",
     "Hardware demand is cyclical"
    ],
-   "read": "PANW is 17% over the 50-day, CHKP 12%, RDWR 22%. FTNT is 11% over.",
+   "read": "PANW is 28% over the 50-day, CHKP 13%, RDWR 36%. FTNT is 22% over.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "cloud-zero-trust",
@@ -146,9 +146,9 @@
     "Richest valuations in the group",
     "Most sensitive to rates"
    ],
-   "read": "ZS is 12% over the 50-day, NTSK 37%. NET is 2% under.",
+   "read": "ZS is 21% over the 50-day, NTSK 50%. NET is 19% over.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "identity",
@@ -202,9 +202,9 @@
     "Microsoft Entra bundling",
     "OKTA's own breach history"
    ],
-   "read": "OKTA is 4% under its 50-day, +124% YTD. MSFT is 14% under it.",
+   "read": "OKTA is 10% over its 50-day, +157% YTD. MSFT is 10% under it.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "data-recovery",
@@ -248,9 +248,9 @@
     "Cloud-native backup competition",
     "Hyperscalers building it in"
    ],
-   "read": "VRNS is 1% from its high. RBRK is the one under the 50-day: 10% below.",
+   "read": "VRNS is 1% from its high. RBRK is 14% over the 50-day.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "exposure-mgmt",
@@ -294,9 +294,9 @@
     "Bundled into CRWD and PANW",
     "Commoditizing"
    ],
-   "read": "TENB is 17% over the 50-day, +123% YTD. QLYS 14%, RPD 13%.",
+   "read": "TENB is 23% over the 50-day, +141% YTD. QLYS 16%, RPD 29%.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "security-ops",
@@ -345,9 +345,9 @@
     "Slow, expensive SIEM migrations",
     "Pricing pressure"
    ],
-   "read": "CRWD is 5% under the 50-day. CSCO is 11% over it.",
+   "read": "CRWD is 7% over the 50-day. CSCO is 23% over it.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "app-api",
@@ -396,9 +396,9 @@
     "Slower growth than platforms",
     "Price competition"
    ],
-   "read": "ATEN is 30% over the 50-day and 7% from its high. FFIV is 4% over.",
+   "read": "ATEN is 46% over the 50-day and 1% from its high. FFIV is 20% over.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "consumer",
@@ -431,9 +431,9 @@
     "Low growth",
     "Phones building in protection"
    ],
-   "read": "GEN is 12% over the 50-day and 5% from its high.",
+   "read": "GEN is 11% over the 50-day and 3% from its high.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "hardware-chip",
@@ -477,9 +477,9 @@
     "Cyclical chip demand",
     "LAES dilution history"
    ],
-   "read": "LSCC is 29% over the 50-day. RMBS is 4% under, 52% off its high.",
+   "read": "LSCC is 55% over the 50-day. RMBS is 16% over, 44% off its high.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "post-quantum",
@@ -528,9 +528,9 @@
     "Revenue does not match the hype yet",
     "Extreme volatility"
    ],
-   "read": "LAES is 81% over the 50-day after a 122% month. Trade it, don't marry it.",
+   "read": "LAES is 66% over the 50-day after a 188% month. Trade it, don't marry it.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "government",
@@ -584,9 +584,9 @@
     "Budget fights",
     "Government efficiency cuts"
    ],
-   "read": "CACI is 3% from its high. BAH 27% and TLS 55% over the 50-day.",
+   "read": "CACI is 3% from its high. BAH 22% and TLS 63% over the 50-day.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "ot-industrial",
@@ -625,9 +625,9 @@
     "Few public pure plays",
     "Slow industrial spending cycles"
    ],
-   "read": "No pure play listed yet. FTNT is the proxy, 11% over the 50-day.",
+   "read": "No pure play listed yet. FTNT is the proxy, 22% over the 50-day.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "ai-security",
@@ -676,9 +676,9 @@
     "No pure play yet",
     "Theme is crowded"
    ],
-   "read": "No pure play yet. PANW is 17% over the 50-day, ZS 12%.",
+   "read": "No pure play yet. PANW is 28% over the 50-day, ZS 21%.",
    "next": null,
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   }
  ],
  "etfs": [

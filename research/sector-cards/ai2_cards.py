@@ -25,9 +25,9 @@ spc=[("HPE","Networking (Juniper)"),("EXTR","Enterprise networking"),("ALAB","Re
      ("SMTC","Optical chips"),("POET","Photonics"),("LWLG","Photonics, pre-rev"),("ADTN","Fiber access"),("CLFD","Fiber management"),
      ("VIAV","Network test"),("LUMN","Fiber carrier"),("UNIT","Fiber carrier")]
 watchlist("AI CONNECTIVITY WATCHLIST","Part 2 of 4  |  Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("ANET, CSCO, AVGO and COHR hold the 50-day. APH and KEYS are 6% under.","CIEN and LITE are still 20-22% under. Optics has not bottomed yet."),"ai2/AI2_Watchlist_Solid.png",catalyst=cat,note=N)
+  ("COHR, CSCO, ANET and AVGO are 17-26% over the 50-day. Extended.","TSEM is 6% under, GLW 5%. CIEN sits 1% under, LITE 2% over."),"ai2/AI2_Watchlist_Solid.png",catalyst=cat,note=N)
 watchlist("AI CONNECTIVITY WATCHLIST","Part 2 of 4  |  Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("EXTR is the only speculative name above its 50-day.","Optics small caps are down 43-67% in 3 months. Trade the reclaim, size small."),"ai2/AI2_Watchlist_Spec.png",catalyst=cat,note=N)
+  ("6 of 13 hold the 50-day. EXTR is 31% over, ADTN 21%.","AAOI is 36% under, CRDO 23%. Trade the reclaim, size small."),"ai2/AI2_Watchlist_Spec.png",catalyst=cat,note=N)
 etf_card("AI CONNECTIVITY ETFs","Ways to own networking and photonics",
  [("LYTE","Roundhill","Photonics and optics names. The most traded of the new photonics ETFs.","Pure optics exposure",RED),
   ("LAZR","Tema","Photonics and optical, active. Global names included.","Active optics pick",PURP),
@@ -35,7 +35,7 @@ etf_card("AI CONNECTIVITY ETFs","Ways to own networking and photonics",
   ("DTCR","Global X","Data center and digital infrastructure: REITs, towers, networking.","Broad infrastructure",TEAL),
   ("SMH","VanEck","Semis incl. AVGO, MRVL. Chips, not optics.","Network chips via semis",NAVY)],
  "PHOX (photonics, very thin volume: avoid)  •  No leveraged optics ETF worth holding",
- ("Every photonics ETF is down 40-46% YTD and below the 50-day.","No uptrend yet. Wait for LYTE to reclaim its 50-day (17.70)."),"ai2/AI2_ETFs.png",note=N)
+ ("Photonics ETFs are down 32-39% YTD but back over the 50-day.","LYTE is back over its 50-day (16.70). It needs to hold there."),"ai2/AI2_ETFs.png",note=N)
 # earnings calendar card
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"AI CONNECTIVITY EARNINGS CALENDAR",fontsize=14,weight="bold",color=INK)

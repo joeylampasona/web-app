@@ -50,9 +50,9 @@
     "Bitcoin -62% from its record",
     "Fee pressure from brokers"
    ],
-   "read": "COIN is 30% under its 50-day, -58% YTD. It trades as bitcoin with fees.",
+   "read": "COIN is 28% under its 50-day, -59% YTD. It trades as bitcoin with fees.",
    "next": "Mid-Feb: COIN (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "brokers-trading-apps",
@@ -101,9 +101,9 @@
     "Rate hike this week",
     "HOOD -22% under the 50-day"
    ],
-   "read": "SCHW sits 2% under its 50-day. HOOD fell 41% in 3 months.",
+   "read": "SCHW sits 1% over its 50-day. HOOD fell 35% in 3 months.",
    "next": "Mid-Jan: SCHW, IBKR (est.)  |  Early Feb: HOOD (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "stablecoins-payments",
@@ -157,9 +157,9 @@
     "USDC supply flat year over year",
     "Lower rates later cut income"
    ],
-   "read": "The steady corner: V and FIGR hold the 50-day. CRCL is 34% under.",
+   "read": "The steady corner: V and FIGR hold the 50-day. CRCL is 28% under.",
    "next": "Late Jan: V (est.)  |  Early Feb: PYPL (est.)  |  Mid-Feb: CRCL (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "treasury-companies",
@@ -202,9 +202,9 @@
     "Debt and preferred dividends in a downturn",
     "Forced liquidation if premiums vanish"
    ],
-   "read": "MSTR is -50% in a month, worse than bitcoin's -37%. Leverage cuts both ways.",
+   "read": "MSTR is -38% in a month, worse than bitcoin's -29%. Leverage cuts both ways.",
    "next": "Early Feb: MSTR (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "bitcoin-miners",
@@ -258,9 +258,9 @@
     "Bitcoin -62% from its record",
     "Mining margins near breakeven"
    ],
-   "read": "RIOT sits on its 50-day on its AI pivot. The pure miners don't.",
+   "read": "RIOT is 13% over its 50-day on its AI pivot. The pure miners aren't.",
    "next": "Late Feb: MARA, RIOT, CLSK (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "market-infrastructure",
@@ -309,9 +309,9 @@
     "Volume fades when calm returns",
     "GLXY -62% in 3 months"
    ],
-   "read": "CME and CBOE are the winners of the crash. CBOE is 10% over its 50-day.",
+   "read": "CME and CBOE are the winners of the crash. CBOE is 6% over its 50-day.",
    "next": "Early Feb: CME, CBOE (est.)  |  Early Feb: GLXY (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   }
  ],
  "etfs": [

@@ -60,9 +60,9 @@
     "WTI -11% in a month on glut fears",
     "Record US output"
    ],
-   "read": "Majors slid with crude: SHEL and TTE are 7-8% under the 50-day, XOM 10%.",
+   "read": "Majors slid with crude: SHEL and TTE are 6-7% under the 50-day, XOM 8%.",
    "next": "Late Jan: XOM, CVX (est.)  |  Early Feb: SHEL, BP, TTE (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "permian-shale-e-ps",
@@ -141,9 +141,9 @@
     "WTI $81, down from $119",
     "OPEC+ adds barrels"
    ],
-   "read": "COP and EOG are 8% under the 50-day. OXY and FANG 10-14% under.",
+   "read": "COP and EOG are 6-7% under the 50-day. OXY and FANG 9-12% under.",
    "next": "Early Feb: COP, EOG (est.)  |  Late Feb: FANG, OXY (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "oilfield-services",
@@ -212,9 +212,9 @@
     "Producers cut 2027 budgets",
     "OIH -19% in 3 months"
    ],
-   "read": "Weakest large layer: SLB, HAL and BKR are -22% to -23% in 3 months.",
+   "read": "Weakest large layer: SLB, HAL and BKR are -13% to -16% in 3 months.",
    "next": "Mid-Jan: SLB, HAL (est.)  |  Late Jan: BKR (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "offshore-subsea",
@@ -263,9 +263,9 @@
     "Contracts get pushed when oil falls",
     "RIG carries heavy debt"
    ],
-   "read": "FTI, NE and TDW are 6-11% under the 50-day. RIG is 18% under.",
+   "read": "FTI, NE and TDW are 1-8% under the 50-day. RIG is 9% under.",
    "next": "Mid-Feb: FTI, NE, TDW (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "refiners",
@@ -329,9 +329,9 @@
     "Margins fade as fuel supply returns",
     "DINO and PBF 16-17% under 50-day"
    ],
-   "read": "Best YTD layer, now cooling. MPC and VLO are 13-16% under the 50-day.",
+   "read": "Best YTD layer, now cooling. MPC is 11% under the 50-day, VLO 4%.",
    "next": "Late Jan: VLO, PSX (est.)  |  Early Feb: MPC (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "midstream",
@@ -390,9 +390,9 @@
     "Rate hikes pressure yield names",
     "Volume dips if drilling slows"
    ],
-   "read": "Steadiest layer: KNTK holds the 50-day, the rest sit 0-3% under.",
+   "read": "Steadiest layer: KNTK, TRGP and EPD hold the 50-day. OKE and MPLX sit 1% under.",
    "next": "Early Feb: EPD, TRGP (est.)  |  Late Feb: OKE (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "canada-international",
@@ -451,9 +451,9 @@
     "State control (PBR)",
     "Argentina risk (VIST)"
    ],
-   "read": "SU and CNQ are 9-11% under the 50-day. PBR and VIST are 19-23% under.",
+   "read": "SU and CNQ are 6-9% under the 50-day. PBR and VIST are 14-17% under.",
    "next": "Early Feb: SU, CNQ, EQNR (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   },
   {
    "slug": "minerals-royalties",
@@ -492,9 +492,9 @@
     "Paid only if others drill",
     "TPL valuation still rich"
    ],
-   "read": "VNOM is 9% under its 50-day. TPL is 17% under and half its high.",
+   "read": "VNOM and TPL are 8% under the 50-day. TPL is half its high.",
    "next": "Early Feb: VNOM (est.)  |  Mid-Feb: TPL (est.)",
-   "read_date": "2026-12-12"
+   "read_date": "2026-12-19"
   }
  ],
  "etfs": [
