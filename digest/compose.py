@@ -47,6 +47,10 @@ MAX_NAMES = 5
 # A reader's own stocks: this many rows, biggest moves of the week first; the
 # rest are a tap away on the watchlist page.
 MAX_WATCHED = 12
+# What changed lately, per stock, in a subscriber's letter; and how far back a
+# House trade counts as recent.
+MAX_CHANGES_EACH = 2
+CONGRESS_DAYS = 90
 # Sector rotation: rows under each of its parts. The eleven sectors and the
 # themes are short lists and are shown whole; industries and the research
 # series are long, so their two ends are shown.
@@ -221,27 +225,102 @@ def _money(value) -> str:
     return f"${v:,.0f}"
 
 
-def watchlist(out: pathlib.Path, symbols, as_of: str) -> list[dict]:
+def _star_day(created: Any) -> str | None:
+    """The New York date a star was set on, from its timestamp."""
+    if not created:
+        return None
+    try:
+        when = dt.datetime.fromisoformat(str(created).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    from zoneinfo import ZoneInfo
+    return when.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def _flows(page: dict, as_of: str) -> dict:
+    """The free half of a stock's flows, as its public page shows them."""
+    out: dict[str, Any] = {}
+    ins = page.get("insiders") or {}
+    if ins.get("buys") or ins.get("sells"):
+        out["insiders"] = {k: ins.get(k) for k in ("buys", "sells", "buy_value", "sell_value",
+                                                   "window_days")}
+    trades = page.get("congress") or []
+    if trades:
+        try:
+            floor = (dt.date.fromisoformat(as_of) - dt.timedelta(days=CONGRESS_DAYS)).isoformat()
+        except ValueError:
+            floor = ""
+        out["congress"] = {"recent": sum(1 for t in trades if str(t.get("traded") or "") >= floor),
+                           "days": CONGRESS_DAYS}
+    holders = page.get("holders") or {}
+    if holders.get("n"):
+        out["funds"] = {k: holders.get(k) for k in ("n", "new", "added", "sold")}
+    return out
+
+
+def _paid_bits(reading: dict | None, changes: list[dict] | None) -> dict | None:
+    """The subscriber's half for one stock, from the watch document."""
+    if not reading and not changes:
+        return None
+    reading = reading or {}
+    keep: dict[str, Any] = {}
+    if reading.get("buyback"):
+        keep["buyback"] = {k: reading["buyback"].get(k) for k in ("spent_ttm", "pct_cap")}
+    if reading.get("analyst"):
+        keep["analyst"] = reading["analyst"]
+    funds = reading.get("funds") or {}
+    if funds.get("opened") or funds.get("sold"):
+        keep["funds"] = {k: funds.get(k) or [] for k in ("opened", "sold")}
+    keep["changes"] = [{"kind": c.get("kind"), "line": c.get("line"), "date": c.get("date")}
+                       for c in (changes or [])[:MAX_CHANGES_EACH]]
+    return keep
+
+
+def watchlist(out: pathlib.Path, stars, as_of: str, paid: dict | None = None) -> list[dict]:
     """One reader's starred stocks as the letter shows them, biggest move of
     the week first (up or down).
 
-    Each row: symbol, name, close, week (% over the last five sessions), rs
-    (the 1-99 rating), off_high (% below the 52-week high, 0 at it) and
-    reports (the date of its own earnings in the coming week, or None).
-    Read from the public stock pages only. A symbol with no page (delisted,
-    or never in the universe) is left out rather than shown empty.
+    `stars` is the reader's rows ({symbol, created_at, note}) or bare
+    symbols. Each row: symbol, name, close, week (% over the last five
+    sessions), rs (the 1-99 rating), off_high (% below the 52-week high, 0 at
+    it), reports (its own earnings in the coming week, or None), since (the
+    move since the star: {pct, date, from}), note, uptrend (over its 50- and
+    200-day), groups and weak (its industry and themes, and those falling
+    back), flows (insiders, Congress, how many funds hold it: all public),
+    and paid (buyback, analyst, fund names and what changed lately) only when
+    `paid`, the subscriber's watch document, is passed.
+
+    Read from the public stock pages only, but for `paid`. A symbol with no
+    page (delisted, or never in the universe) is left out rather than shown
+    empty.
     """
     try:
         week = {d.isoformat() for d in coming_week(dt.date.fromisoformat(as_of))}
     except ValueError:
         week = set()
+    states = {}
+    rot = _read(out, "rotation.json") or {}
+    for kind in ("industries", "themes"):
+        for p in (rot.get(kind) or {}).get("points") or []:
+            states[(kind, p.get("id"))] = p.get("quadrant")
+    theme_names: dict[str, str] = {}
+    by_symbol: dict[str, dict] = {}
+    for star in stars:
+        row = star if isinstance(star, dict) else {"symbol": star}
+        symbol = str(row.get("symbol") or "").upper()
+        if symbol and symbol not in by_symbol:
+            by_symbol[symbol] = row
     rows: list[dict] = []
-    for symbol in sorted({str(s).upper() for s in symbols}):
+    for symbol in sorted(by_symbol):
+        star = by_symbol[symbol]
         page = _read(out, f"stocks/{symbol}.json")
         if not isinstance(page, dict):
             continue
-        closes = [b[4] for b in page.get("bars") or []
-                  if isinstance(b, (list, tuple)) and len(b) > 4 and isinstance(b[4], (int, float))]
+        bars = [b for b in page.get("bars") or []
+                if isinstance(b, (list, tuple)) and len(b) > 4 and isinstance(b[4], (int, float))]
+        closes = [b[4] for b in bars]
         if not closes:
             continue
         close = closes[-1]
@@ -253,12 +332,77 @@ def watchlist(out: pathlib.Path, symbols, as_of: str) -> list[dict]:
         reports = next((str(c.get("date")) for c in page.get("catalyst_roadmap") or []
                         if c.get("type") == "earnings" and not c.get("readthrough")
                         and str(c.get("date")) in week), None)
+        since = None
+        day = _star_day(star.get("created_at"))
+        if day:
+            at = next((b for b in bars if str(b[0]) >= day), bars[-1])
+            if at[4]:
+                since = {"pct": round((close / at[4] - 1) * 100, 1), "date": str(at[0]),
+                         "from": "chart" if str(bars[0][0]) > day else "star"}
+        sma50 = sum(closes[-50:]) / 50 if len(closes) >= 50 else None
+        sma200 = next((v for v in reversed(page.get("sma200") or []) if isinstance(v, (int, float))), None)
+        uptrend = None if not sma50 or not sma200 else (close > sma50 and close > sma200)
+        groups, weak = [], []
+        if page.get("industry"):
+            groups.append(page["industry"])
+            if states.get(("industries", page.get("industry_slug"))) == "falling_back":
+                weak.append(page["industry"])
+        for slug in page.get("themes") or []:
+            if slug not in theme_names:
+                theme_names[slug] = (_read(out, f"themes/{slug}.json") or {}).get("name") or slug
+            groups.append(theme_names[slug])
+            if states.get(("themes", slug)) == "falling_back":
+                weak.append(theme_names[slug])
         rows.append({"symbol": symbol, "name": page.get("name") or symbol,
                      "close": round(close, 2), "week": moved,
                      "rs": rs if isinstance(rs, int) else None,
-                     "off_high": off, "reports": reports})
+                     "off_high": off, "reports": reports,
+                     "since": since, "note": (str(star.get("note") or "").strip() or None),
+                     "uptrend": uptrend, "groups": groups, "weak": weak,
+                     "flows": _flows(page, as_of),
+                     "paid": _paid_bits((paid or {}).get("stocks", {}).get(symbol),
+                                        (paid or {}).get("changes", {}).get(symbol)) if paid else None})
     rows.sort(key=lambda r: -abs(r["week"]) if r["week"] is not None else 0)
     return rows
+
+
+def watch_summary(rows: list[dict]) -> list[str]:
+    """A reader's list at a glance, a sentence a fact."""
+    if not rows:
+        return []
+    lines = []
+    measured = [r for r in rows if r.get("uptrend") is not None]
+    rated = [r["rs"] for r in rows if r.get("rs") is not None]
+    bits = []
+    if measured:
+        bits.append(f"{sum(1 for r in measured if r['uptrend'])} of {len(measured)} in an uptrend")
+    if rated:
+        bits.append(f"average RS {round(sum(rated) / len(rated))}")
+    weeks = [r["week"] for r in rows if r.get("week") is not None]
+    if weeks:
+        bits.append(f"{sum(1 for w in weeks if w > 0)} up and {sum(1 for w in weeks if w < 0)} down on the week")
+    if bits:
+        lines.append(bits[0][0].upper() + ", ".join(bits)[1:] + ".")
+    since = sorted((r for r in rows if r.get("since")), key=lambda r: -r["since"]["pct"])
+    if len(since) >= 2:
+        lines.append(f"Best since you starred it: {since[0]['symbol']} {since[0]['since']['pct']:+.1f}%. "
+                     f"Worst: {since[-1]['symbol']} {since[-1]['since']['pct']:+.1f}%.")
+    if len(rows) >= 3:
+        counts: dict[str, list[str]] = {}
+        for r in rows:
+            for g in dict.fromkeys(r.get("groups") or []):
+                counts.setdefault(g, []).append(r["symbol"])
+        top = max(counts.items(), key=lambda kv: (len(kv[1]), kv[0]), default=None) if counts else None
+        if top and len(top[1]) >= 2:
+            lines.append(f"{round(len(top[1]) / len(rows) * 100)}% of your list is {top[0]}.")
+    weak: dict[str, list[str]] = {}
+    for r in rows:
+        for g in dict.fromkeys(r.get("weak") or []):
+            weak.setdefault(g, []).append(r["symbol"])
+    for g, names in sorted(weak.items(), key=lambda kv: -len(kv[1]))[:2]:
+        lines.append(f"{', '.join(names)} {'sits' if len(names) == 1 else 'sit'} in {g}, "
+                     "which is falling back: weak and getting weaker.")
+    return lines
 
 
 def quadrant(strength, change) -> str | None:

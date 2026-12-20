@@ -921,8 +921,14 @@ def cmd_quotes(args) -> int:
         # Names a subscriber is waiting on go just behind the market-wide few,
         # so the sweep's budget never runs out before the one they starred.
         from digest import alerts as alertsmod
+        from digest import price_alerts as pricealertsmod
         for symbol in alertsmod.watched_symbols():
             if symbol in distance and distance[symbol] >= 0:
+                distance[symbol] = -0.5
+        # A price a reader set is priced whether or not a screen lists the
+        # name. Not added to `free`, so its quote goes to the gated file.
+        for symbol in pricealertsmod.waiting_symbols():
+            if distance.get(symbol, 0.0) >= 0:
                 distance[symbol] = -0.5
 
     ordered = sorted(distance, key=lambda s: (distance[s], s))
@@ -943,6 +949,14 @@ def cmd_quotes(args) -> int:
         except Exception as exc:  # noqa: BLE001 - never cost the quotes
             alert_failures = 1
             print(f"  alerts failed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+        _banner("Price alerts")
+        try:
+            alert_failures += pricealertsmod.run(
+                quotes, send=bool(getattr(args, "send_alerts", False)),
+                notice=lambda m: print(f"  {m}", flush=True))
+        except Exception as exc:  # noqa: BLE001 - never cost the quotes
+            alert_failures += 1
+            print(f"  price alerts failed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
     if getattr(args, "stop_press", False):
         _banner("Stop press")
         try:

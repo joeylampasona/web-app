@@ -211,6 +211,8 @@ def fake_get(url, headers=None, params=None, timeout=None):
                            "unsubscribe_token": "t", "last_sent_at": None}])
     if url.endswith("/watchlist"):
         return Resp(200, [])
+    if url.endswith("/subscriptions"):
+        return Resp(200, [])
     raise AssertionError(url)
 
 

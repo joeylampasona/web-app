@@ -1980,3 +1980,73 @@ rotation, and the log says so by recipient number.
 **The ten cells** now carry a sentence saying what they mean ("3 of the ten
 groups have half or more of their stocks in an uptrend … a narrow market"),
 because the cells alone did not explain themselves.
+
+## The watchlist, made more of (2026-12-20)
+
+The watchlist page is now built by one route, `/api/watch`, from the reader's
+own rows (`web/lib/watchBoard.ts`). Everything is asked of the database with
+the reader's own token, never the service key: their stars, their alerts,
+whether they subscribe, and the subscriber documents, which row-level
+security returns only to a subscriber. The route cannot show one person's
+list to another or a paid figure to a free account; the worst a bug can do is
+leave out something the reader was entitled to.
+
+**What each stock shows.** Its move since the reader starred it (from the
+star's own session's close; a star older than the published bars is measured
+from the first bar and says so), uptrend (over its 50- and 200-day), distance
+from the high, next report, its industry and themes with their rotation
+quadrant, and the research series that list it. Then its flows:
+- free, from the public stock page: insiders (180 days, buys and sales and
+  the last decision), Congress (trades in 90 days, the latest), how many
+  tracked funds hold it and what they did, short interest when days to cover
+  is 3 or more;
+- paid, from the subscriber's watch document (`publish/writer.py`
+  `_watch_rows`, extended): the buyback (a year's spending, its share of the
+  company's value, the latest announcement), which funds opened, added to or
+  sold it, and the latest analyst action. Plus gold stars, setups, filings,
+  lock-ups and buyback windows as before.
+
+Research series membership is told to a free reader only for a series' first
+layer, the part of a series that is free.
+
+**The list at a glance**: how many are in an uptrend, average RS, the week,
+the average move since starring, best and worst, what share of the list one
+industry or theme is, and any stock sitting in a group that is falling back.
+
+**Sorting and grouping** (kept per browser), and **an earnings calendar** of
+the reader's own reports over 45 days.
+
+**Stocks like yours**: the strongest names (RS 80+) in the same industries,
+themes and visible series as the reader's stocks, not already on the list,
+three at most per group so one broad theme does not fill it. Gold stars shown
+to subscribers. Strength so far, not a forecast, and the page says so.
+
+**Notes**: a `note` column on `watchlist`, 280 characters, private like the
+rest of the row.
+
+**Price alerts**: table `price_alerts` (rises to, falls to, up or down a
+percentage from the price when set). Three waiting at a time on a free
+account, fifty for a subscriber, enforced by a database trigger. Checked by
+the intraday quotes job beside the pivot alerts (`digest/price_alerts.py`),
+inside the regular session only, on the same delayed prices. Alert symbols
+are added to the quote sweep even when no screen lists them, into the gated
+quotes file. Each alert fires once: it is claimed (fired_at set only where it
+is empty) before the email goes, and handed back if the send fails. A reader
+unsubscribed from all email is not sent one. The public log counts, never
+names a stock or an address.
+
+Both need `supabase/watchlist_plus.sql` run once. Until then the page carries
+on without notes and alerts and says they are being switched on.
+
+**The Sunday letter** now carries, per reader: the list at a glance, each
+stock's move since starring, its public flows (insiders, Congress, funds) and
+the reader's note. A live subscriber's letter adds the buyback, the latest
+analyst action, funds that opened it, and what changed on each stock this
+week, read once from the watch document with the service key. Who subscribes
+is read from `subscriptions` by the database's own rule; if it cannot be read
+nobody gets the paid lines. A full paid letter with twelve stocks measured
+92 KB, under the clip guard.
+
+**Fixed in passing**: the letter's research-series best and worst names came
+from every layer of a series, and the layers past the first are paid. They
+now come from the first layer only.

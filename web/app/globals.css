@@ -1873,6 +1873,15 @@ table.tk-table--edge th:last-child, table.tk-table--edge td:last-child { padding
 .watch-row { padding: var(--pad-md) var(--pad-lg); margin-bottom: var(--gap-sm); }
 .watch-reading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px;
                  padding-top: 8px; border-top: 1px solid var(--border); }
+.watch-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-sm); }
+@media (max-width: 640px) { .watch-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.watch-flows { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px;
+               border-top: 1px solid var(--border); line-height: 1.45; }
+.watch-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.badge--gold { background: var(--warn-bg); color: var(--gold); }
+.linklike { background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline;
+            cursor: pointer; font-family: inherit; }
+.linklike:disabled { color: var(--text-disabled); cursor: not-allowed; text-decoration: none; }
 /* ---- a stock's own calendar ---------------------------------------------- */
 table.month-grid td, table.month-grid th { text-align: center; padding: 7px 6px; font-size: 12.5px; white-space: nowrap; }
 table.month-grid td.text, table.month-grid th.text { text-align: left; }

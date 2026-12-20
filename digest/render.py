@@ -20,7 +20,7 @@ import datetime as dt
 from html import escape as esc
 
 from digest.compose import (MAX_GROUPS, MAX_SERIES, MAX_WATCHED, QUADRANT, Digest,
-                            tenths_read)
+                            tenths_read, watch_summary)
 
 # The site's day edition: the pink sheet. Salmon paper, ink, claret as the
 # one accent, square corners, an ink rule over each department.
@@ -53,9 +53,63 @@ def _day(iso: str) -> str:
         return iso or ""
 
 
+def _short_money(v) -> str:
+    if not v:
+        return "$0"
+    for size, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if abs(v) >= size:
+            return f"${v / size:.1f}{suffix}"
+    return f"${v:.0f}"
+
+
+def _since_bit(r: dict) -> str | None:
+    s = r.get("since")
+    if not s:
+        return None
+    if s["from"] == "chart":
+        return f"{s['pct']:+.1f}% since {_day(s['date'])}"
+    return f"{s['pct']:+.1f}% since you starred it"
+
+
+def _flow_bits(r: dict) -> list[str]:
+    """Insiders, Congress and the funds, and for a subscriber the buyback and
+    the latest analyst call: one short phrase each."""
+    f, out = r.get("flows") or {}, []
+    ins = f.get("insiders")
+    if ins:
+        if ins.get("buys"):
+            out.append(f"insiders bought {_short_money(ins.get('buy_value'))}")
+        if ins.get("sells"):
+            out.append(f"insiders sold {_short_money(ins.get('sell_value'))}")
+    if f.get("congress", {}).get("recent"):
+        n = f["congress"]["recent"]
+        out.append(f"{n} House trade{'s' if n != 1 else ''} in {f['congress']['days']} days")
+    if f.get("funds"):
+        h = f["funds"]
+        out.append(f"{h['n']} fund{'s' if h['n'] != 1 else ''} hold it"
+                   + (f", {h['new']} new" if h.get("new") else ""))
+    p = r.get("paid") or {}
+    if (p.get("buyback") or {}).get("spent_ttm"):
+        b = p["buyback"]
+        out.append(f"bought back {_short_money(b['spent_ttm'])} in a year"
+                   + (f" ({b['pct_cap']:.1f}% of its value)" if b.get("pct_cap") is not None else ""))
+    if p.get("analyst"):
+        a = p["analyst"]
+        verb = {"up": "upgraded to", "down": "downgraded to", "init": "started at",
+                "main": "kept at", "reit": "reiterated"}.get(a.get("action"), "moved target")
+        out.append(f"{a.get('firm')} {verb}"
+                   + (f" {a['to_grade']}" if a.get("to_grade") and a.get("action") != "target" else "")
+                   + (f", ${a['target']:,.0f}" if a.get("target") else ""))
+    if (p.get("funds") or {}).get("opened"):
+        out.append("opened by " + ", ".join(p["funds"]["opened"]))
+    return out
+
+
 def _watch_bits(r: dict) -> list[str]:
     """What is said of one starred stock beyond its price and week."""
     bits = []
+    if _since_bit(r):
+        bits.append(_since_bit(r))
     if r.get("rs") is not None:
         bits.append(f"RS {r['rs']}")
     if r.get("off_high") is not None:
@@ -124,9 +178,17 @@ def text(d: Digest, site: str, unsubscribe_url: str, mine: list[dict] | None = N
         lines += ["", "YOUR WATCHLIST"]
         if not mine:
             lines.append(f"  Star stocks on the site and they show up here every week: {site}/watchlist")
+        for line in watch_summary(mine):
+            lines.append(f"  {line}")
         for r in mine[:MAX_WATCHED]:
             lines.append(f"  {r['symbol']:<6} {r['close']:>10,.2f}  {_pct(r['week'])} on the week"
                          + (f"  ({', '.join(_watch_bits(r))})" if _watch_bits(r) else ""))
+            if _flow_bits(r):
+                lines.append(f"         {'; '.join(_flow_bits(r))}")
+            if r.get("note"):
+                lines.append(f"         Your note: {r['note']}")
+            for c in (r.get("paid") or {}).get("changes") or []:
+                lines.append(f"         {_day(c['date'])}: {c['line']}")
         if len(mine) > MAX_WATCHED:
             lines.append(f"  And {len(mine) - MAX_WATCHED} more: {site}/watchlist")
 
@@ -488,22 +550,34 @@ def _watchlist(mine: list[dict], site: str) -> str:
         return (_row(f'<span style="color:{MUTED};">Nothing starred yet. Star a stock on its '
                      f'page and it shows up here every Sunday.</span>')
                 + _more(f"{site}/watchlist", "Your watchlist"))
-    body = ""
+    summary = watch_summary(mine)
+    body = (f'<p style="margin:12px 0 4px 0;font-size:14px;line-height:1.5;color:{INK};">'
+            + "<br>".join(esc(line) for line in summary) + '</p>') if summary else ""
     for r in mine[:MAX_WATCHED]:
         tone = MUTED if r["week"] is None else (GAIN if r["week"] >= 0 else LOSS)
         bits = _watch_bits(r)
+        flows = _flow_bits(r)
+        changes = (r.get("paid") or {}).get("changes") or []
         left = (f'<a href="{esc(site)}/stocks/{esc(r["symbol"])}" style="font-family:{MONO};'
                 f'font-weight:700;color:{INK};text-decoration:none;">{esc(r["symbol"])}</a>'
                 f' &nbsp;<span style="color:{MUTED};">{esc(r["name"])}</span>'
                 + (f'<br><span style="font-size:12px;color:{DIM};">{esc(" · ".join(bits))}</span>'
-                   if bits else ""))
+                   if bits else "")
+                + (f'<br><span style="font-size:12px;color:{MUTED};">{esc(" · ".join(flows))}</span>'
+                   if flows else "")
+                + "".join(f'<br><span style="font-size:12px;color:{INK};">{esc(_day(c["date"]))}: '
+                          f'{esc(c["line"])}</span>' for c in changes)
+                + (f'<br><span style="font-size:12px;color:{INK};font-style:italic;">'
+                   f'Your note: {esc(r["note"])}</span>' if r.get("note") else ""))
         right = (f'<span style="font-family:{MONO};color:{INK};">{r["close"]:,.2f}</span><br>'
                  f'<span style="font-family:{MONO};font-weight:700;color:{tone};">{_pct(r["week"])}</span>')
         body += _row(left, right)
     if len(mine) > MAX_WATCHED:
         body += _note(f"And {len(mine) - MAX_WATCHED} more, biggest moves shown first.")
     body += _note("The week is the last five sessions to the close above. RS is the 1&ndash;99 "
-                  "rating against every stock the site ranks.")
+                  "rating against every stock the site ranks. An uptrend is a price over both its "
+                  "50- and 200-day averages. Insider figures cover 180 days, fund holdings the "
+                  "last quarter&rsquo;s filings.")
     return body + _more(f"{site}/watchlist", "Your watchlist")
 
 

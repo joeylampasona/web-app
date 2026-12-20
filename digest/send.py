@@ -96,6 +96,7 @@ def fetch_subscribers(url: str, service_key: str) -> list[dict[str, Any]]:
 
 #: The public preview's stand-in for a reader's stars. Never anybody's own.
 SAMPLE_WATCHLIST = ("AAPL", "MSFT", "NVDA", "JPM", "XOM")
+SAMPLE_STARRED = "2026-11-02T15:00:00Z"
 #: Gmail clips a message whose HTML passes about 102 KB; this leaves room for
 #: what the sending service adds.
 CLIP_BYTES = 96_000
@@ -103,27 +104,62 @@ CLIP_BYTES = 96_000
 PAGE = 1000
 
 
-def fetch_watchlists(url: str, service_key: str) -> dict[str, list[str]]:
-    """{user_id: [symbols]} for everyone with a star. A non-200 raises: an
-    error read as "nobody starred anything" would quietly drop the section."""
-    stars: dict[str, list[str]] = {}
+def fetch_watchlists(url: str, service_key: str) -> dict[str, list[dict]]:
+    """{user_id: [{symbol, created_at, note}]} for everyone with a star. A
+    non-200 raises: an error read as "nobody starred anything" would quietly
+    drop the section. Before supabase/watchlist_plus.sql has been run there is
+    no note column, and the rows are read without it."""
+    columns = "user_id,symbol,created_at,note"
+    stars: dict[str, list[dict]] = {}
     offset = 0
     while True:
         resp = requests.get(
             f"{url}/rest/v1/watchlist",
             headers=_supabase_headers(service_key),
-            params={"select": "user_id,symbol", "order": "user_id,symbol",
+            params={"select": columns, "order": "user_id,symbol",
                     "limit": str(PAGE), "offset": str(offset)},
             timeout=30,
         )
+        if resp.status_code != 200 and columns.endswith(",note") and "note" in resp.text:
+            columns, stars, offset = "user_id,symbol,created_at", {}, 0
+            continue
         if resp.status_code != 200:
             raise DigestError(f"reading watchlists failed: {resp.status_code} {resp.text[:200]}")
         rows = resp.json()
         for row in rows:
-            stars.setdefault(str(row["user_id"]), []).append(str(row["symbol"]).upper())
+            stars.setdefault(str(row["user_id"]), []).append({
+                "symbol": str(row["symbol"]).upper(), "created_at": row.get("created_at"),
+                "note": row.get("note")})
         if len(rows) < PAGE:
             return stars
         offset += PAGE
+
+
+def fetch_paying(url: str, service_key: str) -> set[str]:
+    """Who has a live subscription, by the same rule as the database's. On
+    any failure, nobody: a letter that leaves out the paid lines is a smaller
+    letter, one that puts them in front of a free reader is a leak."""
+    from digest.alerts import is_subscriber
+    try:
+        resp = requests.get(f"{url}/rest/v1/subscriptions", headers=_supabase_headers(service_key),
+                            params={"select": "user_id,status,current_period_end,comped"}, timeout=30)
+        if resp.status_code != 200:
+            return set()
+        now = dt.datetime.now(dt.timezone.utc)
+        return {str(row["user_id"]) for row in resp.json() if is_subscriber(row, now)}
+    except (requests.RequestException, ValueError, KeyError):
+        return set()
+
+
+def fetch_watch_doc(url: str, service_key: str) -> dict | None:
+    """The subscriber's watch document (publish/writer.py _watch_rows), or None."""
+    try:
+        resp = requests.get(f"{url}/rest/v1/gated_content", headers=_supabase_headers(service_key),
+                            params={"select": "payload", "path": "eq.market/watch.json"}, timeout=60)
+        rows = resp.json() if resp.status_code == 200 else []
+        return rows[0]["payload"] if rows else None
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        return None
 
 
 def mark_sent(url: str, service_key: str, user_id: str) -> bool:
@@ -231,7 +267,8 @@ def run(argv: list[str] | None = None) -> int:
         # gets a placeholder link and a made-up watchlist instead of anybody's
         # token, address or stars.
         sample = f"{site}/unsubscribe?t=PREVIEW"
-        mine = compose.watchlist(out, SAMPLE_WATCHLIST, digest.as_of)
+        mine = compose.watchlist(out, [{"symbol": sym, "created_at": SAMPLE_STARRED, "note": None}
+                                       for sym in SAMPLE_WATCHLIST], digest.as_of)
         preview.mkdir(parents=True, exist_ok=True)
         (preview / "letter.html").write_text(render.html(digest, site, sample, mine))
         (preview / "letter.txt").write_text(
@@ -240,6 +277,12 @@ def run(argv: list[str] | None = None) -> int:
     # Read before the loop so a failure stops the run before anyone is sent
     # a letter without their section.
     stars = fetch_watchlists(url, service_key)
+    # The paid lines (buyback, analysts, fund names, what changed) go only to
+    # a live subscriber, from the subscriber's own watch document.
+    paying = fetch_paying(url, service_key) if args.send else set()
+    watch_doc = fetch_watch_doc(url, service_key) if paying else None
+    if paying and watch_doc is None:
+        print("the subscribers' watch document could not be read; paid lines left out", flush=True)
     total = len(subscribers)
     sent = skipped = failed = unrecorded = 0
     for n, row in enumerate(subscribers, 1):
@@ -256,7 +299,8 @@ def run(argv: list[str] | None = None) -> int:
         # What differs per recipient: their own stop link, and their own
         # stocks, by their own user id.
         unsubscribe = f"{site}/unsubscribe?t={row['unsubscribe_token']}"
-        mine = compose.watchlist(out, stars.get(str(user_id), []), digest.as_of)
+        mine = compose.watchlist(out, stars.get(str(user_id), []), digest.as_of,
+                                 paid=watch_doc if str(user_id) in paying else None)
         html = render.html(digest, site, unsubscribe, mine)
         text = render.text(digest, site, unsubscribe, mine)
         if len(html.encode()) > CLIP_BYTES and digest.rotation:

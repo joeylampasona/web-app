@@ -56,6 +56,11 @@ FILES = {
                             [{"type": "earnings", "date": "2027-01-05"}]),
     "stocks/OTH.json": page("OTH", [10, 10, 10, 10, 10, 12], 12),
 }
+# The free half of UPP's flows, as its public page carries them.
+FILES["stocks/UPP.json"].update({
+    "insiders": {"buys": 2, "sells": 1, "buy_value": 1_200_000, "sell_value": 50_000, "window_days": 180},
+    "congress": [{"member": "M", "traded": "2026-12-01"}, {"member": "N", "traded": "2026-01-02"}],
+    "holders": {"n": 5, "new": 2, "added": 1, "sold": 0}})
 for name, payload in FILES.items():
     path = OUT / name
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,8 +111,10 @@ PEOPLE = [
     {"user_id": "u-bob", "email": "bob@example.test", "unsubscribe_token": "t-bob", "last_sent_at": None},
     {"user_id": "u-cy", "email": "cy@example.test", "unsubscribe_token": "t-cy", "last_sent_at": None},
 ]
-STARS = [{"user_id": "u-ann", "symbol": "UPP"}, {"user_id": "u-ann", "symbol": "FLT"},
-         {"user_id": "u-bob", "symbol": "DWN"},
+STARS = [{"user_id": "u-ann", "symbol": "UPP", "created_at": "2026-12-04T15:00:00Z",
+          "note": "Waiting on the new plant"},
+         {"user_id": "u-ann", "symbol": "FLT", "created_at": None, "note": None},
+         {"user_id": "u-bob", "symbol": "DWN", "created_at": "2026-12-01T15:00:00Z", "note": None},
          # Somebody who does not take the letter: their stars go nowhere.
          {"user_id": "u-zed", "symbol": "OTH"}]
 delivered: dict[str, str] = {}
@@ -119,7 +126,23 @@ def fake_get(url, headers=None, params=None, timeout=None):
     if url.endswith("/watchlist"):
         offset = int(params["offset"])
         return Resp(200, STARS[offset:offset + int(params["limit"])])
+    if url.endswith("/subscriptions"):
+        # Ann subscribes; Bob's lapsed a year ago.
+        return Resp(200, [{"user_id": "u-ann", "status": "active", "current_period_end": "2099-01-01T00:00:00+00:00", "comped": False},
+                          {"user_id": "u-bob", "status": "canceled", "current_period_end": "2025-01-01T00:00:00+00:00", "comped": False}])
+    if url.endswith("/gated_content"):
+        return Resp(200, [{"payload": WATCH_DOC}])
     raise AssertionError(url)
+
+
+# The subscribers' watch document: the paid half of each stock's flows.
+WATCH_DOC = {"as_of": "2026-12-18", "stocks": {
+    "UPP": {"buyback": {"spent_ttm": 2_000_000_000, "pct_cap": 1.5},
+            "funds": {"opened": ["Fund Alpha"], "sold": []}},
+    "DWN": {"analyst": {"day": "2026-12-15", "firm": "Secret Firm", "action": "down",
+                        "to_grade": "Sell", "target": 70}}},
+    "changes": {"UPP": [{"kind": "insider", "line": "A director bought $1.2M", "date": "2026-12-16"}],
+                "DWN": [{"kind": "rating", "line": "Secret Firm cut it to Sell", "date": "2026-12-15"}]}}
 
 
 def fake_post(url, headers=None, json=None, timeout=None):
@@ -153,6 +176,16 @@ check("the log names no stock",
       [s for s in ("UPP", "FLT", "DWN", "OTH") if s in said], [])
 check("and no address", "@example.test" in said, False)
 check("but says how many each got", "recipient 1/3: sent, 2 of their stock(s) in it" in said, True)
+check("and never a note", "new plant" in said, False)
+check("Ann's stock shows its move since she starred it", "+10.0% since you starred it" in ann, True)
+check("and her note", "Your note: Waiting on the new plant" in ann, True)
+check("and its public flows", "insiders bought $1.2M" in ann and "1 House trade in 90 days" in ann
+      and "5 funds hold it, 2 new" in ann, True)
+check("a subscriber gets the paid lines", "bought back $2.0B in a year" in ann
+      and "opened by Fund Alpha" in ann and "A director bought $1.2M" in ann, True)
+check("a free reader does not", "Secret Firm" in bob, False)
+check("nor anybody else's note", "new plant" in bob or "new plant" in cy, False)
+check("the list at a glance", "Average RS 12, 0 up and 1 down on the week." in bob, True)
 
 if FAILED:
     print(f"\n{len(FAILED)} failed")

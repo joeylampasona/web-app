@@ -120,12 +120,24 @@ READS_SHOWN = 60
 EARNINGS_RICH = 1.5
 
 
+#: Fund names kept per change in a watchlist row's hedge-fund line.
+WATCH_FUNDS = 3
+
+
 def _watch_rows(market: Market, calendar, screen_files: dict, signals: dict[str, list[dict]],
-                buybacks: dict[str, dict], lockups: list[dict], as_of: dt.date) -> dict:
+                buybacks: dict[str, dict], lockups: list[dict], as_of: dt.date,
+                holders: dict[str, dict] | None = None,
+                ratings: dict[str, list] | None = None) -> dict:
     """What a watchlist row says about each stock beyond its price: where it
     is on the screens, when it next reports, what has been filed about it,
     and a lock-up or a buyback window coming up. Only the stocks with any of
-    these are in it."""
+    these are in it.
+
+    And the paid half of each stock's flows (added 2026-12): its buyback
+    (spent over a year, as a share of its value, what is authorised, the
+    latest announcement), which tracked funds opened, added to or sold it,
+    and the latest analyst action. The free half (insiders, Congress, how
+    many funds hold it) is on the public stock pages and read from there."""
     stocks: dict[str, dict] = {}
 
     def entry(symbol: str) -> dict:
@@ -150,6 +162,31 @@ def _watch_rows(market: Market, calendar, screen_files: dict, signals: dict[str,
         window = block.get("window")
         if window and (block.get("spent_ttm") or 0) > 0:
             entry(symbol)["window"] = window
+        announced = sorted(block.get("announced") or [], key=lambda e: str(e.get("filed") or ""))
+        if (block.get("spent_ttm") or 0) > 0 or announced:
+            last = announced[-1] if announced else None
+            entry(symbol)["buyback"] = {
+                "spent_ttm": block.get("spent_ttm"), "pct_cap": block.get("pct_cap"),
+                "authorized": (block.get("authorized") or {}).get("amount")
+                if isinstance(block.get("authorized"), dict) else block.get("authorized"),
+                "last": {k: last.get(k) for k in ("filed", "kind", "amount", "pct_cap")}
+                if last else None}
+    universe = set(market.universe)
+    for symbol, payload in (holders or {}).items():
+        if symbol not in universe:
+            continue
+        moves: dict[str, list[str]] = {}
+        for held in sorted(payload.get("funds") or [], key=lambda f: -(f.get("pct") or 0.0)):
+            key = {"new": "opened", "increased": "added", "sold": "sold"}.get(held.get("change"))
+            if key and held.get("name") and len(moves.get(key, [])) < WATCH_FUNDS:
+                moves.setdefault(key, []).append(held["name"])
+        if moves:
+            entry(symbol)["funds"] = {**moves, "period": payload.get("period")}
+    for symbol, actions in (ratings or {}).items():
+        if actions and symbol in universe:
+            latest = max(actions, key=lambda a: str(a.get("day") or ""))
+            entry(symbol)["analyst"] = {k: latest.get(k) for k in
+                                        ("day", "firm", "action", "to_grade", "target")}
     return {"as_of": as_of.isoformat(), "stocks": stocks}
 
 
@@ -790,12 +827,6 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
     supply_public, _ = supply_mod.split(supply_whole)
     gated_documents.append(gatedmod.Document(gatedmod.SUPPLY_DOC, supply_whole, as_of))
 
-    # ---- the watchlist's reading -----------------------------------------
-    gated_documents.append(gatedmod.Document(gatedmod.WATCH_DOC, _watch_rows(
-        market, calendar, screen_files, filing_signals, buyback_blocks,
-        (filings_whole or {}).get("lists", {}).get("lockups", {}).get("rows", [])
-        if filings is not None else [], as_of), as_of))
-
     # ---- analyst rating changes -----------------------------------------
     # Upgrades, downgrades, new coverage and targets moved, as lists for the
     # Flows page and a block on each stock's own. Somebody else's opinion,
@@ -813,6 +844,15 @@ def publish(market: Market, bundle: rs.Bundle, result: scan.ScanResult,
             written.append(_write(out / "market" / "analysts.json", ratings_public))
             gated_documents.append(
                 gatedmod.Document(gatedmod.ANALYSTS_DOC, ratings_whole, as_of))
+
+    # ---- the watchlist's reading -----------------------------------------
+    # After the ratings, which it carries a line of for each stock.
+    gated_documents.append(gatedmod.Document(gatedmod.WATCH_DOC, _watch_rows(
+        market, calendar, screen_files, filing_signals, buyback_blocks,
+        (filings_whole or {}).get("lists", {}).get("lockups", {}).get("rows", [])
+        if filings is not None else [], as_of,
+        holders={s: {**p, **holder_meta} for s, p in holder_rows.items()},
+        ratings=rating_blocks), as_of))
 
     # ---- stocks -------------------------------------------------------
     bar_limit = int(settings.get("publish.stocks_bars", 180))
