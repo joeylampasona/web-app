@@ -643,7 +643,8 @@ def _rotation(rot: dict, site: str) -> str:
                     f'{r["title"]} #{r["was"]} to #{r["rank"]}' for r in moved)), ""))
         body += _rows(rows)
         body += _note("Each series is an equal-weight line of its names, ranked by the "
-                      "line&rsquo;s return over the last month, beside its rank a week ago.")
+                      "line&rsquo;s return over the last month, beside its rank a week ago. "
+                      "Best and worst are from each series&rsquo; first layer.")
     body += _note(esc(QUADRANT_NOTE) + " RS is the 1&ndash;99 rating against the whole market.")
     return body + _more(f"{site}/sectors/rotation", "The full rotation board")
 

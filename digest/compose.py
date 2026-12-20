@@ -59,6 +59,8 @@ SERIES_DIR = pathlib.Path(__file__).resolve().parents[1] / "web" / "content" / "
 TICKER = re.compile(r"^[A-Z.]{1,6}$")
 # The equal-weight line over the same span the site draws it.
 INDEX_BARS = 126
+# Layers of a series whose names are free (web/lib/sectorView.ts FREE_LAYERS).
+FREE_LAYERS = 1
 # The site's four rotation quadrants (rankings/rotation.py), in words.
 QUADRANT = {"powering_up": "Powering up", "turning_up": "Turning up",
             "cooling_off": "Cooling off", "falling_back": "Falling back"}
@@ -340,7 +342,8 @@ def series_board(out: pathlib.Path, content: pathlib.Path = SERIES_DIR) -> list[
 
     Each row: slug, title, m1, w1, rank, was (the rank a week ago, or None),
     above (% of its names over their 50-day), names, and its best and worst
-    name over the month. A port, not a second opinion: if the two disagree,
+    name over the month among the names a free reader can see (the first
+    layer's): the rest of a series' names are the subscription. A port, not a second opinion: if the two disagree,
     this is the one that is wrong.
     """
     try:
@@ -358,11 +361,17 @@ def series_board(out: pathlib.Path, content: pathlib.Path = SERIES_DIR) -> list[
         except (OSError, ValueError):
             continue
         symbols: list[str] = []
-        for layer in series.get("layers") or []:
+        # The names a free reader may see: the first layer's. Every other
+        # layer's list of names is the subscription (web/lib/sectorView.ts,
+        # FREE_LAYERS), so the best and worst named here come from these.
+        free: set[str] = set()
+        for i, layer in enumerate(series.get("layers") or []):
             for n in (layer.get("solid") or []) + (layer.get("speculative") or []):
                 sym = str(n.get("symbol") or "")
                 if TICKER.match(sym) and sym not in symbols:
                     symbols.append(sym)
+                    if i < FREE_LAYERS:
+                        free.add(sym)
         lines, names = {}, []
         for sym in symbols:
             if sym not in pages:
@@ -390,7 +399,8 @@ def series_board(out: pathlib.Path, content: pathlib.Path = SERIES_DIR) -> list[
         if len(values) < 2:
             values = []
         tracked = [x for x in names if x["vs50"] is not None]
-        moved = sorted((x for x in names if x["m1"] is not None), key=lambda x: -x["m1"])
+        moved = sorted((x for x in names if x["m1"] is not None and x["symbol"] in free),
+                       key=lambda x: -x["m1"])
         raw.append({
             "slug": slug, "title": entry.get("title") or slug, "names": len(names),
             "m1": _ret(values, 21), "w1": _ret(values, 5),

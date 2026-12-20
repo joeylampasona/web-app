@@ -109,7 +109,9 @@ def series(slug, title, layers):
 
 (CONTENT / "index.json").write_text(json.dumps([
     # AAA twice across layers is one name; "Fusion" names a group, not a listing.
-    series("alpha", "Alpha", [(["AAA"], ["Fusion"]), (["BBB", "AAA"], [])]),
+    # BBB is only in the second layer, which is paid: it counts in the line
+    # but is never named.
+    series("alpha", "Alpha", [(["AAA", "EEE"], ["Fusion"]), (["BBB", "AAA"], [])]),
     series("beta", "Beta", [(["CCC"], [])]),
     # NOPE has no page: the series is drawn from what it has.
     series("gamma", "Gamma", [(["DDD", "NOPE"], [])]),
@@ -135,9 +137,9 @@ check("a week ago the jump was the best month", beta["was"], 1)
 check("and now it is the worst", (beta["rank"], round(beta["m1"], 1)), (3, -16.7))
 check("ties a week ago keep the index's order", (alpha["was"], gamma["was"]), (2, 3))
 check("share over the 50-day: the flat name is not over it", alpha["above"], 50)
-check("best and worst name over the month",
-      (alpha["leader"], alpha["laggard"]),
-      ({"symbol": "AAA", "m1": 20.0}, {"symbol": "BBB", "m1": 0.0}))
+check("the best name over the month, from the free first layer only; "
+      "the paid layer's BBB is never named",
+      (alpha["leader"], alpha["laggard"]), ({"symbol": "AAA", "m1": 20.0}, None))
 check("a one-name series has no separate worst", gamma["laggard"], None)
 check("no content folder, no board", compose.series_board(OUT, OUT / "missing"), [])
 
