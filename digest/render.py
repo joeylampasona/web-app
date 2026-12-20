@@ -19,7 +19,8 @@ from __future__ import annotations
 import datetime as dt
 from html import escape as esc
 
-from digest.compose import Digest
+from digest.compose import (MAX_GROUPS, MAX_SERIES, MAX_WATCHED, QUADRANT, Digest,
+                            tenths_read)
 
 # The site's day edition: the pink sheet. Salmon paper, ink, claret as the
 # one accent, square corners, an ink rule over each department.
@@ -52,8 +53,61 @@ def _day(iso: str) -> str:
         return iso or ""
 
 
-def text(d: Digest, site: str, unsubscribe_url: str) -> str:
-    """The plain-text part. Written to be read, not as a fallback nobody sees."""
+def _watch_bits(r: dict) -> list[str]:
+    """What is said of one starred stock beyond its price and week."""
+    bits = []
+    if r.get("rs") is not None:
+        bits.append(f"RS {r['rs']}")
+    if r.get("off_high") is not None:
+        bits.append("at its 52-week high" if r["off_high"] < 0.5 else f"{r['off_high']:.0f}% off its high")
+    if r.get("reports"):
+        bits.append(f"reports {_day(r['reports'])}")
+    return bits
+
+
+def _rotation_text(rot: dict, site: str) -> list[str]:
+    lines = []
+    if rot.get("sectors"):
+        lines.append("  The eleven sectors, strongest first (month, week):")
+        for s in rot["sectors"]:
+            lines.append(f"    {s['label']:<24} {_pct(s['m1']):>7} {_pct(s['w1']):>7}"
+                         + (f"  {QUADRANT[s['state']]}" if s.get("state") in QUADRANT else ""))
+    if rot.get("themes"):
+        lines.append("  Themes (RS, best and weakest stock):")
+        for t in rot["themes"]:
+            ends = ", ".join(f"{w} {n['symbol']} {n['rs']}" for w, side in
+                             (("best", t["best"]), ("weakest", t["worst"])) for n in side)
+            lines.append(f"    {t['name']}: RS {t['rs']}"
+                         + (f", {QUADRANT[t['state']].lower()}" if t.get("state") in QUADRANT else "")
+                         + (f"; {ends}" if ends else ""))
+    for key, title in (("strong", "Strongest industries"), ("weak", "Weakest industries")):
+        for g in rot.get(key) or []:
+            names = ", ".join(f"{n['symbol']} {n['rs']}" for n in g["names"])
+            lines.append(f"  {title.split()[0]}: {g['name']} (RS {g['rs']}): {names}")
+    if rot.get("heating"):
+        lines.append("  Heating up: " + " · ".join(r["name"] for r in rot["heating"]))
+    if rot.get("cooling"):
+        lines.append("  Cooling off: " + " · ".join(r["name"] for r in rot["cooling"]))
+    series = rot.get("series") or []
+    if series:
+        lines.append("  The research series by their month (rank a week ago):")
+        top = series[:MAX_SERIES]
+        shown = top + [r for r in series[-MAX_SERIES:] if r not in top]
+        for i, r in enumerate(shown):
+            if i == len(top) and len(shown) > len(top):
+                lines.append("    ...")
+            lines.append(f"    #{r['rank']:<3}{r['title']:<34} {_pct(r['m1']):>7}"
+                         + (f"  (#{r['was']})" if r.get("was") else ""))
+    lines.append(f"  {QUADRANT_NOTE}")
+    lines.append(f"  {site}/sectors/rotation")
+    return lines
+
+
+def text(d: Digest, site: str, unsubscribe_url: str, mine: list[dict] | None = None) -> str:
+    """The plain-text part. Written to be read, not as a fallback nobody sees.
+
+    `mine` is the reader's own watchlist rows (compose.watchlist); None leaves
+    the section out, an empty list asks them to star something."""
     lines = ["THE TAPE — the week ahead", f"Measured at the {d.as_of} close.", ""]
     lines += [d.verdict.upper(), d.verdict_blurb, ""]
     for c in d.checks:
@@ -66,6 +120,16 @@ def text(d: Digest, site: str, unsubscribe_url: str) -> str:
                 if row.get("above_200") is not None else "—"
             lines.append(f"  {row['symbol']}  {row['close']}  ({side} its 200-day)")
 
+    if mine is not None:
+        lines += ["", "YOUR WATCHLIST"]
+        if not mine:
+            lines.append(f"  Star stocks on the site and they show up here every week: {site}/watchlist")
+        for r in mine[:MAX_WATCHED]:
+            lines.append(f"  {r['symbol']:<6} {r['close']:>10,.2f}  {_pct(r['week'])} on the week"
+                         + (f"  ({', '.join(_watch_bits(r))})" if _watch_bits(r) else ""))
+        if len(mine) > MAX_WATCHED:
+            lines.append(f"  And {len(mine) - MAX_WATCHED} more: {site}/watchlist")
+
     if d.radar:
         lines += ["", "WHERE STRENGTH SITS", f"  {d.radar['label']}: {d.radar['sub']}"]
         for row in _radar_pairs(d.radar):
@@ -73,11 +137,17 @@ def text(d: Digest, site: str, unsubscribe_url: str) -> str:
         for row in _radar_groups(d.radar):
             lines.append(f"  {row}")
 
+    if d.rotation:
+        lines += ["", "SECTOR ROTATION"]
+        lines += _rotation_text(d.rotation, site)
+
     if d.tenths:
         lines += ["", "THE MARKET IN TEN CELLS",
-                  "  Share of each tenth of the ranking above both its 50- and 200-day",
-                  "  lines, strongest tenth first:",
+                  "  Every ranked stock in ten groups by strength, strongest first. Each",
+                  "  is the share of that group above both its 50- and 200-day averages:",
                   "  " + "  ".join(f"{v}%" for v in d.tenths)]
+        if tenths_read(d.tenths):
+            lines.append(f"  {tenths_read(d.tenths)}")
 
     if d.setups:
         lines += ["", "SET UP"]
@@ -412,7 +482,175 @@ def _tenths(values: list[int]) -> str:
         f'</tr></table>')
 
 
-def html(d: Digest, site: str, unsubscribe_url: str) -> str:
+def _watchlist(mine: list[dict], site: str) -> str:
+    """The reader's own stocks: ticker and name, then the close and the week."""
+    if not mine:
+        return (_row(f'<span style="color:{MUTED};">Nothing starred yet. Star a stock on its '
+                     f'page and it shows up here every Sunday.</span>')
+                + _more(f"{site}/watchlist", "Your watchlist"))
+    body = ""
+    for r in mine[:MAX_WATCHED]:
+        tone = MUTED if r["week"] is None else (GAIN if r["week"] >= 0 else LOSS)
+        bits = _watch_bits(r)
+        left = (f'<a href="{esc(site)}/stocks/{esc(r["symbol"])}" style="font-family:{MONO};'
+                f'font-weight:700;color:{INK};text-decoration:none;">{esc(r["symbol"])}</a>'
+                f' &nbsp;<span style="color:{MUTED};">{esc(r["name"])}</span>'
+                + (f'<br><span style="font-size:12px;color:{DIM};">{esc(" · ".join(bits))}</span>'
+                   if bits else ""))
+        right = (f'<span style="font-family:{MONO};color:{INK};">{r["close"]:,.2f}</span><br>'
+                 f'<span style="font-family:{MONO};font-weight:700;color:{tone};">{_pct(r["week"])}</span>')
+        body += _row(left, right)
+    if len(mine) > MAX_WATCHED:
+        body += _note(f"And {len(mine) - MAX_WATCHED} more, biggest moves shown first.")
+    body += _note("The week is the last five sessions to the close above. RS is the 1&ndash;99 "
+                  "rating against every stock the site ranks.")
+    return body + _more(f"{site}/watchlist", "Your watchlist")
+
+
+# ---- sector rotation -----------------------------------------------------
+
+QUADRANT_TONE = {"powering_up": GAIN, "turning_up": "#2F6B4A",
+                 "cooling_off": WARN, "falling_back": LOSS}
+QUADRANT_NOTE = ("Powering up: strong and getting stronger. Turning up: weak but improving. "
+                 "Cooling off: strong but fading. Falling back: weak and getting weaker.")
+# The section is forty-odd rows, so its markup is kept lean: one table per
+# list, the figures' face set once per cell. Gmail clips a message past about
+# 102 KB and hides the rest behind a link, which would take the unsubscribe
+# link with it.
+_TD = f"padding:8px 0;border-bottom:1px solid {BORDER};font-size:14px;"
+_TD_FIG = (f"padding:8px 0 8px 10px;border-bottom:1px solid {BORDER};"
+           f"font:13px Menlo,Consolas,monospace;white-space:nowrap;")
+
+
+def _rows(rows: list[tuple[str, str]]) -> str:
+    """Ruled lines in one table: what it is on the left, figures on the right."""
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+            + "".join(f'<tr><td style="{_TD}">{left}</td>'
+                      + (f'<td align="right" style="{_TD_FIG}">{right}</td>' if right else
+                         f'<td style="{_TD}"></td>')
+                      + '</tr>' for left, right in rows)
+            + '</table>')
+
+
+def _quad(state: str | None) -> str:
+    """A rotation quadrant as a small coloured label."""
+    if state not in QUADRANT:
+        return ""
+    return (f' <b style="font-size:10px;letter-spacing:.06em;color:{QUADRANT_TONE[state]};">'
+            f'{esc(QUADRANT[state].upper())}</b>')
+
+
+def _toned(v, fmt: str = "{:+.1f}%") -> str:
+    if v is None:
+        return "—"
+    return f'<b style="color:{GAIN if v >= 0 else LOSS};">{esc(fmt.format(v))}</b>'
+
+
+def _small(text_: str) -> str:
+    return f'<br><span style="font-size:12px;color:{DIM};">{text_}</span>'
+
+
+def _link(href: str, label: str) -> str:
+    return (f'<a href="{esc(href)}" style="color:{INK};font-weight:700;text-decoration:none;">'
+            f'{esc(label)}</a>')
+
+
+def _ticks(names: list[dict]) -> str:
+    return ", ".join(f'{esc(n["symbol"])} {n["rs"]}' for n in names)
+
+
+def _moved(r: dict) -> str:
+    """Where a series' rank stood a week ago, as an arrow and a count."""
+    if r.get("was") is None or r["was"] == r["rank"]:
+        return f'<span style="color:{DIM};">same</span>'
+    up = r["was"] > r["rank"]
+    return (f'<span style="color:{GAIN if up else LOSS};">{"&#9650;" if up else "&#9660;"} '
+            f'from #{r["was"]}</span>')
+
+
+def _series_row(r: dict, site: str) -> tuple[str, str]:
+    bits = []
+    if r.get("leader"):
+        bits.append(f'best {esc(r["leader"]["symbol"])} {_pct(r["leader"]["m1"])}')
+    if r.get("laggard"):
+        bits.append(f'worst {esc(r["laggard"]["symbol"])} {_pct(r["laggard"]["m1"])}')
+    if r.get("above") is not None:
+        bits.append(f'{r["above"]}% over 50-day')
+    return (f'<span style="color:{DIM};">#{r["rank"]}</span> '
+            + _link(f"{site}/sectors/{r['slug']}", r["title"])
+            + (_small(" &middot; ".join(bits)) if bits else ""),
+            f'{_toned(r["m1"])}<br><span style="font-size:12px;">{_moved(r)}</span>')
+
+
+def _climbers(series: list[dict], up: bool) -> list[dict]:
+    moved = [r for r in series if r.get("was") is not None and r["was"] != r["rank"]
+             and (r["was"] > r["rank"]) == up]
+    moved.sort(key=lambda r: -abs(r["was"] - r["rank"]))
+    return moved[:MAX_GROUPS]
+
+
+def _rotation(rot: dict, site: str) -> str:
+    body = ""
+    if rot.get("sectors"):
+        body += _sub("The eleven sectors, strongest first")
+        body += _rows([(f'<b>{esc(s["label"])}</b>{_quad(s["state"])}',
+                        f'{_toned(s["m1"])}<br><span style="font-size:12px;color:{DIM};">'
+                        f'wk {esc(_pct(s["w1"]))}</span>')
+                       for s in rot["sectors"]])
+        body += _note("Ranked by strength against the S&amp;P 500 over three to twelve months. "
+                      "The month and the week on the right; rising or falling is the month "
+                      "against the S&amp;P 500&rsquo;s.")
+    if rot.get("themes"):
+        body += _sub("Themes, best and weakest stock")
+        rows = []
+        for t in rot["themes"]:
+            ends = []
+            if t["best"]:
+                ends.append("best " + _ticks(t["best"]))
+            if t["worst"] and t["worst"] != t["best"]:
+                ends.append("weakest " + _ticks(t["worst"]))
+            rows.append((_link(f"{site}/themes/{t['slug']}", t["name"]) + _quad(t["state"])
+                         + (_small(" &middot; ".join(ends)) if ends else ""),
+                         f'RS {t["rs"]}<br><span style="font-size:12px;">'
+                         f'{_toned(t["change"], "{:+.0f}")} mo</span>'))
+        body += _rows(rows)
+    for key, title, label in (("strong", "Strongest industries", "top"),
+                              ("weak", "Weakest industries", "weakest")):
+        if rot.get(key):
+            body += _sub(title)
+            body += _rows([(f'<b>{esc(g["name"])}</b>'
+                            + (_small(f'{label} {_ticks(g["names"])}') if g["names"] else ""),
+                            f'RS {g["rs"]}') for g in rot[key]])
+    moving = []
+    if rot.get("heating"):
+        moving.append(("<b>Heating up</b>: " + esc(" · ".join(r["name"] for r in rot["heating"])), ""))
+    if rot.get("cooling"):
+        moving.append(("<b>Cooling off</b>: " + esc(" · ".join(r["name"] for r in rot["cooling"])), ""))
+    body += _rows(moving) if moving else ""
+    series = rot.get("series") or []
+    if series:
+        body += _sub("The research series, by their month")
+        top = series[:MAX_SERIES]
+        bottom = [r for r in series[-MAX_SERIES:] if r not in top]
+        rows = [_series_row(r, site) for r in top]
+        if bottom:
+            rows.append((f'<span style="color:{DIM};">&middot; &middot; &middot;</span>', ""))
+            rows += [_series_row(r, site) for r in bottom]
+        for up, label in ((True, "Climbing fastest"), (False, "Slipping fastest")):
+            moved = _climbers(series, up)
+            if moved:
+                rows.append((f'<b>{label}</b>: ' + esc(" · ".join(
+                    f'{r["title"]} #{r["was"]} to #{r["rank"]}' for r in moved)), ""))
+        body += _rows(rows)
+        body += _note("Each series is an equal-weight line of its names, ranked by the "
+                      "line&rsquo;s return over the last month, beside its rank a week ago.")
+    body += _note(esc(QUADRANT_NOTE) + " RS is the 1&ndash;99 rating against the whole market.")
+    return body + _more(f"{site}/sectors/rotation", "The full rotation board")
+
+
+def html(d: Digest, site: str, unsubscribe_url: str, mine: list[dict] | None = None) -> str:
+    """The letter. `mine` is the reader's own watchlist rows; None leaves the
+    section out, an empty list asks them to star something."""
     parts: list[str] = []
 
     # ---- masthead, on an ink rule
@@ -458,6 +696,10 @@ def html(d: Digest, site: str, unsubscribe_url: str) -> str:
         f'<p style="margin:{10 if i == 0 else 3}px 0 0 0;font-size:13px;line-height:1.5;'
         f'color:{MUTED};">&middot; {esc(c)}</p>' for i, c in enumerate(d.checks))
     parts.append(lead + '</td></tr>')
+
+    # ---- the reader's own stocks, the one part of the letter that is theirs
+    if mine is not None:
+        parts.append(_section("Your watchlist", _watchlist(mine, site), "the week"))
 
     # ---- the week, a day at a time
     dated = any(day["items"] for day in d.week)
@@ -527,12 +769,18 @@ def html(d: Digest, site: str, unsubscribe_url: str) -> str:
                       f'Measured, not forecast.')
         parts.append(_section("Where strength sits", body, "six months"))
 
+    if d.rotation:
+        parts.append(_section("Sector rotation", _rotation(d.rotation, site), "the month"))
+
     if d.tenths:
         parts.append(_section(
             "The market in ten cells",
             _tenths(d.tenths)
-            + _note("Every ranked stock, strongest tenth on the left. Each cell is the share "
-                    "of that tenth above both its 50-day and 200-day lines."),
+            + (f'<p style="margin:12px 0 0 0;font-size:14px;line-height:1.5;color:{INK};">'
+               f'{esc(tenths_read(d.tenths))}</p>' if tenths_read(d.tenths) else "")
+            + _note("Every stock the site ranks, split into ten equal groups by strength, "
+                    "strongest on the left. Each cell is the share of that group trading "
+                    "above both its 50-day and 200-day averages: in an uptrend."),
             "breadth"))
 
     # With no dates to lay out day by day (a tree without a calendar), the

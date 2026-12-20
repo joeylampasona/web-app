@@ -14,18 +14,21 @@ padding itself out, for the same reason the site does: a week when nothing is
 set up is a fact about the market, and dressing it up would make the letter
 worth less every time it arrived.
 
-The same letter goes to everyone. Nothing in it is personal -- no watchlist, no
-holdings, nothing drawn from an account -- which means the preview one person
-reads is exactly what every subscriber receives, and the worst a bug can do is
-send the wrong market summary rather than the wrong person's data. Personalised
-sections are a later decision with a heavier safety bill; this one is a
-newsletter.
+The letter is the same for everyone but for one section: "Your watchlist",
+each reader's own starred stocks and how their week went (watchlist() below,
+added 2026-12). It reads only the public stock pages, so a reader who does not
+subscribe is told nothing the site would not show them. Everything else is one
+letter, composed once. The safety bill for the personal part is paid in
+digest/send.py: each reader's rows are built from their own user id's stars
+inside the loop that sends to them, no symbol is ever logged, and the public
+preview carries a made-up list rather than anybody's.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
 import pathlib
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -41,6 +44,24 @@ MAX_DAY_OTHER = 3
 # Rows under each of the newer departments.
 MAX_FILED = 4
 MAX_NAMES = 5
+# A reader's own stocks: this many rows, biggest moves of the week first; the
+# rest are a tap away on the watchlist page.
+MAX_WATCHED = 12
+# Sector rotation: rows under each of its parts. The eleven sectors and the
+# themes are short lists and are shown whole; industries and the research
+# series are long, so their two ends are shown.
+MAX_GROUPS = 3
+MAX_GROUP_NAMES = 3
+MAX_SERIES = 5
+# The research series, written by hand in the site's content folder. The
+# digest runs from a full checkout, so it reads them where the site does.
+SERIES_DIR = pathlib.Path(__file__).resolve().parents[1] / "web" / "content" / "sectors"
+TICKER = re.compile(r"^[A-Z.]{1,6}$")
+# The equal-weight line over the same span the site draws it.
+INDEX_BARS = 126
+# The site's four rotation quadrants (rankings/rotation.py), in words.
+QUADRANT = {"powering_up": "Powering up", "turning_up": "Turning up",
+            "cooling_off": "Cooling off", "falling_back": "Falling back"}
 
 
 @dataclass
@@ -85,6 +106,10 @@ class Digest:
     levels: list[dict] = field(default_factory=list)
     # What analysts changed in the fortnight: {upgrades, downgrades, rows}.
     analysts: dict | None = None
+    # Where money is rotating: the eleven sectors, the themes with their
+    # strongest and weakest names, the two ends of the industry ranking, and
+    # the research series ranked by their own one-month line. See rotation().
+    rotation: dict | None = None
 
 
 def _read(out: pathlib.Path, name: str) -> Any | None:
@@ -192,6 +217,263 @@ def _money(value) -> str:
     if v >= 1e6:
         return f"${v / 1e6:.0f}M"
     return f"${v:,.0f}"
+
+
+def watchlist(out: pathlib.Path, symbols, as_of: str) -> list[dict]:
+    """One reader's starred stocks as the letter shows them, biggest move of
+    the week first (up or down).
+
+    Each row: symbol, name, close, week (% over the last five sessions), rs
+    (the 1-99 rating), off_high (% below the 52-week high, 0 at it) and
+    reports (the date of its own earnings in the coming week, or None).
+    Read from the public stock pages only. A symbol with no page (delisted,
+    or never in the universe) is left out rather than shown empty.
+    """
+    try:
+        week = {d.isoformat() for d in coming_week(dt.date.fromisoformat(as_of))}
+    except ValueError:
+        week = set()
+    rows: list[dict] = []
+    for symbol in sorted({str(s).upper() for s in symbols}):
+        page = _read(out, f"stocks/{symbol}.json")
+        if not isinstance(page, dict):
+            continue
+        closes = [b[4] for b in page.get("bars") or []
+                  if isinstance(b, (list, tuple)) and len(b) > 4 and isinstance(b[4], (int, float))]
+        if not closes:
+            continue
+        close = closes[-1]
+        moved = (round((close / closes[-6] - 1) * 100, 1)
+                 if len(closes) >= 6 and closes[-6] else None)
+        high = (page.get("range_52w") or {}).get("high")
+        off = round(max(0.0, (1 - close / high) * 100), 1) if isinstance(high, (int, float)) and high else None
+        rs = page.get("rs_rating")
+        reports = next((str(c.get("date")) for c in page.get("catalyst_roadmap") or []
+                        if c.get("type") == "earnings" and not c.get("readthrough")
+                        and str(c.get("date")) in week), None)
+        rows.append({"symbol": symbol, "name": page.get("name") or symbol,
+                     "close": round(close, 2), "week": moved,
+                     "rs": rs if isinstance(rs, int) else None,
+                     "off_high": off, "reports": reports})
+    rows.sort(key=lambda r: -abs(r["week"]) if r["week"] is not None else 0)
+    return rows
+
+
+def quadrant(strength, change) -> str | None:
+    """The site's rule (rankings/rotation.quadrant_for): strong is a rating
+    of 50 or better, rising is a change of zero or more."""
+    if strength is None or change is None:
+        return None
+    if strength >= 50:
+        return "powering_up" if change >= 0 else "cooling_off"
+    return "turning_up" if change >= 0 else "falling_back"
+
+
+def _closes_by_date(page: Any) -> list[tuple[str, float]]:
+    return [(str(b[0]), float(b[4])) for b in (page or {}).get("bars") or []
+            if isinstance(b, (list, tuple)) and len(b) > 4
+            and isinstance(b[4], (int, float)) and b[4] > 0]
+
+
+def _ret(closes: list[float], bars: int) -> float | None:
+    if len(closes) <= bars or not closes[-1 - bars]:
+        return None
+    return (closes[-1] / closes[-1 - bars] - 1) * 100
+
+
+def _sectors(out: pathlib.Path, etfs: list[dict]) -> list[dict]:
+    """The eleven SPDR sectors, strongest first by their rating among
+    themselves. Rising or falling is the last month against the S&P 500's."""
+    spy = (_read(out, "etfs/SPY.json") or {}).get("m1")
+    rows = []
+    for e in etfs:
+        page = _read(out, f"etfs/{e['symbol']}.json") or {}
+        m1, w1 = page.get("m1"), page.get("w1")
+        rel = round(m1 - spy, 1) if isinstance(m1, (int, float)) and isinstance(spy, (int, float)) else None
+        rows.append({"symbol": e["symbol"], "label": page.get("name") or e["symbol"],
+                     "rs": e.get("rs_rating"), "w1": w1, "m1": m1, "rel_m1": rel,
+                     "vs50": page.get("vs50"),
+                     "state": quadrant(e.get("rs_rating"), rel)})
+    return rows
+
+
+def _ends(members: list[dict], strongest: bool, n: int) -> list[dict]:
+    ranked = [m for m in members if isinstance(m.get("rs_rating"), int)]
+    ranked.sort(key=lambda m: (-m["rs_rating"] if strongest else m["rs_rating"], m["symbol"]))
+    return [{"symbol": m["symbol"], "rs": m["rs_rating"]} for m in ranked[:n]]
+
+
+def _themes(out: pathlib.Path, sectors: dict) -> list[dict]:
+    """Every theme, strongest first, with its best and weakest names."""
+    states = {p.get("id"): p.get("quadrant")
+              for p in ((_read(out, "rotation.json") or {}).get("themes") or {}).get("points") or []}
+    seen, rows = set(), []
+    for g in (sectors.get("themes_strongest") or []) + (sectors.get("themes_weakest") or []):
+        if g["slug"] in seen:
+            continue
+        seen.add(g["slug"])
+        members = (_read(out, f"themes/{g['slug']}.json") or {}).get("members_detail") or []
+        change = g.get("rs_change_m1")
+        rows.append({"slug": g["slug"], "name": g["name"], "rs": g.get("rs_rating"),
+                     "change": change,
+                     "state": states.get(g["slug"]) or quadrant(g.get("rs_rating"), change),
+                     "best": _ends(members, True, 1), "worst": _ends(members, False, 1)})
+    rows.sort(key=lambda r: -(r["rs"] if isinstance(r["rs"], int) else -1))
+    return rows
+
+
+def _industries(out: pathlib.Path, groups: list[dict], strongest: bool) -> list[dict]:
+    rows = []
+    for g in groups[:MAX_GROUPS]:
+        members = (_read(out, f"industries/{g['slug']}.json") or {}).get("members_detail") or []
+        rows.append({"slug": g["slug"], "name": g["name"], "rs": g.get("rs_rating"),
+                     "change": g.get("rs_change_m1"),
+                     "names": _ends(members, strongest, MAX_GROUP_NAMES)})
+    return rows
+
+
+def series_board(out: pathlib.Path, content: pathlib.Path = SERIES_DIR) -> list[dict]:
+    """The research series ranked the way the site's rotation board ranks
+    them (web/lib/sectors.ts, rotationBoard): each series is an equal-weight
+    line of its names over the last 126 sessions, ranked by that line's
+    one-month return, beside where the same rank stood five sessions ago.
+
+    Each row: slug, title, m1, w1, rank, was (the rank a week ago, or None),
+    above (% of its names over their 50-day), names, and its best and worst
+    name over the month. A port, not a second opinion: if the two disagree,
+    this is the one that is wrong.
+    """
+    try:
+        index = json.loads((content / "index.json").read_text())
+    except (OSError, ValueError):
+        return []
+    pages: dict[str, Any] = {}
+    raw = []
+    for entry in index:
+        slug = str(entry.get("slug") or "")
+        if not re.fullmatch(r"[a-z0-9-]+", slug):
+            continue
+        try:
+            series = json.loads((content / f"{slug}.json").read_text())
+        except (OSError, ValueError):
+            continue
+        symbols: list[str] = []
+        for layer in series.get("layers") or []:
+            for n in (layer.get("solid") or []) + (layer.get("speculative") or []):
+                sym = str(n.get("symbol") or "")
+                if TICKER.match(sym) and sym not in symbols:
+                    symbols.append(sym)
+        lines, names = {}, []
+        for sym in symbols:
+            if sym not in pages:
+                pages[sym] = _read(out, f"stocks/{sym}.json")
+            bars = _closes_by_date(pages[sym])
+            if not bars:
+                continue
+            closes = [c for _, c in bars]
+            sma50 = sum(closes[-50:]) / 50 if len(closes) >= 50 else None
+            names.append({"symbol": sym, "m1": _ret(closes, 21),
+                          "vs50": (closes[-1] / sma50 - 1) * 100 if sma50 else None})
+            lines[sym] = dict(bars[-INDEX_BARS:])
+        values: list[float] = []
+        if lines:
+            dates = sorted({d for m in lines.values() for d in m})[-INDEX_BARS:]
+            for d in dates:
+                total, n = 0.0, 0
+                for m in lines.values():
+                    base, c = m.get(dates[0]), m.get(d)
+                    if base and c:
+                        total += c / base
+                        n += 1
+                if n:
+                    values.append(total / n * 100)
+        if len(values) < 2:
+            values = []
+        tracked = [x for x in names if x["vs50"] is not None]
+        moved = sorted((x for x in names if x["m1"] is not None), key=lambda x: -x["m1"])
+        raw.append({
+            "slug": slug, "title": entry.get("title") or slug, "names": len(names),
+            "m1": _ret(values, 21), "w1": _ret(values, 5),
+            "m1_ago": ((values[-6] / values[-6 - 21] - 1) * 100) if len(values) > 27 else None,
+            "above": round(sum(1 for x in tracked if x["vs50"] > 0) / len(tracked) * 100)
+                     if tracked else None,
+            "leader": {"symbol": moved[0]["symbol"], "m1": round(moved[0]["m1"], 1)} if moved else None,
+            "laggard": {"symbol": moved[-1]["symbol"], "m1": round(moved[-1]["m1"], 1)}
+                       if len(moved) > 1 else None,
+        })
+
+    def order(key: str) -> list[str]:
+        # Ties keep the index's order, as the site's stable sort does.
+        return [x["slug"] for x in sorted((x for x in raw if x[key] is not None),
+                                          key=lambda x: -x[key])]
+    now, before = order("m1"), order("m1_ago")
+    rows = []
+    for x in raw:
+        rows.append({
+            "slug": x["slug"], "title": x["title"], "names": x["names"],
+            "m1": None if x["m1"] is None else round(x["m1"], 1),
+            "w1": None if x["w1"] is None else round(x["w1"], 1),
+            "rank": now.index(x["slug"]) + 1 if x["slug"] in now else len(raw),
+            "was": before.index(x["slug"]) + 1 if x["slug"] in before else None,
+            "above": x["above"], "leader": x["leader"], "laggard": x["laggard"],
+        })
+    rows.sort(key=lambda r: r["rank"])
+    return rows
+
+
+def _distinct(rows: list[dict]) -> list[dict]:
+    """The first few by name: two industries can share one (there are two
+    "Commercial Banks", by charter), and a list naming it twice reads wrong."""
+    seen, keep = set(), []
+    for r in rows:
+        if r.get("name") in seen:
+            continue
+        seen.add(r.get("name"))
+        keep.append({"name": r["name"], "delta": r.get("delta")})
+    return keep[:MAX_GROUPS]
+
+
+def tenths_read(values: list[int]) -> str:
+    """The ten cells in one sentence, for a reader who has not met them."""
+    if len(values) != 10:
+        return ""
+    reach = sum(1 for v in values if v >= 50)
+    head = (f"{reach} of the ten groups {'has' if reach == 1 else 'have'} half or more of "
+            f"{'its' if reach == 1 else 'their'} stocks in an uptrend: {values[0]}% of the "
+            f"strongest tenth against {values[-1]}% of the weakest.")
+    if reach <= 3:
+        tail = " A narrow market: the leaders are holding up and most stocks are not."
+    elif reach <= 6:
+        tail = " Middling breadth: the uptrend runs about halfway down the ranking."
+    else:
+        tail = " A broad market: most stocks are in uptrends, not just the leaders."
+    return head + tail
+
+
+def rotation(out: pathlib.Path, content: pathlib.Path = SERIES_DIR) -> dict | None:
+    """Where money is moving, for the Sunday letter.
+
+    Public figures only: the sector ETFs, the theme and industry ratings and
+    their members' RS ratings are all on the free site, and the series board
+    is built from the public stock pages the same way the site builds it.
+    Nothing from a screen's forming stage or the gold stars goes in.
+    """
+    sectors = _read(out, "sectors.json")
+    if not isinstance(sectors, dict):
+        return None
+    hc = sectors.get("heating_cooling") or {}
+    result = {
+        "sectors": _sectors(out, sectors.get("sector_etfs") or []),
+        "themes": _themes(out, sectors),
+        "strong": _industries(out, sectors.get("strongest") or [], True),
+        "weak": _industries(out, sectors.get("weakest") or [], False),
+        "heating": _distinct(hc.get("heating") or []),
+        "cooling": _distinct(hc.get("cooling") or []),
+        "series": series_board(out, content),
+    }
+    if not any(result[k] for k in ("sectors", "themes", "strong", "series")):
+        return None
+    return result
 
 
 def week_days(out: pathlib.Path, as_of: dt.date) -> list[dict]:
@@ -427,6 +709,7 @@ def build(out: pathlib.Path) -> Digest:
         buybacks=bought,
         levels=levels,
         analysts=analysts,
+        rotation=rotation(out),
     )
 
 

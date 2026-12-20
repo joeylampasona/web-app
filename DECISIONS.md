@@ -1940,3 +1940,43 @@ whole files and show them whole.
   the paid documents stay shut to it; Ask is told the reader has a free
   account and says where the full list comes with a subscription. A
   visitor who is not signed in sees an offer to create a free account.
+
+## The Sunday letter: your watchlist, and sector rotation (2026-12-20)
+
+**Your watchlist.** Each reader's letter now carries their own starred stocks,
+straight after the read: close, the week's move, RS, distance from the 52-week
+high, and whether the company reports in the coming week. Biggest moves first,
+twelve at most, the rest a tap away. It reads only the public stock pages, so a
+free reader is told nothing the site would not show them. The stars are read
+once, before the first send, so a database failure stops the run rather than
+sending letters without the section. Each reader's rows are built from their
+own user id inside the send loop. The log is public (Actions), so it gives a
+count per recipient number and never a symbol; the public dry-run preview uses
+a made-up list (AAPL, MSFT, NVDA, JPM, XOM), never anybody's.
+
+**Sector rotation.** One department, the same for everyone, from public files
+only:
+- the eleven SPDR sectors, strongest first, each with its month, its week, and
+  a quadrant from the site's own rule (rating 50 or better is strong; rising is
+  the month ahead of the S&P 500's);
+- every theme with its best and weakest stock by RS;
+- the three strongest industries with their top names, the three weakest with
+  their weakest, and which industries are heating up and cooling off;
+- the research series ranked by the one-month return of each series'
+  equal-weight line, top five and bottom five, each beside its rank a week ago,
+  plus the fastest climbers and fallers. This is a port of `rotationBoard` in
+  `web/lib/sectors.ts`, checked row for row against the live board on Dec 18.
+  If the two ever disagree, the letter is the one that is wrong.
+
+Nothing from a screen's forming stage and no gold stars go in: the letter
+reaches free readers.
+
+**Size.** Gmail clips a message whose HTML passes about 102 KB, and the stop
+link goes with the clipped part. The rotation is written as lean tables (about
+25 KB), so a full letter with twelve starred stocks runs about 85 KB. If one
+reader's letter still comes out over 96 KB, that letter goes without the
+rotation, and the log says so by recipient number.
+
+**The ten cells** now carry a sentence saying what they mean ("3 of the ten
+groups have half or more of their stocks in an uptrend … a narrow market"),
+because the cells alone did not explain themselves.

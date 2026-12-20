@@ -3,13 +3,17 @@
 Sending is off unless it is asked for. Every run is a dry run by default,
 writing what it would have sent to a directory you can read.
 
-The letter is composed ONCE and is the same for everyone. Nothing in it comes
-from an account -- no watchlist, no holdings -- so the preview a person reads is
-exactly what every subscriber receives, and the worst a bug here can do is send
-the wrong market summary rather than the wrong person's data. That is the main
-reason this job is as short as it is.
+The letter is composed ONCE and is the same for everyone, but for one
+section: "Your watchlist", each reader's own starred stocks (added 2026-12).
+That section is the one place a bug could send one person another's data, so:
 
-What remains worth guarding:
+  * Each reader's rows are built inside the loop, from the stars filed under
+    their own user id and nobody else's, and only from the public stock pages.
+  * No symbol is printed. A log line says how many rows a person got, never
+    which: a watchlist is as personal as an address, and the log is public.
+  * The dry-run preview, uploaded as a public artifact, shows a made-up list.
+
+What else is worth guarding:
 
   * last_sent_at makes a re-run idempotent. A job that half-finished can be run
     again without reaching anyone twice.
@@ -30,6 +34,7 @@ What remains worth guarding:
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import datetime as dt
 import json
 import os
@@ -87,6 +92,38 @@ def fetch_subscribers(url: str, service_key: str) -> list[dict[str, Any]]:
     if resp.status_code != 200:
         raise DigestError(f"reading subscribers failed: {resp.status_code} {resp.text[:200]}")
     return resp.json()
+
+
+#: The public preview's stand-in for a reader's stars. Never anybody's own.
+SAMPLE_WATCHLIST = ("AAPL", "MSFT", "NVDA", "JPM", "XOM")
+#: Gmail clips a message whose HTML passes about 102 KB; this leaves room for
+#: what the sending service adds.
+CLIP_BYTES = 96_000
+#: Rows read per request. PostgREST caps a response, so the stars are paged.
+PAGE = 1000
+
+
+def fetch_watchlists(url: str, service_key: str) -> dict[str, list[str]]:
+    """{user_id: [symbols]} for everyone with a star. A non-200 raises: an
+    error read as "nobody starred anything" would quietly drop the section."""
+    stars: dict[str, list[str]] = {}
+    offset = 0
+    while True:
+        resp = requests.get(
+            f"{url}/rest/v1/watchlist",
+            headers=_supabase_headers(service_key),
+            params={"select": "user_id,symbol", "order": "user_id,symbol",
+                    "limit": str(PAGE), "offset": str(offset)},
+            timeout=30,
+        )
+        if resp.status_code != 200:
+            raise DigestError(f"reading watchlists failed: {resp.status_code} {resp.text[:200]}")
+        rows = resp.json()
+        for row in rows:
+            stars.setdefault(str(row["user_id"]), []).append(str(row["symbol"]).upper())
+        if len(rows) < PAGE:
+            return stars
+        offset += PAGE
 
 
 def mark_sent(url: str, service_key: str, user_id: str) -> bool:
@@ -188,16 +225,21 @@ def run(argv: list[str] | None = None) -> int:
 
     preview = pathlib.Path(args.preview_dir)
     if not args.send:
-        # One letter, not one per person: they are identical but for the stop
-        # link, and the stop link is a key that unsubscribes its owner. The
-        # preview is uploaded to a public repository's artifacts, so it gets a
-        # placeholder instead of anybody's token or address.
+        # One letter, not one per person: they differ only in the stop link,
+        # a key that unsubscribes its owner, and in the reader's own stocks.
+        # The preview is uploaded to a public repository's artifacts, so it
+        # gets a placeholder link and a made-up watchlist instead of anybody's
+        # token, address or stars.
         sample = f"{site}/unsubscribe?t=PREVIEW"
+        mine = compose.watchlist(out, SAMPLE_WATCHLIST, digest.as_of)
         preview.mkdir(parents=True, exist_ok=True)
-        (preview / "letter.html").write_text(render.html(digest, site, sample))
+        (preview / "letter.html").write_text(render.html(digest, site, sample, mine))
         (preview / "letter.txt").write_text(
-            f"Subject: {subject}\n\n{render.text(digest, site, sample)}")
+            f"Subject: {subject}\n\n{render.text(digest, site, sample, mine)}")
 
+    # Read before the loop so a failure stops the run before anyone is sent
+    # a letter without their section.
+    stars = fetch_watchlists(url, service_key)
     total = len(subscribers)
     sent = skipped = failed = unrecorded = 0
     for n, row in enumerate(subscribers, 1):
@@ -211,10 +253,20 @@ def run(argv: list[str] | None = None) -> int:
             sent += 1
             continue
 
-        # The only thing that differs per recipient is their own stop link.
+        # What differs per recipient: their own stop link, and their own
+        # stocks, by their own user id.
         unsubscribe = f"{site}/unsubscribe?t={row['unsubscribe_token']}"
-        html = render.html(digest, site, unsubscribe)
-        text = render.text(digest, site, unsubscribe)
+        mine = compose.watchlist(out, stars.get(str(user_id), []), digest.as_of)
+        html = render.html(digest, site, unsubscribe, mine)
+        text = render.text(digest, site, unsubscribe, mine)
+        if len(html.encode()) > CLIP_BYTES and digest.rotation:
+            # Past this Gmail hides the rest of the letter, the stop link with
+            # it. The rotation is the longest part and is a tap away on the
+            # site, so it is the one this reader's letter goes without.
+            lean = dataclasses.replace(digest, rotation=None)
+            html = render.html(lean, site, unsubscribe, mine)
+            text = render.text(lean, site, unsubscribe, mine)
+            print(f"  {who}: letter near Gmail's clip size, sent without the rotation", flush=True)
         try:
             deliver(api_key, sender, email, subject, html, text, unsubscribe)
         except (DigestError, requests.RequestException) as exc:
@@ -223,6 +275,7 @@ def run(argv: list[str] | None = None) -> int:
                   flush=True)
             continue
         sent += 1
+        print(f"  {who}: sent, {len(mine)} of their stock(s) in it", flush=True)
         if not mark_sent(url, service_key, user_id):
             unrecorded += 1
             print(f"  {who}: sent, but not recorded — a re-run would send "
