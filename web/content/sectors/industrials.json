@@ -60,9 +60,9 @@
     "Factory capex delays",
     "Tariff costs on parts"
    ],
-   "read": "EMR sits on its 50-day; ROK is 2% under. Automation lags the PMI.",
+   "read": "EMR is 1% over its 50-day, ROK on it. Automation lags the PMI.",
    "next": "Late Jan: ROK, EMR (est.)  |  Early Feb: AME, CGNX (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "machinery",
@@ -116,9 +116,9 @@
     "CAT's AI-power premium is gone",
     "Farm incomes"
    ],
-   "read": "PH sits on the 50-day, DE 4% under. CAT is 8% under after the AI unwind.",
+   "read": "PH is 3% over the 50-day, DE 1% under. CAT 2% under after the AI unwind.",
    "next": "Late Jan: CAT, PH (est.)  |  Mid-Feb: DE (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "industrial-distribution",
@@ -232,9 +232,9 @@
     "Merger rejected or delayed",
     "Freight recession"
    ],
-   "read": "All three sit 3-4% under the 50-day. UP-NS has no decision date yet.",
+   "read": "UNP and CSX are 1-2% under the 50-day, NSC 1% over. No UP-NS date.",
    "next": "Late Jan: CSX, UNP, NSC (est.)  |  STB schedule: pending",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "trucking-logistics",
@@ -293,9 +293,9 @@
     "Weak goods demand",
     "Tariff-driven import drop"
    ],
-   "read": "XPO sits on the 50-day. ODFL is 4% under it.",
+   "read": "XPO is 3% over the 50-day. ODFL 2% under.",
    "next": "Mid-Jan: JBHT (est.)  |  Early Feb: ODFL, XPO (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "steel",
@@ -344,9 +344,9 @@
     "Tariff rollbacks",
     "Auto slowdown"
    ],
-   "read": "NUE is +61% YTD and 3% over its 50-day. The tariff winner.",
+   "read": "NUE is +67% YTD and 6% over its 50-day. The tariff winner.",
    "next": "Late Jan: NUE, STLD (est.)  |  Mid-Feb: CLF (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "building-materials",
@@ -395,9 +395,9 @@
     "Housing slowdown",
     "Weather"
    ],
-   "read": "VMC and MLM hold the 50-day. CRH and USLM are 5-7% under.",
+   "read": "VMC and MLM hold the 50-day. CRH and USLM are 3-6% under.",
    "next": "Mid-Feb: VMC, MLM, CRH (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "engineering-infrastructure",
@@ -456,9 +456,9 @@
     "Government funding lapses",
     "Project delays"
    ],
-   "read": "ACM is +30% in 3 months, 14% over its 50-day. Stretched.",
+   "read": "ACM is +39% in 3 months, 9% over its 50-day. Stretched.",
    "next": "Early Feb: ACM, J (est.)  |  Late Feb: GVA, PRIM (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

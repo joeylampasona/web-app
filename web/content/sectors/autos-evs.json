@@ -60,9 +60,9 @@
     "Tariffs on parts and imports",
     "STLA in a turnaround"
    ],
-   "read": "GM and TM hold the 50-day, HMC sits on it. STLA is 26% under, -75% YTD.",
+   "read": "GM and TM hold the 50-day, HMC 3% over. STLA is 15% under, -72% YTD.",
    "next": "Late Jan: GM, F earnings (est.)  |  Early Feb: TM, HMC (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "ev-makers",
@@ -111,9 +111,9 @@
     "No US tax credit",
     "LCID cash burn"
    ],
-   "read": "TSLA is 3% over the 50-day and -14% YTD. LCID is 3% over.",
+   "read": "TSLA is 3% over the 50-day and -14% YTD. LCID is 5% under.",
    "next": "Jan 2: TSLA Q4 deliveries (est.)  |  Late Jan: TSLA earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "luxury-powersports",
@@ -162,9 +162,9 @@
     "RV demand slump",
     "THO -34% YTD"
    ],
-   "read": "RACE is 2% under the 50-day, HOG 6%. THO is 13% under.",
+   "read": "RACE is 3% over the 50-day. HOG and THO are 6-7% under.",
    "next": "Early Feb: RACE, HOG (est.)  |  Early Mar: THO (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "parts-suppliers",
@@ -238,9 +238,9 @@
     "Carmakers cut output",
     "Tariffs on parts"
    ],
-   "read": "ALV is 2% under the 50-day, MGA 6%. APTV is 9% under, LEA 12%.",
+   "read": "ALV holds the 50-day. MGA is 3% under, APTV and LEA 5%.",
    "next": "Late Jan: ALV (est.)  |  Early Feb: APTV, LEA, BWA (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "aftermarket-parts",
@@ -289,9 +289,9 @@
     "Shrinking margins on imports",
     "AAP turnaround slips"
    ],
-   "read": "ORLY is 5% under the 50-day, AZO 8%. AAP is 19% under.",
+   "read": "ORLY is 1% under the 50-day, AZO 4%. AAP is 16% under.",
    "next": "Early Feb: ORLY (est.)  |  Early Mar: AZO (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "dealers-used-cars",
@@ -345,9 +345,9 @@
     "Used car prices falling",
     "Credit losses on car loans"
    ],
-   "read": "CVNA is 16% over the 50-day, KMX 15%. PAG and AN sit on it.",
+   "read": "CVNA and KMX are 14-15% over the 50-day. PAG and AN hold it.",
    "next": "Mid-Feb: CVNA, PAG (est.)  |  Early Feb: AN (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "robotaxi-sensors",
@@ -406,9 +406,9 @@
     "Cash burn",
     "PONY -80% YTD"
    ],
-   "read": "Worst layer: MBLY is 14% under the 50-day, PONY 31%. All four are -9% to -81% YTD.",
+   "read": "Worst layer: MBLY is 11% under the 50-day, PONY 22%. All four are -9% to -80% YTD.",
    "next": "Mid-Feb: MBLY earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

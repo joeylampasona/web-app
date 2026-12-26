@@ -50,9 +50,9 @@
     "AI spending pullback",
     "Power and build costs"
    ],
-   "read": "DLR sits on the 50-day, IRM is 2% over. EQIX is 4% over.",
+   "read": "DLR sits on the 50-day, IRM is 5% over. EQIX is 6% over.",
    "next": "Mid-Feb: EQIX, DLR earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "towers",
@@ -96,9 +96,9 @@
     "Carrier mergers cut tenants",
     "Higher rates"
    ],
-   "read": "AMT and CCI are 6% over the 50-day. SBAC is 3% over, 16% off its high.",
+   "read": "AMT and CCI are 7-9% over the 50-day. SBAC 5% over, 14% off its high.",
    "next": "Late Feb: AMT, CCI, SBAC earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "industrial",
@@ -157,9 +157,9 @@
     "Tariffs slow trade",
     "New supply"
    ],
-   "read": "PLD, EGP and STAG sit on the 50-day. FR is 21% off its high.",
+   "read": "PLD, EGP and STAG are 3-4% over the 50-day. FR 18% off high.",
    "next": "Mid-Jan: PLD earnings (est.)  |  Early Feb: EGP, REXR (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "apartments-homes",
@@ -218,9 +218,9 @@
     "Rent growth stays flat",
     "MAA -16% YTD"
    ],
-   "read": "UDR is 3% over the 50-day, AMH 2%. MAA and CPT sit just under it.",
+   "read": "UDR is 7% over the 50-day, AMH 5%. MAA and CPT are 3-5% over.",
    "next": "Early Feb: ESS, UDR, MAA, INVH (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "retail",
@@ -289,9 +289,9 @@
     "Retailer bankruptcies",
     "Higher rates (net lease)"
    ],
-   "read": "SPG is 7% from its high, on its 50-day. ADC is 2% over, KIM on it.",
+   "read": "SPG is 6% from its high, on its 50-day. ADC is 6% over, KIM 1%.",
    "next": "Early Feb: SPG (est.)  |  Mid-Feb: O, KIM (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "healthcare",
@@ -345,9 +345,9 @@
     "Medicaid cuts (OHI)",
     "Labor costs"
    ],
-   "read": "WELL is 2% from its high, +37% YTD. All five sit over the 50-day.",
+   "read": "WELL is at its high, +44% YTD. All five sit over the 50-day.",
    "next": "Mid-Feb: WELL, VTR earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "self-storage",
@@ -391,9 +391,9 @@
     "New supply",
     "Weak home sales"
    ],
-   "read": "PSA and EXR are 5-6% from highs, 0-2% over the 50-day. CUBE is 1% over.",
+   "read": "PSA and EXR are 3-5% from highs, 1-3% over the 50-day. CUBE is 2% over.",
    "next": "Late Feb: PSA, EXR, CUBE (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "office-life-science",
@@ -447,9 +447,9 @@
     "Lab glut (ARE)",
     "Debt maturities"
    ],
-   "read": "VNO is 6% over the 50-day. ARE is 8% under and 36% off its high.",
+   "read": "VNO is 8% over the 50-day. ARE is 3% under and 33% off its high.",
    "next": "Late Jan: BXP, ARE (est.)  |  Mid-Feb: VNO, SLG (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "gaming-hotels",
@@ -493,9 +493,9 @@
     "Tenant credit (casinos)",
     "GLPI 5% under the 50-day"
    ],
-   "read": "HST is 8% from its high. GLPI is 3% under the 50-day, VICI 23% off its high.",
+   "read": "HST is 9% from its high. GLPI is 2% under the 50-day, VICI 21% off its high.",
    "next": "Late Feb: VICI, GLPI, HST earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

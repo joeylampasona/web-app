@@ -18,48 +18,48 @@ dict(n="THE LEADERS", s="Lilly vs Novo", st="Leader", hot=True, short="The two c
  solid=[p("LLY", "Lilly: Zepbound + Foundayo pill"), p("NVO", "Novo: Wegovy, -20% YTD")], spec=[],
  none_note="The pure-play challengers sit in Next-Gen Pipeline.",
  cat=["Foundayo pill launch ramp", "Early-Feb earnings"], risk=["Price cuts for coverage", "NVO losing share"],
- read="LLY is 11% from its high, 3% under the 50-day. NVO is 40% off its high.", next="Early Feb: LLY, NVO earnings (est.)"),
+ read="LLY is 9% from its high, 1% under the 50-day. NVO is 38% off its high.", next="Early Feb: LLY, NVO earnings (est.)"),
 dict(n="NEXT-GEN PIPELINE", s="Who is third", st="Pipeline", short="Drugs aiming to be better, longer or cheaper.",
  what="The next wave: monthly shots, new pills and muscle-sparing drugs. Data readouts move these stocks 30-50% in a day.",
  how=["Trial data drives the stock", "Partnership or buyout by big pharma", "Approval years away for most"],
  solid=[p("AMGN", "Amgen: MariTide monthly shot")], spec=[p("VKTX", "Viking: shot + pill", True), p("RYTM", "Rhythm: rare obesity"), p("GPCR", "Structure: pill, -74% YTD", True)],
  cat=["Trial readouts", "Buyouts by big pharma"], risk=["Failed or messy data", "GPCR and ALT down 61-74% YTD"],
- read="AMGN is 3% from its high. RYTM is 18% over the 50-day. GPCR is 4% over.", next="Data readouts through 2027 (dates vary)"),
+ read="AMGN is 3% from its high. RYTM is 15% over the 50-day. GPCR is 2% under.", next="Data readouts through 2027 (dates vary)"),
 dict(n="TELEHEALTH", s="Cash-pay weight loss", st="Said to lose", short="Online clinics prescribing GLP-1s.",
  what="Online clinics that prescribe weight-loss drugs for cash. Copycat compounded drugs built the business; the FDA is now closing that door.",
  how=["Monthly subscriptions", "Compounded or branded drugs", "Cross-sell other treatments"],
  solid=[], spec=[p("HIMS", "Hims & Hers: -45% in a month", True)],
  none_note="No solid pick here after the FDA crackdown.",
  cat=["Branded drug partnerships", "Late-Feb earnings"], risk=["FDA limits on copycat GLP-1s", "Profit outlook cut in Q3"],
- read="HIMS is 36% under the 50-day and -60% YTD.", next="Late Feb: HIMS earnings (est.)"),
+ read="HIMS is 32% under the 50-day and -60% YTD.", next="Late Feb: HIMS earnings (est.)"),
 dict(n="SUPPLY CHAIN", s="Pens, vials, plants", st="Picks + shovels", hot=True, short="Makers of pens, vials and manufacturing tools.",
  what="Companies that supply the injection pens, vial parts and manufacturing tools behind GLP-1 drugs. Paid on volume whoever wins.",
  how=["Pen and vial components per dose", "Lab and production equipment", "Long contracts with drugmakers"],
  solid=[p("TMO", "Thermo Fisher: tools + manufacturing"), p("WST", "West: injection components"), p("BDX", "Becton Dickinson: syringes")], spec=[],
  none_note="Big, diversified names only.",
  cat=["GLP-1 volume growth", "Late-Jan earnings"], risk=["Drugmakers bring work in-house", "WST 6% under the 50-day"],
- read="TMO and BDX are 2-7% from highs. WST is 3% under the 50-day.", next="Late Jan: TMO (est.)  |  Early Feb: BDX, WST (est.)"),
+ read="TMO and BDX are 0-5% from highs. WST is 1% under the 50-day.", next="Late Jan: TMO (est.)  |  Early Feb: BDX, WST (est.)"),
 dict(n="SAID TO LOSE", s="Snacks, sleep, gyms", st="Said to lose", short="The names the market feared GLP-1s would hurt.",
  what="Snack makers, sleep-apnea devices and gyms were sold off when GLP-1s took off. So far, most have held up.",
  how=["Fewer calories eaten (snacks)", "Weight loss can ease sleep apnea (RMD)", "Gyms could gain new members"],
  solid=[p("MDLZ", "Mondelez: Oreo, 3% from high"), p("HSY", "Hershey"), p("RMD", "ResMed: CPAP")], spec=[p("KHC", "Kraft Heinz"), p("CAG", "Conagra"), p("PLNT", "Planet Fitness")],
  cat=["Volumes holding up", "Early-Feb earnings"], risk=["Volumes fall as pill use grows", "CAG -17% YTD"],
- read="MDLZ is 8% from its high. HSY is 2% under the 50-day, RMD on it.", next="Late Jan: RMD (est.)  |  Early Feb: MDLZ, HSY (est.)"),
+ read="MDLZ is 7% from its high. HSY and RMD are 1% over the 50-day.", next="Late Jan: RMD (est.)  |  Early Feb: MDLZ, HSY (est.)"),
 ]
 EXTRA = {"next-gen-pipeline": {"speculative": [("ALT", "Altimmune: -61% YTD")]}}
 WL_SOL = [("LLY", "Leader"), ("NVO", "Leader"), ("AMGN", "Pipeline"), ("TMO", "Supply chain"), ("WST", "Supply chain"), ("BDX", "Supply chain"),
           ("MDLZ", "Snacks"), ("HSY", "Snacks"), ("RMD", "Sleep apnea")]
 WL_SPC = [("VKTX", "Pipeline"), ("RYTM", "Pipeline"), ("GPCR", "Pipeline"), ("ALT", "Pipeline"), ("HIMS", "Telehealth"), ("KHC", "Food"),
           ("CAG", "Food"), ("PLNT", "Gyms")]
-WL_FOOT_SOL = ("AMGN, TMO and BDX are 1-4% over the 50-day.", "LLY and WST are 3% under, NVO 4%.")
-WL_FOOT_SPC = ("RYTM is 18% over the 50-day. VKTX is 30% over after a 45% month.", "HIMS is 36% under, ALT 23%. Binary names: size small.")
+WL_FOOT_SOL = ("AMGN, TMO and BDX are 2-5% over the 50-day.", "LLY, WST and NVO sit 1% under it.")
+WL_FOOT_SPC = ("RYTM is 15% over the 50-day, the only one above it.", "HIMS is 32% under, ALT 18%. Binary names: size small.")
 ETFS = [("XLV", "SPDR", "Health care: LLY, JNJ, ABBV, UNH.", "Core health care", "NAVY"),
         ("IBB", "iShares", "Large biotech: AMGN, VRTX, GILD.", "Large biotech", "GREEN"),
         ("XBI", "SPDR", "Equal-weight biotech, more small caps.", "Pipeline bets", "PURP"),
         ("XLP", "SPDR", "Staples, incl. snack makers.", "The other side", "GOLD"),
         ("PBJ", "Invesco", "Food and beverage companies.", "Food", "RED")]
 SHELF = "LLYX (2x Lilly: trade only, never hold)"
-ETF_FOOT = ("IBB is 4% from its high, +30% YTD. XLV is +15%.", "XLP is 5% from its high: the snack trade never broke.")
+ETF_FOOT = ("IBB is 3% from its high, +31% YTD. XLV is +17%.", "XLP is 5% from its high: the snack trade never broke.")
 CAL_SUB = "Launches, data and earnings, Dec 2026 to Feb 2027"
 CAL_SECTIONS = [("JANUARY 2027", [("Mid-Jan", "LLY  NVO", "2027 outlooks at the JPM conference", False), ("Late Jan", "TMO  RMD", "Supply chain and sleep", False)]),
                 ("FEBRUARY 2027", [("Early Feb", "LLY  NVO", "Earnings: pill launch numbers", False), ("Early Feb", "AMGN", "MariTide update", False),

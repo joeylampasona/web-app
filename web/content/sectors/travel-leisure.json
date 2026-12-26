@@ -65,9 +65,9 @@
     "Fuel spikes on Hormuz headlines",
     "Weak economy hits fares"
    ],
-   "read": "DAL and UAL sit on the 50-day. AAL is 2% under, ALK on it.",
+   "read": "DAL and UAL are 2% over the 50-day. AAL is 2% under.",
    "next": "Mid-Jan: DAL earnings (est.)  |  Late Jan: UAL, AAL, LUV (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "cruises",
@@ -116,9 +116,9 @@
     "Fuel costs",
     "Debt (CCL, NCLH)"
    ],
-   "read": "All four are over the 50-day. NCLH is 13% over, CCL 10%.",
+   "read": "Three of four hold the 50-day. CCL is 6% over, NCLH 5%.",
    "next": "Late Dec: CCL earnings (est.)  |  Late Jan: RCL (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "hotels",
@@ -167,9 +167,9 @@
     "Business travel slowdown",
     "Room rates flatten"
    ],
-   "read": "MAR and HLT are 7-8% off highs. Both are +22-30% YTD.",
+   "read": "MAR and HLT are 6-7% off highs. Both are +25-30% YTD.",
    "next": "Early Feb: HLT (est.)  |  Mid-Feb: MAR, H (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "online-travel",
@@ -218,9 +218,9 @@
     "AI agents book direct",
     "BKNG -30% YTD"
    ],
-   "read": "ABNB is 4% over the 50-day. BKNG sits on it and is -28% YTD.",
+   "read": "ABNB is 3% over the 50-day. BKNG is 1% under and -29% YTD.",
    "next": "Late Feb: BKNG, ABNB, EXPE earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "casinos",
@@ -269,9 +269,9 @@
     "China's economy",
     "Las Vegas visits slowing"
    ],
-   "read": "CZR is 4% from its high. LVS is -46% YTD and 7% under the 50-day.",
+   "read": "CZR is 4% from its high. LVS is -44% YTD and 3% under the 50-day.",
    "next": "Jan 1: December Macau revenue  |  Late Jan: LVS earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "online-betting",
@@ -320,9 +320,9 @@
     "Prediction markets take share",
     "Higher state taxes"
    ],
-   "read": "Worst layer: FLUT is -67% YTD, DKNG -51%. Both are 6-9% under the 50-day.",
+   "read": "Worst layer: FLUT is -66% YTD, DKNG -49%. Both are 2-5% under the 50-day.",
    "next": "Mid-Feb: DKNG, FLUT earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "live-events",
@@ -361,9 +361,9 @@
     "DOJ case vs Ticketmaster",
     "Consumer slowdown"
    ],
-   "read": "LYV is 4% from its high, +34% YTD. TKO is 11% over the 50-day.",
+   "read": "LYV is at its high, +39% YTD. TKO is 16% over the 50-day.",
    "next": "Late Feb: LYV, TKO earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

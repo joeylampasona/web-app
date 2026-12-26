@@ -30,9 +30,9 @@ spc=[("BA","Defense + jets"),("KRMN","Missile subsystems"),("MRCY","Defense comp
      ("RCAT","Army drones"),("ATRO","Aircraft electrical"),("LOAR","Aircraft parts"),("RKLB","Launch"),("FLY","Launch + lunar"),("ASTS","Direct-to-cell"),
      ("PL","Earth imaging"),("BKSY","Earth imaging"),("SPIR","Space data"),("LUNR","Lunar landers"),("RDW","Space hardware"),("VOYG","Space station")]
 watchlist("DEFENSE + SPACE WATCHLIST","Solid picks: status vs the 50-day, plus catalyst flags",sol,"SOLID",NAVY,
-  ("17 of 20 solid names hold the 50-day. The opposite of AI.","The FY27 budget fight is the risk. CACI is 11% over the 50-day and extended."),"defense/Defense_Watchlist_Solid.png",catalyst=cat,note=N)
+  ("16 of 20 solid names hold the 50-day. The opposite of AI.","The FY27 budget fight is the risk. AVAV is 15% over the 50-day, GE 11%."),"defense/Defense_Watchlist_Solid.png",catalyst=cat,note=N)
 watchlist("DEFENSE + SPACE WATCHLIST","Speculative picks: status vs the 50-day, plus catalyst flags",spc,"SPECULATIVE",PURP,
-  ("ASTS is 16% under, RDW 11%, RCAT 26%. RKLB and FLY are 7-8% over.","BAH is stretched (+22%), ATRO +19%. Wait for a pullback."),"defense/Defense_Watchlist_Spec.png",catalyst=cat,note=N)
+  ("RCAT is 23% under, ASTS and RDW 13%. RKLB is 2% over, FLY on it.","BAH is stretched (+18%), ATRO +19%. Wait for a pullback."),"defense/Defense_Watchlist_Spec.png",catalyst=cat,note=N)
 etf_card("DEFENSE + SPACE ETFs","Ways to own defense, aerospace and space",
  [("ITA","iShares","US aerospace and defense, cap-weighted: GE, RTX, BA, LMT.","Core US defense",NAVY),
   ("XAR","SPDR","Equal-weight aerospace and defense, more mid caps.","Mid-cap defense",BLUE),
@@ -40,7 +40,7 @@ etf_card("DEFENSE + SPACE ETFs","Ways to own defense, aerospace and space",
   ("EUAD","Select STOXX","European aerospace and defense: Rheinmetall, BAE, Safran.","European rearmament",GOLD),
   ("UFO","Procure","Space companies: satellites, launch, ground systems.","Space exposure",TEAL)],
  "PPA (aerospace + defense)  •  ARKX (ARK space)  •  ROKT (SPDR space)",
- ("Every defense and space ETF holds the 50-day.","ITA and SHLD are in the entry zone, 4% over the 50-day."),"defense/Defense_ETFs.png",note=N)
+ ("Every defense and space ETF holds the 50-day.","UFO is closest to the 50-day, 4% over. ITA is 7%, SHLD 8%."),"defense/Defense_ETFs.png",note=N)
 # catalyst calendar
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"DEFENSE + SPACE CATALYST CALENDAR",fontsize=13.5,weight="bold",color=INK)

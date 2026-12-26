@@ -20,16 +20,16 @@ sol=[("IBM","Superconducting"),("GOOGL","Superconducting"),("HON","Trapped ion (
 spc=[("RGTI","Superconducting"),("QNT","Trapped ion"),("IONQ","Trapped ion"),("INFQ","Neutral atom"),("XNDU","Photonic"),("QUBT","Photonic chips"),
      ("QBTS","Annealing"),("HQ","Quantum software"),("FORM","Cryogenic probing"),("LAES","Post-quantum chips"),("ARQQ","Quantum-safe encryption"),("BTQ","Post-quantum security")]
 watchlist("QUANTUM WATCHLIST","Solid picks: status vs the 50-day",sol,"SOLID",NAVY,
-  ("6 of 9 hold the 50-day. GOOGL, MSFT and NVDA are under it.","Big tech gives quantum exposure without the pure-play risk. Quantum is a small slice of each."),"quantum/Quantum_Watchlist_Solid.png",note=N)
+  ("7 of 9 hold the 50-day. MSFT and NVDA are under it.","Big tech gives quantum exposure without the pure-play risk. Quantum is a small slice of each."),"quantum/Quantum_Watchlist_Solid.png",note=N)
 watchlist("QUANTUM WATCHLIST","Speculative picks: status vs the 50-day",spc,"SPECULATIVE",PURP,
-  ("QNT and LAES are 66-69% over the 50-day. Too stretched.","IONQ, INFQ and RGTI are 20-22% over. Let them base; size small."),"quantum/Quantum_Watchlist_Spec.png",note=N)
+  ("QNT is 52% over the 50-day, XNDU 32%. Too stretched.","IONQ, INFQ and RGTI are 1-8% over. Let them base; size small."),"quantum/Quantum_Watchlist_Spec.png",note=N)
 etf_card("QUANTUM ETFs","Ways to own quantum computing",
  [("QTUM","Defiance","~70 names: quantum plus the chips and cloud behind it.","Broad, lower risk",NAVY),
   ("QTUP","Defiance","Pure-play quantum companies only.","Pure-play exposure",PURP),
   ("CQTM","Corgi","Quantum computing names, concentrated.","Concentrated quantum",TEAL),
   ("CHPX","Global X","AI semiconductors plus quantum.","Chips with a quantum tilt",GOLD)],
  "QPUX (2x pure quantum, -90% YTD: trade only, never hold)  •  XQBT (very thin volume)",
- ("QTUM is +20% YTD; the pure-play QTUP is -30%. Diversification mattered.","All four hold the 50-day. QTUP is 30% over, CQTM 24%."),"quantum/Quantum_ETFs.png",note=N)
+ ("QTUM is +15% YTD; the pure-play QTUP is -37%. Diversification mattered.","QTUP is 16% over the 50-day, CQTM 11%. QTUM sits on it."),"quantum/Quantum_ETFs.png",note=N)
 fig=_fig(); T=lambda x,y,s,**k: fig.text(x,y,s,**k); B=lambda *a,**k:_box(fig,*a,**k)
 T(0.05,0.957,"QUANTUM CATALYST CALENDAR",fontsize=14,weight="bold",color=INK)
 T(0.05,0.931,"What moved quantum lately, and the reports ahead, Dec 2026 to Mar 2027",fontsize=7.2,color=INK2)

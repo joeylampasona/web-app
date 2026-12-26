@@ -55,9 +55,9 @@
     "Worst week since Apr 2025 (Nov 20)",
     "Credit losses if the economy slows"
    ],
-   "read": "All four are 4-7% under the 50-day. BAC is -19% in 3 months.",
+   "read": "All four are 2-4% under the 50-day. BAC is -16% in 3 months.",
    "next": "Dec 9: Fed  |  Mid-Jan: JPM, BAC, WFC, C (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "investment-banks",
@@ -116,9 +116,9 @@
     "Market correction cuts fees",
     "Rate hikes slow deals"
    ],
-   "read": "GS and MS are 4-6% under the 50-day. BLK is 3% under.",
+   "read": "GS and MS are 4-5% under the 50-day. BLK sits on it.",
    "next": "Mid-Jan: GS, MS, BLK (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "private-credit-alternatives",
@@ -172,9 +172,9 @@
     "Private credit defaults",
     "Exposure to AI debt (data centers)"
    ],
-   "read": "All three are 1-2% under the 50-day and -21% to -28% YTD.",
+   "read": "All three sit within 1% of the 50-day, -20% to -27% YTD.",
    "next": "Late Jan: BX (est.)  |  Early Feb: APO, KKR (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "regional-banks",
@@ -243,9 +243,9 @@
     "Commercial real estate",
     "Deposit costs rising"
    ],
-   "read": "KRE has an RSI of 24: oversold. WAL is 13% under its 50-day.",
+   "read": "KRE's RSI is 30, near oversold. WAL is 9% under its 50-day.",
    "next": "Mid-Jan: PNC, USB, TFC (est.)  |  Late Jan: WAL (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "neobanks-digital-lending",
@@ -299,9 +299,9 @@
     "Rate hikes raise funding costs",
     "Valued like tech"
    ],
-   "read": "CHYM is the only one over the 50-day. SOFI and UPST are 9-10% under.",
+   "read": "CHYM and NU hold the 50-day. SOFI and UPST are 6-7% under.",
    "next": "Late Jan: SOFI (est.)  |  Mid-Feb: UPST, CHYM (est.)  |  Late Feb: NU (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "cards-installment-credit",
@@ -365,9 +365,9 @@
     "Consumer credit losses",
     "Vendor breach (Nov) hit card names"
    ],
-   "read": "MA is 2% over its 50-day. COF is 10% under. SEZL and KLAR hold.",
+   "read": "MA is 6% over its 50-day. COF is 9% under. SEZL and KLAR hold.",
    "next": "Late Jan: MA, AXP, COF (est.)  |  Early Feb: AFRM (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "payment-processors",
@@ -426,9 +426,9 @@
     "Share losses to newer platforms",
     "Bank project delays (FIS)"
    ],
-   "read": "TOST and FOUR sit on the 50-day. FIS is 20% under, FISV 9%.",
+   "read": "TOST and FOUR hold the 50-day. FIS is 15% under, FISV 7%.",
    "next": "Early Feb: FISV, GPN, FIS (est.)  |  Mid-Feb: TOST, FOUR (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "exchanges-data",
@@ -492,9 +492,9 @@
     "Premium valuations",
     "Volume fades when calm"
    ],
-   "read": "The strongest layer: every name 1-6% over its 50-day.",
+   "read": "The strongest layer: every name 3-7% over its 50-day.",
    "next": "Early Feb: ICE, NDAQ, SPGI (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

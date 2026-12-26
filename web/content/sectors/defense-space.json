@@ -55,9 +55,9 @@
     "Democratic Congress may cut toward $1T",
     "Dec 11 funding deadline"
    ],
-   "read": "All three primes are 2-3% over the 50-day. The Nov 4 drop recovered.",
+   "read": "All three primes are 4-5% over the 50-day. The Nov 4 drop recovered.",
    "next": "Dec 11: stopgap funding deadline  |  Late Jan: LMT, NOC, GD, BA (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "missiles-missile-defense",
@@ -146,9 +146,9 @@
     "Labor shortages at shipyards",
     "Program delays"
    ],
-   "read": "HII is 5% over its 50-day, BWXT 7%.",
+   "read": "HII is 8% over its 50-day, BWXT 11%.",
    "next": "Early Feb: HII (est.)  |  Late Feb: BWXT (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "defense-electronics",
@@ -248,9 +248,9 @@
     "Shutdown after Dec 11",
     "Extended after a fast run"
    ],
-   "read": "The hottest layer: BAH is 22% over its 50-day. Late to chase.",
+   "read": "The hottest layer: BAH is 18% over its 50-day. Late to chase.",
    "next": "Late Jan: BAH, CACI (est.)  |  Mid-Feb: LDOS, PSN (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "drones-autonomy",
@@ -304,9 +304,9 @@
     "Contract timing",
     "Down 60-74% YTD"
    ],
-   "read": "Weakest part of defense. RCAT is 26% under the 50-day.",
+   "read": "Weakest part of defense. RCAT is 23% under the 50-day.",
    "next": "Dec 8: AVAV earnings (confirmed)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "aerospace-engines-parts",
@@ -410,9 +410,9 @@
     "Final SPCX lockup ends Dec 8",
     "Launch failures and delays"
    ],
-   "read": "SPCX is 14% over its $135 IPO price. FLY is 8% over the 50-day.",
+   "read": "SPCX is 15% over its $135 IPO price. FLY sits on the 50-day.",
    "next": "Dec 8: SPCX lockup ends  |  Before Christmas: SpaceX-Tesla terms targeted  |  Late Feb: RKLB (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "satellite-comms",
@@ -461,9 +461,9 @@
     "SpaceX competing in direct-to-cell",
     "Capital needs (ASTS)"
    ],
-   "read": "ASTS is -55% in 3 months and 16% under its 50-day.",
+   "read": "ASTS is -55% in 3 months and 13% under its 50-day.",
    "next": "Early Feb: VSAT (est.)  |  Mid-Feb: IRDM (est.)  |  Early Mar: ASTS (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "earth-observation",
@@ -561,9 +561,9 @@
     "NASA budget",
     "Mission failures"
    ],
-   "read": "Down 27-43% in 3 months. Trades with SPCX sentiment.",
+   "read": "Down 26-46% in 3 months. Trades with SPCX sentiment.",
    "next": null,
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

@@ -55,9 +55,9 @@
     "Capex outrunning revenue",
     "Political push to limit data centers"
    ],
-   "read": "MSFT is 10% under its 50-day. AMZN is 3% over it.",
+   "read": "MSFT is 6% under its 50-day. AMZN is 6% over it.",
    "next": "Late Jan: MSFT (est.)  |  Early Feb: AMZN, GOOGL (est.)  |  Feb 17: BABA (tentative)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "ai-ads-consumer",
@@ -116,9 +116,9 @@
     "Meta's capex",
     "Regulation"
    ],
-   "read": "META is 10% over its 50-day, APP 39%. AAPL is 2% under.",
+   "read": "META is 14% over its 50-day, APP 36%. AAPL sits on it.",
    "next": "Late Jan: META, AAPL (est.)  |  Early Feb: RDDT (est.)  |  Mid-Feb: APP (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "ai-software",
@@ -167,9 +167,9 @@
     "Valuation (PLTR)",
     "Unproven models (AI, BBAI, SOUN)"
    ],
-   "read": "PLTR is 13% over its 50-day. The small caps are -65% to -74% YTD.",
+   "read": "PLTR is 15% over its 50-day. The small caps are -65% to -74% YTD.",
    "next": "Early Feb: PLTR (est.)  |  Late Feb: SOUN (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "data-infrastructure",
@@ -268,9 +268,9 @@
     "Long sales cycles",
     "Pre-profit names (SERV)"
    ],
-   "read": "ISRG is 3% under its 50-day. Humanoid pure plays aren't public yet.",
+   "read": "ISRG is 2% over its 50-day. Humanoid pure plays aren't public yet.",
    "next": "Late Jan: ISRG, ROK (est.)  |  Early Feb: SYM (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "autonomous-vehicles",
@@ -390,9 +390,9 @@
     "Contract timing",
     "AVAV and KTOS -60% YTD"
    ],
-   "read": "Down 45-70% YTD. AVAV is 18% over its 50-day.",
+   "read": "Down 46-70% YTD. AVAV is 15% over its 50-day.",
    "next": "Dec 8: AVAV earnings (confirmed)  |  Late Feb: KTOS (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

@@ -55,9 +55,9 @@
     "Low crop prices cut orders",
     "Tariffs on steel"
    ],
-   "read": "DE is 4% under the 50-day, 14% off its high. AGCO is 9% under, LNN 12%.",
+   "read": "DE is 1% under the 50-day, 11% off its high. AGCO is 4% under, LNN 7%.",
    "next": "Mid-Feb: DE earnings (est.)  |  Early Feb: AGCO, CNH (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "crop-inputs",
@@ -121,9 +121,9 @@
     "Cheap gas abroad",
     "FMC debt and dividend cut"
    ],
-   "read": "MOS holds the 50-day, CF is 7% under. FMC 19% under.",
+   "read": "MOS holds the 50-day, CF is 5% under. FMC 27% under.",
    "next": "Mid-Feb: CF, NTR, MOS earnings (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "grain-traders",
@@ -167,9 +167,9 @@
     "Trade disputes",
     "Weak crush margins"
    ],
-   "read": "ADM is 14% under the 50-day, BG 9%, ANDE 20%.",
+   "read": "ADM is 11% under the 50-day, BG 7%, ANDE 19%.",
    "next": "Late Jan: ADM (est.)  |  Early Feb: BG, ANDE (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   },
   {
    "slug": "protein-eggs",
@@ -208,9 +208,9 @@
     "Beef cattle shortage",
     "Bird flu"
    ],
-   "read": "TSN is 4% over the 50-day. CALM is 1% under.",
+   "read": "TSN is 5% over the 50-day. CALM is 3% under.",
    "next": "Early Feb: TSN earnings (est.)  |  Early Jan: CALM (est.)",
-   "read_date": "2026-12-19"
+   "read_date": "2026-12-26"
   }
  ],
  "etfs": [

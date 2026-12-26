@@ -18,31 +18,31 @@ dict(n="SOFTWARE + CYBER", s="Small-cap tech leaders", st="Momentum", hot=True, 
  how=["Subscriptions with high gross margins", "Security budgets hold up", "Small enough to be taken over"],
  solid=[p("TENB", "Tenable: +143% YTD"), p("QLYS", "Qualys"), p("BOX", "Box: content cloud")], spec=[p("ATEN", "A10 Networks: +61% in a month"), p("BRZE", "Braze: marketing"), p("AMPL", "Amplitude: analytics")],
  cat=["Takeover interest", "Early-Feb earnings"], risk=["Extended: 15-39% over the 50-day", "Software drawdowns"],
- read="BRZE is at its high. ATEN is 46% over the 50-day, TENB 23%.", next="Early Feb: TENB, QLYS, BOX (est.)"),
+ read="BRZE is at its high. ATEN is 45% over the 50-day, TENB 19%.", next="Early Feb: TENB, QLYS, BOX (est.)"),
 dict(n="SMALL-CAP BIOTECH", s="Data-driven runs", st="Binary", short="Clinical-stage biotechs after big data.",
  what="Small drug developers that ran on trial data. One readout can double or halve them.",
  how=["Trial data moves the stock", "Partnerships and takeovers", "Raise cash after a run"],
  solid=[p("XERS", "Xeris: selling drugs, +135% YTD")], spec=[p("KOD", "Kodiak: eye drugs, +307% YTD", True), p("REPL", "Replimune: cancer", True), p("VRDN", "Viridian: thyroid eye", True)],
  cat=["Trial readouts", "Takeovers"], risk=["Stock offerings after runs", "Failed data"],
- read="REPL is 22% over the 50-day, VRDN 32%. KOD is +334% YTD.", next="Readout dates vary"),
+ read="REPL is 15% over the 50-day, VRDN 27%. KOD is +309% YTD.", next="Readout dates vary"),
 dict(n="MEDTECH + CARE", s="Devices and services", st="Momentum", hot=True, short="Small device makers and care providers.",
  what="Small medical device makers and care providers with fast growth: eye, nerve repair, fertility benefits and surgery centers.",
  how=["Device revenue per procedure", "Surgery centers paid per case", "Employer benefits (PGNY)"],
  solid=[p("GKOS", "Glaukos: eye, +133% YTD"), p("SGRY", "Surgery Partners")], spec=[p("VCEL", "Vericel: at its high"), p("AXGN", "Axogen: nerve repair"), p("PGNY", "Progyny: fertility")],
  cat=["Late-Feb earnings", "New product launches"], risk=["Reimbursement changes", "Extended charts"],
- read="VCEL, AXGN and PGNY are within 5% of highs. GKOS is 17% over the 50-day.", next="Late Feb: GKOS, VCEL, AXGN (est.)"),
+ read="VCEL, AXGN and PGNY are within 5% of highs. GKOS is 18% over the 50-day.", next="Late Feb: GKOS, VCEL, AXGN (est.)"),
 dict(n="CONSUMER COMEBACKS", s="Turnarounds that turned", st="Comeback", short="Consumer brands bouncing off lows.",
  what="Consumer brands that fell hard and came back: salads, dating, watches, crafting, uniforms, supplements and expedition cruises.",
  how=["Cost cuts lift margins", "Short covering", "New products or new owners"],
  solid=[p("SG", "Sweetgreen: +103% YTD"), p("FIGS", "FIGS: scrubs")], spec=[p("BMBL", "Bumble: at its high"), p("FOSL", "Fossil: +150% YTD"), p("BRBR", "BellRing: +86% in a month")],
  cat=["Holiday sales", "Short covering"], risk=["Comebacks stall", "BRBR still -34% YTD"],
- read="BMBL is at its high. BRBR is 36% over the 50-day after a 29% month.", next="Late Feb: SG, BMBL, FIGS earnings (est.)"),
+ read="BMBL is at its high. BRBR is 34% over the 50-day after a 16% month.", next="Late Feb: SG, BMBL, FIGS earnings (est.)"),
 dict(n="INDUSTRIALS + FINTECH", s="Glass, transit, freight, loans", st="Cyclical", short="Small industrial, transport and lending names.",
  what="Small industrial, transit-software, freight brokerage and consumer-lending names breaking out.",
  how=["Building products (TGLS)", "Transit software (VIA)", "Freight brokerage (RXO)"],
  solid=[p("TGLS", "Tecnoglass: windows"), p("RXO", "RXO: freight broker")], spec=[p("VIA", "Via: transit tech"), p("UPBD", "Upbound: lease-to-own"), p("OPRT", "Oportun: loans")],
  cat=["Rate cuts help housing and lenders", "Freight recovery"], risk=["Credit losses (OPRT, UPBD)", "Housing slowdown"],
- read="RXO is 2% from its high. TGLS is 18% over the 50-day, UPBD 30%.", next="Early Feb: RXO (est.)  |  Late Feb: TGLS (est.)"),
+ read="RXO is 1% from its high. TGLS is 16% over the 50-day, UPBD 22%.", next="Early Feb: RXO (est.)  |  Late Feb: TGLS (est.)"),
 ]
 EXTRA = {"software-cyber": {"speculative": [("OSPN", "OneSpan"), ("RPD", "Rapid7"), ("APPN", "Appian"), ("AVPT", "AvePoint"), ("GDYN", "Grid Dynamics"), ("EXTR", "Extreme Networks"), ("PUBM", "PubMatic: ads")]},
          "small-cap-biotech": {"speculative": [("CDNA", "CareDx: +354% YTD"), ("KYMR", "Kymera"), ("XNCR", "Xencor")]},
@@ -53,15 +53,15 @@ WL_SOL = [("TENB", "Cyber"), ("QLYS", "Cyber"), ("BOX", "Software"), ("XERS", "B
 WL_SPC = [("ATEN", "Networking"), ("BRZE", "Software"), ("AMPL", "Software"), ("KOD", "Biotech"), ("REPL", "Biotech"), ("VRDN", "Biotech"),
           ("VCEL", "Medtech"), ("AXGN", "Medtech"), ("PGNY", "Benefits"), ("BMBL", "Dating"), ("FOSL", "Watches"), ("BRBR", "Supplements"),
           ("VIA", "Transit tech"), ("UPBD", "Lease-to-own"), ("OPRT", "Lending")]
-WL_FOOT_SOL = ("Every one is over the 50-day; XERS is 37% over, TENB 23%.", "RXO (2%) and BOX (4%) are the least stretched.")
-WL_FOOT_SPC = ("ATEN is 46% over the 50-day, BRBR 36%, VRDN 32%. Stretched.", "VIA (5%) and OPRT (2%) are closest to the 50-day.")
+WL_FOOT_SOL = ("Every one is over the 50-day; XERS is 31% over, TENB 19%.", "SG (2%), RXO and BOX (3%) are the least stretched.")
+WL_FOOT_SPC = ("ATEN is 45% over the 50-day, BRBR 34%, VRDN 27%. Stretched.", "FOSL is 2% under; BMBL and OPRT are closest above it.")
 ETFS = [("IWM", "iShares", "The Russell 2000: 2,000 small caps.", "Core small caps", "NAVY"),
         ("IJR", "iShares", "S&P 600: small caps with profits.", "Quality small", "GREEN"),
         ("IWO", "iShares", "Russell 2000 growth.", "Small growth", "PURP"),
         ("IWN", "iShares", "Russell 2000 value.", "Small value", "GOLD"),
         ("VB", "Vanguard", "Broad US small caps.", "Broad small", "BLUE")]
 SHELF = "TNA (3x Russell 2000: trade only, never hold)"
-ETF_FOOT = ("IWM is 2% under its 50-day, -6% in 3 months.", "IJR (profitable small caps) is +10% YTD vs IWM +8%.")
+ETF_FOOT = ("IWM is 2% under its 50-day, -5% in 3 months.", "IJR (profitable small caps) is +11% YTD vs IWM +8%.")
 CAL_SUB = "What moves small caps, Dec 2026 to Feb 2027"
 CAL_SECTIONS = [("THIS MONTH", [("Wed Dec 9", "IWM", "Fed decision: small caps feel rates most", True), ("Late Dec", "", "Year-end tax-loss selling ends", False)]),
                 ("JANUARY 2027", [("Early Jan", "IWM", "The January effect: small caps often lead early", False)]),

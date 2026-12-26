@@ -18,44 +18,44 @@ dict(n="MARKETPLACES", s="Where people shop online", st="Platform", short="Onlin
  solid=[p("AMZN", "Amazon: US e-commerce leader"), p("MELI", "MercadoLibre: Latin America"), p("EBAY", "eBay: resale + collectibles")],
  spec=[p("ETSY", "Etsy: handmade, +45% YTD"), p("CPNG", "Coupang: Korea"), p("W", "Wayfair: furniture")],
  cat=["Holiday sales data", "Late-Jan earnings (AMZN)"], risk=["Tariffs on imported goods", "Shoppers trading down"],
- read="AMZN is 3% over the 50-day. MELI and W are 8% under.", next="Late Jan: AMZN earnings (est.)  |  Late Feb: MELI, EBAY (est.)"),
+ read="AMZN is 6% over the 50-day. EBAY 14% under, ETSY 10%.", next="Late Jan: AMZN earnings (est.)  |  Late Feb: MELI, EBAY (est.)"),
 dict(n="COMMERCE SOFTWARE", s="Tools for online stores", st="Transaction", short="Software that runs other people's stores.",
  what="Software and payments that power online stores for brands and small sellers. Paid on subscriptions plus a cut of sales.",
  how=["Store software subscriptions", "A cut of payments processed", "Cross-border checkout fees"],
  solid=[p("SHOP", "Shopify: store platform")], spec=[p("GLBE", "Global-e: cross-border")],
  cat=["Holiday volume (Black Friday data)", "Mid-Feb earnings (SHOP)"], risk=["Tariffs hit small sellers", "Payments margin pressure"],
- read="SHOP is 7% over the 50-day, +29% in 3 months. GLBE is 4% under.", next="Mid-Feb: SHOP, GLBE earnings (est.)"),
+ read="SHOP is 16% over the 50-day, +25% in 3 months. GLBE is 4% under.", next="Mid-Feb: SHOP, GLBE earnings (est.)"),
 dict(n="DELIVERY + RIDES", s="Gig apps", st="Transaction", short="Food, grocery and ride apps.",
  what="Apps that match drivers with orders and rides. Paid a fee on every trip or delivery, plus ads and memberships.",
  how=["Take a fee on every order or ride", "Memberships for free delivery", "Ads inside the app"],
  solid=[p("DASH", "DoorDash: delivery leader"), p("UBER", "Uber: rides + delivery")], spec=[p("CART", "Instacart: groceries, +26% YTD"), p("LYFT", "Lyft: US rides")],
  cat=["Robotaxi partnerships", "Early-Feb earnings"], risk=["Robotaxis could cut out the app", "Driver pay rules"],
- read="UBER is 10% under the 50-day and -27% YTD. CART is 1% over it.", next="Early Feb: UBER, DASH, LYFT earnings (est.)"),
+ read="UBER is 6% under the 50-day and -25% YTD. CART sits on it.", next="Early Feb: UBER, DASH, LYFT earnings (est.)"),
 dict(n="SOCIAL + SEARCH ADS", s="Attention, sold by the click", st="Ad-driven", short="Social and search platforms paid by ads.",
  what="Social apps and search engines that sell ads against attention. AI is changing both how ads are made and how people search.",
  how=["Sell ads against time spent", "AI targeting lifts ad prices", "Search ads on every query"],
  solid=[p("META", "Meta: Facebook, Instagram"), p("GOOGL", "Alphabet: Google Search, YouTube")], spec=[p("PINS", "Pinterest"), p("SNAP", "Snap"), p("RDDT", "Reddit: -59% YTD")],
  cat=["Late-Jan earnings", "AI ad tools lift prices"], risk=["AI chat replaces search", "RDDT 20% under the 50-day"],
- read="META is 10% over the 50-day. GOOGL is 5% under, RDDT 4% under.", next="Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)"),
+ read="META is 14% over the 50-day. GOOGL sits on it, RDDT 6% over.", next="Late Jan: META, GOOGL earnings (est.)  |  Early Feb: PINS, SNAP (est.)"),
 dict(n="AD TECH", s="The pipes ads run through", st="Ad-driven", hot=True, short="Software that buys and places ads.",
  what="Software that buys ads for brands and places them across apps, sites and TV. Paid as a cut of the ad spend.",
  how=["Take a cut of every ad dollar", "AI picks which ad wins", "Grow with connected TV"],
  solid=[p("APP", "AppLovin: app ads"), p("TTD", "Trade Desk: open-web ads")], spec=[],
  none_note="Small ad tech names are too thin to list.",
  cat=["Both up 20% in a month", "Mid-Feb earnings"], risk=["Amazon's ad business competes", "TTD -60% YTD"],
- read="APP is 39% over the 50-day, TTD 12% over. Both are still -28% to -59% YTD.", next="Mid-Feb: APP, TTD earnings (est.)"),
+ read="APP is 36% over the 50-day, TTD 8% over. Both are still -26% to -60% YTD.", next="Mid-Feb: APP, TTD earnings (est.)"),
 dict(n="APPS + SUBSCRIPTIONS", s="Paid apps people keep", st="Platform", hot=True, short="Dating and learning apps paid monthly.",
  what="Consumer apps that charge a monthly subscription: dating and language learning.",
  how=["Monthly subscriptions", "Pay more for premium features", "AI features raise prices"],
  solid=[p("MTCH", "Match: Tinder, Hinge"), p("DUOL", "Duolingo: languages")], spec=[p("BMBL", "Bumble: +66% YTD")],
  cat=["Paying-user growth", "Late-Feb earnings"], risk=["Users leaving dating apps", "AI tutors compete with DUOL"],
- read="All three are over the 50-day. BMBL is at its high, MTCH 9% off.", next="Early Feb: MTCH (est.)  |  Late Feb: DUOL (est.)"),
+ read="All three are over the 50-day. BMBL is at its high, MTCH 7% off.", next="Early Feb: MTCH (est.)  |  Late Feb: DUOL (est.)"),
 dict(n="ONLINE AUTOS + HOMES", s="Big-ticket buys, online", st="Turnaround", short="Online car dealers and home search.",
  what="Online used-car dealers and home search sites. Tied to interest rates and big-ticket spending.",
  how=["Margin on every car sold (CVNA)", "Ads from agents and landlords (Z, CSGP)", "Rate cuts help both"],
  solid=[p("CVNA", "Carvana: online used cars"), p("Z", "Zillow: home search")], spec=[p("CSGP", "CoStar: Homes.com + data")],
  cat=["Rate cuts", "Spring selling season"], risk=["High mortgage rates", "Z -56% YTD"],
- read="CVNA is 16% over the 50-day. Z and CSGP are 57-63% under their highs.", next="Mid-Feb: CVNA, Z earnings (est.)"),
+ read="CVNA is 14% over the 50-day. Z and CSGP are 54-62% under their highs.", next="Mid-Feb: CVNA, Z earnings (est.)"),
 ]
 EXTRA = {"marketplaces": {"speculative": [("CHWY", "Chewy: pet supplies"), ("RVLV", "Revolve: fashion")]}}
 WL_SOL = [("AMZN", "Marketplace"), ("MELI", "Marketplace"), ("EBAY", "Marketplace"), ("SHOP", "Commerce software"), ("DASH", "Delivery"),
@@ -64,15 +64,15 @@ WL_SOL = [("AMZN", "Marketplace"), ("MELI", "Marketplace"), ("EBAY", "Marketplac
 WL_SPC = [("ETSY", "Marketplace"), ("CPNG", "Marketplace"), ("W", "Marketplace"), ("CHWY", "Pets"), ("GLBE", "Cross-border"),
           ("CART", "Groceries"), ("LYFT", "Rides"), ("PINS", "Social ads"), ("SNAP", "Social ads"), ("RDDT", "Social ads"),
           ("BMBL", "Dating"), ("CSGP", "Real estate data")]
-WL_FOOT_SOL = ("APP is 39% over the 50-day after a 23% month. Too stretched to chase.", "AMZN is 3% over the 50-day, META 10%. UBER is 10% under, MELI 8%.")
-WL_FOOT_SPC = ("CHWY is 20% over the 50-day, CPNG 16%.", "ETSY is 11% under, LYFT 10%. RDDT is -54% YTD.")
+WL_FOOT_SOL = ("APP is 36% over the 50-day after a 35% month. Too stretched to chase.", "AMZN is 6% over the 50-day, META 14%. EBAY is 14% under, UBER 6%.")
+WL_FOOT_SPC = ("CHWY is 19% over the 50-day, CPNG 16%.", "ETSY is 10% under, W 8%. RDDT is -50% YTD.")
 ETFS = [("FDN", "First Trust", "US internet leaders: AMZN, META, GOOGL.", "Core internet", "NAVY"),
         ("ONLN", "ProShares", "Online retail: AMZN, BABA, CPNG, EBAY.", "E-commerce", "GOLD"),
         ("IBUY", "Amplify", "Equal-weight online retail.", "Breadth", "GREEN"),
         ("EMQQ", "EMQQ", "Emerging-market internet.", "Global", "BLUE"),
         ("XLC", "SPDR", "Communication services: META, GOOGL.", "Big ads", "PURP")]
 SHELF = "Leveraged internet ETFs: trade only, never hold"
-ETF_FOOT = ("FDN is +4% YTD and 4% over its 50-day.", "IBUY (equal weight) is -10% YTD: the small names did worse.")
+ETF_FOOT = ("FDN is +6% YTD and 6% over its 50-day.", "IBUY (equal weight) is -9% YTD: the small names did worse.")
 CAL_SUB = "Holiday data and earnings, Dec 2026 to Feb 2027"
 CAL_SECTIONS = [("HOLIDAY SEASON", [("Dec", "AMZN  SHOP", "Holiday sales reads", False), ("Mid-Jan", "", "December retail sales report", False)]),
                 ("JANUARY 2027", [("Late Jan", "META  GOOGL", "Ad spending sets the tone", False), ("Late Jan", "AMZN", "Holiday quarter", False)]),

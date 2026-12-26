@@ -17,37 +17,37 @@ dict(n="ATHLETIC + FOOTWEAR", s="Sneakers and activewear", st="Turnaround", shor
  how=["Wholesale to stores plus own stores", "Direct online sales carry margin", "New products drive the cycle"],
  solid=[p("NKE", "Nike: turnaround"), p("LULU", "Lululemon: -54% YTD"), p("DECK", "Deckers: HOKA, UGG")], spec=[p("ONON", "On: running shoes"), p("CROX", "Crocs: +83% YTD"), p("BIRK", "Birkenstock")],
  cat=["NKE earnings mid-Dec (est.)", "Holiday sales"], risk=["Tariffs on shoes from Asia", "Discounting to clear stock"],
- read="CROX sits 1% under the 50-day. NKE, LULU, DECK and ONON are 8-13% under.", next="Mid-Dec: NKE earnings (est.)  |  Late Jan: DECK (est.)"),
+ read="CROX is 4% under the 50-day. NKE, LULU, DECK and ONON are 6-11% under.", next="Mid-Dec: NKE earnings (est.)  |  Late Jan: DECK (est.)"),
 dict(n="FASHION + LUXURY", s="Handbags, denim, polo", st="Brand", short="Apparel and accessories brands.",
  what="Fashion and accessible luxury. Brand heat and pricing power decide who grows.",
  how=["Pricing power on iconic products", "Own stores and online", "Lower discounting lifts margins"],
  solid=[p("RL", "Ralph Lauren"), p("TPR", "Tapestry: Coach")], spec=[p("LEVI", "Levi's: denim"), p("VFC", "VF: North Face, turnaround"), p("CPRI", "Capri: Michael Kors")],
  cat=["Holiday sales", "Early-Feb earnings"], risk=["Tariffs", "China luxury demand"],
- read="RL and TPR sit near the 50-day. CPRI is 17% under and -41% YTD.", next="Early Feb: RL, TPR earnings (est.)"),
+ read="RL and TPR are near the 50-day. CPRI is 21% under, -44% YTD.", next="Early Feb: RL, TPR earnings (est.)"),
 dict(n="BEAUTY", s="Makeup and skincare", st="Trend-driven", hot=True, short="Cosmetics brands and stores.",
  what="Cosmetics brands and beauty stores. Beauty holds up when other spending slows: a small treat people keep buying.",
  how=["Brands win on social media", "ULTA earns on every brand's sales", "Prestige vs mass pricing"],
  solid=[p("ULTA", "Ulta: beauty stores"), p("EL", "Estee Lauder: turnaround")], spec=[p("ELF", "e.l.f.: +58% YTD")],
  cat=["Holiday sales", "Mid-Mar earnings (ULTA)"], risk=["Trends fade fast", "China travel retail (EL)"],
- read="All three sit within 2% of the 50-day. ELF is 13% from its high.", next="Early Feb: EL, ELF (est.)  |  Mid-Mar: ULTA (est.)"),
+ read="ULTA and EL are 4% under the 50-day. ELF is 15% under.", next="Early Feb: EL, ELF (est.)  |  Mid-Mar: ULTA (est.)"),
 dict(n="FAST CASUAL", s="Bowls and burritos", st="Traffic", hot=True, short="Fast casual chains.",
  what="Fast casual chains: order at the counter, better food than fast food. Growth comes from opening stores and same-store traffic.",
  how=["Open new stores fast", "Same-store sales from traffic", "Digital orders and loyalty"],
  solid=[p("CMG", "Chipotle")], spec=[p("CAVA", "CAVA"), p("SG", "Sweetgreen: +100% YTD"), p("SHAK", "Shake Shack")],
  cat=["Early-Feb earnings", "New store openings"], risk=["Traffic slows with jobs", "Beef and labor costs"],
- read="CMG and SG are 4% over the 50-day. CAVA is still 43% off its high.", next="Early Feb: CMG (est.)  |  Late Feb: CAVA, SG (est.)"),
+ read="CMG is 6% over the 50-day, SG 2%. CAVA is still 45% off its high.", next="Early Feb: CMG (est.)  |  Late Feb: CAVA, SG (est.)"),
 dict(n="QUICK SERVICE", s="Burgers, pizza, chicken", st="Traffic", hot=True, short="Fast food franchisors.",
  what="Fast food brands that mostly franchise. Franchise fees make earnings steady; value menus fight for traffic.",
  how=["Royalties from franchisees", "Value menus drive visits", "Delivery adds orders"],
  solid=[p("MCD", "McDonald's"), p("YUM", "Yum: Taco Bell, KFC"), p("QSR", "Restaurant Brands: Burger King")], spec=[p("DPZ", "Domino's"), p("WING", "Wingstop")],
  cat=["Value menu traffic", "Early-Feb earnings"], risk=["Low-income diners cut back", "Price wars"],
- read="All five are 4-9% over the 50-day. YUM and QSR are within 4% of highs.", next="Early Feb: MCD, YUM, QSR (est.)  |  Late Feb: DPZ, WING (est.)"),
+ read="All five are 4-10% over the 50-day. YUM and QSR are within 4% of highs.", next="Early Feb: MCD, YUM, QSR (est.)  |  Late Feb: DPZ, WING (est.)"),
 dict(n="SIT-DOWN + COFFEE", s="Steakhouses and lattes", st="Traffic", short="Casual dining and coffee chains.",
  what="Sit-down restaurants and coffee chains. Higher checks, more labor, and loyal regulars.",
  how=["Same-store sales and new units", "Loyalty apps (SBUX)", "Value pricing keeps traffic"],
  solid=[p("DRI", "Darden: Olive Garden"), p("TXRH", "Texas Roadhouse"), p("SBUX", "Starbucks: turnaround")], spec=[p("BROS", "Dutch Bros: -41% YTD")],
  cat=["DRI earnings mid-Dec (est.)", "SBUX turnaround progress"], risk=["Beef prices (TXRH)", "Coffee costs"],
- read="DRI and SBUX are 2-6% from highs. BROS is 11% under the 50-day.", next="Mid-Dec: DRI earnings (est.)  |  Late Jan: SBUX (est.)"),
+ read="DRI and SBUX are 2-5% from highs. BROS is 12% under the 50-day.", next="Mid-Dec: DRI earnings (est.)  |  Late Jan: SBUX (est.)"),
 ]
 EXTRA = {"athletic-footwear": {"speculative": [("UAA", "Under Armour")]}}
 WL_SOL = [("NKE", "Athletic"), ("LULU", "Athletic"), ("DECK", "Footwear"), ("RL", "Fashion"), ("TPR", "Handbags"), ("ULTA", "Beauty"),
@@ -56,15 +56,15 @@ WL_SOL = [("NKE", "Athletic"), ("LULU", "Athletic"), ("DECK", "Footwear"), ("RL"
 WL_SPC = [("ONON", "Running"), ("CROX", "Footwear"), ("BIRK", "Footwear"), ("UAA", "Athletic"), ("LEVI", "Denim"), ("VFC", "Outdoor"),
           ("CPRI", "Handbags"), ("ELF", "Beauty"), ("CAVA", "Fast casual"), ("SG", "Fast casual"), ("SHAK", "Burgers"), ("DPZ", "Pizza"),
           ("WING", "Chicken"), ("BROS", "Coffee")]
-WL_FOOT_SOL = ("Restaurants hold the 50-day: DRI is 8% over, MCD 5%, CMG 4%.", "NKE, LULU and DECK are 8-13% under. Let them base before touching.")
-WL_FOOT_SPC = ("DPZ is 9% over the 50-day, WING 6%, SG 4%.", "ONON is 13% under, BROS 11%, BIRK 21%.")
+WL_FOOT_SOL = ("Restaurants hold the 50-day: CMG, DRI and MCD are 6% over.", "NKE, DECK and LULU are 6-8% under. Let them base before touching.")
+WL_FOOT_SPC = ("DPZ is 10% over the 50-day, WING 8%, SG 2%.", "CPRI is 21% under, ELF 15%, BIRK 13%.")
 ETFS = [("XRT", "SPDR", "Equal-weight retail.", "Broad retail", "NAVY"),
         ("XLY", "SPDR", "Consumer discretionary: AMZN, TSLA, MCD.", "Big consumer", "GOLD"),
         ("PEJ", "Invesco", "Leisure: restaurants, hotels, events.", "Restaurants", "GREEN"),
         ("FDN", "First Trust", "Internet, for online retail.", "Online", "BLUE"),
         ("XLP", "SPDR", "Staples: food, beverage, household.", "Defensive", "PURP")]
 SHELF = "Leveraged retail ETFs: trade only, never hold"
-ETF_FOOT = ("PEJ is 4% from its high. XRT is 2% under its 50-day.", "Restaurants beat retailers this year.")
+ETF_FOOT = ("PEJ is 2% from its high. XRT is 4% under its 50-day.", "Restaurants beat retailers this year.")
 CAL_SUB = "Holiday sales and earnings, Dec 2026 to Feb 2027"
 CAL_SECTIONS = [("THIS MONTH", [("Mid-Dec", "NKE", "Turnaround read", False), ("Mid-Dec", "DRI", "Casual dining traffic", False),
                                 ("Mid-Jan", "", "Holiday retail sales report", False)]),
