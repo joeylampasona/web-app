@@ -2072,7 +2072,7 @@ too. A company whose debt and interest are both filed under unread names can
 still slip through.
 
 On the Dec 29 data 40 small caps under 2x sales had the insider buying, and
-about 18 to 24 of them pass the balance sheet as well (the interest test needs
+15 to 24 of them pass the balance sheet as well (the interest test needs
 figures only the nightly holds). Like the other long-term presets it is the
 subscriber's, and counted in public. It counts toward a gold star as the same
 idea as Insiders buying the dip. The page hides it until the nightly has
