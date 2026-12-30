@@ -90,7 +90,7 @@ const SYSTEM = [
   + "- the market: get_edition and get_market_context; rates, futures positioning, seasonality: "
   + "get_macro; ETFs and index levels: get_etfs; headlines and heavy volume: get_news; screens: "
   + "list_screens and get_screen; whether a screen has worked: get_track_record; the screener's "
-  + "presets (value, growth, under 2.5x sales, the next Intel, insiders buying the dip, squeeze "
+  + "presets (value, growth, under 2.5x sales, the next Intel, insiders buying the dip, small caps insiders are buying, squeeze "
   + "setups...), its gold stars, and any screen a reader describes in numbers (\"best stocks under "
   + "2.5x sales\", \"profitable semis growing 30%\", \"cheap stocks insiders are buying\"): get_screener, "
   + "narrowed with its filters and ranked with sort_by; for \"best\" rank by RS unless asked otherwise, "

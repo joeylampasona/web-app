@@ -73,7 +73,7 @@ def stock(symbol, **over):
                 lo52=10, rvol=1.0, dvol=2e6, ma=0, ema=-1, avgvol=600_000, vol=600_000, setup=None,
                 mcap=1e9, rs=50, rs3=0, sp500=0, sigs=[], earn=None, early=None,
                 pe=None, ps=None, growth=None, opm=None, fcfy=None, div=None,
-                insb=None, bb=None, shr=None, fnd=None, dtc=None)
+                insb=None, bb=None, shr=None, fnd=None, dtc=None, nde=None, burn=None)
     base.update(over)
     return [base[c] for c in C]
 
@@ -98,6 +98,13 @@ rows = ([stock(f"UP{i}", ma=3, rvol=1.5 + i, ema=1) for i in range(7)]
            stock("BUYER", bb=4.2, shr=-3.1, hi52=-33.0),
            stock("CROWD", fnd=7),
            stock("SHORTY", dtc=6.5, ma=2, rs3=12),
+           # Small, cheap on sales, a sound balance sheet and insiders buying; then
+           # the same company failing one test at a time.
+           *[stock(name, **{**dict(ps=1.1, nde=20, burn=0, insb=300_000, mcap=8e8), **over}) for name, over in (
+               ("TINY", {}), ("NETCASH", {"nde": -40, "insb": 900_000}), ("OWES", {"nde": 51}),
+               ("BURNS", {"burn": 1}), ("NOSHEET", {"nde": None}), ("NOBUYS", {"insb": 0}),
+               ("PRICY", {"ps": 2.1}), ("TOOBIG", {"mcap": 2.1e9}), ("MICRO", {"mcap": 2e8}))],
+           stock("BOTH", ps=1.1, nde=0, burn=0, insb=200_000, mcap=8e8, hi52=-40.0),
            # Value, a cash machine and funds piling in: three different ideas, a gold star.
            stock("GOLDY", pe=10.0, fcfy=9.0, opm=12.0, mcap=6e9, fnd=6)])
 public, whole = gated.split_screener({"as_of": "2026-12-08", "cols": C, "presets": screener.PRESETS,
@@ -114,14 +121,17 @@ check("value wants positive earnings, not just cash flow", sorted(found["value"]
 check("growth wants the growth at a profit", found["growth"], ["FAST"])
 check("quality", found["quality"], ["FORT"])
 check("a dividend its free cash flow does not cover is left out", found["div"], ["PAYER"])
-check("under 2.5x sales, at $2B and up", sorted(found["sales"]), ["FALLEN", "ONSALE", "TURNING"])
+check("under 2.5x sales, at $2B and up", sorted(found["sales"]), ["FALLEN", "ONSALE", "TOOBIG", "TURNING"])
 check("fallen and cheap: an Intel, not a cheap stock near its high", sorted(found["fallen"]), ["FALLEN", "TURNING"])
 check("turning: the one back over its 50-day with RS rising", found["turning"], ["TURNING"])
 check("GARP", found["garp"], ["GARP"])
 check("rule of 40 adds growth and margin, so fast growth at a small loss counts",
       sorted(found["rule40"]), ["FAST", "FASTLOSS", "FORT", "R40"])
 check("cash machines", sorted(found["cash"]), ["CASHY", "GOLDY"])
-check("insiders buying the dip", found["insiders"], ["INSIDE"])
+check("insiders buying the dip", sorted(found["insiders"]), ["BOTH", "INSIDE"])
+check("small caps insiders are buying: one failed test is out, and so is an unknown balance sheet",
+      sorted(found["small"]), ["BOTH", "NETCASH", "TINY"])
+check("most bought first", whole["members"]["small"], ["NETCASH", "TINY", "BOTH"])
 check("buying back with the count falling", found["buyback"], ["BUYER"])
 check("funds piling in", sorted(found["funds"]), ["CROWD", "GOLDY"])
 check("squeeze setup", found["squeeze"], ["SHORTY"])
@@ -145,6 +155,7 @@ gold_of = {r[WC.index("symbol")]: (r[WC.index("stars")], r[WC.index("passes")]) 
 check("the gold columns join the end of both tables", (WC[-2:], public["cols"][-2:]), (["stars", "passes"],) * 2)
 check("three different ideas is a gold star", gold_of["GOLDY"], (3, ["value", "cash", "funds"]))
 check("the three cheap-on-sales presets are one idea", gold_of["TURNING"], (1, ["sales", "fallen", "turning"]))
+check("the two insider presets are one idea", gold_of["BOTH"], (1, ["insiders", "small"]))
 check("two ideas is not gold", gold_of["FAST"][0], 2)
 check("a stock passing no long-term preset carries nothing", gold_of["UP0"], (None, None))
 check("the gold stars, counted in public", public["counts"]["gold"], 1)

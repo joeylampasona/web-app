@@ -1527,18 +1527,19 @@ const getEtfsTool: Tool = {
 };
 
 const SCREENER_FIELDS = ["symbol", "name", "industry", "close", "r21", "hi52", "rs", "rs3", "mcap", "pe", "ps",
-                         "growth", "opm", "fcfy", "div", "earn", "insb", "bb", "shr", "fnd", "dtc", "stars", "passes"];
+                         "growth", "opm", "fcfy", "div", "earn", "insb", "bb", "shr", "fnd", "dtc", "nde", "burn", "stars", "passes"];
 const SCREENER_ROWS = 25;
 
 /** get_screener's own narrowing: argument -> (column, floor or ceiling). */
 const SCREENER_NUMBERS: Record<string, [string, "min" | "max", number?]> = {
   max_ps: ["ps", "max"], max_pe: ["pe", "max"], min_fcf_yield: ["fcfy", "min"], min_sales_growth: ["growth", "min"],
   min_op_margin: ["opm", "min"], min_dividend: ["div", "min"], min_rs: ["rs", "min"], min_rs_change_3m: ["rs3", "min"],
-  min_market_cap_billions: ["mcap", "min", 1e9], min_insider_buys: ["insb", "min"], min_buyback_pct: ["bb", "min"],
+  min_market_cap_billions: ["mcap", "min", 1e9], max_market_cap_billions: ["mcap", "max", 1e9],
+  max_net_debt_to_equity: ["nde", "max"], min_insider_buys: ["insb", "min"], min_buyback_pct: ["bb", "min"],
   min_funds_adding: ["fnd", "min"], min_days_to_cover: ["dtc", "min"], min_return_3m: ["r63", "min"],
 };
 const SCREENER_SORTS = ["rs", "rs3", "r21", "r63", "growth", "opm", "fcfy", "div", "ps", "pe", "mcap", "hi52",
-                        "insb", "bb", "fnd", "dtc", "stars"];
+                        "insb", "bb", "fnd", "dtc", "nde", "stars"];
 
 const getScreenerTool: Tool = {
   name: "get_screener",
@@ -1548,7 +1549,8 @@ const getScreenerTool: Tool = {
     + "quality, div (dividend), sales (under 2.5x sales), fallen (The next Intel: under 2.5x sales and 40%+ "
     + "below the high), turning (turning from the bottom), garp (growth at a reasonable price), rule40, cash "
     + "(cash machines), runup (earnings run-up), insiders (insiders buying the dip), buyback (buying back while "
-    + "beaten down), funds (hedge funds piling in), squeeze (squeeze setup), fvup, down, up, lead, early; and "
+    + "beaten down), funds (hedge funds piling in), squeeze (squeeze setup), small (small caps "
+    + "under 2x sales with a sound balance sheet that insiders are buying), fvup, down, up, lead, early; and "
     + "gold (gold stars: passing presets built on three or more different ideas). With no arguments: every "
     + "preset, how many it finds tonight, and the gold stars. Give a preset for its names; add any of the "
     + "filters to narrow it, or use the filters alone for a screen of your own; sort_by to rank. For \"best\" "
@@ -1568,7 +1570,9 @@ const getScreenerTool: Tool = {
       min_rs: { type: "number", description: "RS rating 1-99." },
       min_rs_change_3m: { type: "number", description: "RS rating points gained in three months." },
       min_return_3m: { type: "number", description: "Three-month return, percent." },
-      min_market_cap_billions: { type: "number", description: "Market value in $ billions." },
+      min_market_cap_billions: { type: "number", description: "Market value at least this, in $ billions." },
+      max_market_cap_billions: { type: "number", description: "Market value at most this, in $ billions, e.g. 2 for small caps." },
+      max_net_debt_to_equity: { type: "number", description: "Net debt as percent of equity at most this, e.g. 50; 0 for no net debt." },
       min_below_high: { type: "number", description: "At least this many percent below the 52-week high, e.g. 40." },
       max_below_high: { type: "number", description: "At most this many percent below the 52-week high, e.g. 5 for near highs." },
       above_50d: { type: "boolean", description: "Above its 50-day average." },
@@ -1693,7 +1697,8 @@ const getScreenerTool: Tool = {
         + "ps price to sales; pe; growth sales growth and opm operating margin and fcfy free cash flow yield in "
         + "percent; rs the 1-99 RS rating and rs3 its three-month change; mcap in dollars; earn days to the next "
         + "report; insb insiders' buys in dollars, bb buybacks as percent of value, shr share count change, fnd "
-        + "funds adding, dtc days to cover; passes the long-term presets it passes and stars how many different "
+        + "funds adding, dtc days to cover, nde net debt as percent of equity (negative is net cash), burn 1 when "
+        + "its cash lasts under two years at the current pace; passes the long-term presets it passes and stars how many different "
         + "ideas among them (gold at three).",
       page,
     }, "Ask for fewer names, or narrow the screen.");

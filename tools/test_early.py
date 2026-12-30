@@ -115,7 +115,7 @@ check("a pullback to just above the old high is a retest",
       screener.setup_flag(base, ma=1, ema=1), "retest")
 check("the desk's four presets, Early leaders, and the six long-term ones", sorted(screener.PRESETS),
       ["buyback", "cash", "div", "down", "early", "fallen", "funds", "fvup", "garp", "gold", "growth", "insiders", "lead",
-       "quality", "rule40", "runup", "sales", "squeeze", "turning", "up", "value"])
+       "quality", "rule40", "runup", "sales", "small", "squeeze", "turning", "up", "value"])
 
 print()
 if FAILED:

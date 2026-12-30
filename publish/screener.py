@@ -35,7 +35,12 @@ COLS = ["symbol", "name", "industry", "close", "r1", "r5", "r21", "r63", "hi52",
         # market value; the share count's change on a year; how many tracked
         # hedge funds opened or added a position last quarter; and short
         # interest in days to cover, for the names the Market Desk reads it on.
-        "insb", "bb", "shr", "fnd", "dtc"]
+        "insb", "bb", "shr", "fnd", "dtc",
+        # The balance sheet (2026-12): net debt as a percent of shareholders'
+        # equity, negative when the company holds more cash than debt; and 1
+        # when it is spending cash fast enough to use up what it holds inside
+        # two years, 0 when it is not.
+        "nde", "burn"]
 
 PRESETS = {
     "fvup": "Finviz upside: above 20d & 50d, rel vol ≥ 1.5, avg & today vol > 500K, > $3, cap ≥ $300M",
@@ -58,13 +63,14 @@ PRESETS = {
     "funds": "Hedge funds piling in: five or more tracked funds opened or added to a position last quarter",
     "squeeze": "Squeeze setup: short interest of 5+ days to cover, back above its 50-day, RS up 10+ points in three months",
     "fallen": "The next Intel: under 2.5x sales and 40% or more below the 52-week high, as Intel was in 2024 before it ran, cap ≥ $2B, largest first",
+    "small": "Small caps insiders are buying: $300M to $2B, at most 2x sales, net debt no more than half of equity and not running through its cash, and insiders bought $100K or more on the open market in six months, most bought first",
     "gold": "Gold stars: stocks passing long-term presets built on three or more different ideas (the three cheap-on-sales presets count as one), most first",
 }
 
 # The presets that read the business rather than the tape. They are the
 # subscriber's whole: the public file counts what each finds and samples none.
 LONG_TERM = ("value", "growth", "quality", "div", "sales", "fallen", "turning", "garp", "rule40", "cash",
-             "insiders", "buyback", "funds", "squeeze", "gold")
+             "insiders", "buyback", "funds", "squeeze", "small", "gold")
 
 
 def business(fund: dict | None, cap: float | None, dividend: dict | None,
@@ -99,6 +105,34 @@ def buyers(symbol: str, insiders: dict | None, buybacks: dict | None, holders: d
         int((held.get("new") or 0) + (held.get("added") or 0)) if held else None,
         si.get("days_to_cover"),
     ]
+
+
+#: With no debt line on the latest balance sheet, a year's interest above this
+#: share of equity says there is debt all the same (at 7% a year, about a
+#: seventh of equity), filed under a name data/fundamentals.py does not read.
+HIDDEN_DEBT = 0.01
+
+
+def balance(fund: dict | None) -> list:
+    """[nde, burn] for one stock, from its latest quarter's own balance sheet.
+
+    `nde` is null where it would mislead: no cash or equity on file, equity at
+    or below zero, or no debt line while the company is paying real interest.
+    That last one is common (a revolver, convertible notes), and reading it as
+    debt-free would put indebted companies at the top of a balance-sheet screen.
+    """
+    fund = fund or {}
+    quarters = fund.get("quarters") or []
+    last = quarters[-1] if quarters else {}
+    cash, debt, equity, fcf = last.get("cash"), last.get("debt"), fund.get("equity"), fund.get("fcf_ttm")
+    burn = None if cash is None or fcf is None else int(fcf < 0 and cash < -2 * fcf)
+    if cash is None or not equity or equity <= 0:
+        return [None, burn]
+    if debt is None:
+        interest = sum(abs(q.get("interest") or 0.0) for q in quarters[-4:])
+        if interest > HIDDEN_DEBT * equity:
+            return [None, burn]
+    return [round(100.0 * ((debt or 0.0) - cash) / equity), burn]
 
 
 def _ret(c: list[float], n: int) -> float | None:
@@ -180,6 +214,7 @@ def row(symbol: str, bars, *, name: str, industry: str, cap: float | None,
         [early["met"], 1 if early["core"] else 0] if early else None,
         *business(fund, cap, dividend, last),
         *(who or [None, None, None, None, None]),
+        *balance(fund),
     ]
 
 

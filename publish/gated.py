@@ -616,6 +616,9 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
         "funds": (lambda r: has(r, "fnd") and r[c["fnd"]] >= 5, "fnd"),
         "squeeze": (lambda r: has(r, "dtc", "rs3") and r[c["dtc"]] >= 5 and (int(n(r, "ma")) & 2) == 2
                     and r[c["rs3"]] >= 10, "dtc"),
+        "small": (lambda r: has(r, "ps", "nde", "burn", "insb") and 300e6 <= n(r, "mcap") <= 2e9
+                  and r[c["ps"]] <= 2 and r[c["nde"]] <= 50 and not r[c["burn"]]
+                  and r[c["insb"]] >= 100_000, "insb"),
     }
 
 
@@ -624,7 +627,9 @@ def _screener_presets(cols: list[str]) -> dict[str, tuple]:
 # bottom are one idea, cheap on sales, narrowed twice: a turning stock passes
 # all three by construction, and that is one reason to like it, not three.
 GOLD_MIN = 3
-GOLD_IDEA = {"sales": "sales", "fallen": "sales", "turning": "sales"}
+# Small caps insiders are buying shares its insider buying with Insiders buying
+# the dip, so the two count once.
+GOLD_IDEA = {"sales": "sales", "fallen": "sales", "turning": "sales", "small": "insiders"}
 GOLD_COLS = ("stars", "passes")
 
 
@@ -694,7 +699,7 @@ def split_screener(payload: dict) -> tuple[dict, dict]:
 
 
 LONG_TERM_PRESETS = ("value", "growth", "quality", "div", "sales", "fallen", "turning", "garp", "rule40",
-                     "cash", "insiders", "buyback", "funds", "squeeze", "gold")
+                     "cash", "insiders", "buyback", "funds", "squeeze", "small", "gold")
 SCREENER_DOC = "screener/all.json"
 EARLY_DOC = "market/early-leaders.json"
 FUND_SCREENS_DOC = "market/etf-screens.json"

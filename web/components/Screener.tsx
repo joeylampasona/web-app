@@ -53,6 +53,11 @@ interface Filters {
   insb: number; bb: number; shrDown: boolean; fnd: number; dtc: number;
   /** Gold stars only: passing long-term presets built on GOLD_MIN or more different ideas. */
   gold: boolean;
+  /** A ceiling on market value, for small caps. */
+  mcapMax: number;
+  /** A ceiling on net debt as a percent of equity (NET_CASH: more cash than
+   *  debt), and not using up its cash inside two years. */
+  nde: number; noBurn: boolean;
   rvol: boolean; near: boolean; setup: string; sp500: boolean; rs: number;
   earn: number; early: boolean; sigs: boolean;
 }
@@ -61,9 +66,12 @@ const NONE: Filters = {
   setup: "", sp500: false, rs: 0, earn: 0, early: false, sigs: false,
   pe: 0, fcfy: 0, growth: 0, opm: 0, div: 0, covered: false, profit: false, ps: 0, off: 0,
   rs3: 0, earnFrom: 0, rule40: false, insb: 0, bb: 0, shrDown: false, fnd: 0, dtc: 0, gold: false,
+  mcapMax: 0, nde: 0, noBurn: false,
 };
+/** The balance-sheet dial's "net cash" setting: net debt below zero. */
+const NET_CASH = -1;
 type SortKey = "symbol" | "close" | "r1" | "r5" | "r21" | "r63" | "hi52" | "rvol" | "dvol" | "rs" | "rs3" | "mcap" | "earn"
-  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div" | "insb" | "bb" | "shr" | "fnd" | "dtc" | "stars";
+  | "pe" | "ps" | "growth" | "opm" | "fcfy" | "div" | "insb" | "bb" | "shr" | "fnd" | "dtc" | "stars" | "nde";
 
 /** Market Desk's four presets, with the same thresholds, and Early leaders. */
 const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKey; long?: boolean; asc?: boolean;
@@ -106,6 +114,9 @@ const PRESETS: { key: string; label: string; set: Partial<Filters>; sort: SortKe
     set: { bb: 3, shrDown: true, off: 30 } },
   { key: "funds", needs: "insb", label: "Hedge funds piling in", sort: "fnd", long: true, set: { fnd: 5 } },
   { key: "squeeze", needs: "insb", label: "Squeeze setup", sort: "dtc", long: true, set: { dtc: 5, trend: "up50", rs3: 10 } },
+  // Small, cheap on sales, a sound balance sheet, and insiders buying.
+  { key: "small", needs: "nde", label: "Small caps insiders are buying", sort: "insb", long: true,
+    set: { mcap: 300e6, mcapMax: 2e9, ps: 2, nde: 50, noBurn: true, insb: 100_000 } },
 ];
 
 const PAGE = 100;
@@ -190,6 +201,9 @@ export function Screener() {
       if (f.vol && (n(r, "vol") ?? 0) < f.vol) return false;
       if (f.dvol && (n(r, "dvol") ?? 0) < f.dvol) return false;
       if (f.mcap && (n(r, "mcap") ?? 0) < f.mcap) return false;
+      if (f.mcapMax) { const v = n(r, "mcap"); if (v == null || v > f.mcapMax) return false; }
+      if (f.nde) { const v = n(r, "nde"); if (v == null || v > f.nde) return false; }
+      if (f.noBurn && n(r, "burn") !== 0) return false;
       if (f.trend === "up" && (ma & 6) !== 6) return false;
       if (f.trend === "up2050" && (ma & 3) !== 3) return false;
       if (f.trend === "down2050" && (ma & 3) !== 0) return false;
@@ -243,6 +257,8 @@ export function Screener() {
   const longTerm = C.pe !== undefined
     && Boolean(f.pe || f.ps || f.off || f.rule40 || f.fcfy || f.growth || f.opm || f.div || f.covered || f.profit
                || ["pe", "ps", "growth", "opm", "fcfy", "div"].includes(sort));
+  // Net debt against equity, when a filter or the sort is on the balance sheet.
+  const sheet = C.nde !== undefined && Boolean(f.nde || f.noBurn || sort === "nde");
   // The who-is-buying columns, when a filter or the sort is on one of them.
   const who = C.insb !== undefined
     && Boolean(f.insb || f.bb || f.shrDown || f.fnd || f.dtc || ["insb", "bb", "shr", "fnd", "dtc"].includes(sort));
@@ -315,6 +331,9 @@ export function Screener() {
         <label>Market cap <select value={f.mcap} onChange={(e) => set("mcap", Number(e.target.value))}>
           {[0, 300e6, 2e9, 10e9, 200e9].map((v) => <option key={v} value={v}>{v ? `≥ $${money(v)}` : "any"}</option>)}
         </select></label>
+        <label>Max cap <select value={f.mcapMax} onChange={(e) => set("mcapMax", Number(e.target.value))}>
+          {[0, 1e9, 2e9, 10e9].map((v) => <option key={v} value={v}>{v ? `≤ $${money(v)}` : "any"}</option>)}
+        </select></label>
         <label>Min RS <select value={f.rs} onChange={(e) => set("rs", Number(e.target.value))}>
           {[0, 50, 70, 80, 90].map((v) => <option key={v} value={v}>{v || "any"}</option>)}
         </select></label>
@@ -332,6 +351,15 @@ export function Screener() {
             <label>Max P/S <select value={f.ps} onChange={(e) => set("ps", Number(e.target.value))}>
               {[0, 1, 2, 2.5, 3, 5].map((v) => <option key={v} value={v}>{v ? `${v}×` : "any"}</option>)}
             </select></label>
+            {C.nde !== undefined && (
+              <>
+                <label>Net debt <select value={f.nde} onChange={(e) => set("nde", Number(e.target.value))}>
+                  <option value={0}>any</option><option value={NET_CASH}>none (net cash)</option>
+                  {[50, 100].map((v) => <option key={v} value={v}>{`≤ ${v}% of equity`}</option>)}
+                </select></label>
+                <label className="scr-check"><input type="checkbox" checked={f.noBurn} onChange={(e) => set("noBurn", e.target.checked)} /> Not running through its cash</label>
+              </>
+            )}
             <label>Insiders bought <select value={f.insb} onChange={(e) => set("insb", Number(e.target.value))}>
               {[0, 100_000, 1_000_000].map((v) => <option key={v} value={v}>{v ? `≥ ${money(v)}` : "any"}</option>)}
             </select></label>
@@ -407,6 +435,7 @@ export function Screener() {
               {longTerm && head("opm", "Margin", "sx-hide-sm")}
               {longTerm && head("fcfy", "FCF yld", "sx-hide-sm")}
               {longTerm && head("div", "Div")}
+              {sheet && head("nde", "Net debt / equity")}
               {who && head("insb", "Insiders", "sx-hide-sm")}
               {who && head("bb", "Buyback")}
               {who && head("shr", "Shares", "sx-hide-sm")}
@@ -463,6 +492,7 @@ export function Screener() {
                   {longTerm && <td className="mono sx-hide-sm">{n(r, "opm") != null ? `${n(r, "opm")}%` : "—"}</td>}
                   {longTerm && <td className="mono sx-hide-sm">{n(r, "fcfy") != null ? `${n(r, "fcfy")}%` : "—"}</td>}
                   {longTerm && <td className="mono">{n(r, "div") != null ? `${n(r, "div")}%` : "—"}</td>}
+                  {sheet && <td className="mono">{n(r, "nde") == null ? "—" : (n(r, "nde") as number) < 0 ? "net cash" : `${n(r, "nde")}%`}</td>}
                   {who && <td className="mono sx-hide-sm">{n(r, "insb") ? money(n(r, "insb")) : "—"}</td>}
                   {who && <td className="mono">{n(r, "bb") != null ? `${n(r, "bb")}%` : "—"}</td>}
                   {who && <td className="mono sx-hide-sm">{pct(n(r, "shr"))}</td>}

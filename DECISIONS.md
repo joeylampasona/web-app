@@ -2050,3 +2050,32 @@ nobody gets the paid lines. A full paid letter with twelve stocks measured
 **Fixed in passing**: the letter's research-series best and worst names came
 from every layer of a series, and the layers past the first are paid. They
 now come from the first layer only.
+
+## Screener: "Small caps insiders are buying" (2026-12-30)
+
+The owner asked for small caps under 2x sales with a decent balance sheet and
+insider buying. The preset: $300M (the universe's floor) to $2B, at most twice
+the last four quarters' revenue, and insiders' open-market purchases of $100K or
+more in six months, the same bar as Insiders buying the dip. Most bought first.
+
+**"Decent balance sheet"** is two tests, each a new column in the subscriber's
+table. Net debt no more than half of shareholders' equity (`nde`, negative for
+net cash), and not using up its cash inside two years at the last year's free
+cash flow (`burn`). Both are read from the latest quarter's own figures.
+
+**A missing debt line is not no debt.** Many small companies file their
+borrowing under names the filings reader does not know (a revolver, convertible
+notes). With no debt line, a company whose interest over four quarters is above
+1% of equity has an unknown balance sheet and is left out. One with no interest
+either is taken as debt-free. Negative equity, or no cash on file, is unknown
+too. A company whose debt and interest are both filed under unread names can
+still slip through.
+
+On the Dec 29 data 40 small caps under 2x sales had the insider buying, and
+about 18 to 24 of them pass the balance sheet as well (the interest test needs
+figures only the nightly holds). Like the other long-term presets it is the
+subscriber's, and counted in public. It counts toward a gold star as the same
+idea as Insiders buying the dip. The page hides it until the nightly has
+published the new columns. The screener also gains Max cap, Net debt and "Not
+running through its cash" dials, and Ask can filter on market value from above
+and on net debt.
