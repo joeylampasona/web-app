@@ -271,6 +271,7 @@ def text(d: Digest, site: str, unsubscribe_url: str, mine: list[dict] | None = N
               "A screening and market-analytics tool. Not investment advice.",
               "We are not a registered investment adviser.",
               f"Open the site: {site}",
+              f"Put The Tape on your phone's home screen: {site}/app",
               f"Stop these emails: {unsubscribe_url}"]
     return "\n".join(lines)
 
@@ -888,7 +889,10 @@ def html(d: Digest, site: str, unsubscribe_url: str, mine: list[dict] | None = N
         f'<a href="{esc(site)}" style="display:inline-block;background-color:{BRAND};'
         f'color:{ONBRAND};font-family:{FONT};font-size:14px;font-weight:700;'
         f'text-decoration:none;padding:11px 18px;border:1px solid {INK};">'
-        f'Open tonight&rsquo;s page</a></td></tr>'
+        f'Open tonight&rsquo;s page</a>'
+        f'<p style="margin:14px 0 0 0;font-size:13px;line-height:1.5;color:{MUTED};">'
+        f'On your phone? <a href="{esc(site)}/app" style="color:{INK};">Add The Tape to your '
+        f'home screen</a> and it opens like an app.</p></td></tr>'
         f'<tr><td style="padding:22px {PAD} 28px {PAD};font-family:{FONT};">'
         f'<p style="margin:0;padding:14px 0 0 0;border-top:1px solid {BORDER};font-size:12px;'
         f'line-height:1.5;color:{DIM};">'

@@ -125,13 +125,15 @@ export const TABS: NavTab[] = [
     ],
   },
   {
-    key: "you", label: "You", glyph: "watchlist", href: "/watchlist", match: ["/watchlist", "/alerts", "/settings", "/signin", "/ask"],
+    key: "you", label: "You", glyph: "watchlist", href: "/watchlist", match: ["/watchlist", "/alerts", "/settings", "/signin", "/ask", "/app"],
     pages: [
       { href: "/watchlist", label: "Watchlist", blurb: "Up to 50 tickers, bucketed by stage." },
       { href: "/alerts", label: "Alerts", blurb: "An email when a starred stock closes above its pivot." },
       { href: "/ask", label: "Ask", isNew: true,
         blurb: "Ask a question in your own words and have it answered from tonight's pages." },
       { href: "/settings", label: "Settings", also: ["/signin"], blurb: "Your account, emails and the edition you read in." },
+      { href: "/app", label: "Add the app", isNew: true,
+        blurb: "Put The Tape on your phone's home screen: the steps for iPhone and Android." },
     ],
   },
 ];

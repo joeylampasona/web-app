@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
+import { standalone } from "@/lib/install";
 
 /**
  * Where the home-screen app opens, and keeping the reader's place in it.
@@ -30,15 +31,6 @@ const MID_TASK = /^\/(auth|settings|api|signin|checkout)(\/|$)/;
 const SKIP = /^\/(signin|auth|unsubscribe|api|checkout)(\/|$)/;
 
 interface Place { url: string; y: number; at: number }
-
-function standalone(): boolean {
-  try {
-    return window.matchMedia("(display-mode: standalone)").matches
-      || (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-  } catch {
-    return false;
-  }
-}
 
 function read(): Place | null {
   try {

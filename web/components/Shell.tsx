@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { LEGAL, SITE_NAME, STRAPLINE } from "@/lib/copy";
 import { TABS, locate, searchDestinations } from "@/lib/nav";
 import { AccountButton } from "./AccountButton";
+import { InstallBanner } from "./InstallBanner";
 import { NavIcon } from "./NavIcon";
 import { OPEN_SEARCH, SearchPalette } from "./SearchPalette";
 import { MarketTape } from "./MarketTape";
@@ -142,6 +143,7 @@ export function Shell({ children, tape, ask }: {
             <Link href="/research/made">How it&rsquo;s made</Link>
             <Link href="/research/made/edition">This edition</Link>
             {ask && <Link href="/ask">Ask The Tape</Link>}
+            <Link href="/app">Add the app</Link>
             <Link href="/legal">Terms, in full</Link>
           </div>
           {/* The home page carries the disclaimer in full at the foot of its own
@@ -150,6 +152,7 @@ export function Shell({ children, tape, ask }: {
         </div>
       </footer>
 
+      <InstallBanner />
       <nav aria-label="Sections" className="tabbar">
         {TABS.map((tab) => (
           <Link key={tab.key} href={tab.href}

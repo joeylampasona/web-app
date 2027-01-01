@@ -155,6 +155,9 @@ check("without the new files the new departments are simply absent",
       (old.filed, old.levels, old.analysts, old.buybacks), ([], [], None, []))
 check("and the letter still renders", "The week, day by day" in render.html(old, "s", "u"), True)
 
+check("the way onto a phone's home screen, in both halves",
+      ('href="https://example.test/app"' in html, "https://example.test/app" in text), (True, True))
+
 empty = compose.build(tree({"meta.json": {"as_of": "2026-12-11", "screens": []}}))
 check("nothing published at all is a quiet week", empty.quiet, True)
 check("which falls back to saying so", "A quiet week" in render.html(empty, "s", "u"), True)

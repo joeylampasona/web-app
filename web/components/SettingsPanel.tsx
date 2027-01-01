@@ -303,6 +303,7 @@ export function SettingsPanel({
           <li>Your watchlist — up to 50 tickers.</li>
           <li>Any screens you saved, with the dial settings you chose.</li>
           <li>Your theme, in this browser only. It never leaves the device.</li>
+          <li>On a phone, how many pages you have opened and whether you closed the &ldquo;home screen&rdquo; banner, in this browser only.</li>
         </ul>
         <p className="caption dim" style={{ margin: 0 }}>
           No prices you looked at, no pages you visited, nothing sold to anybody.

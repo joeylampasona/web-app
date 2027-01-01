@@ -2079,3 +2079,30 @@ idea as Insiders buying the dip. The page hides it until the nightly has
 published the new columns. The screener also gains Max cap, Net debt and "Not
 running through its cash" dials, and Ask can filter on market value from above
 and on net debt.
+
+## Add the app (2026-12-31)
+
+The site could already be put on a home screen and nothing said so. `/app` now
+shows the steps for the reader's own device, a banner points phones at it, and
+the You tab, the footer and the Sunday letter link to it.
+
+- **Steps on an iPhone, a button on Android.** Apple gives a site no way to
+  start the install. Chrome does (`beforeinstallprompt`), so there the banner
+  and the page open the phone's own prompt, with the steps beneath for when
+  the browser has not offered it. A computer gets a QR code.
+- **Both of Safari's layouts.** iOS 26 moved Share behind three dots beside the
+  address; older versions have it at the foot of the screen. The step names
+  both. The pictures are drawings of the one button to look for, so they
+  outlast the next redesign better than screenshots.
+- **Opened inside another app.** A link tapped in Discord or X often opens in
+  that app's own browser, which cannot add to a home screen. Where it says so
+  in its name the page asks for Safari or Chrome first. Some are
+  indistinguishable from Safari, so the iPhone steps carry the same advice at
+  their foot.
+- **When the banner shows.** To everyone on a phone, signed in or not, from a
+  second visit or a third page, and never in the app. Either button puts it
+  away for 60 days, and an install on Android for good; an iPhone does not
+  tell Safari that the app was added. A browser that cannot store the answer
+  is not shown it. It is a line above the tab bar, never a full-screen pop-up.
+- **Signing in again.** An iPhone keeps the app's sign-in apart from Safari's.
+  The last step says so, since otherwise it reads as a fault.

@@ -1912,3 +1912,49 @@ table.month-grid td.text, table.month-grid th.text { text-align: left; }
   .fl-what .badge { display: table; margin: 0 0 3px; }
 }
 @media (max-width: 520px) { .bb-bar > .caption:first-child { font-size: 9.5px; letter-spacing: -0.02em; } }
+
+/* ---- add the app --------------------------------------------------------- */
+/* The banner sits on top of a phone's tab bar, and the Ask bubble moves up to
+   make room for it. In the app itself nothing offers the app. */
+.install-banner { position: fixed; z-index: 44; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom));
+                  display: flex; align-items: center; gap: 10px; background: var(--surface-2);
+                  border-top: 2px solid var(--rule);
+                  padding: 9px calc(4px + env(safe-area-inset-right)) 9px calc(12px + env(safe-area-inset-left)); }
+.install-banner img { border-radius: 8px; flex: none; }
+.install-banner p { margin: 0; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;
+                    font-size: 13.5px; line-height: 1.25; }
+.install-banner p span { color: var(--text-muted); font-size: 12px; }
+.install-go { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; cursor: pointer;
+              background: var(--brand); color: var(--on-brand); border: 0; white-space: nowrap;
+              font-family: var(--font-label); font-weight: 700; font-size: 13px; }
+.install-close { flex: none; width: 40px; min-height: 40px; background: none; border: 0; cursor: pointer;
+                 font-size: 24px; line-height: 1; color: var(--text-muted); }
+.shell:has(.install-banner) .ask-bubble { bottom: calc(132px + env(safe-area-inset-bottom)); }
+.shell:has(.install-banner) .colophon-foot { padding-bottom: 72px; }
+@media (min-width: 1024px) { .install-banner { bottom: 0; } }
+@media (display-mode: standalone) { .install-banner, .section-pages a[href="/app"], .colophon-foot a[href="/app"] { display: none; } }
+
+/* The steps: a drawing of the button to look for beside what to do with it. */
+.ig-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pad-lg); max-width: 760px; }
+.ig-step { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--pad-lg); align-items: center;
+           border-top: 1px solid var(--border); padding-top: var(--pad-lg); }
+.ig-step h3, .ig-computer h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.ig-step h3 .mono { color: var(--brand-ink); font-size: 17px; margin-right: 4px; }
+.ig-step p { margin: 0; line-height: 1.5; }
+.ig-picture { background: var(--surface-3); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+              min-height: 104px; display: flex; align-items: center; justify-content: center;
+              font-family: var(--font-label); font-size: 14px; }
+.ig-bar { display: flex; align-items: center; gap: 10px; width: 100%; }
+.ig-address { flex: 1 1 auto; text-align: center; background: var(--surface-2); border-radius: 999px; padding: 8px 12px;
+              font-size: 13px; color: var(--text-secondary); }
+.ig-key { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0 9px;
+          border-radius: 999px; border: 2px solid var(--brand-ink); color: var(--brand-ink); font-weight: 700; }
+.ig-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; }
+.ig-faint { color: var(--text-muted); opacity: 0.65; }
+.ig-lit { border: 2px solid var(--brand-ink); border-radius: 9px; color: var(--brand-ink); font-weight: 700; }
+.ig-switch { width: 38px; height: 22px; border-radius: 999px; background: var(--gain); position: relative; flex: none; }
+.ig-switch::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; }
+.ig-note { border-left: 4px solid var(--brand-ink); }
+.ig-computer { display: flex; gap: var(--pad-xl); align-items: center; flex-wrap: wrap; }
+.ig-computer > div { flex: 1 1 280px; max-width: 46ch; }
+@media (max-width: 639px) { .ig-step { grid-template-columns: minmax(0, 1fr); gap: var(--gap-md); } }
