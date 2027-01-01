@@ -72,6 +72,8 @@ def fake_get(url, headers=None, params=None, timeout=None):
         people = {"u-ann": "ann@example.test", "u-bob": "bob@example.test", "u-dee": "dee@example.test"}
         return Resp(200, [{"user_id": i, "email": people[i], "unsubscribe_token": f"t-{i}"}
                           for i in ids if i in people])
+    if url.endswith("/push_keys"):        # supabase/push.sql not run: emails only
+        return Resp(404, {"code": "PGRST205"})
     raise AssertionError(url)
 
 
@@ -117,7 +119,7 @@ said = "\n".join(log)
 check("the log names no address", "@example.test" in said, False)
 check("and no stock", "AAA" in said or "BBB" in said, False)
 check("and says what happened, by number",
-      "price alerts: 5 waiting, 4 reached, 1 emailed, 1 held for an unsubscribed reader, 1 failed" in said, True)
+      "price alerts: 5 waiting, 4 reached, 1 emailed, 0 on a phone, 1 held for an unsubscribed reader, 1 failed" in said, True)
 
 saturday = dt.datetime(2026, 12, 19, 17, 0, tzinfo=dt.timezone.utc)
 log.clear()

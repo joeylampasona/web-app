@@ -922,7 +922,8 @@ def cmd_quotes(args) -> int:
         # so the sweep's budget never runs out before the one they starred.
         from digest import alerts as alertsmod
         from digest import price_alerts as pricealertsmod
-        for symbol in alertsmod.watched_symbols():
+        from digest import push as pushmod
+        for symbol in alertsmod.watched_symbols() | pushmod.watched_symbols():
             if symbol in distance and distance[symbol] >= 0:
                 distance[symbol] = -0.5
         # A price a reader set is priced whether or not a screen lists the
@@ -957,6 +958,14 @@ def cmd_quotes(args) -> int:
         except Exception as exc:  # noqa: BLE001 - never cost the quotes
             alert_failures += 1
             print(f"  price alerts failed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+        _banner("Phone notifications")
+        try:
+            alert_failures += pushmod.run(
+                full_lists, quotes, send=bool(getattr(args, "send_alerts", False)),
+                notice=lambda m: print(f"  {m}", flush=True))
+        except Exception as exc:  # noqa: BLE001 - never cost the quotes
+            alert_failures += 1
+            print(f"  phone notifications failed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
     if getattr(args, "stop_press", False):
         _banner("Stop press")
         try:
@@ -994,7 +1003,7 @@ def cmd_quotes(args) -> int:
         # A warning, not an exit code: the quotes are published by the next
         # step, which a non-zero exit here would skip, and a missed email is
         # not worth a page of stale prices.
-        print(f"::warning::{alert_failures} watchlist alert email(s) failed to send")
+        print(f"::warning::{alert_failures} watchlist alert(s) failed to send")
 
     # A file of nothing is worse than no file: the page would show a delayed
     # price section that is permanently empty and say nothing about why.

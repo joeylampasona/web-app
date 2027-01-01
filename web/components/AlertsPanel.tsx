@@ -42,13 +42,13 @@ export function AlertsPanel() {
     <div className="stack" style={{ gap: "var(--pad-lg)" }}>
       <section className="ruled stack" style={{ gap: "var(--gap-md)", paddingTop: "var(--pad-md)" }}>
         <div className="ruled-head">
-          <h2>{prefs.watchlistAlerts ? "Alerts are on" : "Alerts are off"}</h2>
+          <h2>{prefs.watchlistAlerts ? "Email alerts are on" : "Email alerts are off"}</h2>
           <span className="kicker">Sent by email</span>
         </div>
         <div className="row wrap" style={{ gap: "var(--gap-sm)" }}>
           <button type="button" className={prefs.watchlistAlerts ? "control" : "control primary"}
                   disabled={prefs.saving} onClick={() => prefs.setWatchlistAlerts(!prefs.watchlistAlerts)}>
-            {prefs.saving ? "Saving…" : prefs.watchlistAlerts ? "Turn alerts off" : "Turn alerts on"}
+            {prefs.saving ? "Saving…" : prefs.watchlistAlerts ? "Turn email alerts off" : "Turn email alerts on"}
           </button>
           <Link href="/settings" className="control">Other emails</Link>
         </div>

@@ -659,7 +659,8 @@ export function BoardView({ board, symbols, rows, view, setView, onChanged }: {
       <Suggestions board={board} />
       {board.alerts !== null && shown.length > 0 && (
         <p className="caption dim" style={{ margin: 0 }}>
-          Price alerts are checked through the trading day on delayed prices and emailed once. You can have
+          Price alerts are checked through the trading day on delayed prices and sent once, by email and to any{" "}
+          <Link href="/alerts" style={{ textDecoration: "underline" }}>phone with notifications on</Link>. You can have
           {" "}{board.alert_limit} waiting at a time. Measured, not advice.
         </p>
       )}

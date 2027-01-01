@@ -2106,3 +2106,29 @@ the You tab, the footer and the Sunday letter link to it.
   is not shown it. It is a line above the tab bar, never a full-screen pop-up.
 - **Signing in again.** An iPhone keeps the app's sign-in apart from Safari's.
   The last step says so, since otherwise it reads as a fault.
+
+## Phone notifications (2027-01-01)
+
+Asked for as "just watchlisted stocks to users who signed up". The switch is on
+`/alerts`; the checks are the ones the quotes job already made for email.
+
+- **Who gets what.** Anyone with an account gets their own price alerts.
+  Pivots stay with subscribers, as in the email: the level is paid for, and a
+  lock screen is one more place the paywall cannot reach. Nothing is sent about
+  a stock no longer on the list, and nothing that is not about one.
+- **No new secret to copy.** The signing key is made by the quotes job on its
+  first run after `supabase/push.sql` and kept in a table only the service-role
+  key can read. On its own it opens nothing: sending also needs the phones'
+  addresses, which are in the same database.
+- **Phone and inbox are counted apart** for pivots (`push_log`), so having one
+  does not use up the other. A price alert fires once, and reaching either
+  counts as told.
+- **The price has to be today's.** The jobs knew the weekday and the clock but
+  not a market holiday, so on New Year's Day they would have alerted on the
+  last close. Each quote carries its trade time and a price from another day is
+  now left out, for the emails as well.
+- **The service worker caches nothing.** It shows a notification and opens a
+  page. A site whose point is tonight's numbers should never be able to show
+  last night's out of a cache.
+- **Signing out turns it off on that device.** Filings found at night stay in
+  the email: that job runs when people are asleep.

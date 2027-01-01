@@ -21,8 +21,9 @@ What is guarded, in the same spirit as the weekly digest:
     claimed in watchlist_alert_log with "ignore duplicates" before anything is
     sent, and only the rows that came back new are sent. A failed send gives
     its rows back so the next run tries again.
-  * Nothing goes out outside the regular session. Before the open the delayed
-    price is yesterday's close, and "near its pivot" on that is old news.
+  * Nothing goes out outside the regular session, or on a price that did not
+    trade today (a holiday, or the first delayed minutes). "Near its pivot" on
+    yesterday's close is old news.
   * No address is printed. Recipients are numbered, and Resend's error text has
     the address scrubbed, because the Actions log is public.
   * One refused message does not stop the rest.
@@ -184,6 +185,17 @@ def in_session(now: dt.datetime) -> bool:
     return local.weekday() < 5 and OPEN <= local.time() < CLOSE
 
 
+def todays(quotes: dict[str, dict], day: dt.date) -> dict[str, dict]:
+    """Only the prices that traded on `day`.
+
+    The clock alone does not know a market holiday, nor the first minutes of a
+    session when the delayed price is still the last close. Each quote carries
+    its own trade time; one without it is let through.
+    """
+    return {symbol: q for symbol, q in quotes.items()
+            if not q.get("at") or str(q["at"])[:10] == day.isoformat()}
+
+
 # ------------------------------------------------------------------ record
 
 def claim(url: str, key: str, rows: list[dict]) -> list[dict]:
@@ -285,6 +297,7 @@ def run(screens: list[dict], quotes: dict[str, dict], *, send: bool,
     watchers = fetch_watchers(url, key, now)
     levels = forming_levels(screens)
     session = now.astimezone(NEW_YORK).date()
+    quotes = todays(quotes, session)
     stamp = now.astimezone(NEW_YORK).strftime("%-I:%M %p")
     site = os.environ.get("SITE_URL", "https://thetape.cc").rstrip("/")
     sender = os.environ.get("DIGEST_FROM", "The Tape <noreply@thetape.cc>")

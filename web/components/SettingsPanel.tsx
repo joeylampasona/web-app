@@ -295,13 +295,14 @@ export function SettingsPanel({
 
       <Section
         title="What this site keeps"
-        blurb="All of it, in four lines."
+        blurb="All of it."
       >
         <ul className="stack footnote muted"
             style={{ gap: "var(--gap-xs)", margin: 0, paddingLeft: "1.1rem" }}>
           <li>Your email address, so the account has a name.</li>
           <li>Your watchlist — up to 50 tickers.</li>
           <li>Any screens you saved, with the dial settings you chose.</li>
+          <li>For a phone with notifications on, the address its maker gave it for them, until you turn them off or sign out.</li>
           <li>Your theme, in this browser only. It never leaves the device.</li>
           <li>On a phone, how many pages you have opened and whether you closed the &ldquo;home screen&rdquo; banner, in this browser only.</li>
         </ul>

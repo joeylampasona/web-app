@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CopyTextButton } from "./CopyTextButton";
 import {
@@ -140,6 +141,8 @@ function IPhone({ device }: { device: Device | null }) {
           <p>
             An iPhone keeps the app&rsquo;s sign-in apart from Safari&rsquo;s, so if you have an account
             you sign in one more time. We email you a code; type it into the app and it stays signed in.
+            Then <Link href="/alerts" style={{ textDecoration: "underline" }}>turn on notifications</Link> for
+            the stocks you starred.
           </p>
         </Step>
       </ol>
@@ -243,6 +246,7 @@ export function InstallGuide() {
         <p style={{ margin: 0 }}>
           <strong>You&rsquo;re already in the app.</strong> To share it, send{" "}
           <span className="mono">thetape.cc/app</span>, which shows anyone the steps for their phone.
+          For news of the stocks you starred, <Link href="/alerts" style={{ textDecoration: "underline" }}>turn on notifications</Link>.
         </p>
       </div>
     );

@@ -1,4 +1,7 @@
-"""Price alerts: an email when a stock reaches a price its reader set.
+"""Price alerts: told when a stock reaches a price its reader set.
+
+By email, and on any phone with notifications on (digest/push.py) while the
+stock is still on the reader's watchlist.
 
 A reader sets these on their watchlist page (supabase/watchlist_plus.sql,
 table price_alerts): rises to a price, falls to a price, or moves a
@@ -19,7 +22,10 @@ What is guarded:
   * Nothing goes out outside the regular session, when the delayed price is
     still yesterday's close.
   * Someone who unsubscribed from all email (email_prefs.disabled_at) is not
-    sent one; their alert waits.
+    sent one. Their alert goes to their phone if they have one on, and waits
+    if they do not.
+  * Reaching either the inbox or the phone counts as told; only an alert that
+    reached neither is handed back.
   * No address and no symbol is printed: recipients are numbered, and the
     Actions log is public.
 """
@@ -33,15 +39,11 @@ from typing import Any, Iterable
 
 import requests
 
-from digest.alerts import NEW_YORK, in_session
+from digest import push
+from digest.alerts import NEW_YORK, in_session, todays
 from digest.send import DigestError, PAUSE_BETWEEN_SENDS, _supabase_headers, deliver
 
 TABLE = "price_alerts"
-
-
-def _missing(resp: requests.Response) -> bool:
-    """The table has not been made yet: the SQL file has not been run."""
-    return resp.status_code == 404 or "42P01" in resp.text or "PGRST205" in resp.text
 
 
 def fetch_waiting(url: str, key: str) -> list[dict[str, Any]]:
@@ -50,7 +52,7 @@ def fetch_waiting(url: str, key: str) -> list[dict[str, Any]]:
                         params={"select": "id,user_id,symbol,kind,level,base",
                                 "fired_at": "is.null"}, timeout=30)
     if resp.status_code != 200:
-        if _missing(resp):
+        if push.missing(resp):
             return []
         raise DigestError(f"reading {TABLE} failed: {resp.status_code} {resp.text[:200]}")
     return resp.json()
@@ -178,6 +180,7 @@ def run(quotes: dict[str, dict], *, send: bool, now: dt.datetime | None = None,
         return 0
 
     waiting = fetch_waiting(url, key)
+    quotes = todays(quotes, now.astimezone(NEW_YORK).date())
     due: dict[str, list[tuple[dict, float]]] = {}
     for alert in waiting:
         last = (quotes.get(str(alert["symbol"]).upper()) or {}).get("last")
@@ -188,22 +191,37 @@ def run(quotes: dict[str, dict], *, send: bool, now: dt.datetime | None = None,
         return 0
 
     people = _people(url, key, due)
+    phones = push.phones(now, send=send, notice=notice)
     site = os.environ.get("SITE_URL", "https://thetape.cc").rstrip("/")
     sender = os.environ.get("DIGEST_FROM", "The Tape <noreply@thetape.cc>")
     stamp = now.astimezone(NEW_YORK).strftime("%-I:%M %p")
     total = len(due)
-    sent = failed = held = 0
+    sent = failed = held = notified = 0
     for n, (user_id, fired) in enumerate(sorted(due.items()), 1):
         who = f"recipient {n}/{total}"
         person = people.get(user_id)
-        if person is None:
-            held += 1        # unsubscribed from everything: the alert waits
-            continue
+        if person is None:   # unsubscribed from everything: the phone or nothing
+            fired = [(a, last) for a, last in fired if phones.watches(user_id, a["symbol"])]
+            if not fired:
+                held += 1
+                continue
         if not send:
             notice(f"  {who}: would send {len(fired)} price alert(s)")
             continue
         won = [(a, last) for a, last in fired if _claim(url, key, a, last, now)]
         if not won:
+            continue
+        ringing = [(a, last) for a, last in won if phones.watches(user_id, a["symbol"])]
+        rang = bool(ringing) and phones.send(
+            user_id, subject(ringing), [line(a, last) for a, last in ringing],
+            f"/stocks/{ringing[0][0]['symbol']}" if len(ringing) == 1 else "/watchlist")
+        notified += rang
+        if person is None:
+            if not rang:
+                failed += 1
+                for a, _ in won:
+                    _release(url, key, a)
+                notice(f"  {who}: NOT sent, no phone took it")
             continue
         unsubscribe = f"{site}/unsubscribe?t={person['unsubscribe_token']}"
         html, text = render(won, site, unsubscribe, stamp)
@@ -211,13 +229,15 @@ def run(quotes: dict[str, dict], *, send: bool, now: dt.datetime | None = None,
             deliver(api_key, sender, person["email"], subject(won), html, text, unsubscribe)
         except (DigestError, requests.RequestException) as exc:
             failed += 1
+            # What the phone already said is not said again; the rest is retried.
             for a, _ in won:
-                _release(url, key, a)
+                if not (rang and any(a is b for b, _ in ringing)):
+                    _release(url, key, a)
             notice(f"  {who}: NOT sent — {str(exc).replace(person['email'], '<address>')}")
             continue
         sent += 1
         notice(f"  {who}: sent {len(won)} price alert(s)")
         time.sleep(PAUSE_BETWEEN_SENDS)
     notice(f"price alerts: {len(waiting)} waiting, {sum(len(f) for f in due.values())} reached, "
-           f"{sent} emailed, {held} held for an unsubscribed reader, {failed} failed")
+           f"{sent} emailed, {notified} on a phone, {held} held for an unsubscribed reader, {failed} failed")
     return failed

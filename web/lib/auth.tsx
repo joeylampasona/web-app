@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
 } from "react";
+import { keepFresh, turnOff } from "./push";
 import { client, configured } from "./supabase";
 
 /**
@@ -204,9 +205,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const userId = user?.id;
+  useEffect(() => {
+    const supabase = client();
+    if (supabase && userId) void keepFresh(supabase, userId);
+  }, [userId]);
+
   const signOut = useCallback(async () => {
     const supabase = client();
     if (!supabase) return;
+    // First, while the account can still remove its own row.
+    // Not waited on for long: a bad connection must not hold up signing out.
+    await Promise.race([turnOff(supabase), new Promise((done) => setTimeout(done, 3000))]);
     await supabase.auth.signOut();
     setUser(null);
   }, []);
