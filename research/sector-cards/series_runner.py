@@ -77,7 +77,7 @@ def calendar_card(M, fn):
     T(0.5, 0.045 + fh * 0.45, b, fontsize=6, color=SUB, ha="center")
     T(0.5, 0.045 + fh * 0.22, c, fontsize=6, color=SUB, ha="center")
     T(0.05, 0.018, "@SpareTimeEquity", fontsize=6.3, color=INK2, weight="bold")
-    T(0.95, 0.018, "Dates as of Dec 8. Not financial advice.", fontsize=5.4, color=MUTED, ha="right")
+    T(0.95, 0.018, f"Dates as of {getattr(M, 'AS_OF', 'Dec 8')}. Not financial advice.", fontsize=5.4, color=MUTED, ha="right")
     fig.savefig(fn, dpi=200, facecolor=BG); plt.close(fig)
 
 
@@ -108,7 +108,7 @@ def site(M):
         have = {n["symbol"] for n in x["solid"] + x["speculative"]}
         for side, rows in M.EXTRA.get(x["slug"], {}).items():
             x[side] += [{"symbol": t, "role": r, "binary": False} for t, r in rows if t not in have]
-    doc = {"slug": M.SLUG, "title": M.TITLE, "part": None, "written": "2026-12-08", "dek": M.DEK, "note": M.NOTE,
+    doc = {"slug": M.SLUG, "title": M.TITLE, "part": None, "written": getattr(M, "WRITTEN", "2026-12-08"), "dek": M.DEK, "note": M.NOTE,
            "highlight_label": M.FLAG[0], "highlight_mode": "editorial", "layers": layers,
            "etfs": [{"symbol": a, "issuer": b, "holds": c, "best_for": e} for a, b, c, e, _ in M.ETFS],
            "shelf": M.SHELF.replace(": trade only, never hold", ", resets daily"),

@@ -2,9 +2,9 @@
  "slug": "small-cap-leaders",
  "title": "Small-Cap Leaders",
  "part": null,
- "written": "2026-12-08",
+ "written": "2027-01-01",
  "dek": "5 layers of the strongest Russell 2000 names over three months: software and cyber, biotech, medtech and care, consumer comebacks, and industrials and fintech.",
- "note": "Picked on Dec 8 from the Russell 2000's best three-month moves among companies worth $1B+ that trade 500K+ shares a day. The index itself is weak: IWM is -8% in three months and under its 50-day. The leaders are not: most of these are 10-40% over their 50-day and within 10% of highs. That is narrow leadership, and extended names pull back. Small caps already in another series (TENB, QLYS, ATEN, RPD in Cybersecurity) are repeated here on purpose.",
+ "note": "Picked on Jan 1, 2027 from the Russell 2000's best three-month moves among companies worth \\$1B+ that trade 500K+ shares a day. The index is weak: IWM is -8% in three months and 4% under its 50-day. The leaders are not: most of these are 5-30% over their 50-day and within 10% of highs. That is narrow leadership, and extended names pull back. Small caps already in another series (TENB, QLYS, ATEN, RPD in Cybersecurity) are repeated here on purpose.",
  "highlight_label": "Within 3% of highs",
  "highlight_mode": "editorial",
  "layers": [
@@ -16,7 +16,7 @@
    "tone": "gain",
    "highlight": true,
    "summary": "Security and app software on the move.",
-   "what": "Small software companies, mostly security and data tools, that broke out while big software fell.",
+   "what": "Small software companies, mostly security and data tools, that broke out while big software lagged.",
    "how": [
     "Subscriptions with high gross margins",
     "Security budgets hold up",
@@ -25,7 +25,7 @@
    "solid": [
     {
      "symbol": "TENB",
-     "role": "Tenable: +143% YTD",
+     "role": "Tenable: +161% in 2026",
      "binary": false
     },
     {
@@ -42,7 +42,7 @@
    "speculative": [
     {
      "symbol": "ATEN",
-     "role": "A10 Networks: +61% in a month",
+     "role": "A10 Networks: +44% in a month",
      "binary": false
     },
     {
@@ -97,12 +97,11 @@
     "Early-Feb earnings"
    ],
    "risks": [
-    "Extended: 15-39% over the 50-day",
+    "ATEN 43% over the 50-day",
     "Software drawdowns"
    ],
-   "read": "BRZE is at its high. ATEN is 45% over the 50-day, TENB 19%.",
-   "next": "Early Feb: TENB, QLYS, BOX (est.)",
-   "read_date": "2026-12-26"
+   "read": "BRZE is at its high. ATEN is 43% over the 50-day, TENB 25%.",
+   "next": "Early Feb: TENB, QLYS, BOX (est.)"
   },
   {
    "slug": "small-cap-biotech",
@@ -111,24 +110,34 @@
    "style": "Binary",
    "tone": "violet",
    "highlight": false,
-   "summary": "Clinical-stage biotechs after big data.",
-   "what": "Small drug developers that ran on trial data. One readout can double or halve them.",
+   "summary": "Drug makers with sales, plus clinical-stage bets.",
+   "what": "Small drug companies. Some already have drugs on the market; the clinical-stage ones can double or halve on one readout.",
    "how": [
-    "Trial data moves the stock",
-    "Partnerships and takeovers",
+    "Drug sales (XERS, ALKS, RYTM)",
+    "Trial data moves the rest",
     "Raise cash after a run"
    ],
    "solid": [
     {
      "symbol": "XERS",
-     "role": "Xeris: drugs on market, +135% YTD",
+     "role": "Xeris: +166% in 2026",
+     "binary": false
+    },
+    {
+     "symbol": "ALKS",
+     "role": "Alkermes: brain drugs",
+     "binary": false
+    },
+    {
+     "symbol": "RYTM",
+     "role": "Rhythm: obesity drugs",
      "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "KOD",
-     "role": "Kodiak: eye drugs, +307% YTD",
+     "role": "Kodiak: eye drugs, +293% in 2026",
      "binary": true
     },
     {
@@ -143,7 +152,7 @@
     },
     {
      "symbol": "CDNA",
-     "role": "CareDx: +354% YTD",
+     "role": "CareDx: +327% in 2026",
      "binary": false
     },
     {
@@ -152,8 +161,18 @@
      "binary": false
     },
     {
-     "symbol": "XNCR",
-     "role": "Xencor",
+     "symbol": "ORKA",
+     "role": "Oruka: skin",
+     "binary": false
+    },
+    {
+     "symbol": "RLAY",
+     "role": "Relay: cancer",
+     "binary": false
+    },
+    {
+     "symbol": "LQDA",
+     "role": "Liquidia: lung",
      "binary": false
     }
    ],
@@ -166,9 +185,8 @@
     "Stock offerings after runs",
     "Failed data"
    ],
-   "read": "REPL is 15% over the 50-day, VRDN 27%. KOD is +309% YTD.",
-   "next": "Readout dates vary",
-   "read_date": "2026-12-26"
+   "read": "RYTM is 1% from its high. KOD is only 1% over the 50-day, 25% off its high.",
+   "next": "Readout dates vary"
   },
   {
    "slug": "medtech-care",
@@ -178,28 +196,33 @@
    "tone": "gain",
    "highlight": true,
    "summary": "Small device makers and care providers.",
-   "what": "Small medical device makers and care providers with fast growth: eye, nerve repair, fertility benefits and surgery centers.",
+   "what": "Small medical device makers and care providers with fast growth: eye, nerve repair, fertility, surgery centers and virtual physical therapy.",
    "how": [
     "Device revenue per procedure",
     "Surgery centers paid per case",
-    "Employer benefits (PGNY)"
+    "Employer benefits (PGNY, HNGE)"
    ],
    "solid": [
     {
      "symbol": "GKOS",
-     "role": "Glaukos: eye, +133% YTD",
+     "role": "Glaukos: eye, +139% in 2026",
      "binary": false
     },
     {
      "symbol": "SGRY",
      "role": "Surgery Partners",
      "binary": false
+    },
+    {
+     "symbol": "HNGE",
+     "role": "Hinge Health: virtual PT",
+     "binary": false
     }
    ],
    "speculative": [
     {
      "symbol": "VCEL",
-     "role": "Vericel: at its high",
+     "role": "Vericel: cell therapy",
      "binary": false
     },
     {
@@ -216,6 +239,26 @@
      "symbol": "ARDT",
      "role": "Ardent Health: hospitals",
      "binary": false
+    },
+    {
+     "symbol": "PRCT",
+     "role": "PROCEPT: surgical robots",
+     "binary": false
+    },
+    {
+     "symbol": "HAE",
+     "role": "Haemonetics",
+     "binary": false
+    },
+    {
+     "symbol": "CON",
+     "role": "Concentra: work injury care",
+     "binary": false
+    },
+    {
+     "symbol": "BBNX",
+     "role": "Beta Bionics: insulin pumps",
+     "binary": false
     }
    ],
    "none_note": null,
@@ -227,9 +270,8 @@
     "Reimbursement changes",
     "Extended charts"
    ],
-   "read": "VCEL, AXGN and PGNY are within 5% of highs. GKOS is 18% over the 50-day.",
-   "next": "Late Feb: GKOS, VCEL, AXGN (est.)",
-   "read_date": "2026-12-26"
+   "read": "SGRY and PGNY are within 2% of highs. AXGN is 18% over the 50-day.",
+   "next": "Late Feb: GKOS, VCEL, AXGN (est.)"
   },
   {
    "slug": "consumer-comebacks",
@@ -239,7 +281,7 @@
    "tone": "warn",
    "highlight": false,
    "summary": "Consumer brands bouncing off lows.",
-   "what": "Consumer brands that fell hard and came back: salads, dating, watches, crafting, uniforms, supplements and expedition cruises.",
+   "what": "Consumer names that fell hard and came back: salads, burgers, teen apparel, dating, supplements, crafting and car listings.",
    "how": [
     "Cost cuts lift margins",
     "Short covering",
@@ -248,12 +290,17 @@
    "solid": [
     {
      "symbol": "SG",
-     "role": "Sweetgreen: +103% YTD",
+     "role": "Sweetgreen: +91% in 2026",
      "binary": false
     },
     {
-     "symbol": "FIGS",
-     "role": "FIGS: scrubs",
+     "symbol": "WEN",
+     "role": "Wendy's: near its high",
+     "binary": false
+    },
+    {
+     "symbol": "ANF",
+     "role": "Abercrombie",
      "binary": false
     }
    ],
@@ -264,18 +311,13 @@
      "binary": false
     },
     {
-     "symbol": "FOSL",
-     "role": "Fossil: +150% YTD",
-     "binary": false
-    },
-    {
      "symbol": "BRBR",
-     "role": "BellRing: +86% in a month",
+     "role": "BellRing: +137% in 3 months",
      "binary": false
     },
     {
      "symbol": "CRCT",
-     "role": "Cricut",
+     "role": "Cricut: crafting",
      "binary": false
     },
     {
@@ -284,42 +326,51 @@
      "binary": false
     },
     {
-     "symbol": "OSW",
-     "role": "OneSpaWorld",
+     "symbol": "LIND",
+     "role": "Lindblad: +180% in 2026",
      "binary": false
     },
     {
-     "symbol": "LIND",
-     "role": "Lindblad: +180% YTD",
+     "symbol": "CARS",
+     "role": "Cars.com",
+     "binary": false
+    },
+    {
+     "symbol": "SMPL",
+     "role": "Simply Good Foods",
+     "binary": false
+    },
+    {
+     "symbol": "REAL",
+     "role": "The RealReal",
      "binary": false
     }
    ],
    "none_note": null,
    "catalysts": [
-    "Holiday sales",
+    "Holiday sales updates",
     "Short covering"
    ],
    "risks": [
     "Comebacks stall",
-    "BRBR still -34% YTD"
+    "BRBR still -34% in 2026"
    ],
-   "read": "BMBL is at its high. BRBR is 34% over the 50-day after a 16% month.",
-   "next": "Late Feb: SG, BMBL, FIGS earnings (est.)",
-   "read_date": "2026-12-26"
+   "read": "BMBL is at its high, WEN 1% off. BRBR is 27% over the 50-day.",
+   "next": "Late Feb: SG, BMBL, WEN earnings (est.)"
   },
   {
    "slug": "industrials-fintech",
    "name": "Industrials + Fintech",
-   "tagline": "Glass, transit, freight, loans",
+   "tagline": "Glass, freight, transit, leases",
    "style": "Cyclical",
    "tone": "brand",
    "highlight": false,
    "summary": "Small industrial, transport and lending names.",
-   "what": "Small industrial, transit-software, freight brokerage and consumer-lending names breaking out.",
+   "what": "Small industrial, freight brokerage, transit-software, home-services and lease-to-own names holding breakouts.",
    "how": [
     "Building products (TGLS)",
-    "Transit software (VIA)",
-    "Freight brokerage (RXO)"
+    "Freight brokerage (RXO)",
+    "Lease-to-own (PRG, UPBD)"
    ],
    "solid": [
     {
@@ -330,6 +381,11 @@
     {
      "symbol": "RXO",
      "role": "RXO: freight broker",
+     "binary": false
+    },
+    {
+     "symbol": "PRG",
+     "role": "PROG: lease-to-own",
      "binary": false
     }
    ],
@@ -345,8 +401,28 @@
      "binary": false
     },
     {
-     "symbol": "OPRT",
-     "role": "Oportun: loans",
+     "symbol": "PRCH",
+     "role": "Porch: home insurance",
+     "binary": false
+    },
+    {
+     "symbol": "MIR",
+     "role": "Mirion: radiation detection",
+     "binary": false
+    },
+    {
+     "symbol": "WD",
+     "role": "Walker & Dunlop",
+     "binary": false
+    },
+    {
+     "symbol": "NAVN",
+     "role": "Navan: travel software",
+     "binary": false
+    },
+    {
+     "symbol": "YOU",
+     "role": "Clear Secure",
      "binary": false
     }
    ],
@@ -356,12 +432,11 @@
     "Freight recovery"
    ],
    "risks": [
-    "Credit losses (OPRT, UPBD)",
+    "Credit losses (PRG, UPBD)",
     "Housing slowdown"
    ],
-   "read": "RXO is 1% from its high. TGLS is 16% over the 50-day, UPBD 22%.",
-   "next": "Early Feb: RXO (est.)  |  Late Feb: TGLS (est.)",
-   "read_date": "2026-12-26"
+   "read": "RXO is 1% from its high. PRG and UPBD are 14% over the 50-day. TGLS -7% in a month.",
+   "next": "Early Feb: RXO (est.)  |  Late Feb: TGLS (est.)"
   }
  ],
  "etfs": [
@@ -399,14 +474,14 @@
  "shelf": "TNA (3x Russell 2000, resets daily)",
  "calendar": [
   {
-   "date": "2026-12-09",
-   "when": null,
+   "date": null,
+   "when": "Late Jan",
    "symbol": "",
    "binary": false,
    "title": "Fed rate decision",
    "detail": "Small caps feel rates most",
    "kind": "event",
-   "date_firm": true
+   "date_firm": false
   },
   {
    "date": null,
@@ -439,5 +514,5 @@
    "date_firm": false
   }
  ],
- "calendar_note": "Earnings dates estimated from past timing. The list was picked on Dec 8; the numbers update nightly."
+ "calendar_note": "Dates estimated from past timing. The list was picked on Jan 1, 2027; the numbers update nightly."
 }
